@@ -242,6 +242,7 @@ def _elimination_write(p: dict) -> dict:
         "difficulty": 3 if p["same"] else 2,
         "prompt": f"Solve the simultaneous equations {first} and {second}.",
         "answer": {"accepted": [f"x = {x0}, y = {y0}"], "any_order": True},
+        "mark_scheme": [f"M1 for {_mono(k, 'x')} = {cx}", f"A1 for x = {x0}", f"A1 for y = {y0}"],
         "hint": ("The y terms are the same, so subtract one equation from the other to make y "
                  "disappear." if p["same"] else
                  "The y terms have opposite signs, so add the equations to make y disappear."),
@@ -272,7 +273,7 @@ def _elimination_recheck(p: dict, item: dict) -> list[str]:
 
 SIMULTANEOUS_ELIMINATION = Template(
     id="gcse-maths-h-a19-elimination",
-    version=2,  # v2: the hint names the one operation that removes y (adversarial review)
+    version=3,  # v2: the hint names the one operation that removes y; v3: a mark scheme
     topic="gcse-maths-h-a19",
     learning_point="gcse-maths-h-a19-lp-linear-linear",
     type="short_answer",
@@ -554,6 +555,7 @@ def _nth_write(p: dict) -> dict:
         "prompt": ("Find an expression for the nth term of the sequence "
                    f"{', '.join(map(str, terms))}, ..."),
         "answer": {"accepted": list(dict.fromkeys(accepted)), "any_order": True},
+        "mark_scheme": [f"M1 for {_mono(d, 'n')}", f"A1 for {answer}"],
         "hint": "Work out the difference between the terms first.",
         "explanation": (f"The terms go {'up' if d > 0 else 'down'} by {abs(d)} each time, so the "
                         f"nth term starts {_mono(d, 'n')}. When n = 1, {_mono(d, 'n')} = {d}, and "
@@ -582,7 +584,7 @@ def _nth_recheck(p: dict, item: dict) -> list[str]:
 
 LINEAR_NTH_TERM = Template(
     id="gcse-maths-h-a25-linear-nth-term",
-    version=2,  # v2: also accepts the first-term and factorised forms (adversarial review)
+    version=3,  # v2: also accepts the first-term and factorised forms; v3: a mark scheme
     topic="gcse-maths-h-a25",
     learning_point="gcse-maths-h-a25-lp-linear-nth",
     type="short_answer",

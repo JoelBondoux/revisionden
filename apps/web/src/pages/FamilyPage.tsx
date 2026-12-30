@@ -4,8 +4,9 @@ import { LoadingOrError } from '../api/LoadingOrError';
 import { SignOutButton } from '../api/SignOutButton';
 import { useApiResource } from '../api/useApiResource';
 import { Avatar } from '../components/Avatar';
-import { ChatIcon, HomeIcon, UsersIcon } from '../components/icons';
-import { LinkChip, LinkTile } from '../components/links';
+import { ChatIcon, UsersIcon } from '../components/icons';
+import { LinkTile } from '../components/links';
+import { Pill } from '../components/Pill';
 
 /**
  * The signed-in parent's children. Tapping a child opens the parent home with that child chosen
@@ -25,45 +26,30 @@ export function FamilyPage() {
         <LoadingOrError resource={family} />
       ) : (
         <ul className="profile-list">
-          {family.data.children.map(({ student }) => {
+          {family.data.children.map(({ student, linkedDevices, toCheckLater }) => {
             const id = encodeURIComponent(student.id);
             return (
-              <li key={student.id} className="stack">
+              <li key={student.id}>
                 <Link to={`/parent?student=${id}`} className="profile">
-                  <Avatar code={student.avatarCode} nickname={student.nickname} size={56} />
+                  <Avatar code={student.avatarCode} nickname={student.nickname} size={48} />
                   <span className="profile__text">
                     <span className="profile__name">{student.nickname}</span>
                     <span className="secondary-text">Year {student.yearGroup}</span>
                   </span>
+                  {/* Only what needs doing: a child with nothing waiting stays a plain row. */}
+                  {(linkedDevices === 0 || toCheckLater > 0) && (
+                    <span className="profile__todo">
+                      {linkedDevices === 0 && <Pill>No device linked</Pill>}
+                      {toCheckLater > 0 && <Pill tone="warning">{toCheckLater} to check</Pill>}
+                    </span>
+                  )}
                 </Link>
-                <span className="profile__actions">
-                  <LinkChip
-                    to={`/family/${id}/rewards`}
-                    aria-label={`Rewards you set for ${student.nickname}`}
-                  >
-                    Rewards you set
-                  </LinkChip>
-                  <LinkChip
-                    to={`/onboarding?link=${id}`}
-                    aria-label={`Link a device for ${student.nickname}`}
-                  >
-                    Link a device
-                  </LinkChip>
-                </span>
               </li>
             );
           })}
         </ul>
       )}
       <ul className="link-tiles">
-        <li>
-          <LinkTile
-            to="/parent"
-            icon={<HomeIcon />}
-            title="Parent home"
-            description="Stats, rewards you set and reminders"
-          />
-        </li>
         <li>
           <LinkTile
             to="/feedback/family"
@@ -76,7 +62,7 @@ export function FamilyPage() {
           <LinkTile
             to="/onboarding"
             icon={<UsersIcon />}
-            title="Parents: add or manage children"
+            title="Add or manage children"
             description="Profiles, subjects and device links"
           />
         </li>

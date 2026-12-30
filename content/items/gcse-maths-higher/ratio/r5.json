@@ -381,7 +381,7 @@
     "difficulty": 1,
     "learning_point": "gcse-maths-h-r5-lp-part-whole",
     "expected_seconds": 40,
-    "prompt": "3/8 of the students in a class walk to school. The rest do not. Write the ratio of walkers to non-walkers.",
+    "prompt": "3/8 of the students in a class walk to school. The rest do not. Write the ratio of walkers to non-walkers in its simplest form.",
     "answer": { "accepted": ["3:5"] },
     "marks": 1,
     "explanation": "If 3/8 walk, then 5/8 do not. For every 3 walkers there are 5 who do not walk, so the ratio is 3 : 5.",
@@ -420,16 +420,8 @@
           "tool": "anthropic:content-session",
           "tool_version": "S4 2026-11-27",
           "result": "pass",
-          "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec R5). No engine check applies to this item type; the answer and every number in the explanation were checked with exact arithmetic (SymPy) by this session. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer.",
+          "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec R5). No engine check applies to this item type; the answer and every number in the explanation were checked with exact arithmetic (SymPy) by this session. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the question itself changed, so its model checks were removed and must be run again.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T10:23:28Z",
-          "notes": "model answered \"3:5\"; expected \"3:5\""
         },
         {
           "name": "schema",
@@ -440,20 +432,28 @@
           "at": "2026-11-27T15:00:00Z"
         },
         {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T10:23:30Z",
-          "notes": "no problems found"
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:49:09Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T11:39:34Z",
+          "notes": "model answered \"3:5\"; expected \"3:5\". Asked by the owner in the Copilot app, from a file with no answers in it."
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:44Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         }
       ]
     }

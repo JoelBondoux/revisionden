@@ -16,6 +16,28 @@ function focusNewScreen() {
   target.focus({ preventScroll: true });
 }
 
+const APP_NAME = 'RevisionDen';
+
+/** "Topic map · RevisionDen": which screen this is, for tabs, history and screen readers. */
+export const titleFor = (heading: string | null | undefined) => {
+  const words = heading?.replace(/\s+/g, ' ').trim();
+  return words && words !== APP_NAME ? `${words} · ${APP_NAME}` : APP_NAME;
+};
+
+/** Keeps the browser title the same as the screen's main heading, which may load or change late. */
+function useScreenTitle() {
+  useEffect(() => {
+    const update = () => {
+      const title = titleFor(document.querySelector('main h1')?.textContent);
+      if (document.title !== title) document.title = title;
+    };
+    update();
+    const observer = new MutationObserver(update);
+    observer.observe(document.body, { childList: true, characterData: true, subtree: true });
+    return () => observer.disconnect();
+  }, []);
+}
+
 const reachable = (y: number) => document.documentElement.scrollHeight - window.innerHeight >= y;
 
 /**
@@ -48,9 +70,11 @@ function restoreScroll(y: number): () => void {
  * readers announce it; the back and forward buttons put the reader back where they were (waiting
  * for a loading screen's content if needed); a link to a part of the page (`#id`) scrolls there;
  * and a change of query on the same screen (a tab, a chosen child) leaves the scroll position
- * alone. The first screen when the app opens is left to the browser.
+ * alone. The first screen when the app opens is left to the browser. The browser's title always
+ * names the screen.
  */
 export function RouteChange() {
+  useScreenTitle();
   const location = useLocation();
   const navigationType = useNavigationType();
   const previous = useRef<{ key: string; pathname: string } | null>(null);

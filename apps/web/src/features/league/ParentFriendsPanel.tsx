@@ -1,10 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
 import { REPORT_REASON_LABELS } from '@revisionden/core';
 import { defaultBaseUrl } from '../../api/ApiContext';
 import { LoadingOrError } from '../../api/LoadingOrError';
 import { useApiResource } from '../../api/useApiResource';
-import { Avatar, Button, Card } from '../../components';
+import { Avatar, Button, Card, LinkButton } from '../../components';
+import { BackIcon } from '../../components/icons';
 import { createLeagueApi, type ParentLeagueApi } from './leagueApi';
 import { isNotAvailable } from './tiles';
 import './league.css';
@@ -44,6 +45,86 @@ function LabelEditor({
   );
 }
 
+/**
+ * Remove and Block for one friend. Each asks first: a removed friend needs a new code and both
+ * parents again, and Block sits apart so it is not tapped by mistake. Keeping the friend puts the
+ * keyboard back on the button that was pressed.
+ */
+function EndFriendship({
+  nickname,
+  onRemove,
+  onBlock,
+}: {
+  nickname: string;
+  onRemove: () => Promise<void>;
+  onBlock: () => Promise<void>;
+}) {
+  const [asking, setAsking] = useState<'remove' | 'block'>();
+  const [failed, setFailed] = useState(false);
+  const back = useRef<'remove' | 'block'>();
+  const yes = useRef<HTMLParagraphElement>(null);
+  const buttons = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (asking) yes.current?.focus();
+    else if (back.current)
+      buttons.current?.querySelector<HTMLElement>(`[data-ends='${back.current}']`)?.focus();
+    back.current = asking;
+  }, [asking]);
+  const end = async () => {
+    setFailed(false);
+    try {
+      await (asking === 'remove' ? onRemove() : onBlock());
+      setAsking(undefined);
+    } catch {
+      setFailed(true);
+    }
+  };
+  if (asking) {
+    return (
+      <div className="stack league-ending">
+        <p ref={yes} tabIndex={-1}>
+          {asking === 'remove'
+            ? `Remove ${nickname}? They leave the league. To be friends again they need a new code, and a parent in each family to approve it.`
+            : `Block ${nickname}? They stop being friends and can't ask again unless you unblock them.`}
+        </p>
+        <span className="league-check">
+          <Button variant="danger" onClick={() => void end()}>
+            {`Yes, ${asking} ${nickname}`}
+          </Button>
+          <Button variant="secondary" onClick={() => setAsking(undefined)}>
+            {`Keep ${nickname}`}
+          </Button>
+        </span>
+        {failed && (
+          <p role="alert" className="field__error">
+            That didn't work. Please try again.
+          </p>
+        )}
+      </div>
+    );
+  }
+  return (
+    <span ref={buttons} className="league-ends">
+      <Button
+        variant="secondary"
+        data-ends="remove"
+        aria-label={`Remove ${nickname}`}
+        onClick={() => setAsking('remove')}
+      >
+        Remove
+      </Button>
+      <Button
+        variant="secondary"
+        data-ends="block"
+        aria-label={`Block ${nickname}`}
+        onClick={() => setAsking('block')}
+      >
+        Block
+      </Button>
+    </span>
+  );
+}
+
 /** A parent's Friends card for one child (docs/FRIENDS_LEAGUE.md section 6). */
 export function ParentFriendsPanel({
   api: given,
@@ -73,7 +154,7 @@ export function ParentFriendsPanel({
   if (view.status !== 'ready') return <LoadingOrError resource={view} />;
   const d = view.data;
   return (
-    <Card title={nickname ? `Friends: ${nickname}` : 'Friends'} className="parent-friends">
+    <Card className="parent-friends">
       <label className="league-hide">
         <input
           type="checkbox"
@@ -90,7 +171,7 @@ export function ParentFriendsPanel({
 
       {d.waitingForYou.length > 0 && (
         <section aria-label="Waiting for you">
-          <h3>Waiting for you</h3>
+          <h2>Waiting for you</h2>
           <ul className="league-friends">
             {d.waitingForYou.map((w) => (
               <li key={w.requestId} className="league-check">
@@ -120,8 +201,8 @@ export function ParentFriendsPanel({
         </p>
       )}
 
-      <section aria-label="Friends">
-        <h3>Friends</h3>
+      <section aria-label="Approved friends">
+        <h2>Approved friends</h2>
         {d.friends.length === 0 && <p className="secondary-text">No friends yet.</p>}
         <ul className="league-friends">
           {d.friends.map((f) => (
@@ -135,27 +216,18 @@ export function ParentFriendsPanel({
                 {f.label && <span className="secondary-text">{f.label}</span>}
               </span>
               {!f.sibling && (
-                <span className="league-check">
+                <div className="stack">
                   <LabelEditor
                     nickname={f.nickname}
                     initial={f.label}
                     onSave={(label) => run(() => api.setLabel(studentId, f.id, label))}
                   />
-                  <Button
-                    variant="secondary"
-                    aria-label={`Remove ${f.nickname}`}
-                    onClick={() => run(() => api.parentRemove(studentId, f.id))}
-                  >
-                    Remove
-                  </Button>
-                  <Button
-                    variant="danger"
-                    aria-label={`Block ${f.nickname}`}
-                    onClick={() => run(() => api.parentBlock(studentId, f.id))}
-                  >
-                    Block
-                  </Button>
-                </span>
+                  <EndFriendship
+                    nickname={f.nickname}
+                    onRemove={() => run(() => api.parentRemove(studentId, f.id))}
+                    onBlock={() => run(() => api.parentBlock(studentId, f.id))}
+                  />
+                </div>
               )}
             </li>
           ))}
@@ -164,7 +236,7 @@ export function ParentFriendsPanel({
 
       {d.blocked.length > 0 && (
         <section aria-label="Blocked">
-          <h3>Blocked</h3>
+          <h2>Blocked</h2>
           <ul className="league-friends">
             {d.blocked.map((b) => (
               <li key={b.id} className="league-check">
@@ -184,8 +256,8 @@ export function ParentFriendsPanel({
 
       {d.reports.length > 0 && (
         <section aria-label="Reports">
-          <h3>Reports</h3>
-          <ul>
+          <h2>Reports</h2>
+          <ul className="league-friends">
             {d.reports.map((r) => (
               <li key={r.id}>
                 {r.reporter} reported {r.reported}: {REPORT_REASON_LABELS[r.reason]} (
@@ -219,6 +291,13 @@ export function ParentFriendsPage() {
     <div className="stack">
       <h1>Friends</h1>
       <ParentFriendsPanel studentId={studentId} nickname={params.get('name') ?? undefined} />
+      <LinkButton
+        to={`/parent?student=${encodeURIComponent(studentId)}`}
+        variant="quiet"
+        icon={<BackIcon />}
+      >
+        Back to parent home
+      </LinkButton>
     </div>
   );
 }

@@ -571,6 +571,7 @@
     "steps": ["9 - 3*sqrt(2) + 3*sqrt(2) - 2", "9 - 2", "7"],
     "marks": 2,
     "mark_scheme": ["M1 for 9 - 3√2 + 3√2 - 2 (at least 3 terms correct)", "A1 for 7"],
+    "explanation": "Expand the brackets: 9 - 3√2 + 3√2 - 2. The √2 terms cancel, and √2 × √2 = 2, so the answer is 9 - 2 = 7.",
     "hint": "Expand the brackets term by term. The two middle terms cancel, and √2 × √2 is a whole number.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference N8",
     "checked_by": ["maths-engine", "author"],
@@ -606,7 +607,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-N 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N8). Answer and every step backed by the maths engine. Mark points written by this session. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
+          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N8). Answer and every step backed by the maths engine. Mark points written by this session. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:22:05Z"
         },
         {
@@ -636,10 +637,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-26T10:13:54Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:43Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1); claim scope answer-path | run 2 (no response id): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1); claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",
@@ -649,7 +650,10 @@
           "at": "2026-12-01T02:48:43Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 5 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
-      ]
+      ],
+      "relies_on_hashes": {
+        "gcse-maths-result-expand-two-brackets": "84e53c06b5cf8a6aba62dbd6eae9ad7f48a2c36e84e9acfb19e2407380dc3728"
+      }
     }
   },
   {
@@ -1262,6 +1266,7 @@
     "steps": ["25 - 5*sqrt(3) + 5*sqrt(3) - 3", "25 - 3", "22"],
     "marks": 2,
     "mark_scheme": ["M1 for 25 - 5√3 + 5√3 - 3 (at least 3 terms correct)", "A1 for 22"],
+    "explanation": "Expand the brackets: 25 - 5√3 + 5√3 - 3. The √3 terms cancel, and √3 × √3 = 3, so the answer is 25 - 3 = 22.",
     "hint": "Expand both brackets. The terms with √3 cancel, and √3 × √3 is a whole number.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference N8",
     "checked_by": ["maths-engine", "author"],
@@ -1297,7 +1302,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-N 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N8). Answer and every step backed by the maths engine. Mark points written by this session. Added so the exact-surds learning point has 3 interchangeable items. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
+          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N8). Answer and every step backed by the maths engine. Mark points written by this session. Added so the exact-surds learning point has 3 interchangeable items. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:39:38Z"
         },
         {
@@ -1327,10 +1332,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-26T10:14:06Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:43Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1); claim scope answer-path | run 2 (no response id): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1); claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",
@@ -1340,7 +1345,10 @@
           "at": "2026-12-01T02:48:44Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 5 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
-      ]
+      ],
+      "relies_on_hashes": {
+        "gcse-maths-result-expand-two-brackets": "84e53c06b5cf8a6aba62dbd6eae9ad7f48a2c36e84e9acfb19e2407380dc3728"
+      }
     }
   },
   {
@@ -1357,6 +1365,7 @@
     "steps": ["16 + 4*sqrt(5) - 4*sqrt(5) - 5", "16 - 5", "11"],
     "marks": 2,
     "mark_scheme": ["M1 for 16 + 4√5 - 4√5 - 5 (at least 3 terms correct)", "A1 for 11"],
+    "explanation": "Expand the brackets: 16 + 4√5 - 4√5 - 5. The √5 terms cancel, and √5 × √5 = 5, so the answer is 16 - 5 = 11.",
     "hint": "Expand the brackets carefully with the signs. The √5 terms cancel, and √5 × √5 is a whole number.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference N8",
     "checked_by": ["maths-engine", "author"],
@@ -1392,7 +1401,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-N 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N8). Answer and every step backed by the maths engine. Mark points written by this session. Added so the exact-surds learning point has 3 interchangeable items. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
+          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N8). Answer and every step backed by the maths engine. Mark points written by this session. Added so the exact-surds learning point has 3 interchangeable items. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:39:38Z"
         },
         {
@@ -1422,10 +1431,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-26T10:14:07Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:43Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1); claim scope answer-path | run 2 (no response id): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1); claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",
@@ -1435,7 +1444,10 @@
           "at": "2026-12-01T02:48:44Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 5 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
-      ]
+      ],
+      "relies_on_hashes": {
+        "gcse-maths-result-expand-two-brackets": "84e53c06b5cf8a6aba62dbd6eae9ad7f48a2c36e84e9acfb19e2407380dc3728"
+      }
     }
   }
 ]

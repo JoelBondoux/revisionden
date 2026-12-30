@@ -379,6 +379,9 @@ raised card with secondary text and a dashed edge (J22, `e2e/tests/lesson.spec.t
   button. Secondary detail (the day's goal, intro text, help steps) sits behind a tap or below
   the action, never between the question and its answer.
 - **The question stays a calm, plain card** in every style (J10a2); the style shows around it.
+- **After marking** (2026-12-29): the student's own choice says "Your answer" when it wasn't right,
+  in the same calm colours as before; the keyboard moves to the feedback, and after Continue to the
+  next question; Continue stays at the bottom of the screen when the explanation is long.
 - **One Pip.** Pip v3 in the header is the lesson's Pip. He reacts to each marked answer
   (`features/juice/pip/reactions.ts`, fed by `LessonPlayer`'s `onAnswerReaction`, which defaults
   to `reactToAnswer`, so every lesson screen gets it):
@@ -459,7 +462,8 @@ raised card with secondary text and a dashed edge (J22, `e2e/tests/lesson.spec.t
   opens scrolled to the current topic with done topics below it.
 - **Nodes** are each style's own solid tiles (generated from the mockup): done, current, open
   (its %), weak (wrench and %), locked, and the challenge. The next mission's topic is the current
-  node, with a **You are here** tag beside it. Labels are clamped to three lines (the full name is
+  node, with a **You are here** tag beside it. Its mark is a map pin, or the
+  style's own drawing, never a second Pip (owner, 2026-12-29). Labels are clamped to three lines (the full name is
   in the link's name) and use the app's text colour with a page-coloured halo. A done topic
   shows a mark (a tick, star or flower) instead of its %, so done and not done never rest on
   colour alone, and the mark stands out 3:1 from its node in every style, light and dark, standard

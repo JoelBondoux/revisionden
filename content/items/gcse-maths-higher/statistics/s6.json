@@ -8,7 +8,9 @@
     "expected_seconds": 25,
     "prompt": "As the temperature rises, ice-cream sales rise. What type of correlation is this?",
     "options": ["None", "Positive", "Causation", "Negative"],
-    "answer": { "option": 1 },
+    "answer": {
+      "option": 1
+    },
     "marks": 1,
     "explanation": "Both quantities increase together, which is positive correlation.",
     "hint": "Do they go up together, or does one go down?",
@@ -94,7 +96,9 @@
     "expected_seconds": 25,
     "prompt": "As a car gets older, its value tends to fall. What type of correlation is this?",
     "options": ["None", "Causation", "Negative", "Positive"],
-    "answer": { "option": 2 },
+    "answer": {
+      "option": 2
+    },
     "marks": 1,
     "explanation": "As one quantity increases the other decreases, which is negative correlation.",
     "hint": "One goes up while the other goes down.",
@@ -185,7 +189,9 @@
       "Temperature and ice-cream sales",
       "Age of a car and its value"
     ],
-    "answer": { "option": 1 },
+    "answer": {
+      "option": 1
+    },
     "marks": 1,
     "explanation": "For adults, shoe size has no link with a maths test score. The other pairs are likely to be correlated.",
     "hint": "Which pair has no sensible link?",
@@ -276,10 +282,12 @@
       "There is no relationship",
       "Eating ice cream causes sunburn"
     ],
-    "answer": { "option": 0 },
+    "answer": {
+      "option": 0
+    },
     "marks": 1,
     "explanation": "Correlation does not indicate causation. Here both are probably linked to a third factor, hot sunny weather.",
-    "hint": "What does the specification say correlation does not show?",
+    "hint": "Does a strong link between two things prove that one causes the other?",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference S6",
     "checked_by": ["author"],
     "citations": [
@@ -314,7 +322,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S4 2026-11-27",
           "result": "pass",
-          "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec S6). No engine check applies to this item type; the answer and every number in the explanation were checked with exact arithmetic (SymPy) by this session. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer.",
+          "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec S6). No engine check applies to this item type; the answer and every number in the explanation were checked with exact arithmetic (SymPy) by this session. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the model checks below ran before the change and have not been re-run.",
           "at": "2026-11-27T12:00:00Z"
         },
         {
@@ -360,8 +368,13 @@
     "learning_point": "gcse-maths-h-s6-lp-predict",
     "expected_seconds": 35,
     "prompt": "A line of best fit has equation y = 2x + 10, where x is hours of revision and y is the test score. Use it to predict the score for 15 hours of revision.",
-    "answer": { "value": "40", "subject": "y" },
-    "verify": { "expression": "2*15 + 10" },
+    "answer": {
+      "value": "40",
+      "subject": "y"
+    },
+    "verify": {
+      "expression": "2*15 + 10"
+    },
     "marks": 1,
     "explanation": "Substitute x = 15: y = 2 × 15 + 10 = 40.",
     "hint": "Put x = 15 into the equation.",
@@ -453,8 +466,13 @@
     "learning_point": "gcse-maths-h-s6-lp-predict",
     "expected_seconds": 45,
     "prompt": "A line of best fit passes through (0, 50) and (10, 30). Use it to predict y when x = 4.",
-    "answer": { "value": "42", "subject": "y" },
-    "verify": { "expression": "50 + (30 - 50)/10 * 4" },
+    "answer": {
+      "value": "42",
+      "subject": "y"
+    },
+    "verify": {
+      "expression": "50 + (30 - 50)/10 * 4"
+    },
     "marks": 1,
     "explanation": "The gradient is (30 - 50) ÷ 10 = -2, so y = 50 - 2x. When x = 4, y = 50 - 8 = 42.",
     "hint": "Find the equation of the line first, or step along it.",
@@ -546,8 +564,12 @@
     "learning_point": "gcse-maths-h-s6-lp-predict",
     "expected_seconds": 40,
     "prompt": "A line of best fit passes through (2, 7) and (8, 25). Work out its gradient.",
-    "answer": { "value": "3" },
-    "verify": { "expression": "(25 - 7)/(8 - 2)" },
+    "answer": {
+      "value": "3"
+    },
+    "verify": {
+      "expression": "(25 - 7)/(8 - 2)"
+    },
     "marks": 1,
     "explanation": "Gradient = (25 - 7) ÷ (8 - 2) = 18 ÷ 6 = 3.",
     "hint": "Change in y divided by change in x.",
@@ -645,7 +667,9 @@
       "interpolation, and the prediction is reliable",
       "always accurate"
     ],
-    "answer": { "option": 1 },
+    "answer": {
+      "option": 1
+    },
     "marks": 1,
     "explanation": "x = 30 is outside the range of the data, so this is extrapolation. The trend may not continue, so the prediction may be unreliable.",
     "hint": "Is x = 30 inside or outside the data?",
@@ -731,7 +755,9 @@
     "expected_seconds": 30,
     "prompt": "Using a line of best fit to make a prediction inside the range of the data is called …",
     "options": ["correlation", "causation", "interpolation", "extrapolation"],
-    "answer": { "option": 2 },
+    "answer": {
+      "option": 2
+    },
     "marks": 1,
     "explanation": "Predicting within the range of the data is interpolation.",
     "hint": "\"Inter\" means between.",
@@ -986,7 +1012,7 @@
     "front": "Correlation does not indicate …",
     "back": "causation",
     "explanation": "Two variables can be correlated without one causing the other.",
-    "hint": "The specification point says what it does not show.",
+    "hint": "Two things can be linked without one making the other happen. What is the word for one thing making another happen?",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference S6",
     "checked_by": ["author"],
     "citations": [
@@ -1021,7 +1047,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S4 2026-11-27",
           "result": "pass",
-          "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec S6). No engine check applies to this item type; the answer and every number in the explanation were checked with exact arithmetic (SymPy) by this session. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer.",
+          "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec S6). No engine check applies to this item type; the answer and every number in the explanation were checked with exact arithmetic (SymPy) by this session. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the model checks below ran before the change and have not been re-run.",
           "at": "2026-11-27T12:00:00Z"
         },
         {
@@ -1073,7 +1099,9 @@
       "Shops cause crime",
       "Bigger towns tend to have more of both, so the correlation need not mean one causes the other"
     ],
-    "answer": { "option": 3 },
+    "answer": {
+      "option": 3
+    },
     "marks": 1,
     "explanation": "Correlation does not indicate causation. Both are likely to be linked to a third factor, the size of the town.",
     "hint": "Is there a third factor that could affect both?",
@@ -1163,7 +1191,9 @@
       "Watching TV causes lower scores",
       "Students who watched more TV tended to score lower in this data"
     ],
-    "answer": { "option": 3 },
+    "answer": {
+      "option": 3
+    },
     "marks": 1,
     "explanation": "Negative correlation means higher values of one go with lower values of the other in this data. It does not show that one causes the other.",
     "hint": "What does correlation show, and what does it not show?",
@@ -1253,7 +1283,9 @@
       "Heights cannot be measured accurately",
       "The line has a positive gradient"
     ],
-    "answer": { "option": 1 },
+    "answer": {
+      "option": 1
+    },
     "marks": 1,
     "explanation": "Predicting outside the range of the data is extrapolation, and the trend may not continue that far.",
     "hint": "Is age 30 inside or outside the data?",

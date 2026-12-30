@@ -35,25 +35,18 @@ function renderWith(api: OnboardingApi, ui: React.ReactNode) {
 
 describe('ThingsToCheckCard (parent)', () => {
   it('shows how many things are left to check and lets the parent set them', async () => {
-    let enrolments = [
+    const api = fakeOnboardingApi({
+      updateChildSubject: vi.fn(async () => enrol('gcse-maths', 'OCR', 'not_sure')),
+    });
+    const onSaved = vi.fn();
+    const user = userEvent.setup();
+    const maths = [
       enrol('gcse-maths', 'not_sure', 'not_sure'),
       enrol('gcse-history', 'AQA', 'none'),
     ];
-    const api = fakeOnboardingApi({
-      getFamily: vi.fn(async () => ({
-        children: [child(enrolments, enrolments.filter((e) => e.board === 'not_sure').length * 2)],
-      })),
-      updateChildSubject: vi.fn(async (_id, subjectId, change) => {
-        enrolments = enrolments.map((e) =>
-          e.subjectId === subjectId ? ({ ...e, ...change } as Enrolment) : e,
-        );
-        return enrolments.find((e) => e.subjectId === subjectId)!;
-      }),
-    });
-    const user = userEvent.setup();
-    renderWith(api, <ThingsToCheckCard />);
-    expect(await screen.findByRole('heading', { name: 'Things to check: 2' })).toBeInTheDocument();
-    const boards = screen.getByRole('radiogroup', { name: 'Comet_7: Maths exam board' });
+    renderWith(api, <ThingsToCheckCard child={child(maths, 2)} onSaved={onSaved} />);
+    expect(screen.getByRole('heading', { name: 'Things to check: 2' })).toBeInTheDocument();
+    const boards = screen.getByRole('radiogroup', { name: 'Maths exam board' });
     expect(
       within(boards)
         .getAllByRole('radio')
@@ -61,31 +54,35 @@ describe('ThingsToCheckCard (parent)', () => {
     ).toEqual(['AQA', 'Pearson Edexcel', 'OCR', 'WJEC Eduqas']);
     await user.click(within(boards).getByRole('radio', { name: 'OCR' }));
     expect(api.updateChildSubject).toHaveBeenCalledWith(ID, 'gcse-maths', { board: 'OCR' });
+    expect(onSaved).toHaveBeenCalled();
   });
 
-  it('shows nothing when everything is set', async () => {
-    const api = fakeOnboardingApi({
-      getFamily: vi.fn(async () => ({
-        children: [child([enrol('gcse-history', 'AQA', 'none')], 0)],
-      })),
-    });
-    const { container } = renderWith(api, <ThingsToCheckCard />);
-    await vi.waitFor(() => expect(api.getFamily).toHaveBeenCalled());
+  it('shows nothing when everything is set', () => {
+    const { container } = renderWith(
+      fakeOnboardingApi(),
+      <ThingsToCheckCard
+        child={child([enrol('gcse-history', 'AQA', 'none')], 0)}
+        onSaved={vi.fn()}
+      />,
+    );
     expect(container).toBeEmptyDOMElement();
   });
 
   it('shows a save error', async () => {
     const api = fakeOnboardingApi({
-      getFamily: vi.fn(async () => ({
-        children: [child([enrol('gcse-history', 'not_sure', 'none')], 1)],
-      })),
       updateChildSubject: vi.fn(async () => {
         throw new Error('Could not reach RevisionDen.');
       }),
     });
     const user = userEvent.setup();
-    renderWith(api, <ThingsToCheckCard />);
-    await user.click(await screen.findByRole('radio', { name: 'AQA' }));
+    renderWith(
+      api,
+      <ThingsToCheckCard
+        child={child([enrol('gcse-history', 'not_sure', 'none')], 1)}
+        onSaved={vi.fn()}
+      />,
+    );
+    await user.click(screen.getByRole('radio', { name: 'AQA' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('Could not reach RevisionDen.');
   });
 });

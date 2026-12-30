@@ -10,6 +10,23 @@ export interface NodeArt {
   quest: ReactNode;
 }
 
+/**
+ * The current topic's mark where a style has none of its own: a map pin. Not the fox, who is
+ * already on the page as the Home button (owner, 2026-12-29: nothing shown twice).
+ */
+const HERE_PIN = (
+  <svg aria-hidden="true" focusable="false" viewBox="-28 -26 56 56">
+    <path
+      d="M0 17C-8 7-12 2-12-5a12 12 0 0 1 24 0C12 2 8 7 0 17z"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="4"
+      strokeLinejoin="round"
+    />
+    <circle cy="-5" r="4" fill="currentColor" />
+  </svg>
+);
+
 export const NODE_ART: Readonly<Record<string, NodeArt>> = {
   'doodle-diary': {
     done: [
@@ -24,29 +41,7 @@ export const NODE_ART: Readonly<Record<string, NodeArt>> = {
         />
       </svg>,
     ],
-    current: (
-      <svg
-        aria-hidden="true"
-        focusable="false"
-        viewBox="8 2 104 108"
-        style={{ width: '76%', height: '76%' }}
-      >
-        <g className="ear-l">
-          <polygon points="18,52 30,8 54,36" fill="#FF7A2F" />
-          <polygon points="27,42 31,20 45,35" fill="#3A2622" />
-        </g>
-        <g className="ear-r">
-          <polygon points="102,52 90,8 66,36" fill="#E35F17" />
-          <polygon points="93,42 89,20 75,35" fill="#3A2622" />
-        </g>
-        <polygon points="18,52 54,36 60,36 60,106 32,82" fill="#FF7A2F" />
-        <polygon points="60,36 66,36 102,52 88,82 60,106" fill="#E35F17" />
-        <polygon points="36,74 60,64 84,74 60,106" fill="#F7F3EE" />
-        <polygon className="eye" points="40,58 47,52 52,59 45,63" fill="#3A2622" />
-        <polygon className="eye" points="80,58 73,52 68,59 75,63" fill="#3A2622" />
-        <polygon points="53,90 67,90 60,98" fill="#3A2622" />
-      </svg>
-    ),
+    current: HERE_PIN,
     locked: (
       <svg aria-hidden="true" focusable="false" viewBox="-20 -20 40 40">
         <path
@@ -83,29 +78,7 @@ export const NODE_ART: Readonly<Record<string, NodeArt>> = {
         />
       </svg>,
     ],
-    current: (
-      <svg
-        aria-hidden="true"
-        focusable="false"
-        viewBox="8 2 104 108"
-        style={{ width: '76%', height: '76%' }}
-      >
-        <g className="ear-l">
-          <polygon points="18,52 30,8 54,36" fill="#FF7A2F" />
-          <polygon points="27,42 31,20 45,35" fill="#3A2622" />
-        </g>
-        <g className="ear-r">
-          <polygon points="102,52 90,8 66,36" fill="#E35F17" />
-          <polygon points="93,42 89,20 75,35" fill="#3A2622" />
-        </g>
-        <polygon points="18,52 54,36 60,36 60,106 32,82" fill="#FF7A2F" />
-        <polygon points="60,36 66,36 102,52 88,82 60,106" fill="#E35F17" />
-        <polygon points="36,74 60,64 84,74 60,106" fill="#F7F3EE" />
-        <polygon className="eye" points="40,58 47,52 52,59 45,63" fill="#3A2622" />
-        <polygon className="eye" points="80,58 73,52 68,59 75,63" fill="#3A2622" />
-        <polygon points="53,90 67,90 60,98" fill="#3A2622" />
-      </svg>
-    ),
+    current: HERE_PIN,
     locked: (
       <svg aria-hidden="true" focusable="false" viewBox="-20 -20 40 40">
         <path
@@ -141,29 +114,7 @@ export const NODE_ART: Readonly<Record<string, NodeArt>> = {
         />
       </svg>,
     ],
-    current: (
-      <svg
-        aria-hidden="true"
-        focusable="false"
-        viewBox="8 2 104 108"
-        style={{ width: '76%', height: '76%' }}
-      >
-        <g className="ear-l">
-          <polygon points="18,52 30,8 54,36" fill="#FF7A2F" />
-          <polygon points="27,42 31,20 45,35" fill="#3A2622" />
-        </g>
-        <g className="ear-r">
-          <polygon points="102,52 90,8 66,36" fill="#E35F17" />
-          <polygon points="93,42 89,20 75,35" fill="#3A2622" />
-        </g>
-        <polygon points="18,52 54,36 60,36 60,106 32,82" fill="#FF7A2F" />
-        <polygon points="60,36 66,36 102,52 88,82 60,106" fill="#E35F17" />
-        <polygon points="36,74 60,64 84,74 60,106" fill="#F7F3EE" />
-        <polygon className="eye" points="40,58 47,52 52,59 45,63" fill="#3A2622" />
-        <polygon className="eye" points="80,58 73,52 68,59 75,63" fill="#3A2622" />
-        <polygon points="53,90 67,90 60,98" fill="#3A2622" />
-      </svg>
-    ),
+    current: HERE_PIN,
     locked: (
       <svg aria-hidden="true" focusable="false" viewBox="-20 -20 40 40">
         <path
@@ -260,29 +211,7 @@ export const NODE_ART: Readonly<Record<string, NodeArt>> = {
         />
       </svg>,
     ],
-    current: (
-      <svg
-        aria-hidden="true"
-        focusable="false"
-        viewBox="8 2 104 108"
-        style={{ width: '76%', height: '76%' }}
-      >
-        <g className="ear-l">
-          <polygon points="18,52 30,8 54,36" fill="#FF7A2F" />
-          <polygon points="27,42 31,20 45,35" fill="#3A2622" />
-        </g>
-        <g className="ear-r">
-          <polygon points="102,52 90,8 66,36" fill="#E35F17" />
-          <polygon points="93,42 89,20 75,35" fill="#3A2622" />
-        </g>
-        <polygon points="18,52 54,36 60,36 60,106 32,82" fill="#FF7A2F" />
-        <polygon points="60,36 66,36 102,52 88,82 60,106" fill="#E35F17" />
-        <polygon points="36,74 60,64 84,74 60,106" fill="#F7F3EE" />
-        <polygon className="eye" points="40,58 47,52 52,59 45,63" fill="#3A2622" />
-        <polygon className="eye" points="80,58 73,52 68,59 75,63" fill="#3A2622" />
-        <polygon points="53,90 67,90 60,98" fill="#3A2622" />
-      </svg>
-    ),
+    current: HERE_PIN,
     locked: (
       <svg aria-hidden="true" focusable="false" viewBox="-20 -20 40 40">
         <path
@@ -1150,29 +1079,7 @@ export const NODE_ART: Readonly<Record<string, NodeArt>> = {
         />
       </svg>,
     ],
-    current: (
-      <svg
-        aria-hidden="true"
-        focusable="false"
-        viewBox="8 2 104 108"
-        style={{ width: '76%', height: '76%' }}
-      >
-        <g className="ear-l">
-          <polygon points="18,52 30,8 54,36" fill="#FF7A2F" />
-          <polygon points="27,42 31,20 45,35" fill="#3A2622" />
-        </g>
-        <g className="ear-r">
-          <polygon points="102,52 90,8 66,36" fill="#E35F17" />
-          <polygon points="93,42 89,20 75,35" fill="#3A2622" />
-        </g>
-        <polygon points="18,52 54,36 60,36 60,106 32,82" fill="#FF7A2F" />
-        <polygon points="60,36 66,36 102,52 88,82 60,106" fill="#E35F17" />
-        <polygon points="36,74 60,64 84,74 60,106" fill="#F7F3EE" />
-        <polygon className="eye" points="40,58 47,52 52,59 45,63" fill="#3A2622" />
-        <polygon className="eye" points="80,58 73,52 68,59 75,63" fill="#3A2622" />
-        <polygon points="53,90 67,90 60,98" fill="#3A2622" />
-      </svg>
-    ),
+    current: HERE_PIN,
     locked: (
       <svg aria-hidden="true" focusable="false" viewBox="-20 -20 40 40">
         <path

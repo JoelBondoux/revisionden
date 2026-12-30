@@ -2,6 +2,7 @@ import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { server } from '../mocks/server';
+import { family } from '../mocks/data';
 import { navigation } from '../api/signIn';
 import { renderRoute } from '../test/render';
 
@@ -27,15 +28,24 @@ describe('Family screen', () => {
     expect(screen.queryByRole('heading', { name: 'Topic map' })).not.toBeInTheDocument();
   });
 
-  it('shows each child the rewards their parent set and a way to link a device', async () => {
-    renderRoute('/family', { studentId: null });
-    expect(
-      await screen.findByRole('link', { name: 'Rewards you set for NovaFox' }),
-    ).toHaveAttribute('href', '/family/00000000-0000-4000-8000-0000000000a1/rewards');
-    expect(screen.getByRole('link', { name: 'Link a device for NovaFox' })).toHaveAttribute(
-      'href',
-      '/onboarding?link=00000000-0000-4000-8000-0000000000a1',
+  it('is one row per child, saying only what needs doing', async () => {
+    server.use(
+      http.get('*/v1/onboarding/family', () =>
+        HttpResponse.json({
+          children: [
+            { ...family.children[0]!, linkedDevices: 0, toCheckLater: 2 },
+            { ...family.children[1]!, linkedDevices: 1, toCheckLater: 0 },
+          ],
+        }),
+      ),
     );
+    renderRoute('/family', { studentId: null });
+    const nova = await screen.findByRole('link', { name: /NovaFox/ });
+    expect(nova).toHaveTextContent('No device linked');
+    expect(nova).toHaveTextContent('2 to check');
+    const pixel = screen.getByRole('link', { name: /PixelOwl/ });
+    expect(pixel).not.toHaveTextContent(/device|to check/);
+    expect(screen.queryByRole('link', { name: /Rewards you set/ })).not.toBeInTheDocument();
   });
 
   it('links to the family feedback list', async () => {
@@ -128,8 +138,9 @@ describe('Family screen', () => {
 
   it('lets a parent add or manage children', async () => {
     renderRoute('/family', { studentId: null });
-    expect(
-      await screen.findByRole('link', { name: 'Parents: add or manage children' }),
-    ).toHaveAttribute('href', '/onboarding');
+    expect(await screen.findByRole('link', { name: 'Add or manage children' })).toHaveAttribute(
+      'href',
+      '/onboarding',
+    );
   });
 });

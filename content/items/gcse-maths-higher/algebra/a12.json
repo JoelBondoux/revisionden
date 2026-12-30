@@ -394,6 +394,7 @@
     "verify": { "expression": "cos(pi)" },
     "marks": 1,
     "mark_scheme": ["B1 for -1"],
+    "explanation": "The graph of y = cos x starts at 1 when x = 0°, crosses the x-axis at 90° and reaches its lowest point, -1, at 180°.",
     "hint": "Picture the cos graph from 0° to 360°: where is it halfway along, at 180°?",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A12",
     "checked_by": ["maths-engine", "author"],
@@ -429,7 +430,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A12). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A12). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:23:37Z"
         },
         {
@@ -459,10 +460,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "gemini:gemini-2.5-pro",
-          "tool_version": "gemini-2.5-pro",
-          "at": "2026-11-26T11:15:57Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:42Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",
@@ -487,6 +488,7 @@
     "verify": { "expression": "sin(3pi/2)" },
     "marks": 1,
     "mark_scheme": ["B1 for -1"],
+    "explanation": "The sine wave takes 360° to repeat. 270° is three quarters of the way along, where it is at its lowest point, so sin 270° = -1.",
     "hint": "Picture the sin graph from 0° to 360°: where is it three quarters of the way along, at 270°?",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A12",
     "checked_by": ["maths-engine", "author"],
@@ -522,7 +524,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A12). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A12). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:23:37Z"
         },
         {
@@ -552,10 +554,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "gemini:gemini-2.5-pro",
-          "tool_version": "gemini-2.5-pro",
-          "at": "2026-11-26T11:16:06Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:42Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",
@@ -580,6 +582,7 @@
     "verify": { "expression": "tan(pi/4)" },
     "marks": 1,
     "mark_scheme": ["B1 for 1"],
+    "explanation": "In a right-angled triangle with a 45° angle, the opposite and adjacent sides are equal. tan is opposite ÷ adjacent, so tan 45° = 1.",
     "hint": "Think about a right-angled triangle whose two shorter sides are equal.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A12",
     "checked_by": ["maths-engine", "author"],
@@ -615,7 +618,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A12). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A12). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:23:37Z"
         },
         {
@@ -645,10 +648,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-26T11:32:16Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:42Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",

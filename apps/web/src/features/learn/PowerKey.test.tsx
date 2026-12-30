@@ -98,4 +98,13 @@ describe('units (F9)', () => {
     const { container } = render(<Harness item={area} />);
     expect(container.querySelector('.field__unit sup')!.textContent).toBe('2');
   });
+
+  it('puts £ in front of the answer box, and other units after it', () => {
+    const row = (unit: string) =>
+      render(<Harness item={{ ...numeric, unit } as LearnItem} />).container.querySelector(
+        '.field__row',
+      )!;
+    expect(row('£').firstElementChild).toHaveTextContent('£');
+    expect(row('cm').lastElementChild).toHaveTextContent('cm');
+  });
 });

@@ -7,6 +7,29 @@
   gap: var(--space-3);
 }
 
+/* One column on phones and tablets; side by side where there is room (big monitors). */
+.home-columns,
+.home-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+@media (min-width: 1200px) {
+  .app-main:has(.home) {
+    max-width: 1000px;
+    /* Centred on the page, but always clear of the side menu. */
+    margin-left: max(216px, calc((100vw - 1000px) / 2));
+  }
+
+  .home-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--space-8);
+    align-items: start;
+  }
+}
+
 .home-hero {
   display: flex;
   flex-wrap: wrap;
@@ -14,9 +37,9 @@
   gap: var(--space-4);
 }
 
-.home-hero__pip {
+.home-ring--waiting {
   width: 112px;
-  flex: none;
+  height: 112px;
 }
 
 /* UX-1: with large text on a narrow screen the goals drop below the level ring, not off it. */

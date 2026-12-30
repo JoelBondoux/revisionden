@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Card } from '../components/Card';
 import { LinkButton } from '../components/links';
-import { Pip } from '../components/Pip';
 import { iosDevice, type IosDevice } from '../pwa/install';
 import { IosSteps } from '../pwa/IosSteps';
 
@@ -17,7 +16,6 @@ export function InstallHelpPage() {
   const shown = device ? [device] : ALL_IOS;
   return (
     <div className="stack">
-      <Pip size={80} />
       <h1>Add RevisionDen to your Home Screen</h1>
       <p className="secondary-text">
         It then opens full screen like an app, and keeps working when the Wi-Fi drops.

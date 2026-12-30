@@ -93,7 +93,12 @@ it('says what the pupil read once solved, then the item’s way if it has one', 
   expect(curve.solvedText(cube)).toBe(
     'At x = −2, the curve is at y = −8. Another way: ' + cube.explanation,
   );
-  expect(curve.solvedText(sine)).toBe('At x = 270°, the curve is at y = −1.');
+  expect(curve.solvedText(sine)).toBe(
+    'At x = 270°, the curve is at y = −1. Another way: ' + sine.explanation,
+  );
+  const bare = { ...sine };
+  delete bare.explanation;
+  expect(curve.solvedText(bare)).toBe('At x = 270°, the curve is at y = −1.');
   expect(curve.solvedText(pick)).toBe(
     'At x = 0, y = 2ˣ is at y = 1. Another way: ' + pick.explanation,
   );

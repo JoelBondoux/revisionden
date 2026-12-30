@@ -7,7 +7,9 @@
     "learning_point": "gcse-maths-h-g8-lp-combine",
     "expected_seconds": 35,
     "prompt": "The point (2, 3) is reflected in the x-axis, and then its image is reflected in the y-axis. Write down the final coordinates.",
-    "answer": { "accepted": ["(-2,-3)"] },
+    "answer": {
+      "accepted": ["(-2, -3)"]
+    },
     "marks": 1,
     "explanation": "Reflect in the x-axis: (2, -3). Then reflect in the y-axis: (-2, -3).",
     "hint": "Do one reflection at a time.",
@@ -97,7 +99,9 @@
       "A translation",
       "A rotation of 90° clockwise about the origin"
     ],
-    "answer": { "option": 1 },
+    "answer": {
+      "option": 1
+    },
     "marks": 1,
     "explanation": "(x, y) goes to (x, -y) and then to (-x, -y). Changing the sign of both coordinates is a half turn (180°) about the origin.",
     "hint": "Follow a general point (x, y) through both reflections.",
@@ -187,7 +191,9 @@
     "learning_point": "gcse-maths-h-g8-lp-combine",
     "expected_seconds": 35,
     "prompt": "The point (1, 4) is translated 3 right, then 2 down, then 1 left. Write down the final coordinates.",
-    "answer": { "accepted": ["(3,2)"] },
+    "answer": {
+      "accepted": ["(3, 2)"]
+    },
     "marks": 1,
     "explanation": "Overall it moves 3 - 1 = 2 right and 2 down: (1 + 2, 4 - 2) = (3, 2).",
     "hint": "Add up the moves left and right, and up and down.",
@@ -271,7 +277,9 @@
     "learning_point": "gcse-maths-h-g8-lp-combine",
     "expected_seconds": 40,
     "prompt": "The point (3, 0) is rotated 90° anticlockwise about the origin, and then its image is reflected in the y-axis. Write down the final coordinates.",
-    "answer": { "accepted": ["(0,3)"] },
+    "answer": {
+      "accepted": ["(0, 3)"]
+    },
     "marks": 1,
     "explanation": "A quarter turn anticlockwise takes (3, 0) to (0, 3). Reflecting (0, 3) in the y-axis leaves it at (0, 3), because it is on the y-axis.",
     "hint": "Do the rotation first, then check where the image is before reflecting.",
@@ -355,7 +363,9 @@
     "learning_point": "gcse-maths-h-g8-lp-combine",
     "expected_seconds": 45,
     "prompt": "The point (5, 1) is reflected in the line y = x, and then its image is rotated 180° about the origin. Write down the final coordinates.",
-    "answer": { "accepted": ["(-1,-5)"] },
+    "answer": {
+      "accepted": ["(-1, -5)"]
+    },
     "marks": 1,
     "explanation": "Reflecting in y = x swaps the coordinates: (1, 5). A half turn about the origin changes both signs: (-1, -5).",
     "hint": "Swap first, then deal with the half turn.",
@@ -445,7 +455,9 @@
       "The position of the shape",
       "Which way round the shape faces"
     ],
-    "answer": { "option": 0 },
+    "answer": {
+      "option": 0
+    },
     "marks": 1,
     "explanation": "Rotations, reflections and translations move a shape without stretching it, so side lengths (and angles) stay the same. Position can change, and a reflection flips which way it faces.",
     "hint": "Which of these would change the shape’s size if it changed?",
@@ -536,7 +548,9 @@
     "expected_seconds": 35,
     "prompt": "A shape is reflected in the line x = 2. Which points do not move (are invariant)?",
     "options": ["Only the origin", "No points", "Points on the y-axis", "Points on the line x = 2"],
-    "answer": { "option": 3 },
+    "answer": {
+      "option": 3
+    },
     "marks": 1,
     "explanation": "Points on a mirror line are their own reflection, so every point on x = 2 stays where it is.",
     "hint": "What happens to a point that is on the mirror?",
@@ -622,7 +636,9 @@
     "expected_seconds": 35,
     "prompt": "A shape is translated by 3 units right and 1 unit up. Which points are invariant?",
     "options": ["No points", "All points", "The origin only", "Points on the x-axis"],
-    "answer": { "option": 0 },
+    "answer": {
+      "option": 0
+    },
     "marks": 1,
     "explanation": "A translation that is not zero moves every point by the same amount, so no point stays where it was.",
     "hint": "Does any point stay still when everything slides the same way?",
@@ -873,7 +889,7 @@
     "difficulty": 1,
     "learning_point": "gcse-maths-h-g8-lp-combine-recall",
     "expected_seconds": 15,
-    "front": "A translation 2 right is followed by a translation 5 right. How far right is the point in total?",
+    "front": "A translation 2 units right is followed by a translation 5 units right. How many units right has the point moved in total?",
     "back": "7 units",
     "explanation": "2 + 5 = 7 units right.",
     "hint": "Add the moves.",
@@ -911,7 +927,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S4 2026-11-27",
           "result": "pass",
-          "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec G8). No engine check applies to this item type; the answer and every number in the explanation were checked with exact arithmetic (SymPy) by this session. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer.",
+          "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec G8). No engine check applies to this item type; the answer and every number in the explanation were checked with exact arithmetic (SymPy) by this session. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the question itself changed, so its model checks were removed and must be run again.",
           "at": "2026-11-27T12:00:00Z"
         },
         {
@@ -929,22 +945,6 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:17:28Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
-        },
-        {
-          "name": "blind-answer",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:45:19Z",
-          "notes": "model answered \"7 right\"; expected \"7 units\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:45:20Z",
-          "notes": "no problems found"
         }
       ]
     }
@@ -963,7 +963,9 @@
       "Translation 3 units to the right",
       "Rotation 180° about (2.5, 0)"
     ],
-    "answer": { "option": 1 },
+    "answer": {
+      "option": 1
+    },
     "marks": 1,
     "explanation": "Reflecting in x = 1 sends x to 2 - x. Reflecting in x = 4 sends that to 8 - (2 - x) = x + 6. So every point moves 6 units to the right: a translation by 6 units right, twice the distance between the lines.",
     "hint": "Follow one point, such as (0, 0), through both reflections.",
@@ -1045,7 +1047,9 @@
       "Every point on the line y = -x",
       "No points"
     ],
-    "answer": { "option": 2 },
+    "answer": {
+      "option": 2
+    },
     "marks": 1,
     "explanation": "Reflecting in y = x sends (x, y) to (y, x). Rotating 180° about the origin sends that to (-y, -x). So the combined transformation is a reflection in y = -x, and the invariant points are the points on y = -x (for example (2, -2) goes to (2, -2)).",
     "hint": "Follow a general point (x, y) through both transformations. Which single transformation is it?",

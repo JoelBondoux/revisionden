@@ -22,7 +22,7 @@ interface BarChartProps {
 
 const WIDTH = 320;
 const HEIGHT = 140;
-const AXIS = 18;
+const AXIS = 20;
 const GAP = 2;
 const RADIUS = 4;
 
@@ -30,6 +30,15 @@ const ENTER_CLASS: Partial<Record<EnterPhase, string>> = {
   waiting: 'bar-chart--waiting',
   running: 'bar-chart--growing',
 };
+
+/** Each label's rough width per letter at the label size (`.bar-chart__label`), with a small gap. */
+const LETTER = 7;
+
+/** Show every nth label, so they never run into each other when there are many bars. */
+export function labelEvery(labels: readonly string[]): number {
+  const widest = Math.max(1, ...labels.map((l) => l.length)) * LETTER;
+  return Math.max(1, Math.ceil(widest / (WIDTH / Math.max(1, labels.length))));
+}
 
 /** A bar with a 4px rounded top, anchored to the baseline. */
 function barPath(x: number, y: number, w: number, h: number): string {
@@ -57,6 +66,7 @@ export function BarChart({ title, buckets, unit, reference, format, enterKey }: 
   const describe = (b: ChartBar) => `${b.label}: ${show(b.value)}`;
   const activeBar = active === null ? undefined : buckets[active];
   const count = buckets.length;
+  const every = labelEvery(buckets.map((b) => b.label));
   const { ref, phase } = useEnterOnce<HTMLDivElement>(
     COUNT_UP_MS + staggerDelay(count - 1, count),
     enterKey,
@@ -87,9 +97,11 @@ export function BarChart({ title, buckets, unit, reference, format, enterKey }: 
                   className="bar-chart__fill"
                   style={{ '--stats-delay': `${staggerDelay(i, count)}ms` } as CSSProperties}
                 />
-                <text x={i * slot + slot / 2} y={HEIGHT - 4} className="bar-chart__label">
-                  {b.label}
-                </text>
+                {i % every === 0 && (
+                  <text x={i * slot + slot / 2} y={HEIGHT - 4} className="bar-chart__label">
+                    {b.label}
+                  </text>
+                )}
               </g>
             ))}
             {reference && (

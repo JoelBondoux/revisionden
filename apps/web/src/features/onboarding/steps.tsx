@@ -27,26 +27,18 @@ export function FamilyListStep({ children, onAdd, onLink, onFinish }: FamilyList
         <ul className="profile-list">
           {children.map((c) => (
             <li key={c.student.id} className="profile onboarding-child">
-              <Avatar code={c.student.avatarCode} nickname={c.student.nickname} size={56} />
+              <Avatar code={c.student.avatarCode} nickname={c.student.nickname} size={48} />
               <span className="profile__text">
                 <span className="profile__name">{c.student.nickname}</span>
                 <span className="secondary-text">{summary(c)}</span>
-                <span className="secondary-text">
-                  {c.enrolments.length} {c.enrolments.length === 1 ? 'subject' : 'subjects'}
+                <span className="onboarding-child__state">
+                  {c.linkedDevices > 0 && <Pill tone="success">Device linked</Pill>}
+                  {c.toCheckLater > 0 && (
+                    <Pill tone="warning">{c.toCheckLater} to check later</Pill>
+                  )}
                 </span>
-                {c.toCheckLater > 0 && <Pill tone="warning">{c.toCheckLater} to check later</Pill>}
               </span>
-              <ButtonLink
-                variant="secondary"
-                to={`/family/${c.student.id}/rewards`}
-                state={{ nickname: c.student.nickname }}
-                aria-label={`Rewards for ${c.student.nickname}`}
-              >
-                Rewards
-              </ButtonLink>
-              {c.linkedDevices > 0 ? (
-                <Pill tone="success">Device linked</Pill>
-              ) : (
+              {c.linkedDevices === 0 && (
                 <Button
                   variant="secondary"
                   aria-label={`Link a device for ${c.student.nickname}`}

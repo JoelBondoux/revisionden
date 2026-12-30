@@ -357,6 +357,7 @@
     "steps": ["3(x + 2) - x", "3x + 6 - x", "2x + 6"],
     "marks": 2,
     "mark_scheme": ["M1 for 3x + 6 - x", "A1 for 2x + 6"],
+    "explanation": "Expand the bracket: 3(x + 2) = 3x + 6. Then subtract x: 3x + 6 - x = 2x + 6.",
     "hint": "Multiply out the bracket first, then collect the x terms.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A3",
     "checked_by": ["maths-engine", "author"],
@@ -434,7 +435,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A3). Answer and every step (expanded form) backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A3). Answer and every step (expanded form) backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:41:10Z"
         },
         {
@@ -464,10 +465,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-26T10:14:43Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:43Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; relied on standard result gcse-maths-result-expand-single-bracket (declared fact 1); claim scope answer-path | run 2 (no response id): no problems found; relied on standard result gcse-maths-result-expand-single-bracket (declared fact 1); claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",
@@ -477,7 +478,10 @@
           "at": "2026-12-01T02:48:21Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 6 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched; citation 4: found on page 6 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 5: location only, not fetched; citation 6: found on page 6 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
-      ]
+      ],
+      "relies_on_hashes": {
+        "gcse-maths-result-expand-single-bracket": "b6a8a1b5960b2dd3fc56a222afe14f037fab03f5c253f44751cf5c96b3763415"
+      }
     }
   },
   {

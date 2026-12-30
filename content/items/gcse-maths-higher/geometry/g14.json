@@ -476,7 +476,7 @@
     "difficulty": 2,
     "learning_point": "gcse-maths-h-g14-lp-units",
     "expected_seconds": 40,
-    "prompt": "Cheese costs £3.60 per kilogram. Work out the cost of 250 g.",
+    "prompt": "Cheese costs £3.60 per kilogram. Work out the cost of 250 g, in pounds.",
     "answer": { "value": "0.90", "unit": "£" },
     "verify": { "expression": "3.60 * 250 / 1000" },
     "marks": 1,
@@ -517,7 +517,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S4 2026-11-27",
           "result": "pass",
-          "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec G14). Answer backed by the maths engine. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Decision 0008: the answer rests on standard unit definitions or a standard compound-measure definition (1 kg = 1000 g) that no 1MA1 or DfE document states, and the maths engine cannot prove a unit definition, so needs_human_approval is set and the owner approves this item individually.",
+          "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec G14). Answer backed by the maths engine. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Decision 0008: the answer rests on standard unit definitions or a standard compound-measure definition (1 kg = 1000 g) that no 1MA1 or DfE document states, and the maths engine cannot prove a unit definition, so needs_human_approval is set and the owner approves this item individually. Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the question itself changed, so its model checks were removed and must be run again.",
           "at": "2026-11-27T12:00:00Z"
         },
         {
@@ -537,28 +537,28 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:35Z",
-          "notes": "model answered \"£0.90\"; expected \"0.90\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:36Z",
-          "notes": "no problems found"
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:14:06Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T11:39:33Z",
+          "notes": "model answered \"£0.90\"; expected \"0.90\". Asked by the owner in the Copilot app, from a file with no answers in it."
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:43Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         }
       ]
     }

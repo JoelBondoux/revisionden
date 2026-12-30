@@ -13,6 +13,7 @@
     "steps": ["x^2 - 5x + 6 = 0", "(x - 2)(x - 3) = 0", "x = 2 or x = 3"],
     "marks": 3,
     "mark_scheme": ["M1 for x^2 - 5x + 6 = 0", "M1 for (x - 2)(x - 3)", "A1 for x = 2 and x = 3"],
+    "explanation": "The graph crosses the x-axis where y = 0. Two numbers that multiply to 6 and add to -5 are -2 and -3, so (x - 2)(x - 3) = 0. That gives x = 2 or x = 3.",
     "hint": "Set the expression equal to 0 and factorise it into two brackets.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A11",
     "checked_by": ["maths-engine", "author"],
@@ -48,7 +49,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A11). Solutions and every step backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A11). Solutions and every step backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:23:37Z"
         },
         {
@@ -78,10 +79,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "gemini:gemini-2.5-pro",
-          "tool_version": "gemini-2.5-pro",
-          "at": "2026-11-26T11:13:10Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:43Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1); claim scope answer-path | run 2 (no response id): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1); claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",
@@ -91,7 +92,10 @@
           "at": "2026-12-01T02:48:03Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
-      ]
+      ],
+      "relies_on_hashes": {
+        "gcse-maths-result-expand-two-brackets": "84e53c06b5cf8a6aba62dbd6eae9ad7f48a2c36e84e9acfb19e2407380dc3728"
+      }
     }
   },
   {
@@ -107,6 +111,7 @@
     "steps": ["x^2 - 16 = 0", "(x - 4)(x + 4) = 0", "x = 4 or x = -4"],
     "marks": 2,
     "mark_scheme": ["M1 for (x - 4)(x + 4) = 0 or x^2 = 16", "A1 for x = 4 and x = -4"],
+    "explanation": "The graph crosses the x-axis where y = 0, so x^2 - 16 = 0. This is a difference of two squares: (x - 4)(x + 4) = 0, so x = 4 or x = -4.",
     "hint": "Set x^2 - 16 equal to 0: it is a difference of two squares.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A11",
     "checked_by": ["maths-engine", "author"],
@@ -142,7 +147,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A11). Solutions and every step backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A11). Solutions and every step backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:23:37Z"
         },
         {
@@ -172,10 +177,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "gemini:gemini-2.5-pro",
-          "tool_version": "gemini-2.5-pro",
-          "at": "2026-11-26T11:13:19Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:43Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",
@@ -200,6 +205,7 @@
     "verify": { "method": "solve", "equation": "(x + 1)(x - 7) = 0", "variable": "x" },
     "marks": 1,
     "mark_scheme": ["B1 for x = -1 and x = 7"],
+    "explanation": "y = 0 when one of the brackets is 0. x + 1 = 0 gives x = -1, and x - 7 = 0 gives x = 7.",
     "hint": "The graph crosses the x-axis where y = 0, so set each bracket equal to 0.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A11",
     "checked_by": ["maths-engine", "author"],
@@ -235,7 +241,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A11). Solutions backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A11). Solutions backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:23:37Z"
         },
         {
@@ -265,10 +271,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "gemini:gemini-2.5-pro",
-          "tool_version": "gemini-2.5-pro",
-          "at": "2026-11-26T11:13:35Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:43Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",
@@ -294,6 +300,7 @@
       "any_order": true
     },
     "marks": 2,
+    "mark_scheme": ["M1 for (x + 3)^2", "A1 for (x + 3)^2 + 2"],
     "explanation": "Half of 6 is 3: (x + 3)^2 = x^2 + 6x + 9, so x^2 + 6x + 11 = (x + 3)^2 + 2.",
     "hint": "Halve the coefficient of x to find a, then adjust the number on the end.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A11",
@@ -330,7 +337,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A11). Checked with SymPy: (x + 3)^2 + 2 = x^2 + 6x + 11.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A11). Checked with SymPy: (x + 3)^2 + 2 = x^2 + 6x + 11. Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the model checks below ran before the change and have not been re-run.",
           "at": "2026-11-25T18:55:47Z"
         },
         {
@@ -483,6 +490,7 @@
     "prompt": "By completing the square, find the coordinates of the turning point of y = x^2 - 8x + 10.",
     "answer": { "accepted": ["(4, -6)", "(4,-6)", "(4, −6)", "(4,−6)", "4, -6", "x = 4, y = -6"] },
     "marks": 3,
+    "mark_scheme": ["M1 for (x - 4)^2", "M1 for (x - 4)^2 - 6", "A1 for (4, -6)"],
     "explanation": "x^2 - 8x + 10 = (x - 4)^2 - 16 + 10 = (x - 4)^2 - 6, so the turning point is (4, -6).",
     "hint": "Complete the square first: halve the -8, then tidy up the number on the end.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A11",
@@ -519,7 +527,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A11). Checked with SymPy: x^2 - 8x + 10 = (x - 4)^2 - 6, minimum at (4, -6).",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A11). Checked with SymPy: x^2 - 8x + 10 = (x - 4)^2 - 6, minimum at (4, -6). Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the model checks below ran before the change and have not been re-run.",
           "at": "2026-11-25T18:55:47Z"
         },
         {

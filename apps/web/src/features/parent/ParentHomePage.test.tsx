@@ -11,12 +11,30 @@ const open = async () => {
   return view;
 };
 
+const NOVA = '00000000-0000-4000-8000-0000000000a1';
+const PIXEL = '00000000-0000-4000-8000-0000000000a2';
+
+/** The demo family, with the second child's exam board left as Not sure. */
+const oneThingToCheck = () =>
+  http.get('*/v1/onboarding/family', () =>
+    HttpResponse.json({
+      children: [
+        { ...family.children[0]!, toCheckLater: 0 },
+        {
+          ...family.children[1]!,
+          enrolments: [{ ...family.children[0]!.enrolments[0]!, board: 'not_sure' }],
+          toCheckLater: 1,
+        },
+      ],
+    }),
+  );
+
 describe('Parent home', () => {
   it('links to the stats dashboard, family feedback, settings and policies', async () => {
     await open();
-    expect(screen.getByRole('link', { name: 'Stats dashboard' })).toHaveAttribute(
+    expect(await screen.findByRole('link', { name: 'Stats dashboard' })).toHaveAttribute(
       'href',
-      '/parent/stats',
+      `/parent/stats?student=${NOVA}`,
     );
     expect(screen.getByRole('link', { name: 'Family feedback' })).toHaveAttribute(
       'href',
@@ -25,7 +43,10 @@ describe('Parent home', () => {
     expect(screen.getByRole('link', { name: 'Children' })).toHaveAttribute('href', '/onboarding');
     expect(screen.getByRole('link', { name: 'App settings' })).toHaveAttribute('href', '/settings');
     expect(screen.getByRole('link', { name: 'Policies' })).toHaveAttribute('href', '/legal');
-    expect(screen.getByRole('link', { name: 'Your data' })).toHaveAttribute('href', '/onboarding');
+    expect(screen.getByRole('link', { name: 'Your data' })).toHaveAttribute(
+      'href',
+      '/onboarding#your-data',
+    );
     expect(screen.getByRole('link', { name: 'Complaints' })).toHaveAttribute('href', '/complaints');
   });
 
@@ -72,7 +93,7 @@ describe('Parent home', () => {
       'href',
       '/parent/friends/00000000-0000-4000-8000-0000000000a1?name=demo_fox',
     );
-    await userEvent.selectOptions(screen.getByLabelText('Student'), 'demo_owl');
+    await userEvent.click(screen.getByRole('button', { name: 'demo_owl' }));
     const owl = await screen.findByRole('region', { name: 'demo_owl' });
     expect(within(owl).getByRole('link', { name: 'Rewards you set' })).toHaveAttribute(
       'href',
@@ -81,9 +102,44 @@ describe('Parent home', () => {
   });
 
   it('preselects the child named in ?student= (from "Who\'s revising?")', async () => {
-    renderRoute('/parent?student=00000000-0000-4000-8000-0000000000a2');
+    renderRoute(`/parent?student=${PIXEL}`);
     expect(await screen.findByRole('region', { name: 'demo_owl' })).toBeInTheDocument();
-    expect(screen.getByLabelText('Student')).toHaveValue('00000000-0000-4000-8000-0000000000a2');
+    expect(screen.getByRole('button', { name: 'demo_owl' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+  });
+
+  it("shows the chosen child's name once, in the switcher", async () => {
+    await open();
+    await screen.findByRole('region', { name: 'demo_fox' });
+    expect(screen.getAllByText('demo_fox')).toHaveLength(1);
+  });
+
+  it('keeps the chosen child in the address, so Back returns to them', async () => {
+    const { router } = await open();
+    await userEvent.click(await screen.findByRole('button', { name: 'demo_owl' }));
+    expect(router.state.location.search).toBe(`?student=${PIXEL}`);
+  });
+
+  it("shows only the chosen child's devices and things to check", async () => {
+    server.use(oneThingToCheck());
+    await open();
+    await screen.findByRole('region', { name: 'demo_fox' });
+    const flagged = await screen.findByRole('button', { name: 'demo_owl, 1 to check' });
+    expect(screen.queryByRole('heading', { name: /^Things to check/ })).not.toBeInTheDocument();
+    expect(await screen.findAllByRole('button', { name: /^Linked devices/ })).toHaveLength(1);
+    await userEvent.click(flagged);
+    expect(await screen.findByRole('heading', { name: 'Things to check: 1' })).toBeInTheDocument();
+  });
+
+  it('keeps the long family parts folded until opened', async () => {
+    await open();
+    const parents = await screen.findByRole('button', { name: /^Parents/ });
+    expect(parents).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('button', { name: 'Invite a second parent' })).toBeNull();
+    await userEvent.click(parents);
+    expect(screen.getByRole('button', { name: 'Invite a second parent' })).toBeVisible();
   });
 
   it('offers reward news for this device', async () => {
@@ -95,21 +151,13 @@ describe('Parent home', () => {
     server.use(http.get('*/v1/students', () => HttpResponse.json({ students: [] })));
     await open();
     expect(await screen.findByText(/No children yet/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Stats dashboard' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Stats dashboard' })).not.toBeInTheDocument();
   });
 });
 
 describe('Ways in to the parent home', () => {
   it('is linked from Settings', async () => {
     renderRoute('/settings/more');
-    expect(await screen.findByRole('link', { name: 'Parent home' })).toHaveAttribute(
-      'href',
-      '/parent',
-    );
-  });
-
-  it('is linked from the profile picker parents land on after signing in', async () => {
-    renderRoute('/family');
     expect(await screen.findByRole('link', { name: 'Parent home' })).toHaveAttribute(
       'href',
       '/parent',
@@ -143,7 +191,7 @@ describe('Reminder times page', () => {
     expect(await screen.findByLabelText('Send reminders')).toBeChecked();
     expect(screen.getByRole('link', { name: 'Back to parent home' })).toHaveAttribute(
       'href',
-      '/parent',
+      `/parent?student=${NOVA}`,
     );
   });
 });
@@ -151,9 +199,11 @@ describe('Reminder times page', () => {
 describe('Parent home: two parents', () => {
   it('shows the parents panel and the family activity log', async () => {
     await open();
+    await userEvent.click(await screen.findByRole('button', { name: /^Parents/ }));
     expect(
       await screen.findByRole('button', { name: 'Invite a second parent' }),
     ).toBeInTheDocument();
+    await userEvent.click(await screen.findByRole('button', { name: /^Family activity/ }));
     expect(await screen.findByText('No changes yet.')).toBeInTheDocument();
   });
 
@@ -167,11 +217,6 @@ describe('Parent home: two parents', () => {
     expect(
       await screen.findByText(/The other parent removed you from the family/),
     ).toBeInTheDocument();
-  });
-
-  it("lists each child's linked devices", async () => {
-    renderRoute('/parent');
-    expect(await screen.findByRole('heading', { name: 'Linked devices' })).toBeInTheDocument();
   });
 
   it('shows the things left to check when a board or tier is Not sure', async () => {

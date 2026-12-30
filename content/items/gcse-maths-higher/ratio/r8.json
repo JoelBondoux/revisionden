@@ -371,7 +371,7 @@
     "difficulty": 1,
     "learning_point": "gcse-maths-h-r8-lp-linear-function",
     "expected_seconds": 35,
-    "prompt": "x and y are always in the ratio x : y = 3 : 4, so y = kx for a number k. Work out k.",
+    "prompt": "x and y are always in the ratio x : y = 3 : 4, so y = kx for a number k. Work out k. Give an exact answer, not a rounded decimal.",
     "answer": { "value": "4/3", "subject": "k" },
     "verify": { "expression": "4/3" },
     "marks": 1,
@@ -411,7 +411,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S4 2026-11-27",
           "result": "pass",
-          "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec R8). Answer backed by the maths engine. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer.",
+          "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec R8). Answer backed by the maths engine. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the question itself changed, so its model checks were removed and must be run again.",
           "at": "2026-11-27T12:00:00Z"
         },
         {
@@ -431,28 +431,28 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:44:37Z",
-          "notes": "model answered \"4/3\"; expected \"4/3\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:44:38Z",
-          "notes": "no problems found"
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:49:12Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T11:39:34Z",
+          "notes": "model answered \"4/3\"; expected \"4/3\". Asked by the owner in the Copilot app, from a file with no answers in it."
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:44Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         }
       ]
     }
@@ -550,7 +550,7 @@
     "learning_point": "gcse-maths-h-r8-lp-linear-function",
     "expected_seconds": 40,
     "prompt": "A straight line through the origin has equation y = kx. It passes through the point (6, 15). Work out k.",
-    "answer": { "value": "5/2", "subject": "k" },
+    "answer": { "value": "2.5", "subject": "k" },
     "verify": { "expression": "15/6" },
     "marks": 1,
     "explanation": "At (6, 15), y = 15 and x = 6, so 15 = 6k and k = 15 ÷ 6 = 2.5. The ratio y : x is 15 : 6 = 5 : 2.",
@@ -589,7 +589,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S4 2026-11-27",
           "result": "pass",
-          "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec R8). Answer backed by the maths engine. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer.",
+          "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec R8). Answer backed by the maths engine. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the model checks below ran before the change and have not been re-run.",
           "at": "2026-11-27T12:00:00Z"
         },
         {

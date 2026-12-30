@@ -21,6 +21,9 @@ const STYLES = [
 /** A made-up family with one child, for the parent home page. */
 const CHILD_ID = '00000000-0000-4000-8000-0000000000a1';
 async function routeDemoFamily(page: Page) {
+  await page.route('**/v1/students', (route) =>
+    route.fulfill({ json: { students: [{ id: CHILD_ID, nickname: 'NovaFox' }] } }),
+  );
   await page.route('**/v1/onboarding/family', (route) =>
     route.fulfill({
       json: {

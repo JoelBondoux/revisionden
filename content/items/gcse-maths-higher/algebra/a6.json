@@ -12,9 +12,7 @@
     "expected_seconds": 25,
     "prompt": "Which of these is true for every value of x (an identity)?",
     "options": ["2(x + 4) = 2x + 4", "(x + 1)^2 = x^2 + 2x + 1", "x^2 = 2x", "3x + 1 = 10"],
-    "answer": {
-      "option": 1
-    },
+    "answer": { "option": 1 },
     "marks": 1,
     "explanation": "(x + 1)^2 = (x + 1)(x + 1) = x^2 + 2x + 1 for every x. 2(x + 4) is 2x + 8, and the other two are equations true only for some values.",
     "hint": "Expand each left-hand side and see which one matches its right-hand side exactly.",
@@ -106,9 +104,7 @@
       "(x + 2)^2 = x^2 + 4",
       "4(x - 1) = 4x - 4"
     ],
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "marks": 1,
     "explanation": "(x + 2)^2 = x^2 + 4x + 4, not x^2 + 4, so the two sides are not equal for every x: for example, x = 1 gives 9 on the left and 5 on the right.",
     "hint": "Expand each left-hand side carefully: squaring a bracket gives three terms, not two.",
@@ -194,9 +190,7 @@
     "expected_seconds": 25,
     "prompt": "(x + 3)^2 - 5 ≡ x^2 + ax + b. Find the values of a and b.",
     "options": ["a = 6, b = 4", "a = 3, b = 4", "a = 6, b = -5", "a = 6, b = 14"],
-    "answer": {
-      "option": 0
-    },
+    "answer": { "option": 0 },
     "marks": 1,
     "explanation": "(x + 3)^2 - 5 = x^2 + 6x + 9 - 5 = x^2 + 6x + 4, so a = 6 and b = 4.",
     "hint": "Expand (x + 3)^2 first, take away 5, then compare the terms with x^2 + ax + b.",
@@ -281,12 +275,8 @@
     "learning_point": "gcse-maths-h-a6-lp-identity-or-equation",
     "expected_seconds": 45,
     "prompt": "5(x - 2) + 3x ≡ ax + b. Find the value of b.",
-    "answer": {
-      "value": "-10"
-    },
-    "verify": {
-      "expression": "5*(0 - 2) + 3*0"
-    },
+    "answer": { "value": "-10" },
+    "verify": { "expression": "5*(0 - 2) + 3*0" },
     "marks": 1,
     "mark_scheme": ["B1 for -10"],
     "explanation": "5(x - 2) + 3x = 8x - 10, so a = 8 and b = -10.",
@@ -380,13 +370,8 @@
     "learning_point": "gcse-maths-h-a6-lp-show-equivalent",
     "expected_seconds": 120,
     "prompt": "Simplify (x + 4)^2 - (x - 4)^2.",
-    "answer": {
-      "expression": "16x"
-    },
-    "verify": {
-      "method": "expression",
-      "expression": "(x + 4)^2 - (x - 4)^2"
-    },
+    "answer": { "expression": "16x" },
+    "verify": { "method": "expression", "expression": "(x + 4)^2 - (x - 4)^2" },
     "steps": [
       "(x + 4)^2 - (x - 4)^2",
       "x^2 + 8x + 16 - (x^2 - 8x + 16)",
@@ -399,6 +384,7 @@
       "M1 for both expansions with the subtraction applied to every term, or for 8 × 2x",
       "A1 for 16x"
     ],
+    "explanation": "Expand each square: (x + 4)^2 = x^2 + 8x + 16 and (x - 4)^2 = x^2 - 8x + 16. Subtract every term of the second one: x^2 + 8x + 16 - x^2 + 8x - 16 = 16x.",
     "hint": "Expand both squares (or use the difference of two squares), taking care that the minus sign applies to every term of the second square.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A6",
     "checked_by": ["maths-engine", "author"],
@@ -455,7 +441,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A6). Answer and every step backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A6). Answer and every step backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T18:04:50Z"
         },
         {
@@ -485,10 +471,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-26T10:28:55Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:41Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1); claim scope answer-path | run 2 (no response id): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1); claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",
@@ -498,7 +484,10 @@
           "at": "2026-12-01T02:48:25Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 6 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched; citation 4: found on page 6 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
-      ]
+      ],
+      "relies_on_hashes": {
+        "gcse-maths-result-expand-two-brackets": "84e53c06b5cf8a6aba62dbd6eae9ad7f48a2c36e84e9acfb19e2407380dc3728"
+      }
     }
   },
   {
@@ -509,19 +498,15 @@
     "learning_point": "gcse-maths-h-a6-lp-show-equivalent",
     "expected_seconds": 60,
     "prompt": "Expand and simplify (n + 1)^2 - n^2",
-    "answer": {
-      "expression": "2n + 1"
-    },
-    "verify": {
-      "method": "expression",
-      "expression": "(n + 1)^2 - n^2"
-    },
+    "answer": { "expression": "2n + 1" },
+    "verify": { "method": "expression", "expression": "(n + 1)^2 - n^2" },
     "steps": ["(n + 1)^2 - n^2", "n^2 + 2n + 1 - n^2", "2n + 1"],
     "marks": 2,
     "mark_scheme": [
       "M1 for n^2 + 2n + 1, or for using the difference of two squares: ((n + 1) - n)((n + 1) + n)",
       "A1 for 2n + 1"
     ],
+    "explanation": "Expand the square: (n + 1)^2 = n^2 + 2n + 1. Subtract n^2: 2n + 1.",
     "hint": "Expand (n + 1)^2 as (n + 1)(n + 1), then subtract n^2.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A6",
     "checked_by": ["maths-engine", "author"],
@@ -557,7 +542,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A6). Answer and every step backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A6). Answer and every step backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T18:18:47Z"
         },
         {
@@ -587,10 +572,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-26T10:25:59Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:41Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",
@@ -612,9 +597,7 @@
     "learning_point": "gcse-maths-h-a6-lp-show-equivalent",
     "expected_seconds": 120,
     "prompt": "Expand and simplify (2n + 3)^2 - (2n - 3)^2",
-    "answer": {
-      "expression": "24n"
-    },
+    "answer": { "expression": "24n" },
     "verify": {
       "method": "expression",
       "expression": "(2n + 3)^2 - (2n - 3)^2",
@@ -627,6 +610,7 @@
       "M1 for subtracting every term of the second expansion, or for 6 × 4n",
       "A1 for 24n"
     ],
+    "explanation": "Expand each square: (2n + 3)^2 = 4n^2 + 12n + 9 and (2n - 3)^2 = 4n^2 - 12n + 9. Subtract every term of the second one: the 4n^2 and 9 terms cancel and 12n + 12n = 24n is left.",
     "hint": "Expand both squares, then subtract the whole of the second one, changing every sign inside it.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A6",
     "checked_by": ["maths-engine", "author"],
@@ -662,7 +646,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A6). Answer and every step (expanded form) backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A6). Answer and every step (expanded form) backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T18:04:50Z"
         },
         {
@@ -692,10 +676,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-26T10:26:00Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:41Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1); claim scope answer-path | run 2 (no response id): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1); claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",
@@ -705,7 +689,10 @@
           "at": "2026-12-01T02:48:25Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 6 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
-      ]
+      ],
+      "relies_on_hashes": {
+        "gcse-maths-result-expand-two-brackets": "84e53c06b5cf8a6aba62dbd6eae9ad7f48a2c36e84e9acfb19e2407380dc3728"
+      }
     }
   },
   {
@@ -737,6 +724,7 @@
         "answer": "(2n + 1)^2 = 4n^2 + 4n + 1 and (2n - 1)^2 = 4n^2 - 4n - 1, so the difference is 8n + 2."
       }
     ],
+    "explanation": "Expand each square: (2n + 1)^2 = 4n^2 + 4n + 1 and (2n - 1)^2 = 4n^2 - 4n + 1. Subtract: 4n + 4n = 8n. n is an integer, so 8n is always a multiple of 8.",
     "hint": "Expand both squares and simplify, then show that the result has 8 as a factor.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A6",
     "checked_by": ["author"],
@@ -765,9 +753,6 @@
     ],
     "verification": {
       "status": "draft",
-      "relies_on_hashes": {
-        "gcse-maths-result-expand-two-brackets": "84e53c06b5cf8a6aba62dbd6eae9ad7f48a2c36e84e9acfb19e2407380dc3728"
-      },
       "version": 1,
       "checks": [
         {
@@ -775,7 +760,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A6). Mark scheme gcse-maths-ms-odd-squares-difference-proof cited to spec A6; exemplars written from that mark scheme.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A6). Mark scheme gcse-maths-ms-odd-squares-difference-proof cited to spec A6; exemplars written from that mark scheme. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:20:52Z"
         },
         {
@@ -805,12 +790,15 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-08T06:30:51Z",
-          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-Esj0rLPXDDkvnzVfaEAGdl0QZ0Zpl): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1) | run 2 (chatcmpl-Esj0sSZCfGBSsgtbevUt8ZyZgDMCu): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1)"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:41Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1); claim scope answer-path | run 2 (no response id): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1); claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         }
-      ]
+      ],
+      "relies_on_hashes": {
+        "gcse-maths-result-expand-two-brackets": "84e53c06b5cf8a6aba62dbd6eae9ad7f48a2c36e84e9acfb19e2407380dc3728"
+      }
     }
   },
   {
@@ -842,6 +830,7 @@
         "answer": "Let the integers be n and n + 1. (n + 1)^2 = n^2 + 2n + 1, so the difference is n^2 + 2n + 1 - n^2 = 2n."
       }
     ],
+    "explanation": "Call the integers n and n + 1. The difference between their squares is (n + 1)^2 - n^2 = n^2 + 2n + 1 - n^2 = 2n + 1. 2n is always even, so 2n + 1 is always odd.",
     "hint": "Call the integers n and n + 1, expand the difference of their squares, and show the result is 2 × (something) + 1.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A6",
     "checked_by": ["author"],
@@ -877,7 +866,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A6). Mark scheme gcse-maths-ms-consecutive-squares-odd-proof cited to spec A6; exemplars written from that mark scheme.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A6). Mark scheme gcse-maths-ms-consecutive-squares-odd-proof cited to spec A6; exemplars written from that mark scheme. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:20:52Z"
         },
         {
@@ -907,12 +896,15 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:44:41Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:41Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1); claim scope answer-path | run 2 (no response id): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1); claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         }
-      ]
+      ],
+      "relies_on_hashes": {
+        "gcse-maths-result-expand-two-brackets": "84e53c06b5cf8a6aba62dbd6eae9ad7f48a2c36e84e9acfb19e2407380dc3728"
+      }
     }
   },
   {
@@ -943,6 +935,7 @@
         "answer": "Let the even number be 2m and the odd number be 2n + 1. Their product is 2m + 2n + 1."
       }
     ],
+    "explanation": "Write the even number as 2m and the odd number as 2n + 1, where m and n are integers. Their product is 2m(2n + 1) = 2 × m(2n + 1). m(2n + 1) is an integer, so the product is a multiple of 2, which means it is even.",
     "hint": "Write the even number as 2m and the odd number as 2n + 1, multiply them, and look for a factor of 2.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A6",
     "checked_by": ["author"],
@@ -978,7 +971,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A6). Mark scheme gcse-maths-ms-even-odd-product-proof cited to spec A6; exemplars written from that mark scheme.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A6). Mark scheme gcse-maths-ms-even-odd-product-proof cited to spec A6; exemplars written from that mark scheme. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:20:52Z"
         },
         {
@@ -1008,10 +1001,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:44:48Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:41Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         }
       ]
     }
@@ -1277,9 +1270,7 @@
     "expected_seconds": 30,
     "prompt": "Which expression is equivalent to 3(x + 4)?",
     "options": ["3x + 4", "x + 12", "3x + 12", "3x + 7"],
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "marks": 1,
     "explanation": "Multiply each term in the bracket by 3: 3 × x = 3x and 3 × 4 = 12, so 3(x + 4) = 3x + 12.",
     "hint": "Multiply both terms inside the bracket by the number outside.",

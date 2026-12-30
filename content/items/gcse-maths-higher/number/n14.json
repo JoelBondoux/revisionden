@@ -7,12 +7,8 @@
     "learning_point": "gcse-maths-h-n14-lp-estimate",
     "expected_seconds": 45,
     "prompt": "By rounding each number to 1 significant figure, estimate the value of 4.87 × 31.2",
-    "answer": {
-      "value": "150"
-    },
-    "verify": {
-      "expression": "5*30"
-    },
+    "answer": { "value": "150" },
+    "verify": { "expression": "5*30" },
     "marks": 1,
     "explanation": "Round each number to 1 significant figure: 4.87 is about 5 and 31.2 is about 30. Then 5 × 30 = 150.",
     "hint": "Round each number to 1 significant figure first, then multiply the rounded numbers.",
@@ -104,16 +100,12 @@
     "learning_point": "gcse-maths-h-n14-lp-estimate",
     "expected_seconds": 90,
     "prompt": "By rounding each number to 1 significant figure, estimate the value of (68.3 + 12.1) ÷ 0.192",
-    "answer": {
-      "expression": "400"
-    },
-    "verify": {
-      "method": "expression",
-      "expression": "(70 + 10)/(2/10)"
-    },
+    "answer": { "expression": "400" },
+    "verify": { "method": "expression", "expression": "(70 + 10)/(2/10)" },
     "steps": ["(70 + 10)/0.2", "80/0.2", "400"],
     "marks": 2,
     "mark_scheme": ["M1 for (70 + 10) ÷ 0.2", "A1 for 400"],
+    "explanation": "To 1 significant figure, 68.3 is 70, 12.1 is 10 and 0.192 is 0.2. So the estimate is (70 + 10) ÷ 0.2 = 80 ÷ 0.2 = 400.",
     "hint": "Round each number to 1 significant figure. Do the bracket first, then divide by the rounded decimal.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference N14",
     "checked_by": ["maths-engine", "author"],
@@ -149,7 +141,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-N 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N14). The method (round each number to 1 significant figure) is stated in the question, so the estimate is unique; rounding checked in Python. Answer and every step backed by the maths engine. Mark points written by this session. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
+          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N14). The method (round each number to 1 significant figure) is stated in the question, so the estimate is unique; rounding checked in Python. Answer and every step backed by the maths engine. Mark points written by this session. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:29:23Z"
         },
         {
@@ -179,10 +171,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-26T10:15:21Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:43Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",
@@ -203,12 +195,8 @@
     "learning_point": "gcse-maths-h-n14-lp-estimate",
     "expected_seconds": 60,
     "prompt": "By rounding each number to 1 significant figure, estimate the value of (612 × 0.47) ÷ 2.9",
-    "answer": {
-      "value": "100"
-    },
-    "verify": {
-      "expression": "600*(5/10)/3"
-    },
+    "answer": { "value": "100" },
+    "verify": { "expression": "600*(5/10)/3" },
     "marks": 1,
     "explanation": "Round each number to 1 significant figure: 612 is about 600, 0.47 is about 0.5 and 2.9 is about 3. Then 600 × 0.5 = 300, and 300 ÷ 3 = 100.",
     "hint": "Round each number to 1 significant figure, then work out the bracket before you divide.",
@@ -298,9 +286,7 @@
       "The answer should be about 2, so 201.96 is wrong",
       "The answer should be about 2000, so 201.96 is wrong"
     ],
-    "answer": {
-      "option": 0
-    },
+    "answer": { "option": 0 },
     "marks": 1,
     "explanation": "39.6 is about 40 and 0.51 is about 0.5, and 40 × 0.5 = 20. So 201.96 is about 10 times too big. (The exact answer is 20.196.)",
     "hint": "Round each number to 1 significant figure and estimate the answer, then compare it with 201.96.",
@@ -385,9 +371,7 @@
     "expected_seconds": 45,
     "prompt": "Which is the best estimate of 297 × 0.0518?",
     "options": ["0.15", "1.5", "15", "150"],
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "marks": 1,
     "explanation": "297 is about 300 and 0.0518 is about 0.05, and 300 × 0.05 = 15. (The exact answer is 15.3846.)",
     "hint": "Round each number to 1 significant figure, then multiply.",
@@ -472,9 +456,7 @@
     "expected_seconds": 50,
     "prompt": "Which is the best estimate of 8.06^2 ÷ 0.39?",
     "options": ["16", "25.6", "160", "1600"],
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "marks": 1,
     "explanation": "8.06 is about 8 and 0.39 is about 0.4. 8^2 = 64 and 64 ÷ 0.4 = 160. (The exact answer is 166.57 to 2 decimal places.)",
     "hint": "Round both numbers to 1 significant figure. Square the first, then divide by the rounded decimal.",
@@ -807,13 +789,9 @@
     "learning_point": "gcse-maths-h-n14-lp-estimate",
     "expected_seconds": 30,
     "prompt": "By rounding each number to 1 significant figure, estimate the value of 19.6 + 30.2",
-    "answer": {
-      "value": "50"
-    },
+    "answer": { "value": "50" },
     "marks": 1,
-    "verify": {
-      "expression": "20 + 30"
-    },
+    "verify": { "expression": "20 + 30" },
     "explanation": "19.6 rounds to 20 and 30.2 rounds to 30, so the estimate is 20 + 30 = 50.",
     "hint": "Round each number to 1 significant figure first, then add.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference N14",

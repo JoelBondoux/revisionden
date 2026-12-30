@@ -32,6 +32,7 @@ export function RewardsScreen({ api }: { api: RewardsApi }) {
 
   return (
     <div className="stack rewards">
+      <h1>My rewards</h1>
       {newlyEarned.length + metFromHome.length > 0 && (
         <div role="status" className="rewards__new">
           <RewardSound rewards={newlyEarned} />
@@ -45,7 +46,7 @@ export function RewardsScreen({ api }: { api: RewardsApi }) {
       <TitlePicker api={api} />
 
       <section className="rewards__level" aria-labelledby="rewards-level">
-        <h1 id="rewards-level">Level {level.level}</h1>
+        <h2 id="rewards-level">Level {level.level}</h2>
         {level.prestigeStars > 0 && (
           <p className="rewards__stars" aria-label={`${level.prestigeStars} prestige stars`}>
             {'★'.repeat(level.prestigeStars)}

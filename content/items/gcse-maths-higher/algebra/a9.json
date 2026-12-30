@@ -12,6 +12,7 @@
     "verify": { "expression": "(12 - 3)/(4 - 1)" },
     "marks": 2,
     "mark_scheme": ["M1 for (12 - 3)/(4 - 1)", "A1 for 3"],
+    "explanation": "Gradient is change in y ÷ change in x. y goes up by 12 - 3 = 9 and x goes up by 4 - 1 = 3, so the gradient is 9 ÷ 3 = 3.",
     "hint": "Gradient = change in y ÷ change in x between the two points.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A9",
     "checked_by": ["maths-engine", "author"],
@@ -68,7 +69,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A9). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A9). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:23:37Z"
         },
         {
@@ -98,10 +99,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-26T10:28:11Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:43Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",
@@ -126,6 +127,7 @@
     "verify": { "expression": "(-7 - 5)/(4 - (-2))" },
     "marks": 2,
     "mark_scheme": ["M1 for (-7 - 5)/(4 - (-2))", "A1 for -2"],
+    "explanation": "Gradient is change in y ÷ change in x. The change in y is -7 - 5 = -12 and the change in x is 4 - (-2) = 6, so the gradient is -12 ÷ 6 = -2.",
     "hint": "Gradient = change in y ÷ change in x. Take the points in the same order on the top and the bottom.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A9",
     "checked_by": ["maths-engine", "author"],
@@ -182,7 +184,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A9). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A9). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:23:37Z"
         },
         {
@@ -212,10 +214,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-26T10:28:12Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:43Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",
@@ -238,6 +240,11 @@
     "prompt": "Find the equation of the straight line through (1, 5) and (3, 9). Give your answer in the form y = mx + c.",
     "answer": { "accepted": ["y = 2x + 3", "y=2x+3"], "any_order": true },
     "marks": 3,
+    "mark_scheme": [
+      "M1 for the gradient (9 - 5)/(3 - 1) = 2",
+      "M1 for 5 = 2 × 1 + c or 9 = 2 × 3 + c",
+      "A1 for y = 2x + 3"
+    ],
     "explanation": "Gradient = (9 - 5)/(3 - 1) = 2. Then 5 = 2 × 1 + c, so c = 3: y = 2x + 3.",
     "hint": "Find the gradient from the two points first, then use one of the points to find c.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A9",
@@ -274,7 +281,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A9). Arithmetic checked: gradient (9 - 5)/(3 - 1) = 2; c = 5 - 2 × 1 = 3; both points satisfy y = 2x + 3.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A9). Arithmetic checked: gradient (9 - 5)/(3 - 1) = 2; c = 5 - 2 × 1 = 3; both points satisfy y = 2x + 3. Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the model checks below ran before the change and have not been re-run.",
           "at": "2026-11-25T17:23:37Z"
         },
         {
@@ -325,6 +332,7 @@
       "any_order": true
     },
     "marks": 2,
+    "mark_scheme": ["M1 for 1 = -3 × 2 + c", "A1 for y = -3x + 7"],
     "explanation": "1 = -3 × 2 + c, so c = 7: y = -3x + 7.",
     "hint": "Put the gradient and the point into y = mx + c to find c.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A9",
@@ -361,7 +369,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A9). Arithmetic checked: 1 = -3 × 2 + c gives c = 7.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A9). Arithmetic checked: 1 = -3 × 2 + c gives c = 7. Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the model checks below ran before the change and have not been re-run.",
           "at": "2026-11-25T18:55:47Z"
         },
         {
@@ -412,6 +420,7 @@
     "steps": ["19 = 3m + 4", "15 = 3m", "m = 5"],
     "marks": 2,
     "mark_scheme": ["M1 for 19 = 3m + 4", "A1 for m = 5"],
+    "explanation": "The point is on the line, so put x = 3 and y = 19 into the equation: 19 = 3m + 4. Subtract 4: 15 = 3m, so m = 5.",
     "hint": "Substitute x = 3 and y = 19 into the equation and solve for m.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A9",
     "checked_by": ["maths-engine", "author"],
@@ -447,7 +456,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A9). Solutions and every step backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A9). Solutions and every step backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:23:37Z"
         },
         {
@@ -477,10 +486,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-26T10:26:59Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:43Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",

@@ -47,6 +47,14 @@ describe('BarChart', () => {
     expect(screen.getByRole('button', { name: 'Show chart' })).toBeInTheDocument();
   });
 
+  it('leaves out labels that would run into each other, keeping every bar named', () => {
+    const weeks = Array.from({ length: 8 }, (_, i) => ({ label: `Week ${i + 1}`, value: i }));
+    const { container } = render(<BarChart title="Study time" buckets={weeks} unit="min" />);
+    const shown = [...container.querySelectorAll('.bar-chart__label')].map((t) => t.textContent);
+    expect(shown).toEqual(['Week 1', 'Week 3', 'Week 5', 'Week 7']);
+    expect(screen.getByRole('img', { name: 'Week 2: 1 min' })).toBeInTheDocument();
+  });
+
   it('formats values with a custom formatter', () => {
     render(
       <BarChart title="Study time" buckets={buckets} unit="min" format={(v) => `${v / 60} h`} />,

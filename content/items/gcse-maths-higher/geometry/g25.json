@@ -7,10 +7,10 @@
     "learning_point": "gcse-maths-h-g25-lp-arithmetic",
     "expected_seconds": 30,
     "prompt": "a = (3, 1) and b = (-2, 4). Work out a + b.",
-    "answer": { "accepted": ["(1,5)"] },
+    "answer": { "accepted": ["(1, 5)"] },
     "marks": 1,
     "explanation": "Add the matching parts: (3 + (-2), 1 + 4) = (1, 5).",
-    "hint": "Add the top numbers, then the bottom numbers.",
+    "hint": "Add the first numbers, then the second numbers.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference G25",
     "checked_by": ["author"],
     "citations": [
@@ -45,7 +45,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S4 2026-11-27",
           "result": "pass",
-          "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec G25). No engine check applies to this item type; the answer and every number in the explanation were checked with exact arithmetic (SymPy) by this session. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Column vectors are written in the text as (x, y).",
+          "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec G25). No engine check applies to this item type; the answer and every number in the explanation were checked with exact arithmetic (SymPy) by this session. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Column vectors are written in the text as (x, y). Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the model checks below ran before the change and have not been re-run.",
           "at": "2026-11-27T12:00:00Z"
         },
         {
@@ -91,7 +91,7 @@
     "learning_point": "gcse-maths-h-g25-lp-arithmetic",
     "expected_seconds": 30,
     "prompt": "a = (3, 1) and b = (-2, 4). Work out a - b.",
-    "answer": { "accepted": ["(5,-3)"] },
+    "answer": { "accepted": ["(5, -3)"] },
     "marks": 1,
     "explanation": "Subtract the matching parts: (3 - (-2), 1 - 4) = (5, -3).",
     "hint": "Subtract each part; take care with the negative.",
@@ -175,7 +175,7 @@
     "learning_point": "gcse-maths-h-g25-lp-arithmetic",
     "expected_seconds": 25,
     "prompt": "a = (3, 1). Work out 3a.",
-    "answer": { "accepted": ["(9,3)"] },
+    "answer": { "accepted": ["(9, 3)"] },
     "marks": 1,
     "explanation": "Multiply each part by 3: (9, 3).",
     "hint": "Multiply both numbers by 3.",
@@ -259,7 +259,7 @@
     "learning_point": "gcse-maths-h-g25-lp-arithmetic",
     "expected_seconds": 40,
     "prompt": "a = (3, 1) and b = (-2, 4). Work out 2a - 3b.",
-    "answer": { "accepted": ["(12,-10)"] },
+    "answer": { "accepted": ["(12, -10)"] },
     "marks": 1,
     "explanation": "2a = (6, 2) and 3b = (-6, 12). 2a - 3b = (6 - (-6), 2 - 12) = (12, -10).",
     "hint": "Work out 2a and 3b first, then subtract.",
@@ -349,7 +349,7 @@
     "marks": 2,
     "mark_scheme": ["M1 for 2k = 10", "A1 for k = 5"],
     "explanation": "Multiplying by 2 doubles each part, so 2k = 10 and k = 5.",
-    "hint": "Compare the bottom numbers.",
+    "hint": "Compare the second numbers.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference G25",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -384,7 +384,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S4 2026-11-27",
           "result": "pass",
-          "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec G25). Answer backed by the maths engine (answer and every step). Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Column vectors are written in the text as (x, y).",
+          "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec G25). Answer backed by the maths engine (answer and every step). Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Column vectors are written in the text as (x, y). Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the model checks below ran before the change and have not been re-run.",
           "at": "2026-11-27T12:00:00Z"
         },
         {
@@ -877,10 +877,10 @@
     "difficulty": 1,
     "learning_point": "gcse-maths-h-g25-lp-vector-recall",
     "expected_seconds": 15,
-    "front": "a = (1, 2). What is the bottom number of 5a?",
+    "front": "The vector a = (1, 2). What is the second number of 5a?",
     "back": "10",
-    "explanation": "5a = (5, 10), so the bottom number is 10.",
-    "hint": "Multiply the bottom number by 5.",
+    "explanation": "5a = (5, 10), so the second number is 10.",
+    "hint": "Multiply the second number by 5.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference G25",
     "checked_by": ["author"],
     "citations": [
@@ -915,7 +915,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S4 2026-11-27",
           "result": "pass",
-          "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec G25). No engine check applies to this item type; the answer and every number in the explanation were checked with exact arithmetic (SymPy) by this session. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Column vectors are written in the text as (x, y).",
+          "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec G25). No engine check applies to this item type; the answer and every number in the explanation were checked with exact arithmetic (SymPy) by this session. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Column vectors are written in the text as (x, y). Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the question itself changed, so its model checks were removed and must be run again.",
           "at": "2026-11-27T12:00:00Z"
         },
         {
@@ -927,28 +927,28 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:46Z",
-          "notes": "model answered \"10\"; expected \"10\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:47Z",
-          "notes": "no problems found"
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:16:24Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:52:03Z",
+          "notes": "model answered \"10\"; expected \"10\". Asked by the owner in the Copilot app, from a file with no answers in it."
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:52:03Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         }
       ]
     }
@@ -960,10 +960,10 @@
     "difficulty": 1,
     "learning_point": "gcse-maths-h-g25-lp-vector-recall",
     "expected_seconds": 15,
-    "front": "a = (4, -1) and b = (2, 3). What is the top number of a + b?",
+    "front": "The vectors a = (4, -1) and b = (2, 3). What is the first number of a + b?",
     "back": "6",
-    "explanation": "Top numbers: 4 + 2 = 6.",
-    "hint": "Add the top numbers.",
+    "explanation": "First numbers: 4 + 2 = 6.",
+    "hint": "Add the first numbers.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference G25",
     "checked_by": ["author"],
     "citations": [
@@ -998,7 +998,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S4 2026-11-27",
           "result": "pass",
-          "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec G25). No engine check applies to this item type; the answer and every number in the explanation were checked with exact arithmetic (SymPy) by this session. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Column vectors are written in the text as (x, y).",
+          "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec G25). No engine check applies to this item type; the answer and every number in the explanation were checked with exact arithmetic (SymPy) by this session. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Column vectors are written in the text as (x, y). Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the question itself changed, so its model checks were removed and must be run again.",
           "at": "2026-11-27T12:00:00Z"
         },
         {
@@ -1010,28 +1010,28 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:49Z",
-          "notes": "model answered \"6\"; expected \"6\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:50Z",
-          "notes": "no problems found"
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:16:25Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:52:03Z",
+          "notes": "model answered \"6\"; expected \"6\". Asked by the owner in the Copilot app, from a file with no answers in it."
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:52:03Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         }
       ]
     }
@@ -1043,9 +1043,9 @@
     "difficulty": 1,
     "learning_point": "gcse-maths-h-g25-lp-vector-recall",
     "expected_seconds": 10,
-    "front": "a = (2, 3). What is the top number of 3a?",
+    "front": "The vector a = (2, 3). What is the first number of 3a?",
     "back": "6",
-    "explanation": "Multiplying a vector by 3 multiplies each number by 3: 3a = (6, 9). The top number is 6.",
+    "explanation": "Multiplying a vector by 3 multiplies each number by 3: 3a = (6, 9). The first number is 6.",
     "hint": "Multiply each part of the vector by 3.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference G25",
     "checked_by": ["author"],
@@ -1081,7 +1081,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S4 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session (S4) for the Foundation easy-item gap (lead ruling 2026-12-01), from the DfE subject content statement G25, Foundation (non-bold) part only; the question is original. Pitched with docs/DIFFICULTY.md at level 1 and checked against the Higher criteria in scripts/content/tiers.test.mjs (it meets none). Answer checked by hand. The hint is a method nudge and does not state the answer.",
+          "notes": "Written by this session (S4) for the Foundation easy-item gap (lead ruling 2026-12-01), from the DfE subject content statement G25, Foundation (non-bold) part only; the question is original. Pitched with docs/DIFFICULTY.md at level 1 and checked against the Higher criteria in scripts/content/tiers.test.mjs (it meets none). Answer checked by hand. The hint is a method nudge and does not state the answer. Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the question itself changed, so its model checks were removed and must be run again.",
           "at": "2026-12-01T10:30:00Z"
         },
         {
@@ -1103,18 +1103,18 @@
         {
           "name": "blind-answer",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T10:01:53Z",
-          "notes": "model answered \"6\"; expected \"6\""
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:52:03Z",
+          "notes": "model answered \"6\"; expected \"6\". Asked by the owner in the Copilot app, from a file with no answers in it."
         },
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T10:01:56Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:52:03Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         }
       ]
     }
@@ -1219,17 +1219,13 @@
     "learning_point": "gcse-maths-h-g25-lp-geometry",
     "expected_seconds": 240,
     "tier": "higher",
-    "prompt": "OA = a and OB = b. The point C has OC = 3a - 2b. AC = k × AB for a number k. Work out k, and so decide whether A, B and C lie on a straight line.",
+    "prompt": "OA = a and OB = b, where a and b are not parallel. The point C has OC = 3a - 2b. Given that AC = k × AB, work out k.",
     "answer": { "subject": "k", "value": "-2" },
     "verify": { "expression": "(3 - 1)/(0 - 1)" },
     "marks": 3,
-    "mark_scheme": [
-      "M1 for AB = b - a",
-      "M1 for AC = 2a - 2b",
-      "A1 for k = -2 (so A, B and C are on a straight line)"
-    ],
+    "mark_scheme": ["M1 for AB = b - a", "M1 for AC = 2a - 2b", "A1 for k = -2"],
     "explanation": "AB = b - a. AC = OC - OA = 3a - 2b - a = 2a - 2b = -2(b - a). So AC = -2AB, giving k = -2. AC is a multiple of AB and they share the point A, so A, B and C lie on a straight line (C is on the other side of A from B).",
-    "hint": "Write AB and AC in terms of a and b. Is one a multiple of the other?",
+    "hint": "Write AB and AC in terms of a and b. What do you multiply AB by to get AC?",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference G25",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1264,7 +1260,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S4 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement G25; the question is original. Pitched with docs/DIFFICULTY.md at level 4: a vector argument: writes two vectors and connects being a multiple with points on a line. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement G25; the question is original. Pitched with docs/DIFFICULTY.md at level 4: a vector argument: writes two vectors and connects being a multiple with points on a line. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer. Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the question itself changed, so its model checks were removed and must be run again.",
           "at": "2026-12-01T12:00:00Z"
         },
         {
@@ -1276,28 +1272,28 @@
           "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T10:52:48Z",
-          "notes": "model answered \"k = -2, so yes, A, B and C lie on a straight line.\"; expected \"-2\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T10:52:49Z",
-          "notes": "no problems found"
-        },
-        {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T14:42:07Z",
           "notes": "answer checked by the engine against verify expression (3 - 1)/(0 - 1)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:40Z",
+          "notes": "model answered \"2\"; expected \"-2\". Asked by the owner in the Copilot app, from a file with no answers in it."
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:44Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         }
       ]
     }

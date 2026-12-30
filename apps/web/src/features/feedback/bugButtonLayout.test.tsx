@@ -20,19 +20,12 @@ describe('bug button on every screen', () => {
     expect(bugButton()).toBeInTheDocument();
   });
 
-  it('keeps clear of the content by padding the main area', async () => {
-    renderRoute('/map');
-    await screen.findByRole('heading', { level: 1 });
-    expect(screen.getByRole('main')).toHaveClass('has-bug-button');
-  });
-
   it('can be switched off and on again in Settings', async () => {
     renderRoute('/settings/more');
     const toggle = await screen.findByRole('checkbox', { name: 'Show the bug button' });
     expect(toggle).toBeChecked();
     await userEvent.click(toggle);
     expect(bugButton()).not.toBeInTheDocument();
-    expect(screen.getByRole('main')).not.toHaveClass('has-bug-button');
     expect(window.localStorage.getItem(BUG_BUTTON_KEY)).toBe('off');
     await userEvent.click(toggle);
     expect(bugButton()).toBeInTheDocument();

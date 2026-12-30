@@ -83,3 +83,33 @@
 .league-last--won {
   font-weight: 700;
 }
+
+/* The parent's friends page: each part and each friend stands clear of the next. */
+.parent-friends section {
+  margin-top: var(--space-6);
+}
+.parent-friends .league-friends {
+  display: grid;
+  gap: var(--space-4);
+}
+.parent-friends .league-friends > li + li {
+  padding-top: var(--space-4);
+  border-top: 2px solid var(--color-border);
+}
+.league-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.league-label .input {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+/* Remove on the left and Block on the right, so one is never tapped for the other. */
+.league-ends {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-4);
+}

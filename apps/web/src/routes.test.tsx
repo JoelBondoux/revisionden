@@ -93,7 +93,9 @@ describe('routes', () => {
       '/rewards',
     );
     renderRoute('/rewards');
-    expect(await screen.findByRole('heading', { level: 1, name: 'Level 4' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'My rewards' }),
+    ).toBeInTheDocument();
   });
 
   it("opens a child's real-world rewards for the parent", async () => {

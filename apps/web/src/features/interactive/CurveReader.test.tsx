@@ -92,7 +92,7 @@ describe('reading a curve (AP10, A12)', () => {
     await press(user, 'Higher', 1);
     await press(user, 'Check');
     expect(status()).toHaveTextContent('Spot on! At x = 270°, the curve is at y = −1.');
-    expect(status()).not.toHaveTextContent('Another way');
+    expect(status()).toHaveTextContent('Another way: The sine wave takes 360° to repeat.');
     await press(user, 'Try a question');
     expect(onFinish).toHaveBeenCalledOnce();
   });

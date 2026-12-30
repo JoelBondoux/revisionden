@@ -12,6 +12,7 @@
     "steps": ["3(2x - 5) - 2(x - 4)", "6x - 15 - 2x + 8", "4x - 7"],
     "marks": 2,
     "mark_scheme": ["M1 for 6x - 15 or -2x + 8", "A1 for 4x - 7"],
+    "explanation": "Expand both brackets, taking care that -2 × -4 = 8: 6x - 15 - 2x + 8. Collect like terms: 4x - 7.",
     "hint": "Take care: -2 × -4 = +8.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A4",
     "checked_by": ["maths-engine", "author"],
@@ -68,7 +69,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A4). Answer and every step (expanded form) backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A4). Answer and every step (expanded form) backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:17:06Z"
         },
         {
@@ -82,10 +83,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "gemini:gemini-2.5-pro",
-          "tool_version": "gemini-2.5-pro",
-          "at": "2026-11-25T17:28:28Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:41Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "schema",
@@ -128,6 +129,7 @@
     "steps": ["(x + 5)(x - 3)", "x^2 - 3x + 5x - 15", "x^2 + 2x - 15"],
     "marks": 2,
     "mark_scheme": ["M1 for at least three of the four terms correct", "A1 for x^2 + 2x - 15"],
+    "explanation": "Multiply each term in the first bracket by each term in the second: x^2 - 3x + 5x - 15. Collect like terms: x^2 + 2x - 15.",
     "hint": "Multiply each term in the first bracket by each term in the second, then collect like terms.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A4",
     "checked_by": ["maths-engine", "author"],
@@ -163,7 +165,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A4). Answer and every step (expanded form) backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A4). Answer and every step (expanded form) backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:32:27Z"
         },
         {
@@ -193,10 +195,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-26T11:14:37Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:41Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1); claim scope answer-path | run 2 (no response id): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1); claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",
@@ -206,7 +208,10 @@
           "at": "2026-12-01T02:48:22Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 6 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
-      ]
+      ],
+      "relies_on_hashes": {
+        "gcse-maths-result-expand-two-brackets": "84e53c06b5cf8a6aba62dbd6eae9ad7f48a2c36e84e9acfb19e2407380dc3728"
+      }
     }
   },
   {
@@ -233,6 +238,7 @@
       "M1 for multiplying the result by the third bracket (at least 4 terms correct)",
       "A1 for x^3 + 4x^2 + x - 6"
     ],
+    "explanation": "Expand two brackets first: (x + 2)(x + 3) = x^2 + 5x + 6. Multiply each term by x and by -1: x^3 + 5x^2 + 6x - x^2 - 5x - 6. Collect like terms: x^3 + 4x^2 + x - 6.",
     "hint": "Multiply two of the brackets first, then multiply that result by the third bracket.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A4",
     "checked_by": ["maths-engine", "author"],
@@ -268,7 +274,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A4). Answer and every step (expanded form) backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A4). Answer and every step (expanded form) backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:32:27Z"
         },
         {
@@ -298,10 +304,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-26T11:14:41Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:41Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1); claim scope answer-path | run 2 (no response id): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1); claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",
@@ -311,7 +317,10 @@
           "at": "2026-12-01T02:48:22Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 6 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
-      ]
+      ],
+      "relies_on_hashes": {
+        "gcse-maths-result-expand-two-brackets": "84e53c06b5cf8a6aba62dbd6eae9ad7f48a2c36e84e9acfb19e2407380dc3728"
+      }
     }
   },
   {
@@ -673,6 +682,7 @@
     "mark_scheme": [
       "B2 for 3x(2x - 5) (B1 for a partial factorisation such as 3(2x^2 - 5x) or x(6x - 15))"
     ],
+    "explanation": "The highest common factor of 6x^2 and 15x is 3x. 6x^2 = 3x × 2x and 15x = 3x × 5, so 6x^2 - 15x = 3x(2x - 5).",
     "hint": "Find the highest common factor of the numbers and of the letters, then take it outside a bracket.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A4",
     "checked_by": ["maths-engine", "author"],
@@ -708,7 +718,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A4). Answer (factorised form) backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A4). Answer (factorised form) backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:32:27Z"
         },
         {
@@ -738,10 +748,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-26T10:15:04Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:41Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; relied on standard result gcse-maths-result-expand-single-bracket (declared fact 1); claim scope answer-path | run 2 (no response id): no problems found; relied on standard result gcse-maths-result-expand-single-bracket (declared fact 1); claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",
@@ -751,7 +761,10 @@
           "at": "2026-12-01T02:48:23Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 6 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
-      ]
+      ],
+      "relies_on_hashes": {
+        "gcse-maths-result-expand-single-bracket": "b6a8a1b5960b2dd3fc56a222afe14f037fab03f5c253f44751cf5c96b3763415"
+      }
     }
   },
   {

@@ -185,6 +185,54 @@
   font-size: var(--font-size-lg);
 }
 
+/* A card its heading opens and closes (FoldCard). The whole heading row is the button. */
+.fold-card {
+  padding-block: var(--space-2);
+}
+
+.fold-card__title {
+  margin: 0;
+}
+
+.fold-card__button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: var(--tap-target);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fold-card__note {
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-extrabold);
+}
+
+.fold-card__chevron {
+  flex: none;
+  margin-left: auto;
+}
+
+.fold-card__button[aria-expanded='true'] .fold-card__chevron {
+  transform: rotate(180deg);
+}
+
+.fold-card__body {
+  padding-block: var(--space-2);
+}
+
 /* ---------- Main nav (bottom bar on phone, side rail on wider screens) ---------- */
 .main-nav {
   position: fixed;

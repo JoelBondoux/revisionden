@@ -9,6 +9,7 @@
     "prompt": "Solve 3x - 5 < 16",
     "answer": { "accepted": ["x < 7", "x<7", "7 > x"] },
     "marks": 2,
+    "mark_scheme": ["M1 for 3x < 21", "A1 for x < 7"],
     "explanation": "Add 5: 3x < 21. Divide by 3: x < 7.",
     "hint": "Solve it like an equation: add 5 to both sides, then divide by 3.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A22",
@@ -45,7 +46,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A22). Checked with SymPy: solution set x < 7.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A22). Checked with SymPy: solution set x < 7. Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the model checks below ran before the change and have not been re-run.",
           "at": "2026-11-25T17:34:39Z"
         },
         {
@@ -93,6 +94,7 @@
     "prompt": "Solve 7 - 2x ≥ 1",
     "answer": { "accepted": ["x ≤ 3", "x<=3", "x <= 3", "x≤3", "3 ≥ x", "3 >= x"] },
     "marks": 2,
+    "mark_scheme": ["M1 for -2x ≥ -6 or 6 ≥ 2x", "A1 for x ≤ 3"],
     "explanation": "Subtract 7: -2x ≥ -6. Divide by -2 and reverse the sign: x ≤ 3.",
     "hint": "Subtract 7 from both sides, then divide by -2. Dividing by a negative number reverses the inequality sign.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A22",
@@ -129,7 +131,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A22). Checked with SymPy: solution set x ≤ 3.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A22). Checked with SymPy: solution set x ≤ 3. Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the model checks below ran before the change and have not been re-run.",
           "at": "2026-11-25T17:34:39Z"
         },
         {
@@ -179,6 +181,7 @@
       "accepted": ["-1, 0, 1, 2, 3", "-1,0,1,2,3", "−1, 0, 1, 2, 3", "−1,0,1,2,3", "-1 0 1 2 3"]
     },
     "marks": 3,
+    "mark_scheme": ["M1 for -4 < 2n ≤ 6", "M1 for -2 < n ≤ 3", "A1 for -1, 0, 1, 2, 3"],
     "explanation": "Subtract 1: -4 < 2n ≤ 6. Divide by 2: -2 < n ≤ 3, so the possible values of n are -1, 0, 1, 2 and 3.",
     "hint": "Subtract 1 from all three parts, then divide all three by 2. List the integers that fit, taking care with < and ≤.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A22",
@@ -215,7 +218,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A22). Checked by testing integers: -1, 0, 1, 2, 3.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A22). Checked by testing integers: -1, 0, 1, 2, 3. Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the model checks below ran before the change and have not been re-run.",
           "at": "2026-11-25T18:55:49Z"
         },
         {
@@ -732,12 +735,13 @@
     "difficulty": 2,
     "learning_point": "gcse-maths-h-a22-lp-quadratic",
     "expected_seconds": 60,
-    "prompt": "Solve x^2 + 2x - 15 = 0",
+    "prompt": "To solve the inequality x^2 + 2x - 15 < 0, you first need the values of x where x^2 + 2x - 15 = 0. Work out these values.",
     "answer": { "solutions": ["3", "-5"] },
     "verify": { "method": "solve", "equation": "x^2 + 2x - 15 = 0", "variable": "x" },
     "steps": ["x^2 + 2x - 15 = 0", "(x - 3)(x + 5) = 0", "x = 3 or x = -5"],
     "marks": 2,
     "mark_scheme": ["M1 for (x - 3)(x + 5)", "A1 for x = 3 and x = -5"],
+    "explanation": "Two numbers that multiply to -15 and add to 2 are 5 and -3, so (x - 3)(x + 5) = 0. That gives x = 3 or x = -5.",
     "hint": "Find two numbers that multiply to -15 and add to 2, then factorise.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A22",
     "checked_by": ["maths-engine", "author"],
@@ -795,16 +799,8 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A22). Solutions and every step backed by the maths engine. Lead ruling 2026-11-25: the last adversarial-review finding is left for the owner to judge (see that check); needs individual human approval.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A22). Solutions and every step backed by the maths engine. Lead ruling 2026-11-25: the last adversarial-review finding is left for the owner to judge (see that check); needs individual human approval. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run. Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the question itself changed, so its model checks were removed and must be run again.",
           "at": "2026-11-25T18:26:25Z"
-        },
-        {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "gemini:gemini-2.5-pro",
-          "tool_version": "gemini-2.5-pro",
-          "at": "2026-11-25T18:27:45Z",
-          "notes": "model answered \"x = 3, x = -5\"; expected \"3, -5\""
         },
         {
           "name": "schema",
@@ -823,22 +819,33 @@
           "at": "2026-11-25T19:05:18Z"
         },
         {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "gemini:gemini-2.5-pro",
-          "tool_version": "gemini-2.5-pro",
-          "at": "2026-11-26T11:25:45Z",
-          "notes": "no problems found"
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:48:17Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched; citation 4: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T11:39:33Z",
+          "notes": "model answered \"-5, 3\"; expected \"3, -5\". Asked by the owner in the Copilot app, from a file with no answers in it."
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:43Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1); claim scope answer-path | run 2 (no response id): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1); claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         }
-      ]
+      ],
+      "relies_on_hashes": {
+        "gcse-maths-result-expand-two-brackets": "84e53c06b5cf8a6aba62dbd6eae9ad7f48a2c36e84e9acfb19e2407380dc3728"
+      }
     }
   },
   {

@@ -125,6 +125,24 @@ describe('OnboardingPage', () => {
     ).toBeInTheDocument();
   });
 
+  it('opens at the family data when asked to (from "Your data")', async () => {
+    const scrolled: string[] = [];
+    const original = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function (this: Element) {
+      scrolled.push(this.id);
+    };
+    render(
+      <MemoryRouter initialEntries={['/onboarding#your-data']}>
+        <OnboardingApiProvider api={fakeApi()}>
+          <OnboardingPage now={() => TODAY} random={() => 0} />
+        </OnboardingApiProvider>
+      </MemoryRouter>,
+    );
+    await screen.findByRole('link', { name: 'Download your family’s data' });
+    expect(scrolled).toContain('your-data');
+    Element.prototype.scrollIntoView = original;
+  });
+
   it('greys out the separate sciences once Combined Science is picked (W36)', async () => {
     const api = fakeApi();
     api.getSubjectViews = vi.fn(async () => [

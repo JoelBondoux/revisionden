@@ -164,3 +164,15 @@ describe('the breathing path', () => {
     ).toBe('');
   });
 });
+
+describe('the fox on the map', () => {
+  it('is only the Home button: no style draws him again as the current topic', async () => {
+    const { NODE_ART } = await import('./nodeArt');
+    for (const [style, art] of Object.entries(NODE_ART)) {
+      const { container, unmount } = render(<>{art.current}</>);
+      expect(container.querySelector('svg'), style).not.toBeNull();
+      expect(container.querySelector('.ear-l'), style).toBeNull();
+      unmount();
+    }
+  });
+});
