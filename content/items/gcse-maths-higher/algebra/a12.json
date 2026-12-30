@@ -488,7 +488,7 @@
     "verify": { "expression": "sin(3pi/2)" },
     "marks": 1,
     "mark_scheme": ["B1 for -1"],
-    "explanation": "The graph of y = sin x is 0 at 0°, 1 at 90°, 0 at 180° and reaches its lowest point, -1, at 270°.",
+    "explanation": "The sine wave takes 360° to repeat. 270° is three quarters of the way along, where it is at its lowest point, so sin 270° = -1.",
     "hint": "Picture the sin graph from 0° to 360°: where is it three quarters of the way along, at 270°?",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A12",
     "checked_by": ["maths-engine", "author"],

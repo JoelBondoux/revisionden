@@ -126,7 +126,8 @@ export const lessons: Record<Topic, Sequence> = {
       cards: [add(7), add(-7), div(4), mul(4)],
       target: 'n = 8',
       hintAt: 'any',
-      explanation: '4n - 7 = 25; 4n = 32; n = 8',
+      explanation:
+        'Call the number n. Multiply by 4 and subtract 7: 4n - 7 = 25. Add 7: 4n = 32, so n = 8. Check: 4 × 8 - 7 = 25.',
     },
     {
       source: 'gcse-maths-h-a21-0103',
@@ -146,7 +147,8 @@ export const lessons: Record<Topic, Sequence> = {
       cards: [collect, add(-3), div(2), add(3)],
       target: 'b = 19',
       hintAt: 'any',
-      explanation: 'b + b + 3 = 41; 2b + 3 = 41; 2b = 38; b = 19',
+      explanation:
+        'The sister is b + 3 years old, so b + b + 3 = 41. Then 2b = 38, so b = 19. Check: 19 + 22 = 41.',
     },
   ],
   a5: [

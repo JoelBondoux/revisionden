@@ -88,6 +88,8 @@ export const lessons: readonly [CurveTask, CurveTask, CurveTask] = [
     x: { min: 0, max: 360, grid: 90, label: 90, unit: '°' },
     y: { min: -1.5, max: 1.5, grid: 0.5, label: 0.5 },
     xs: range(0, 360, 30),
+    explanation:
+      'The sine wave takes 360° to repeat. 270° is three quarters of the way along, where it is at its lowest point, so sin 270° = −1.',
   },
 ];
 
