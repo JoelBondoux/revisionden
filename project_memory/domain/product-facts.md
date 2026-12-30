@@ -502,6 +502,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   pull request 1131. They rest on two more definition results, `gcse-physics-result-wave-quantities` and `gcse-physics-result-transverse-and-longitudinal`.
   The owner approved all 13 and both definitions on 2026-12-29. The definitions stay drafts until the quote
   checker has been run on them.
+- GCSE Physics stopping distance (S8, 2026-12-23): `gcse-physics-result-thinking-distance`,
+  `-braking-distance` and `-stopping-distance` are verified definition results (decision 0008) in the
+  owner's exact words. Thinking distance covers the whole reaction time, from seeing the hazard. Do
+  not reword them without the owner.
 - GCSE Physics deceleration (S8, 2026-12-15): `gcse-physics-result-deceleration` is a draft
   definition-route standard result: "When an object slows down, its acceleration in the direction
   it is moving is negative. Its deceleration is the size of that acceleration, written as a

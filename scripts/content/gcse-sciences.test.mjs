@@ -233,7 +233,7 @@ test('the physics standard results are the 28 DfE Appendix 1 equations, quoted a
   const results = file.data.results.filter((r) => r.route === 'quote');
   assert.equal(results.length, 28);
   assert.equal(new Set(results.map((r) => r.id)).size, 28);
-  assert.equal(file.data.results.length, 99, '28 equations and seventy-one definitions');
+  assert.equal(file.data.results.length, 102, '28 equations and seventy-four definitions');
   const lists = { a: 0, b: 0 };
   for (const r of results) {
     assert.match(r.id, /^gcse-physics-result-[a-z0-9-]+$/);
@@ -516,4 +516,41 @@ test('the renewable sources question cites why coal, gas and nuclear do not fit'
   const quotes = citations.map((c) => c.quote).join('\n');
   assert.match(quotes, /cannot be replenished\. They include coal, oil, and gas/);
   assert.match(quotes, /Low carbon includes all forms of renewable generation, plus nuclear/);
+});
+
+// Physics (S8): the owner approved these exact words on 2026-12-23.
+const STOPPING = {
+  'thinking-distance':
+    "Thinking distance is the distance a vehicle travels during the driver's reaction time, from when the driver sees a hazard until the brakes are applied.",
+  'braking-distance':
+    'Braking distance is the distance a vehicle travels from when the brakes are applied until it stops.',
+  'stopping-distance': 'Stopping distance = thinking distance + braking distance.',
+};
+
+test('the physics stopping distance definitions are in the exact words the owner approved', () => {
+  const file = content.standardResults.find((r) => r.data.subject === 'gcse-physics');
+  for (const [name, statement] of Object.entries(STOPPING)) {
+    const r = file.data.results.find((x) => x.id === `gcse-physics-result-${name}`);
+    assert.ok(r, name);
+    assert.equal(r.statement, statement);
+    assert.equal(r.route, 'definition');
+    assert.equal(r.needs_human_approval, true);
+    // Decision 0008: an official definition is cited where one exists.
+    assert.ok(
+      r.citations.some((c) => c.publisher === 'Driver and Vehicle Standards Agency'),
+      name,
+    );
+    assert.equal(r.verification.status, 'verified');
+    assert.ok(
+      r.verification.checks.some((c) => c.name === 'human-approval' && c.result === 'pass'),
+      name,
+    );
+    assert.ok(
+      r.verification.checks.some((c) => c.name === 'quote-check' && c.result === 'pass'),
+      name,
+    );
+  }
+  const thinking = file.data.results.find((x) => x.id === 'gcse-physics-result-thinking-distance');
+  const note = thinking.verification.checks.find((c) => c.name === 'grounded-writing').notes;
+  assert.match(note, /differs from the whole reaction time used in GCSE physics/);
 });

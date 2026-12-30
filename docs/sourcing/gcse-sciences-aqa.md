@@ -1035,6 +1035,19 @@ chemistry set 1, with the same checks still to run.
 - The facts are 11 new draft rows (133 to 143).
 - That coal can contain sulfur is given in the question and has no citation yet.
 
+## Physics: stopping distance definitions
+
+Three definition results (decision 0008), created 2026-12-23 and verified with the
+owner's sign-off: `gcse-physics-result-thinking-distance`, `-braking-distance` and `-stopping-distance`. The DfE
+names the distance a vehicle needs to come to rest (page 37) but not these terms. The owner approved the
+exact words on 2026-12-23.
+
+An official definition is cited where one exists (decision 0008): Driver and Vehicle Standards Agency,
+"National standard for driving lorries (category C)", page 17. The PDF prints no licence; its gov.uk
+publication page is under the Open Government Licence v3.0. Its braking distance matches ours. Its
+thinking distance starts where the driver decides to brake, while GCSE physics counts the whole reaction
+time, so the approved words are kept and the record's note says why.
+
 ## Open
 
 1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers
