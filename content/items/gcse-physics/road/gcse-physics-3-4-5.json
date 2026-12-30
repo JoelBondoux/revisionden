@@ -13,9 +13,7 @@
       "It becomes 4 times as great.",
       "It becomes 8 times as great."
     ],
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "marks": 1,
     "hint": "In the equation that links velocity, acceleration and distance, what happens to the velocity?",
     "explanation": "The final velocity is 0, so the distance depends on the square of the initial velocity. If the speed is 2 times as great, the distance is 2 × 2 = 4 times as great.",
@@ -78,14 +76,9 @@
     "difficulty": 4,
     "learning_point": "gcse-physics-3-4-5-lp-stopping-distance-and-speed",
     "expected_seconds": 180,
-    "prompt": "A car travels at 30 m/s on a motorway. In an emergency, the driver takes 0.80 s to react and the car then slows with a uniform deceleration of 7.5 m/s² until it stops. Estimate the total distance the car travels from the moment the driver sees the emergency. Give your answer in metres (m).",
-    "answer": {
-      "value": "84",
-      "unit": "m"
-    },
-    "verify": {
-      "expression": "30*0.8 + 30**2/(2*7.5)"
-    },
+    "prompt": "On a motorway, a driver travelling at 30 m/s sees that the traffic ahead has stopped. The driver takes 0.80 s to react, and the car then slows with a uniform deceleration of 7.5 m/s² until it stops. Estimate the total distance the car travels from the moment the driver sees the stopped traffic. Give your answer in metres (m).",
+    "answer": { "value": "84", "unit": "m" },
+    "verify": { "expression": "30*0.8 + 30**2/(2*7.5)" },
     "marks": 4,
     "mark_scheme": [
       "B1 for 24",
@@ -157,7 +150,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-23T05:33:53Z",
+          "at": "2026-12-30T01:02:50Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         },
         {
@@ -165,7 +158,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-23T04:58:43Z",
+          "at": "2026-12-30T01:02:52Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
@@ -178,18 +171,13 @@
     "difficulty": 2,
     "learning_point": "gcse-physics-3-4-5-lp-stopping-distance-and-speed",
     "expected_seconds": 120,
-    "prompt": "At 15 m/s, a car travels 9.0 m in the time it takes the driver to react. The driver's reaction time does not change. How far does the car travel in that time at 25 m/s? Give your answer in metres (m).",
-    "answer": {
-      "value": "15",
-      "unit": "m"
-    },
-    "verify": {
-      "expression": "25*9/15"
-    },
+    "prompt": "At 12 m/s, a car travels 9.0 m in the time it takes the driver to react. The driver's reaction time does not change. How far does the car travel in that time at 20 m/s? Give your answer in metres (m).",
+    "answer": { "value": "15", "unit": "m" },
+    "verify": { "expression": "20*9/12" },
     "marks": 2,
-    "mark_scheme": ["M1 for 9.0 ÷ 15 or 25 ÷ 15", "A1 for 15"],
+    "mark_scheme": ["M1 for 9.0 ÷ 12 or 20 ÷ 12", "A1 for 15"],
     "hint": "If the time stays the same, how is the distance linked to the speed?",
-    "explanation": "The reaction time is 9.0 ÷ 15 = 0.6 s. At 25 m/s the car travels 25 × 0.6 = 15 m. For a fixed time, the distance goes up in proportion to the speed.",
+    "explanation": "The reaction time is 9.0 ÷ 12 = 0.75 s. At 20 m/s the car travels 20 × 0.75 = 15 m. For a fixed time, the distance goes up in proportion to the speed.",
     "relies_on": ["gcse-physics-result-distance-speed-time"],
     "source_ref": "DfE GCSE physics subject content DfE-P3.4.5",
     "checked_by": ["maths-engine", "author"],
@@ -236,7 +224,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-23T05:33:53Z",
+          "at": "2026-12-30T01:02:50Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         },
         {
@@ -244,7 +232,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-23T04:58:45Z",
+          "at": "2026-12-30T01:02:53Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]

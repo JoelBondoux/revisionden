@@ -53,16 +53,14 @@ test('multiple choice in the physics road estimates set does not give the answer
 // A student may use another correct method, so the mark scheme names it.
 const OTHER_METHODS = [
   ['gcse-physics-3-4-5-0102', 'M1 for 30² ÷ (2 × 7.5) (or 0.5 × 30 × 4)'],
-  ['gcse-physics-3-4-6-0101', 'M1 for 60 ÷ 10 (or 3.7 ÷ 10)'],
-  ['gcse-physics-3-4-6-0101', 'M1 for 6 × 3.7 (or 60 × 0.37)'],
+  ['gcse-physics-3-4-6-0101', 'M1 for 50 ÷ 10 (or 1.6 ÷ 10)'],
+  ['gcse-physics-3-4-6-0101', 'M1 for 5 × 1.6 (or 50 × 0.16)'],
   ['gcse-physics-3-4-6-0103', 'M1 for 24 ÷ 8.0 (or 36 ÷ 24)'],
   ['gcse-physics-3-4-6-0103', 'M1 for 36 ÷ 3 (or 8.0 × 1.5)'],
-  ['gcse-physics-3-4-7-0102', 'M1 for 1200 × 12 ÷ 8.0 (or 1800 ÷ 1200)'],
-  ['gcse-physics-3-4-7-0102', 'M1 for 1800 ÷ 1800 (or 8.0 × 1.5)'],
+  ['gcse-physics-3-4-7-0102', 'M1 for 1200 × 16 ÷ 8.0 (or 1500 ÷ 1200)'],
+  ['gcse-physics-3-4-7-0102', 'M1 for 2400 ÷ 1500 (or 8.0 × 1.25)'],
   ['gcse-physics-3-4-7-0103', 'M1 for 6 ÷ 2 = 3 times as great (or 3000 × 6)'],
-  ['gcse-physics-3-4-8-0102', 'M1 for 15² ÷ (2 × 0.75) (or 0.5 × 60 × 15²)'],
-  ['gcse-physics-3-4-8-0102', 'A1 for 150 (or 6750)'],
-  ['gcse-physics-3-4-8-0102', 'M1 for 60 × 150 (or 6750 ÷ 0.75)'],
+  ['gcse-physics-3-4-8-0102', 'M1 for 2 × 200 × 0.64 (or 200 × 0.64 ÷ 0.5)'],
   ['gcse-physics-3-4-8-0103', 'M1 for 40 000 ÷ 1000 (or 40 000 × 0.15)'],
   ['gcse-physics-3-4-8-0103', 'M1 for 40 × 0.15 (or 6000 ÷ 1000)'],
 ];
@@ -104,14 +102,14 @@ const ROAD_ESTIMATES_KEYS = {
   'gcse-physics-3-4-5-0101': [1, 'It becomes 4 times as great.'],
   'gcse-physics-3-4-5-0102': [4, '84'],
   'gcse-physics-3-4-5-0103': [2, '15'],
-  'gcse-physics-3-4-6-0101': [3, '22.2'],
+  'gcse-physics-3-4-6-0101': [3, '8'],
   'gcse-physics-3-4-6-0102': [1, 'X has the same weight as Y'],
   'gcse-physics-3-4-6-0103': [3, '12'],
-  'gcse-physics-3-4-7-0101': [1, 'It stays the same as before.'],
-  'gcse-physics-3-4-7-0102': [3, '12'],
+  'gcse-physics-3-4-7-0101': [1, 'It becomes a quarter as big.'],
+  'gcse-physics-3-4-7-0102': [3, '10'],
   'gcse-physics-3-4-7-0103': [2, '9000'],
-  'gcse-physics-3-4-8-0101': [1, 'About 130 m/s²'],
-  'gcse-physics-3-4-8-0102': [4, '9000'],
+  'gcse-physics-3-4-8-0101': [1, 'About 600 m/s²'],
+  'gcse-physics-3-4-8-0102': [3, '16'],
   'gcse-physics-3-4-8-0103': [3, '6'],
 };
 
@@ -126,7 +124,7 @@ test('every physics road estimates question keeps its marks and its right answer
 });
 
 // The prompt's own figures must give the answer, so a slip in either one fails here. Left out:
-// questions with no figures to work from (counting forces, a typical value to recall).
+// questions with no figures to work from (changes given as doubled or halved).
 // The option nearest the worked value, each size of number compared as a ratio.
 const closest = (value, options, sizes = {}) => {
   const gaps = options.map((option) => {
@@ -138,12 +136,12 @@ const closest = (value, options, sizes = {}) => {
 const ROAD_ESTIMATES_SUMS = {
   'gcse-physics-3-4-5-0102': ([v, t, a]) => v * t + v ** 2 / (2 * a),
   'gcse-physics-3-4-5-0103': ([v1, d, v2]) => v2 * (d / v1),
-  'gcse-physics-3-4-6-0101': ([w, earth, mars]) => (w / earth) * mars,
+  'gcse-physics-3-4-6-0101': ([w, earth, moon]) => (w / earth) * moon,
   'gcse-physics-3-4-6-0103': ([w1, g, w2]) => w2 / (w1 / g),
   'gcse-physics-3-4-7-0102': ([m1, t, v, m2]) => v / ((m1 * v) / t / m2),
   'gcse-physics-3-4-7-0103': ([t1, f, t2]) => (f * t1) / t2,
   'gcse-physics-3-4-8-0101': ([v, t], options) => closest(v / t, options),
-  'gcse-physics-3-4-8-0102': ([v, d, m]) => (m * v ** 2) / (2 * d),
+  'gcse-physics-3-4-8-0102': ([d, a]) => Math.sqrt(2 * a * d),
   'gcse-physics-3-4-8-0103': ([m, f, t]) => (f / m) * t,
 };
 
@@ -181,16 +179,16 @@ test('a question that rests on a definition result says so, and claims no more f
 // The wording and mark scheme the owner reads. Any edit fails here until it is agreed.
 const ROAD_ESTIMATES_WORDING = {
   'gcse-physics-3-4-5-0101': 'e243213a2387',
-  'gcse-physics-3-4-5-0102': '257b9c180d37',
-  'gcse-physics-3-4-5-0103': '1f9efac6da1e',
-  'gcse-physics-3-4-6-0101': '273a0cca6181',
+  'gcse-physics-3-4-5-0102': '0641d91b5c2b',
+  'gcse-physics-3-4-5-0103': '5b4512bd42ab',
+  'gcse-physics-3-4-6-0101': '747b32bf0261',
   'gcse-physics-3-4-6-0102': 'bcd51f538842',
   'gcse-physics-3-4-6-0103': 'bf8f22c02a4f',
-  'gcse-physics-3-4-7-0101': '6712e21fe8f8',
-  'gcse-physics-3-4-7-0102': 'e886239b26f4',
+  'gcse-physics-3-4-7-0101': '98b47a975186',
+  'gcse-physics-3-4-7-0102': 'c2933a25a7bf',
   'gcse-physics-3-4-7-0103': 'd404cb92a71d',
-  'gcse-physics-3-4-8-0101': '37a48fca3f41',
-  'gcse-physics-3-4-8-0102': 'b1b9625abc2f',
+  'gcse-physics-3-4-8-0101': '177be7744f0d',
+  'gcse-physics-3-4-8-0102': '182c66dcacf8',
   'gcse-physics-3-4-8-0103': '098551677e24',
 };
 
@@ -209,4 +207,29 @@ test('the physics road estimates mark schemes add up, and every sum written out 
     }
   }
   assert.ok(sums > 0);
+});
+
+// The owner's rule: no two questions may feel the same, here or in the forces and motion sets.
+test('no two physics forces and motion questions open the same way as a road estimates question', () => {
+  const opening = (i) => i.prompt.split(' ').slice(0, 4).join(' ');
+  const others = content.items
+    .map(({ data }) => data)
+    .filter((i) => /^gcse-physics-[23]-/.test(i.topic) && !i.template);
+  assert.ok(others.length > setItems().length);
+  for (const i of setItems())
+    assert.deepEqual(
+      others.filter((o) => opening(o) === opening(i)).map((o) => o.id),
+      [i.id],
+      opening(i),
+    );
+});
+
+// A pupil who only copies a number from the question must not score.
+test('no physics road estimates answer is a number already in its question', () => {
+  for (const i of setItems().filter((q) => q.type === 'numeric')) {
+    const given = [...i.prompt.matchAll(/\d+(?: \d{3}(?!\d))*(?:\.\d+)?/g)].map((m) =>
+      Number(m[0].replaceAll(' ', '')),
+    );
+    assert.ok(!given.includes(Number(i.answer.value)), `${i.id}: ${i.answer.value}`);
+  }
 });
