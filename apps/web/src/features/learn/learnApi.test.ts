@@ -60,7 +60,7 @@ describe('learning API client', () => {
     const test = await api.startStartingTest('gcse-maths');
     const result = await api.finishStartingTest(test.id);
     expect(result.total).toBe(3);
-    expect((await api.getSubjectTopics('gcse-maths')).topics).toHaveLength(2);
+    expect((await api.getSubjectTopics('gcse-maths')).topics).toHaveLength(3);
     expect((await api.getCommandWords()).items).toHaveLength(1);
   });
 });

@@ -279,7 +279,13 @@ export type LearnAttemptResult = z.infer<typeof LearnAttemptResultSchema>;
 export const SubjectTopicsResponseSchema = z.object({
   subjectId: text,
   startingTestDone: z.boolean(),
-  topics: z.array(TopicMasterySchema.extend({ items: z.number().int().min(0) })),
+  topics: z.array(
+    TopicMasterySchema.extend({
+      items: z.number().int().min(0),
+      /** PL1: false while the student has no mastery here yet, so the page can say "New". */
+      practised: z.boolean().optional(),
+    }),
+  ),
 });
 export type SubjectTopicsResponse = z.infer<typeof SubjectTopicsResponseSchema>;
 

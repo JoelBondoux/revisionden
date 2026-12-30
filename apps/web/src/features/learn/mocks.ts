@@ -290,8 +290,9 @@ export const learnHandlers: RequestHandler[] = [
       subjectId: params.subjectId,
       startingTestDone: false,
       topics: [
-        { topicId: 'demo-topic-a', title: 'Demo topic A', mastery: 72, items: 3 },
-        { topicId: 'demo-topic-b', title: 'Demo topic B', mastery: 35, items: 3 },
+        { topicId: 'demo-topic-a', title: 'Demo topic A', mastery: 72, items: 3, practised: true },
+        { topicId: 'demo-topic-b', title: 'Demo topic B', mastery: 35, items: 3, practised: true },
+        { topicId: 'demo-topic-c', title: 'Demo topic C', mastery: 0, items: 3, practised: false },
       ],
     }),
   ),

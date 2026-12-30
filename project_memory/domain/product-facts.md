@@ -1227,7 +1227,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   and no map while the subject is coming soon, even when its topic tree is already loaded (W35).
 - Current subject (UX-1, 2026-11-27): a button beside Pip in the top bar on Home, Learn and Cards
   ("Maths ▾", named "Maths, change subject") opens the "Your subjects" sheet: tap one to switch,
-  then **Add or change subjects**, which opens the map's subject picker. The choice is kept on the
+  then **Maths: tests and practice** (PL1), which opens the subject's own page
+  (`/learn/subject/:id`) once the subject has questions, then **Add or change subjects**, which
+  opens the map's subject picker. On the subject's own page a topic with no mastery yet is marked
+  **New**, never "Weak spot". The choice is kept on the
   device per student (`localStorage` `revisionden.subject.<studentId>`) and shared by Home and the
   map; a subject the student no longer takes falls back to the API default. Cards' deck is not
   split by subject, so switching there changes only what Home and Learn show. Picker and sheet

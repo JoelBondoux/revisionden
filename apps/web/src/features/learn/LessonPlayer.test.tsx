@@ -242,4 +242,14 @@ describe('Subject page', () => {
       '/learn/topic/demo-topic-a',
     );
   });
+
+  // PL1: "Weak spot" on every topic you have never opened was untrue and discouraging.
+  it('calls a topic you have not tried New, not a weak spot', async () => {
+    renderRoute('/learn/subject/gcse-maths');
+    const untried = (await screen.findByRole('link', { name: 'Demo topic C' })).closest('li')!;
+    expect(untried).toHaveTextContent('New');
+    expect(untried).not.toHaveTextContent('Weak spot');
+    const weak = screen.getByRole('link', { name: 'Demo topic B' }).closest('li')!;
+    expect(weak).toHaveTextContent('Weak spot');
+  });
 });

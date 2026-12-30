@@ -530,7 +530,11 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
     return c.json({
       subjectId,
       startingTestDone: done !== undefined,
-      topics: counts.map((t) => ({ ...t, mastery: levels.get(t.topicId) ?? 0 })),
+      topics: counts.map((t) => ({
+        ...t,
+        mastery: levels.get(t.topicId) ?? 0,
+        practised: levels.has(t.topicId),
+      })),
     });
   });
 

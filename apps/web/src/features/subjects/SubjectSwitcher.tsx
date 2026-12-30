@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApi } from '../../api/ApiContext';
+import { ButtonLink } from '../../components/Button';
 import { Sheet } from '../../components/Sheet';
 import { useStudent } from '../../session/StudentContext';
 import {
@@ -51,6 +52,12 @@ export function SubjectSheet({ open, onClose }: { open: boolean; onClose: () => 
           </li>
         ))}
       </ul>
+      {/* PL1: the only way to the subject's own page: starting test, practice, past papers. */}
+      {now.some((s) => s.subjectId === current.subjectId && s.hasContent) && (
+        <ButtonLink to={`/learn/subject/${current.subjectId}`} block onClick={onClose}>
+          {current.subject}: tests and practice
+        </ButtonLink>
+      )}
       <button
         type="button"
         className="btn btn--secondary subject-switcher__more"

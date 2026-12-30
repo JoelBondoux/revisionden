@@ -59,5 +59,6 @@
 }
 
 .subject-switcher__more {
+  margin-top: var(--space-3);
   width: 100%;
 }

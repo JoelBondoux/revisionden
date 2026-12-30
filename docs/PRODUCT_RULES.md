@@ -526,6 +526,10 @@ with a check constraint). It appears in the family data download. Existing enrol
   each topic it covers. When time runs out it takes no more answers at once, waits for an answer
   still being saved (saved or not), then marks what was answered: an answer given in time always
   counts.
+- **A subject's own page** (PL1): the starting test, mixed practice, command words, past papers and
+  every topic with its mastery. The Your subjects sheet, opened from the subject button on Home,
+  Learn and Cards, links to it ("Maths: tests and practice") once the subject has questions. A
+  topic the student has no mastery in yet is marked **New**, never "Weak spot".
 - **Lessons** run in Learn mode at feedback level 1: every answer is marked at once with the right
   answer, the explanation and, for maths working, the first line that goes wrong (maths engine,
   no AI). Long answers are shown with a "marked by AI soon" note and are not marked yet.
