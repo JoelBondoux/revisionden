@@ -1,0 +1,24 @@
+{
+  "id": "gcse-physics-5-3-1-0104-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 170\"><line class=\"d-dash\" x1=\"12\" y1=\"100\" x2=\"308\" y2=\"100\"/><path class=\"d-shape\" d=\"M142 42 H178 Q160 100 178 158 H142 Q160 100 142 42 Z\"/><line class=\"d-accent\" x1=\"24\" y1=\"70\" x2=\"150\" y2=\"70\"/><polygon class=\"d-accent-solid\" points=\"87,70 77.8,66.1 77.8,73.9\"/><line class=\"d-accent\" x1=\"24\" y1=\"130\" x2=\"150\" y2=\"130\"/><polygon class=\"d-accent-solid\" points=\"87,130 77.8,126.1 77.8,133.9\"/><text class=\"d-small\" x=\"160\" y=\"26.9\" text-anchor=\"middle\">concave lens</text><text class=\"d-small\" x=\"288\" y=\"90.9\" text-anchor=\"middle\">axis</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-more.mjs",
+  "data": {},
+  "alt": "A concave lens on a dashed axis. Two rays of light, parallel to the axis, travel towards the lens.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Light and electromagnetic waves (page 39)",
+      "quote": "use ray diagrams to illustrate reflection, refraction and the similarities and differences between convex and concave lenses (qualitative only).",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}

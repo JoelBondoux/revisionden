@@ -1,0 +1,24 @@
+{
+  "id": "gcse-physics-6-2-1-0103-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 180\"><path class=\"d-line\" d=\"M154 34 H50 V100 H132\"/><path class=\"d-line\" d=\"M188 100 H270 V34 H166\"/><line class=\"d-line\" x1=\"154\" y1=\"19\" x2=\"154\" y2=\"49\"/><rect class=\"d-solid\" x=\"163\" y=\"26\" width=\"5\" height=\"16\"/><rect class=\"d-shape\" x=\"132\" y=\"90\" width=\"56\" height=\"20\"/><path class=\"d-dash\" d=\"M80 100 V156 H132\"/><path class=\"d-dash\" d=\"M188 156 H240 V100\"/><rect class=\"d-shape\" x=\"132\" y=\"146\" width=\"56\" height=\"20\"/><circle class=\"d-solid\" cx=\"80\" cy=\"100\" r=\"3.5\"/><circle class=\"d-solid\" cx=\"240\" cy=\"100\" r=\"3.5\"/><text class=\"d-small\" x=\"160\" y=\"78.9\" text-anchor=\"middle\">first resistor</text><text class=\"d-small\" x=\"160\" y=\"134.9\" text-anchor=\"middle\">second resistor</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-more.mjs",
+  "data": {},
+  "alt": "A circuit diagram: a cell connected to a first resistor. Dashed wires show a second resistor connected in parallel with the first.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Electricity (page 40)",
+      "quote": "describe the difference between series and parallel circuits, explain why, if two resistors are in series the net resistance is increased, whereas with two in parallel the net resistance is decreased (qualitative explanation only)",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}

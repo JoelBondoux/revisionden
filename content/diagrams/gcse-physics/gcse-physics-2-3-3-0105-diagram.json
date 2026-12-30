@@ -1,0 +1,24 @@
+{
+  "id": "gcse-physics-2-3-3-0105-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 196\"><path class=\"d-line\" d=\"M192 104 V170 H276 V104\"/><rect class=\"d-shape\" x=\"194\" y=\"112\" width=\"80\" height=\"56\"/><line class=\"d-line\" x1=\"78\" y1=\"6\" x2=\"78\" y2=\"18\"/><rect class=\"d-shape-2\" x=\"62\" y=\"18\" width=\"32\" height=\"56\"/><line class=\"d-thin\" x1=\"70\" y1=\"28\" x2=\"86\" y2=\"28\"/><line class=\"d-thin\" x1=\"70\" y1=\"37\" x2=\"86\" y2=\"37\"/><line class=\"d-thin\" x1=\"70\" y1=\"46\" x2=\"86\" y2=\"46\"/><line class=\"d-thin\" x1=\"70\" y1=\"55\" x2=\"86\" y2=\"55\"/><line class=\"d-thin\" x1=\"70\" y1=\"64\" x2=\"86\" y2=\"64\"/><line class=\"d-line\" x1=\"78\" y1=\"74\" x2=\"78\" y2=\"122\"/><ellipse class=\"d-solid\" cx=\"78\" cy=\"136\" rx=\"22\" ry=\"15\"/><text class=\"d-label\" x=\"102\" y=\"51.6\">8.0 N</text><line class=\"d-line\" x1=\"234\" y1=\"6\" x2=\"234\" y2=\"18\"/><rect class=\"d-shape-2\" x=\"218\" y=\"18\" width=\"32\" height=\"56\"/><line class=\"d-thin\" x1=\"226\" y1=\"28\" x2=\"242\" y2=\"28\"/><line class=\"d-thin\" x1=\"226\" y1=\"37\" x2=\"242\" y2=\"37\"/><line class=\"d-thin\" x1=\"226\" y1=\"46\" x2=\"242\" y2=\"46\"/><line class=\"d-thin\" x1=\"226\" y1=\"55\" x2=\"242\" y2=\"55\"/><line class=\"d-thin\" x1=\"226\" y1=\"64\" x2=\"242\" y2=\"64\"/><line class=\"d-line\" x1=\"234\" y1=\"74\" x2=\"234\" y2=\"122\"/><ellipse class=\"d-solid\" cx=\"234\" cy=\"136\" rx=\"22\" ry=\"15\"/><text class=\"d-label\" x=\"258\" y=\"51.6\">5.0 N</text><text class=\"d-small\" x=\"78\" y=\"192.9\" text-anchor=\"middle\">in air</text><text class=\"d-small\" x=\"234\" y=\"192.9\" text-anchor=\"middle\">in water</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-more.mjs",
+  "data": {},
+  "alt": "A stone hangs from a newtonmeter twice. In air the reading is 8.0 N. Completely under water the reading is 5.0 N.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Forces (page 36)",
+      "quote": "explain why pressure in a liquid varies with depth and density and how this leads to an upwards force on a partially submerged object; describe the factors which influence floating and sinking.",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}

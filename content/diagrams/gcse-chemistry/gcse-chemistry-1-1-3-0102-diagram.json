@@ -1,0 +1,24 @@
+{
+  "id": "gcse-chemistry-1-1-3-0102-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 184\"><rect class=\"d-shape-2\" x=\"14\" y=\"92\" width=\"52\" height=\"38\"/><rect class=\"d-solid\" x=\"208\" y=\"38\" width=\"7\" height=\"138\"/><line class=\"d-accent\" x1=\"66\" y1=\"111\" x2=\"206\" y2=\"111\"/><polygon class=\"d-accent-solid\" points=\"140,111 129.9,106.7 129.9,115.3\"/><line class=\"d-accent\" x1=\"206\" y1=\"111\" x2=\"92\" y2=\"56\"/><polygon class=\"d-accent-solid\" points=\"124,71 131.2,79.3 135,71.6\"/><text class=\"d-small\" x=\"40\" y=\"152.9\" text-anchor=\"middle\">alpha</text><text class=\"d-small\" x=\"40\" y=\"170.9\" text-anchor=\"middle\">source</text><text class=\"d-small\" x=\"228\" y=\"24.9\" text-anchor=\"middle\">thin gold foil</text><text class=\"d-small\" x=\"80\" y=\"22.9\" text-anchor=\"middle\">a few</text><text class=\"d-small\" x=\"80\" y=\"40.9\" text-anchor=\"middle\">bounce back</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-chemistry.mjs",
+  "data": {},
+  "alt": "Alpha particles from a source are fired at thin gold foil. One path shows a particle bouncing back from the foil.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+      "quote": "describe how and why the atomic model has changed over time",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}

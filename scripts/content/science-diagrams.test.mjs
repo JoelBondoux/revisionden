@@ -81,3 +81,65 @@ test('an orbit drawing has no compass, only the way the thing is moving', () => 
     assert.doesNotMatch(d.alt, /north|compass/i, d.id);
   }
 });
+
+// Owner, 2026-12-29: carry on with diagrams where there should be some. Physics and chemistry
+// questions where a textbook would draw the set-up; biology belongs to the lead session.
+const SECOND_BATCH = {
+  'gcse-physics': [
+    '1-1-2-0101',
+    '1-3-1-0101',
+    '1-3-1-0103',
+    '2-3-3-0101',
+    '2-3-3-0105',
+    '3-1-4-0103',
+    '3-2-4-0101',
+    '4-1-1-0101',
+    '4-1-1-0102',
+    '4-1-3-0102',
+    '4-1-3-0103',
+    '5-1-3-0101',
+    '5-3-1-0101',
+    '5-3-1-0102',
+    '5-3-1-0104',
+    '5-3-1-0105',
+    '5-5-2-0101',
+    '6-2-1-0102',
+    '6-2-1-0103',
+    '6-2-1-0104',
+    '6-2-1-0105',
+    '6-3-1-0102',
+    '6-3-2-0103',
+    '7-1-1-0101',
+    '7-1-1-0104',
+    '7-2-3-0102',
+    '7-2-3-0104',
+    '7-3-2-0102',
+    '9-2-5-0102',
+    '10-1-2-0102',
+  ],
+  'gcse-chemistry': [
+    '1-1-3-0102',
+    '2-4-2-0101',
+    '3-2-1-0101',
+    '3-2-1-0104',
+    '3-4-1-0103',
+    '3-5-2-0101',
+    '3-5-2-0102',
+    '3-5-4-0103',
+    '5-1-5-0102',
+    '7-1-5-0101',
+    '7-1-5-0102',
+    '7-2-2-0101',
+  ],
+};
+
+test('each question chosen for the second batch has its diagram', () => {
+  const missing = Object.entries(SECOND_BATCH)
+    .flatMap(([subject, ids]) => ids.map((id) => `${subject}-${id}`))
+    .filter((id) => !items.get(id)?.diagram_ref);
+  assert.deepEqual(missing, []);
+});
+
+test('every science diagram says what it shows, in words short enough to be read aloud', () => {
+  for (const d of built) assert.ok(d.alt.length >= 40 && d.alt.length <= 400, d.id);
+});

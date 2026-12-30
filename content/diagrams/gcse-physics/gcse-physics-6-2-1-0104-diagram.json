@@ -1,0 +1,24 @@
+{
+  "id": "gcse-physics-6-2-1-0104-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 184\"><path class=\"d-line\" d=\"M154 165 H40 V45 H132\"/><path class=\"d-line\" d=\"M188 45 H280 V165 H166\"/><path class=\"d-line\" d=\"M40 108 H132\"/><path class=\"d-line\" d=\"M188 108 H280\"/><line class=\"d-line\" x1=\"154\" y1=\"150\" x2=\"154\" y2=\"180\"/><rect class=\"d-solid\" x=\"163\" y=\"157\" width=\"5\" height=\"16\"/><rect class=\"d-shape\" x=\"132\" y=\"35\" width=\"56\" height=\"20\"/><rect class=\"d-shape\" x=\"132\" y=\"98\" width=\"56\" height=\"20\"/><circle class=\"d-solid\" cx=\"40\" cy=\"108\" r=\"3.5\"/><circle class=\"d-solid\" cx=\"280\" cy=\"108\" r=\"3.5\"/><polygon class=\"d-solid\" points=\"96,45 85.9,40.7 85.9,49.3\"/><polygon class=\"d-solid\" points=\"96,108 85.9,103.7 85.9,112.3\"/><polygon class=\"d-solid\" points=\"92,165 102.1,169.3 102.1,160.7\"/><text class=\"d-label\" x=\"92\" y=\"29.6\" text-anchor=\"middle\">0.35 A</text><text class=\"d-label d-ask\" x=\"92\" y=\"93.6\" text-anchor=\"middle\">?</text><text class=\"d-label\" x=\"92\" y=\"149.6\" text-anchor=\"middle\">0.90 A</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-more.mjs",
+  "data": {},
+  "alt": "A circuit diagram with a cell and two resistors in parallel. The current from the cell is 0.90 A. The current in one branch is 0.35 A and in the other branch is marked with a question mark.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Electricity (page 40)",
+      "quote": "describe the difference between series and parallel circuits, explain why, if two resistors are in series the net resistance is increased, whereas with two in parallel the net resistance is decreased (qualitative explanation only)",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}

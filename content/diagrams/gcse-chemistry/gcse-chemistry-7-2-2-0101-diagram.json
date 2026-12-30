@@ -1,0 +1,24 @@
+{
+  "id": "gcse-chemistry-7-2-2-0101-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 188\"><path class=\"d-line\" d=\"M140 28 V66 L94 140 H226 L180 66 V28\"/><rect class=\"d-solid\" x=\"134\" y=\"18\" width=\"52\" height=\"14\"/><polygon class=\"d-shape\" points=\"117,104 203,104 224,138 96,138\"/><circle class=\"d-shape-2\" cx=\"138\" cy=\"132\" r=\"6\"/><circle class=\"d-shape-2\" cx=\"160\" cy=\"128\" r=\"6\"/><circle class=\"d-shape-2\" cx=\"182\" cy=\"133\" r=\"6\"/><rect class=\"d-shape-2\" x=\"60\" y=\"144\" width=\"200\" height=\"36\"/><text class=\"d-small\" x=\"160\" y=\"166.9\" text-anchor=\"middle\">balance</text><text class=\"d-small\" x=\"160\" y=\"94.9\" text-anchor=\"middle\">acid</text><text class=\"d-small\" x=\"196\" y=\"29.9\">bung</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-chemistry.mjs",
+  "data": {},
+  "alt": "A flask sealed with a bung stands on a balance. It holds acid with pieces of calcium carbonate in it.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Chemistry: Chemical analysis (page 28)",
+      "quote": "explain any observed changes in mass in non-enclosed systems during a chemical reaction and explain them using the particle model",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}

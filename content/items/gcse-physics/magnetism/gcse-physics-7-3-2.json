@@ -67,6 +67,7 @@
     "learning_point": "gcse-physics-7-3-2-lp-transformers",
     "expected_seconds": 90,
     "prompt": "In a transformer, the primary coil has 500 turns and the secondary coil has 50 turns. The potential difference across the primary coil is 230 V. Calculate the potential difference across the secondary coil. Give your answer in volts (V).",
+    "diagram_ref": "gcse-physics-7-3-2-0102-diagram",
     "answer": {
       "value": "23",
       "unit": "V"

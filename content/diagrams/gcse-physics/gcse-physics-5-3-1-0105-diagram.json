@@ -1,0 +1,24 @@
+{
+  "id": "gcse-physics-5-3-1-0105-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 196\"><line class=\"d-dash\" x1=\"12\" y1=\"110\" x2=\"308\" y2=\"110\"/><ellipse class=\"d-shape\" cx=\"200\" cy=\"110\" rx=\"13\" ry=\"72\"/><line class=\"d-accent\" x1=\"120\" y1=\"110\" x2=\"120\" y2=\"68\"/><polygon class=\"d-accent-solid\" points=\"120,62 115.7,72.1 124.3,72.1\"/><circle class=\"d-solid\" cx=\"80\" cy=\"110\" r=\"3.5\"/><line class=\"d-thin\" x1=\"120\" y1=\"53\" x2=\"120\" y2=\"40\"/><line class=\"d-thin\" x1=\"200\" y1=\"53\" x2=\"200\" y2=\"40\"/><line class=\"d-thin\" x1=\"120\" y1=\"44\" x2=\"200\" y2=\"44\"/><polygon class=\"d-solid\" points=\"120,44 127.4,47.1 127.4,40.9\"/><polygon class=\"d-solid\" points=\"200,44 192.6,40.9 192.6,47.1\"/><text class=\"d-label\" x=\"160\" y=\"40.6\" text-anchor=\"middle\">8 cm</text><line class=\"d-thin\" x1=\"80\" y1=\"123\" x2=\"80\" y2=\"178\"/><line class=\"d-thin\" x1=\"200\" y1=\"123\" x2=\"200\" y2=\"178\"/><line class=\"d-thin\" x1=\"80\" y1=\"174\" x2=\"200\" y2=\"174\"/><polygon class=\"d-solid\" points=\"80,174 87.4,177.1 87.4,170.9\"/><polygon class=\"d-solid\" points=\"200,174 192.6,170.9 192.6,177.1\"/><text class=\"d-label\" x=\"140\" y=\"188.6\" text-anchor=\"middle\">12 cm</text><text class=\"d-small\" x=\"70\" y=\"134.9\" text-anchor=\"end\">focus</text><text class=\"d-small\" x=\"112\" y=\"84.9\" text-anchor=\"end\">object</text><text class=\"d-small\" x=\"264\" y=\"64.9\" text-anchor=\"middle\">convex</text><text class=\"d-small\" x=\"264\" y=\"83.9\" text-anchor=\"middle\">lens</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-more.mjs",
+  "data": {},
+  "alt": "A convex lens on a dashed axis. A focus is marked 12 cm from the centre of the lens. An object, drawn as an upright arrow, is 8 cm from the lens on the same side as that focus.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Light and electromagnetic waves (page 39)",
+      "quote": "use ray diagrams to illustrate reflection, refraction and the similarities and differences between convex and concave lenses (qualitative only).",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}

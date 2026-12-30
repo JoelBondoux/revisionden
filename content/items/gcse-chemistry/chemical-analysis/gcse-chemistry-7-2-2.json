@@ -7,6 +7,7 @@
     "learning_point": "gcse-chemistry-7-2-2-lp-mass-in-open-systems",
     "expected_seconds": 30,
     "prompt": "Calcium carbonate reacts with acid in a sealed flask on a balance. Carbon dioxide gas is made. Does the reading on the balance go up, go down or stay the same?",
+    "diagram_ref": "gcse-chemistry-7-2-2-0101-diagram",
     "answer": {
       "accepted": [
         "stay the same",

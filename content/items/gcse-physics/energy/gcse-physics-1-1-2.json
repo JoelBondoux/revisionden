@@ -7,6 +7,7 @@
     "learning_point": "gcse-physics-1-1-2-lp-linking-energy-changes",
     "expected_seconds": 150,
     "prompt": "A loaded sledge of mass 40 kg is at rest on smooth, level ice. A constant horizontal force of 50 N then pulls it 14.4 m in the direction of the force. All the work done goes into the sledge's kinetic energy. Calculate the final speed of the sledge. Give your answer in metres per second (m/s).",
+    "diagram_ref": "gcse-physics-1-1-2-0101-diagram",
     "answer": { "value": "6", "unit": "m/s" },
     "verify": { "expression": "sqrt(50*14.4/(0.5*40))" },
     "marks": 4,

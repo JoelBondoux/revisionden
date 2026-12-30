@@ -1,0 +1,24 @@
+{
+  "id": "gcse-physics-5-3-1-0102-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 184\"><rect class=\"d-shape\" x=\"30\" y=\"100\" width=\"260\" height=\"76\"/><line class=\"d-dash\" x1=\"176\" y1=\"14\" x2=\"176\" y2=\"170\"/><line class=\"d-accent\" x1=\"106.6\" y1=\"17.3\" x2=\"176\" y2=\"100\"/><polygon class=\"d-accent-solid\" points=\"141.3,58.6 138.4,49.1 132.4,54.1\"/><path class=\"d-thin\" d=\"M 176,62 A 38 38 0 0 0 151.6,70.9\"/><text class=\"d-label\" x=\"154.8\" y=\"47.3\" text-anchor=\"middle\">40°</text><text class=\"d-small\" x=\"186\" y=\"28.9\">normal</text><text class=\"d-small\" x=\"266\" y=\"84.9\" text-anchor=\"middle\">air</text><text class=\"d-small\" x=\"266\" y=\"154.9\" text-anchor=\"middle\">glass</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-more.mjs",
+  "data": {},
+  "alt": "A ray of light in air meets the top of a glass block. A dashed normal is drawn where it meets the glass, and the angle between the ray and the normal is 40°.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Light and electromagnetic waves (page 39)",
+      "quote": "use ray diagrams to illustrate reflection, refraction and the similarities and differences between convex and concave lenses (qualitative only).",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}

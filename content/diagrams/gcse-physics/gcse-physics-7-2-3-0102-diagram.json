@@ -1,0 +1,24 @@
+{
+  "id": "gcse-physics-7-2-3-0102-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 196\"><line class=\"d-line\" x1=\"30\" y1=\"44\" x2=\"290\" y2=\"44\"/><polygon class=\"d-solid\" points=\"262,44 251.9,39.7 251.9,48.3\"/><line class=\"d-line\" x1=\"30\" y1=\"72\" x2=\"290\" y2=\"72\"/><polygon class=\"d-solid\" points=\"262,72 251.9,67.7 251.9,76.3\"/><line class=\"d-line\" x1=\"30\" y1=\"128\" x2=\"290\" y2=\"128\"/><polygon class=\"d-solid\" points=\"262,128 251.9,123.7 251.9,132.3\"/><line class=\"d-line\" x1=\"30\" y1=\"156\" x2=\"290\" y2=\"156\"/><polygon class=\"d-solid\" points=\"262,156 251.9,151.7 251.9,160.3\"/><line class=\"d-line\" x1=\"30\" y1=\"100\" x2=\"118\" y2=\"100\"/><polygon class=\"d-solid\" points=\"96,100 85.9,95.7 85.9,104.3\"/><line class=\"d-line\" x1=\"202\" y1=\"100\" x2=\"290\" y2=\"100\"/><polygon class=\"d-solid\" points=\"262,100 251.9,95.7 251.9,104.3\"/><circle class=\"d-shape-2\" cx=\"160\" cy=\"100\" r=\"17\"/><line class=\"d-accent\" x1=\"150\" y1=\"90\" x2=\"170\" y2=\"110\"/><line class=\"d-accent\" x1=\"150\" y1=\"110\" x2=\"170\" y2=\"90\"/><text class=\"d-small\" x=\"160\" y=\"24.9\" text-anchor=\"middle\">magnetic field</text><text class=\"d-small\" x=\"160\" y=\"186.9\" text-anchor=\"middle\">current into the page</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-more.mjs",
+  "data": {},
+  "alt": "Magnetic field lines point from left to right across the page. A wire, seen end on and marked with a cross, carries a current into the page.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Magnetism and electromagnetism (page 41)",
+      "quote": "describe how a magnet and a current-carrying conductor exert a force on one another and show that Fleming’s left-hand rule represents the relative orientations of the force, the conductor and the magnetic field",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}

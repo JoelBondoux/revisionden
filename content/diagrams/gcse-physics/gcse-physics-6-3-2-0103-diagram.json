@@ -1,0 +1,24 @@
+{
+  "id": "gcse-physics-6-3-2-0103-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 164\"><rect class=\"d-shape-2\" x=\"10\" y=\"40\" width=\"80\" height=\"100\"/><text class=\"d-small\" x=\"50\" y=\"86.9\" text-anchor=\"middle\">mains</text><text class=\"d-small\" x=\"50\" y=\"105.9\" text-anchor=\"middle\">supply</text><line class=\"d-accent\" x1=\"90\" y1=\"60\" x2=\"180\" y2=\"60\"/><line class=\"d-line\" x1=\"180\" y1=\"60\" x2=\"208\" y2=\"38\"/><path class=\"d-line\" d=\"M218 60 H270 V85\"/><circle class=\"d-solid\" cx=\"180\" cy=\"60\" r=\"3.5\"/><circle class=\"d-solid\" cx=\"218\" cy=\"60\" r=\"3.5\"/><path class=\"d-line\" d=\"M270 115 V130 H90\"/><circle class=\"d-shape\" cx=\"270\" cy=\"100\" r=\"15\"/><line class=\"d-line\" x1=\"259.5\" y1=\"89.5\" x2=\"280.5\" y2=\"110.5\"/><line class=\"d-line\" x1=\"259.5\" y1=\"110.5\" x2=\"280.5\" y2=\"89.5\"/><text class=\"d-small\" x=\"135\" y=\"46.9\" text-anchor=\"middle\">live wire</text><text class=\"d-small\" x=\"214\" y=\"24.9\" text-anchor=\"middle\">switch (open)</text><text class=\"d-small\" x=\"246\" y=\"104.9\" text-anchor=\"end\">lamp</text><text class=\"d-small\" x=\"180\" y=\"154.9\" text-anchor=\"middle\">neutral wire</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-more.mjs",
+  "data": {},
+  "alt": "A mains supply joined to a lamp. The live wire has a switch in it, which is open. The neutral wire runs from the lamp back to the supply.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Electricity (page 40)",
+      "quote": "recall the differences in function between the live, neutral and earth mains wires, and the potential differences between these wires; hence explain that a live wire may be dangerous even when a switch in a mains circuit is open",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}

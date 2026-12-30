@@ -1,0 +1,24 @@
+{
+  "id": "gcse-chemistry-3-2-1-0104-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 200\"><path class=\"d-line\" d=\"M108 50 V154 Q108 176 130 176 Q152 176 152 154 V50\"/><line class=\"d-accent\" x1=\"232\" y1=\"22\" x2=\"136\" y2=\"82\"/><circle class=\"d-accent-solid\" cx=\"134\" cy=\"83\" r=\"5\"/><text class=\"d-small\" x=\"130\" y=\"193.9\" text-anchor=\"middle\">oxygen</text><text class=\"d-small\" x=\"230\" y=\"68.9\">glowing</text><text class=\"d-small\" x=\"230\" y=\"86.9\">splint</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-chemistry.mjs",
+  "data": {},
+  "alt": "A glowing splint is put into the mouth of a test tube of oxygen.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Chemistry: Chemical changes (page 24)",
+      "quote": "describe tests to identify selected gases including oxygen, hydrogen, carbon dioxide and chlorine.",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}

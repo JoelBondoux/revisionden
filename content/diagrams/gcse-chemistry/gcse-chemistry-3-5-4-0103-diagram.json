@@ -1,0 +1,24 @@
+{
+  "id": "gcse-chemistry-3-5-4-0103-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 196\"><path class=\"d-line\" d=\"M42 62 V186 H278 V62\"/><rect class=\"d-shape\" x=\"44\" y=\"92\" width=\"232\" height=\"92\"/><rect class=\"d-solid\" x=\"86\" y=\"56\" width=\"16\" height=\"92\"/><rect class=\"d-solid\" x=\"218\" y=\"56\" width=\"16\" height=\"92\"/><path class=\"d-line\" d=\"M94 56 V24 H118\"/><path class=\"d-line\" d=\"M202 24 H226 V56\"/><rect class=\"d-shape-2\" x=\"118\" y=\"10\" width=\"84\" height=\"28\"/><text class=\"d-small\" x=\"160\" y=\"28.9\" text-anchor=\"middle\">supply</text><text class=\"d-label\" x=\"106\" y=\"15.6\" text-anchor=\"middle\">−</text><text class=\"d-label\" x=\"214\" y=\"15.6\" text-anchor=\"middle\">+</text><text class=\"d-small\" x=\"80\" y=\"50.9\" text-anchor=\"end\">cathode</text><text class=\"d-small\" x=\"240\" y=\"50.9\">anode</text><text class=\"d-label d-ask\" x=\"66\" y=\"125.6\" text-anchor=\"middle\">?</text><text class=\"d-label d-ask\" x=\"254\" y=\"125.6\" text-anchor=\"middle\">?</text><text class=\"d-small\" x=\"160\" y=\"159.9\" text-anchor=\"middle\">copper(II) sulfate</text><text class=\"d-small\" x=\"160\" y=\"177.9\" text-anchor=\"middle\">solution</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-chemistry.mjs",
+  "data": { "liquid": ["copper(II) sulfate", "solution"], "at": ["cathode", "anode"] },
+  "alt": "An electrolysis cell: two electrodes in copper(II) sulfate solution, joined to a supply. What forms at the cathode and at the anode is marked with question marks.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Chemistry: Chemical changes (page 25)",
+      "quote": "describe competing reactions in the electrolysis of aqueous solutions of ionic compounds in terms of the different species present.",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}

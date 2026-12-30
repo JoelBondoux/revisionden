@@ -1,0 +1,24 @@
+{
+  "id": "gcse-physics-2-3-3-0101-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 188\"><path class=\"d-line\" d=\"M110 10 H150 V30 Q175 40 175 64 V180 H85 V64 Q85 40 110 30 Z\"/><rect class=\"d-shape\" x=\"87\" y=\"62\" width=\"86\" height=\"116\"/><text class=\"d-small\" x=\"130\" y=\"116.9\" text-anchor=\"middle\">water</text><circle class=\"d-solid\" cx=\"175\" cy=\"80\" r=\"4\"/><circle class=\"d-solid\" cx=\"175\" cy=\"122\" r=\"4\"/><circle class=\"d-solid\" cx=\"175\" cy=\"164\" r=\"4\"/></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-more.mjs",
+  "data": {},
+  "alt": "A tall bottle of water with three small holes in its side, one above another.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Forces (page 36)",
+      "quote": "explain why pressure in a liquid varies with depth and density and how this leads to an upwards force on a partially submerged object; describe the factors which influence floating and sinking.",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}
