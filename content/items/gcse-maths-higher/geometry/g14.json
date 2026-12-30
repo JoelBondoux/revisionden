@@ -7,13 +7,8 @@
     "learning_point": "gcse-maths-h-g14-lp-units",
     "expected_seconds": 25,
     "prompt": "Change 2.4 kg to grams.",
-    "answer": {
-      "value": "2400",
-      "unit": "g"
-    },
-    "verify": {
-      "expression": "2.4 * 1000"
-    },
+    "answer": { "value": "2400", "unit": "g" },
+    "verify": { "expression": "2.4 * 1000" },
     "marks": 1,
     "explanation": "There are 1000 g in 1 kg: 2.4 × 1000 = 2400 g.",
     "hint": "How many grams in a kilogram?",
@@ -106,13 +101,8 @@
     "learning_point": "gcse-maths-h-g14-lp-units",
     "expected_seconds": 25,
     "prompt": "Change 350 cm to metres.",
-    "answer": {
-      "value": "3.5",
-      "unit": "m"
-    },
-    "verify": {
-      "expression": "350 / 100"
-    },
+    "answer": { "value": "3.5", "unit": "m" },
+    "verify": { "expression": "350 / 100" },
     "marks": 1,
     "explanation": "There are 100 cm in 1 m: 350 ÷ 100 = 3.5 m.",
     "hint": "How many centimetres in a metre?",
@@ -205,13 +195,8 @@
     "learning_point": "gcse-maths-h-g14-lp-units",
     "expected_seconds": 25,
     "prompt": "Change 4500 ml to litres.",
-    "answer": {
-      "value": "4.5",
-      "unit": "litres"
-    },
-    "verify": {
-      "expression": "4500 / 1000"
-    },
+    "answer": { "value": "4.5", "unit": "litres" },
+    "verify": { "expression": "4500 / 1000" },
     "marks": 1,
     "explanation": "There are 1000 ml in 1 litre: 4500 ÷ 1000 = 4.5 litres.",
     "hint": "How many millilitres in a litre?",
@@ -304,13 +289,8 @@
     "learning_point": "gcse-maths-h-g14-lp-units",
     "expected_seconds": 40,
     "prompt": "Change 1.5 m² to cm².",
-    "answer": {
-      "value": "15000",
-      "unit": "cm²"
-    },
-    "verify": {
-      "expression": "1.5 * 100^2"
-    },
+    "answer": { "value": "15000", "unit": "cm²" },
+    "verify": { "expression": "1.5 * 100^2" },
     "marks": 1,
     "explanation": "1 m² = 100 × 100 = 10 000 cm², so 1.5 m² = 15 000 cm².",
     "hint": "Work out how many cm² are in 1 m² first.",
@@ -403,13 +383,8 @@
     "learning_point": "gcse-maths-h-g14-lp-units",
     "expected_seconds": 30,
     "prompt": "Change 3 hours 45 minutes to minutes.",
-    "answer": {
-      "value": "225",
-      "unit": "minutes"
-    },
-    "verify": {
-      "expression": "3 * 60 + 45"
-    },
+    "answer": { "value": "225", "unit": "minutes" },
+    "verify": { "expression": "3 * 60 + 45" },
     "marks": 1,
     "explanation": "3 hours = 180 minutes, and 180 + 45 = 225 minutes.",
     "hint": "How many minutes are in 3 hours?",
@@ -502,13 +477,8 @@
     "learning_point": "gcse-maths-h-g14-lp-units",
     "expected_seconds": 40,
     "prompt": "Cheese costs £3.60 per kilogram. Work out the cost of 250 g, in pounds.",
-    "answer": {
-      "value": "0.90",
-      "unit": "£"
-    },
-    "verify": {
-      "expression": "3.60 * 250 / 1000"
-    },
+    "answer": { "value": "0.90", "unit": "£" },
+    "verify": { "expression": "3.60 * 250 / 1000" },
     "marks": 1,
     "explanation": "250 g is 250 ÷ 1000 = 0.25 kg. 0.25 × £3.60 = £0.90.",
     "hint": "Change 250 g to kilograms first.",
@@ -573,6 +543,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:14:06Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T11:39:33Z",
+          "notes": "model answered \"£0.90\"; expected \"0.90\". Asked by the owner in the Copilot app, from a file with no answers in it."
         }
       ]
     }

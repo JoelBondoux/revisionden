@@ -2184,6 +2184,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - A £ unit shows in front of the answer box and of the right answer shown; every other unit shows after it (2026-12-30).
 - `docs/question-review/<subject>.md` lists every question for reviewers: a dated snapshot written
   from `content/items/`, which stays the source of truth (2026-12-30).
+- Blind-answer and adversarial-review checks may be run by hand in a chat app and count as the official
+  checks, for the 164 GCSE Maths Higher questions with new explanations or changed wording (owner
+  ruling 2026-12-30; rules in `docs/VERIFICATION.md`, tool `<app>:app-by-hand`). The blind answers for the 31
+  changed questions were given by Copilot on "Auto", which showed no model: 30 pass and
+  `gcse-maths-h-g25-0201` fails.
 - GCSE Maths Higher tests conditional probability in words, tables, Venn diagrams and trees only: the
   `P(A | B)` notation is A-Level (2026-12-30).
 - Bearings (owner ruling 2026-12-29): a numeric item whose answer is a bearing sets

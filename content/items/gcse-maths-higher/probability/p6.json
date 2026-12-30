@@ -7,12 +7,8 @@
     "learning_point": "gcse-maths-h-p6-lp-venn",
     "expected_seconds": 45,
     "prompt": "In a class of 30 students, 18 play football, 12 play tennis and 5 play both. How many play neither?",
-    "answer": {
-      "value": "5"
-    },
-    "verify": {
-      "expression": "30 - (18 + 12 - 5)"
-    },
+    "answer": { "value": "5" },
+    "verify": { "expression": "30 - (18 + 12 - 5)" },
     "marks": 1,
     "explanation": "Football only: 18 - 5 = 13. Tennis only: 12 - 5 = 7. Both: 5. That is 13 + 7 + 5 = 25 students, so 30 - 25 = 5 play neither.",
     "hint": "Fill in the overlap of the Venn diagram first.",
@@ -104,12 +100,8 @@
     "learning_point": "gcse-maths-h-p6-lp-venn",
     "expected_seconds": 40,
     "prompt": "The universal set is the whole numbers from 1 to 10. A is the even numbers and B is the multiples of 3. How many numbers are in both A and B?",
-    "answer": {
-      "value": "1"
-    },
-    "verify": {
-      "expression": "1"
-    },
+    "answer": { "value": "1" },
+    "verify": { "expression": "1" },
     "marks": 1,
     "explanation": "A = {2, 4, 6, 8, 10} and B = {3, 6, 9}. Only 6 is in both.",
     "hint": "List each set, then look for numbers in both lists.",
@@ -201,10 +193,7 @@
     "learning_point": "gcse-maths-h-p6-lp-venn",
     "expected_seconds": 40,
     "prompt": "A = {1, 2, 3, 4, 5, 6} and B = {4, 5, 6, 7}. List the numbers that are in both A and B.",
-    "answer": {
-      "accepted": ["4, 5, 6", "{4, 5, 6}"],
-      "any_order": true
-    },
+    "answer": { "accepted": ["4, 5, 6", "{4, 5, 6}"], "any_order": true },
     "marks": 1,
     "explanation": "The numbers in both sets are 4, 5 and 6.",
     "hint": "Look for numbers that appear in both lists.",
@@ -288,12 +277,8 @@
     "learning_point": "gcse-maths-h-p6-lp-venn",
     "expected_seconds": 40,
     "prompt": "A = {2, 4, 6, 8} and B = {1, 2, 3, 4}. How many numbers are in A or B or both?",
-    "answer": {
-      "value": "6"
-    },
-    "verify": {
-      "expression": "6"
-    },
+    "answer": { "value": "6" },
+    "verify": { "expression": "6" },
     "marks": 1,
     "explanation": "Together they contain 1, 2, 3, 4, 6 and 8: 6 numbers. 2 and 4 are counted once.",
     "hint": "List all the numbers, counting repeats once.",
@@ -385,12 +370,8 @@
     "learning_point": "gcse-maths-h-p6-lp-outcomes",
     "expected_seconds": 30,
     "prompt": "A coin is flipped twice. Heads then tails is a different outcome from tails then heads. How many different outcomes are there?",
-    "answer": {
-      "value": "4"
-    },
-    "verify": {
-      "expression": "2 * 2"
-    },
+    "answer": { "value": "4" },
+    "verify": { "expression": "2 * 2" },
     "marks": 1,
     "explanation": "Each flip has 2 outcomes, so there are 2 × 2 = 4: HH, HT, TH and TT.",
     "hint": "List them systematically.",
@@ -454,6 +435,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:48:52Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T11:39:33Z",
+          "notes": "model answered \"4\"; expected \"4\". Asked by the owner in the Copilot app, from a file with no answers in it."
         }
       ]
     }
@@ -466,12 +455,8 @@
     "learning_point": "gcse-maths-h-p6-lp-outcomes",
     "expected_seconds": 30,
     "prompt": "A menu has 3 starters and 4 main courses. How many different meals of one starter and one main course are there?",
-    "answer": {
-      "value": "12"
-    },
-    "verify": {
-      "expression": "3 * 4"
-    },
+    "answer": { "value": "12" },
+    "verify": { "expression": "3 * 4" },
     "marks": 1,
     "explanation": "Each of the 3 starters can go with each of the 4 mains: 3 × 4 = 12.",
     "hint": "Pair each starter with every main course.",
@@ -563,12 +548,8 @@
     "learning_point": "gcse-maths-h-p6-lp-outcomes",
     "expected_seconds": 30,
     "prompt": "Two ordinary dice are rolled. How many outcomes are there in the sample space?",
-    "answer": {
-      "value": "36"
-    },
-    "verify": {
-      "expression": "6 * 6"
-    },
+    "answer": { "value": "36" },
+    "verify": { "expression": "6 * 6" },
     "marks": 1,
     "explanation": "Each dice has 6 outcomes, so there are 6 × 6 = 36 pairs.",
     "hint": "Think of a 6 by 6 grid.",
@@ -661,9 +642,7 @@
     "expected_seconds": 40,
     "prompt": "Two coins are flipped. H means heads and T means tails, with the first coin written first. Which list shows every possible outcome exactly once?",
     "options": ["HH, HT, TT", "HH, TT", "HH, HT, TH, TT", "HT, TH"],
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "marks": 1,
     "explanation": "First coin H: HH, HT. First coin T: TH, TT. That is 4 outcomes; HT and TH are different because the coins are in a different order.",
     "hint": "Fix the first coin, then list the second.",
@@ -753,9 +732,7 @@
       "The elements in A or B or both",
       "The elements not in A"
     ],
-    "answer": {
-      "option": 1
-    },
+    "answer": { "option": 1 },
     "marks": 1,
     "explanation": "A ∩ B (A intersection B) is the overlap: the elements in both A and B.",
     "hint": "Think of the overlap of two circles.",
@@ -1097,9 +1074,7 @@
       "The elements in A or B or both",
       "The elements in both A and B only"
     ],
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "marks": 1,
     "explanation": "A ∪ B (A union B) contains everything that is in A, in B, or in both.",
     "hint": "Think of everything inside either circle.",
@@ -1185,9 +1160,7 @@
     "expected_seconds": 35,
     "prompt": "ξ = {1, 2, 3, 4, 5, 6} and A = {2, 4, 6}. What is A′?",
     "options": ["{ }", "{1, 2, 3, 4, 5, 6}", "{1, 3, 5}", "{2, 4, 6}"],
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "marks": 1,
     "explanation": "A′ is everything in ξ that is not in A: 1, 3 and 5.",
     "hint": "Which elements of ξ are not in A?",

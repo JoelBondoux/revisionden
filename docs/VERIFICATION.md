@@ -647,6 +647,16 @@ symbols ("min", "km/h") and the words the app spells them with (`unitSpellings` 
 minute"). Each word stands for one unit and takes no prefix; any other word is refused, never
 guessed. `pnpm content:exact-check` does not yet run in CI.
 
+**Checks run by hand in a chat app** (owner ruling 2026-12-30). When no provider account has credit,
+the owner may run steps 3 and 4 in a chat app, and the results count as those steps. For now this
+covers the 164 GCSE Maths Higher questions with new explanations or changed wording. The file given to
+the app holds the tool's own questions, one new chat per file, and the blind-answer file holds no
+answers. The reply is matched by the tool's own code, never by eye, and step 4 still runs twice. The
+record's tool is `<app>:app-by-hand` and its `tool_version` is the model the app showed, or says that none
+was shown. Copilot on its "Auto" setting shows no model, so for those records it is not known which
+provider answered; the owner accepted that. The app must not be set to the writer's provider. This is
+never human approval (step 7).
+
 **Quote check (step 2).** Sources are fetched only from the official hosts in
 `scripts/verify/sources.mjs` (Eduqas, WJEC, gov.uk; never Pearson, decision 0013, OCR,
 lead ruling 2026-12-01, or AQA, lead ruling 2026-12-08: all three are cited by location only) over https, and cached
