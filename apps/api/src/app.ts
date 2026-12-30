@@ -45,6 +45,7 @@ import { learnRoutes } from './routes/learn';
 import { flashcardRoutes } from './routes/flashcards';
 import { studentDailyRoutes } from './routes/daily';
 import { studentPuzzleRoutes } from './routes/puzzles';
+import { parentQuestRoutes, studentQuestRoutes } from './routes/quest';
 import { studentWhatsNewRoutes } from './routes/whats-new';
 import { studentMapRoutes } from './routes/map';
 import { studentRecallRoutes } from './routes/recall';
@@ -226,6 +227,7 @@ export function createApp(deps: AppDeps) {
   parent.route('/', parentFeedbackRoutes(deps));
   parent.route('/students', parentBugHunterRoutes(deps));
   parent.route('/family', familyRoutes(deps));
+  parent.route('/family', parentQuestRoutes(deps));
   parent.route('/family', parentProgrammeRoutes(deps));
   parent.route('/family', familyParentRoutes(deps));
   parent.route('/', familyExport(deps));
@@ -270,6 +272,7 @@ export function createApp(deps: AppDeps) {
   app.route('/v1/student', studentMapRoutes(deps));
   app.route('/v1/student', studentDailyRoutes(deps));
   app.route('/v1/student', studentPuzzleRoutes(deps));
+  app.route('/v1/student', studentQuestRoutes(deps));
   app.route('/v1/student', studentWhatsNewRoutes(deps));
   app.route('/v1/student', studentRecallRoutes(deps));
   app.route('/v1/student', studentFriendRoutes(deps));

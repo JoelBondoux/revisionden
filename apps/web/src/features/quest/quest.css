@@ -1,0 +1,29 @@
+.quest__picture {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin-inline: auto;
+  border-radius: 10px;
+  stroke: #2b2a3a;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.quest__pale {
+  filter: grayscale(1);
+  opacity: 0.25;
+}
+
+.quest__joins {
+  fill: none;
+  stroke: var(--color-surface);
+  stroke-dasharray: 5 5;
+}
+
+.quest__frame {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 4;
+}

@@ -98,6 +98,26 @@ their family.
   and a nickname that identifies a child (the nickname filter, report). Open legal questions are
   in `docs/FRIENDS_LEAGUE.md` section 11. Must be in the DPIA before release.
 
+## Family picture: children's data impact note (PL18)
+
+Rules: `docs/PRODUCT_RULES.md` "The family picture". Brothers and sisters fill in one picture a week.
+
+- **What is shared**: with the other children in the same family only, how many of four parts are
+  filled this week and how many pictures are finished. Never who added what, a count of days,
+  scores, subjects or times. A parent sees no more than whether it is on.
+- **Minimisation**: worked out from the answers already kept. The only new data is on the family: the
+  switch and the date it was first turned on (`quest_on`, `quest_since`), both in the family export
+  and deleted with the family.
+- **Defaults and control**: off until a parent turns it on; either parent can turn it off at any time.
+- **Risks** we weigh in the DPIA:
+  - _Guessing._ A child knows their own practice, so with two children a picture that moves without
+    them shows that the other practised. The four parts, the overnight update and leaving out who
+    did what make this vague, not impossible. The parent is told this next to the switch.
+  - _Pressure between brothers and sisters._ No shares, no blame, no countdown, no pushes, and an
+    unfinished week is never mentioned.
+- **Open question for the DPIA**: whether each child should also be able to leave it themselves. Must
+  be in the DPIA before release.
+
 ## Feedback and policy confirmations
 
 Feedback stores the family, who sent it (role, and the student or parent sign-in), the kind,

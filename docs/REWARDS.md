@@ -412,3 +412,5 @@ after that, so it never runs out. The list under the picture says which topic br
 - **One Pip.** He is the Home button on this page too, so the den does not draw him a second time.
 - `GET /v1/student/rewards/den` works it out from the answers already kept: no new data is stored.
   Only the student sees it.
+- The family picture (PL18) shows on the same page when a parent has turned it on. Its rules are in
+  `docs/PRODUCT_RULES.md`.

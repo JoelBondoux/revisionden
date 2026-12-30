@@ -295,6 +295,13 @@
       "when": 1797362759025,
       "tag": "0041_whats_new",
       "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1798660080644,
+      "tag": "0042_family_quest",
+      "breakpoints": true
     }
   ]
 }

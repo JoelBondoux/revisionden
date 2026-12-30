@@ -112,6 +112,9 @@ export const families = pgTable('families', {
   // (docs/PRODUCT_RULES.md "Two parents"). The position (1 or 2) of the parent who asked.
   deletionRequestedBy: integer('deletion_requested_by'),
   deletionRequestedAt: timestamp('deletion_requested_at', { withTimezone: true }),
+  // The family picture (PL18): off until a parent turns it on, and the date that first happened.
+  questOn: boolean('quest_on').notNull().default(false),
+  questSince: date('quest_since'),
 });
 
 export const parents = pgTable(

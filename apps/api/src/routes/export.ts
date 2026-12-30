@@ -237,6 +237,8 @@ export function familyExport({
         id: family!.id,
         createdAt: family!.createdAt,
         lastActiveAt: family!.lastActiveAt,
+        questOn: family!.questOn,
+        questSince: family!.questSince,
       },
       students: kids.map((kid) => ({
         profile: {

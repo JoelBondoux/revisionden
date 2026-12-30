@@ -67,3 +67,4 @@ export * from './look-alikes';
 export * from './live-expected';
 export * from './whats-new';
 export * from './diagram';
+export * from './family-quest';
