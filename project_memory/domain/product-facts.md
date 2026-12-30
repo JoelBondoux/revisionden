@@ -1207,8 +1207,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   tapping it says "<topic> is coming soon"; an empty lesson offers "Try a topic that's ready" (the
   next mission). The 5-a-day and starting test pick items, so empty topics never appear. Mastered at 80%; weak
   spot = tried and below 60%; otherwise in progress (including not tried). Unit mastery averages
-  its open topics. Next mission: weakest weak spot, else first topic not mastered, else review
-  the weakest mastered topic (5 minutes). A unit id opens its challenge lesson (all its topics).
+  its open topics. Next mission: weakest weak spot, else first topic not mastered (not the one
+  practised last today, unless it is the only one left, PL3), else review the weakest mastered topic
+  (5 minutes). A unit id opens its challenge lesson (all its topics).
   Implemented in `packages/core/src/map.ts`.
 - Subjects with no questions yet (F8, RD-MBXKTC): the map defaults to the first enrolled subject
   with questions and answers `status: "coming_soon"` (plus `subjectId` and `subjects` with
@@ -3273,7 +3274,8 @@ Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md
   reason from the reward's one catalogue target ("For: 7-day streak"); epic and legendary add a
   particle burst, legendary a shine. No reason is shown for a reward missing from the catalogue.
 - Settled in J2/J3: lessons, the starting test and flashcard review use the arena. Set complete's
-  Next mission goes to the map (`/map`, the Today strip's Next mission row). "Or take a break. Your streak is safe for
+  Next mission opens the recommended lesson and says its name (PL3); with none to recommend, or if it
+  cannot be loaded, it goes to the map (`/map`). "Or take a break. Your streak is safe for
   today." shows when today's daily goal is met (`progress.goalMet`). The "daily cap" for "See you
   tomorrow" is the daily reward XP cap (`DAILY_REWARD_XP_CAP`, 300 XP today), confirmed by the lead
   on 2026-11-25 for now: the lesson only knows XP, not study minutes.
