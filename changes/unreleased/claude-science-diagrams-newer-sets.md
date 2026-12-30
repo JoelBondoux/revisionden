@@ -1,7 +1,7 @@
 ### Added
 
 - 38 diagrams for the newer GCSE Physics question sets, drawn by code and linked to their questions.
-  All are drafts that no person has approved.
+  The owner has approved the drawings; the questions stay drafts.
 
 ### What's new
 
