@@ -3069,6 +3069,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   most of their questions are typed working. All three questions on
   `gcse-maths-h-g3-lp-angle-facts` (G3 0101, 0102, 0103) are puzzle sources, so a point already due
   there gets no warm-up while drafts are on (a new question for it is on the content list).
+- AP18 starter puzzles (built, switched off by `STARTER_PUZZLES`; the owner has not decided the
+  rule): the first questions of each subject's first open topic are answered with a puzzle, still
+  marked by the API with the usual XP, and with "Answer the usual way" always there. 24 of 27
+  starters are playable (3 are N1's existing number-line puzzles); two in Biology and one in
+  Chemistry are single recall or inference and stay ordinary. List: `docs/design/j18/ap18/`.
 - AP15 serves P2 expected outcomes (0101, 0103, 0104) on the bar model, draft serving only: the
   trials split into the item's equally likely parts, titled "What to expect"; its picks read "1
   part: 20" and so on. On every share bar a share worth the asked share's value is right (either
