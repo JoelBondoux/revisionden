@@ -2893,6 +2893,10 @@ Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md
   Home; it can be skipped. Until three topics are tried Home offers the starting test as "Show Pip
   what you know". **Welcome back:** after 7 days without an answer Home offers an easy
   three-question start, with no mention of time away or a lost streak. (PL7)
+- **Match-ups:** an ordinary one-topic lesson opens with three of its own questions to match to
+  their answers, when a fair three exists. Marked as usual for usual XP, but at half weight for
+  mastery. Not in unit challenges, subject lessons, the 5-a-day, tests or the welcome-back mission.
+  (PL8)
 
 ## Rewards progression
 
