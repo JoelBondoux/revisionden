@@ -174,7 +174,7 @@
     "learning_point": "gcse-physics-3-1-2-lp-everyday-accelerations",
     "expected_seconds": 45,
     "prompt": "A stone is dropped near the Earth's surface. Air resistance is so small that it can be ignored. What is the approximate acceleration of the stone as it falls? Give your answer in metres per second squared (m/s²).",
-    "answer": { "value": "9.8", "tolerance": 0.201, "unit": "m/s²" },
+    "answer": { "value": "9.8", "tolerance": 0.2, "unit": "m/s²" },
     "verify": { "expression": "9.81" },
     "marks": 1,
     "mark_scheme": ["B1 for a value from 9.6 to 10"],

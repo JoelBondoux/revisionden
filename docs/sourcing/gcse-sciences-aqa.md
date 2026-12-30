@@ -672,6 +672,41 @@ non-commercial use only.
 **Gaps, no source yet, so no questions:** the speed of sound, typical wind speeds and typical running
 speeds (rest of DfE-P3.1.2).
 
+## Physics set 5a: road safety
+
+**12 draft items, written by hand (2026-12-23, revised after review on 2026-12-29)**, in
+`content/items/gcse-physics/road/`: DfE-P3.3.1
+(3), 3.3.2 (3) and 3.3.3 (6, three for each of its two learning points). The owner approved all 12 on
+2026-12-29, with two changes: the wet road question now states the Highway Code rule it uses, and the
+alcohol question shows "increases" as its answer. The calculations rest on
+the DfE GCSE text and equations, or on an equation given in the question. Two questions in 3.3.2 rest
+on facts the DfE names but does not state:
+
+- **Wet roads: Department for Transport, "Safe Use of Automated Lane Keeping System (ALKS): Call for
+  evidence"** (2020, page 45), which quotes Highway Code rule 227: "In wet weather, stopping
+  distances will be at least double those required for stopping on dry roads". This is a reprint; the
+  live rule 227 on gov.uk was read on 2026-12-23 and 2026-12-29 and has the same wording. © Crown
+  copyright 2020, Open Government Licence v3.0 (page 2), not including logos or third-party material. The
+  source is about stopping distances, so the question is not about braking distances.
+- **Alcohol: Department for Transport, "Enforcement Procedures against Drink Drivers and Other
+  Offenders: A Consultation Document"** (November 2012, page 18), "having slower reaction times ...
+  as alcohol concentrations increase". Paragraph 5.1 is
+  the Department's own statement of fact, not a respondent's view or a quotation; the North Review it
+  names is the source of the chart that follows. The question claims only that alcohol slows
+  reactions. © Crown copyright 2011, Open Government Licence (page 71),
+  not including logos or third-party material.
+
+Both are PDFs. The same facts are in the live Highway Code (rules 227 and 95), but the item quote
+check cannot confirm a web page that has no page number or specification code.
+
+One question in 3.3.3, a loose bag in a crash, rests on the owner-approved wording of Newton's first
+law (`gcse-physics-result-newton-first-law`).
+
+**Gaps, no usable source, so no questions:** ways of measuring reaction time (questions describe the
+test in full instead), typical reaction times to recall, injuries caused by large decelerations, worn
+tyres and brakes, tiredness slowing reactions, and the Highway Code's stopping distance chart. The
+terms "thinking distance" and "braking distance" are not used until the owner approves a definition.
+
 ## Physics set: light, colour and radiation
 
 **17 draft items, written by hand (2026-12-29)**, in `content/items/gcse-physics/light/`: DfE-P5.3.1 (6),
