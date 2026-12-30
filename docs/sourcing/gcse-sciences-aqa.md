@@ -601,8 +601,7 @@ Physics only). They cover topics that had no understanding questions.
 
 - **Three new definition results** (decision 0008), because the DfE names these ideas (pages 40, 41 and 45)
   but does not state them: `gcse-physics-result-series-circuits-and-components`,
-  `gcse-physics-result-graphs-of-components`, `gcse-physics-result-the-solar-system`. All are drafts until
-  the owner approves the exact words. All 12 questions rest on them. The graph questions describe each graph
+  `gcse-physics-result-graphs-of-components`, `gcse-physics-result-the-solar-system`. The owner approved all 12 questions and the exact words of the three definitions on 2026-12-30; the definitions stay drafts until the quote check has been run. All 12 questions rest on them. The graph questions describe each graph
   in words, so no question needs a drawing.
 - Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
   quote checker itself has **not** been run on these items or definitions: the session could not reach the

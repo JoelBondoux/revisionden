@@ -4076,6 +4076,14 @@
             "tool_version": "S8 writer 2026-12-30",
             "at": "2026-12-30T01:29:32Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks for these calculations and names the components (page 40) but does not state the rules. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:15Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }
@@ -4111,6 +4119,14 @@
             "tool_version": "S8 writer 2026-12-30",
             "at": "2026-12-30T01:29:32Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks students to use these graphs (page 41) but does not describe them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:15Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }
@@ -4146,6 +4162,14 @@
             "tool_version": "S8 writer 2026-12-30",
             "at": "2026-12-30T01:29:32Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks for the main features of the solar system (page 45) but does not list them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:15Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }
