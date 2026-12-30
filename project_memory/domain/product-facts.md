@@ -2899,6 +2899,9 @@ Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md
   (PL8)
 - **Looks:** the first right answer unlocks Sticker Book and Pop Burst, and the student picks there
   and then. Any locked look can be previewed from Settings. (PL9)
+- **Wearing rewards:** every catalogue item is drawn. The Rewards page is a shelf to put things on
+  from, and the prize box has "Wear it now". What is worn is kept on the device only
+  (`revisionden.worn.<student id>`). My stats opens with one thing that got better. (PL10)
 
 ## Rewards progression
 
