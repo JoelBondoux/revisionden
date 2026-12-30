@@ -61,6 +61,9 @@ Tags: #product #rules #limits #defaults
   `{ usePhone: true }`; the normal unlock is unchanged. The computer becomes a new linked device,
   parents are told, one new device a day, as for synced passkeys. Parent-approved sessions were not
   chosen. `decisions/0007-student-passkey-unlock.md` "Using your phone".
+- Sign-in feedback (E11): a refused passkey says "That passkey didn't work" with next steps and only
+  an RD-… code, never an error name. While signing in, the pressed button says what it is waiting
+  for and the other stays usable until the passkey is given.
 - A passkey synced to another device (iCloud Keychain, Google Password Manager) unlocks there
   too, as a new device of its own (owner decision: allow, and tell the parents). Each device keeps
   a random marker in local storage (`revisionden.deviceMarker`; the API stores its hash in

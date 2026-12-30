@@ -296,11 +296,17 @@ Product owner decision, 2026-11-25: **parent view only**.
   browser shows a QR code. Scan it with the phone you use for RevisionDen." The computer then
   becomes a linked device, the parents are told, and the one-new-device-a-day limit applies, as
   for synced passkeys. If it fails: could not reach your phone (turn on Bluetooth on both, keep
-  the phone close), this browser cannot sign in with your phone (try Chrome, Edge or Safari), or
-  that passkey is not linked (ask a parent), with a "Details: <error name> (RD-…)" line.
-  Parents and students share
-  one sign-in page, the welcome page (`decisions/0007-student-passkey-unlock.md` in project
-  memory).
+  the phone close), or this browser cannot sign in with your phone (try Chrome, Edge or Safari),
+  with "If you ask for help, give this code: RD-…".
+- **Passkey refused (E11).** With either button, a passkey the server does not accept says "That
+  passkey didn't work", why that can happen, and what to do: pick your own if you see more than
+  one, or ask a parent to link the device again. Sign-in screens never show an error name, only
+  the RD-… code; the name still goes in the error report.
+- **While signing in (E11).** Neither button greys out. The pressed one shows a spinner with
+  "Waiting for your passkey…" (or "your phone…"), then "Signing you in…". Until the passkey is
+  given, pressing the other button drops that try and starts the other way in.
+- Parents and students share one sign-in page, the welcome page
+  (`decisions/0007-student-passkey-unlock.md` in project memory).
 
 ### Linking a device (E4)
 

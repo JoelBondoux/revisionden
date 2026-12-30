@@ -100,7 +100,7 @@ describe('Use my phone instead', () => {
 });
 
 describe('Use my phone instead: when it does not work', () => {
-  it('says to check Bluetooth and keep the phone close, with the error name and a reference', async () => {
+  it('says to check Bluetooth and keep the phone close, with a code for help and no error name', async () => {
     onDevice('computer');
     vi.spyOn(passkeyBrowser, 'authenticate').mockRejectedValue(dom('NotAllowedError'));
     renderRoute('/unlock', { studentId: null });
@@ -109,7 +109,8 @@ describe('Use my phone instead: when it does not work', () => {
     expect(alert).toHaveTextContent(
       'We could not reach your phone. Turn on Bluetooth on this device and on your phone, keep your phone close by, then try again.',
     );
-    expect(screen.getByText(/^Details: NotAllowedError \(RD-[A-Z0-9]{6}\)$/)).toBeInTheDocument();
+    expect(alert).toHaveTextContent(/If you ask for help, give this code: RD-[A-Z0-9]{6}$/);
+    expect(alert).not.toHaveTextContent('NotAllowedError');
     const lastProblem = collectDeviceDetails({
       appVersion: '1',
       route: '/unlock',
@@ -147,7 +148,7 @@ describe('Use my phone instead: when it does not work', () => {
     renderRoute('/unlock', { studentId: null });
     await userEvent.click(await screen.findByRole('button', PHONE_BUTTON));
     const alert = await screen.findByRole('alert');
-    expect(alert).toHaveTextContent('That passkey is not linked to RevisionDen.');
-    expect(alert).toHaveTextContent('Ask a parent to link this device.');
+    expect(alert).toHaveTextContent("That passkey didn't work");
+    expect(alert).toHaveTextContent('Ask a parent to link this device again');
   });
 });
