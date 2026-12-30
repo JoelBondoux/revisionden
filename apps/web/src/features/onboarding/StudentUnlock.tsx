@@ -52,7 +52,7 @@ const isNotAccepted = (err: unknown) =>
 function HelpCode({ code }: { code: string }) {
   return (
     <p className="secondary-text">
-      If you ask for help, give this code: <code>{code}</code>
+      If you ask for help, give this code: <code className="unlock-code">{code}</code>
     </p>
   );
 }
@@ -153,7 +153,7 @@ export function StudentUnlock({ label, returnTo }: { label: string; returnTo?: s
         </div>
       )}
       {failure?.kind === 'not-accepted' && (
-        <div role="alert" className="stack">
+        <div role="alert" className="unlock-problem">
           <p>
             <strong>That passkey didn&apos;t work</strong>
           </p>
