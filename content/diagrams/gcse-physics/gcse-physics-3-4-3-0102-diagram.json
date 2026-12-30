@@ -1,0 +1,33 @@
+{
+  "id": "gcse-physics-3-4-3-0102-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 200\"><line class=\"d-line\" x1=\"70\" y1=\"156\" x2=\"70\" y2=\"42\"/><polygon class=\"d-solid\" points=\"70,36 65.7,46.1 74.3,46.1\"/><line class=\"d-line\" x1=\"70\" y1=\"156\" x2=\"302\" y2=\"156\"/><polygon class=\"d-solid\" points=\"308,156 297.9,151.7 297.9,160.3\"/><line class=\"d-dash\" x1=\"70\" y1=\"56\" x2=\"290\" y2=\"56\"/><line class=\"d-dash\" x1=\"290\" y1=\"156\" x2=\"290\" y2=\"56\"/><polyline class=\"d-accent\" points=\"70,156 290,56\"/><text class=\"d-small\" x=\"20\" y=\"22.9\">velocity (m/s)</text><text class=\"d-small\" x=\"270\" y=\"196.9\" text-anchor=\"middle\">time (s)</text><text class=\"d-small\" x=\"56\" y=\"160.9\" text-anchor=\"end\">0</text><text class=\"d-small\" x=\"290\" y=\"175.9\" text-anchor=\"middle\">10</text><text class=\"d-small\" x=\"56\" y=\"60.9\" text-anchor=\"end\">8.0</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-more.mjs",
+  "data": {
+    "points": [
+      [0, 0],
+      [10, 8]
+    ],
+    "seconds": 10,
+    "metresPerSecond": 8,
+    "top": "8.0",
+    "times": [10]
+  },
+  "alt": "A velocity-time graph: a straight line rising from 0 metres per second at 0 seconds to 8.0 metres per second at 10 seconds.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Forces and motion (page 37)",
+      "quote": "interpret enclosed areas in velocity-time graphs (4a, 4b, 4c, 4d, 4f)",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}

@@ -388,6 +388,61 @@ function hangingBasket(d) {
   note(d, [206, 158], 'basket', 'start');
 }
 
+// ---------------------------------------------------------------- forces and graphs
+
+/** A force, drawn from the thing it acts on. */
+const force = (d, from, to) => d.arrow(from, to, 'd-accent', 10);
+
+function ballForces(d) {
+  d.circle([120, 110], 16, 'd-solid');
+  force(d, [120, 126], [120, 186]);
+  force(d, [120, 94], [120, 62]);
+  note(d, [136, 74], 'air resistance', 'start');
+  note(d, [136, 164], 'weight', 'start');
+}
+
+function boat(d) {
+  d.polygon(
+    [
+      [110, 88],
+      [210, 88],
+      [188, 116],
+      [132, 116],
+    ],
+    'd-shape',
+  );
+  force(d, [160, 88], [160, 28]);
+  force(d, [160, 116], [160, 176]);
+  force(d, [110, 102], [40, 102]);
+  force(d, [210, 102], [280, 102]);
+}
+
+function slowingCar(d) {
+  d.path('M128 108 V92 H142 L150 78 H176 L184 92 H194 V108 Z', 'd-shape');
+  d.circle([144, 112], 8, 'd-solid').circle([180, 112], 8, 'd-solid');
+  hatched(d, [20, 121], [300, 121], [-6, 8]);
+  force(d, [128, 98], [28, 98]);
+  force(d, [194, 98], [244, 98]);
+  note(d, [90, 58], 'resistive force');
+  note(d, [236, 152], 'driving force');
+}
+
+/** Velocity up, time across: the line of a graph, with the values the question gives marked. */
+function velocityTime(d, { points, seconds, metresPerSecond, top, times }) {
+  const at = ([t, v]) => [70 + (t / seconds) * 220, 156 - (v / metresPerSecond) * 100];
+  d.arrow([70, 156], [70, 36], 'd-line', 8).arrow([70, 156], [308, 156], 'd-line', 8);
+  for (const [t, v] of points.slice(1)) {
+    if (v > 0) d.line([70, at([t, v])[1]], at([t, v]), 'd-dash');
+    if (v > 0) d.line([at([t, v])[0], 156], at([t, v]), 'd-dash');
+  }
+  d.polyline(points.map(at), 'd-accent');
+  d.label([20, 18], 'velocity (m/s)', { small: true, anchor: 'start' });
+  d.label([270, 192], 'time (s)', { small: true });
+  note(d, [56, 156], '0', 'end');
+  for (const t of times) note(d, [at([t, 0])[0], 171], t.toFixed(times.length > 1 ? 1 : 0));
+  note(d, [56, at([0, metresPerSecond])[1]], top, 'end');
+}
+
 export const diagrams = [
   entry(
     id('6-2-1-0102'),
@@ -563,5 +618,56 @@ export const diagrams = [
     188,
     'A basket of flowers hangs from a chain. The top of the chain is on a hook fixed to the ceiling.',
     hangingBasket,
+  ),
+  entry(
+    id('2-1-3-0102'),
+    196,
+    'A free body diagram of a ball, with two arrows along one vertical line in opposite directions. The arrow labelled weight is longer than the arrow labelled air resistance.',
+    ballForces,
+  ),
+  entry(
+    id('2-1-3-0103'),
+    196,
+    'A free body diagram of a boat with four arrows. The two vertical arrows are equal in length and opposite. The two horizontal arrows are equal in length and opposite.',
+    boat,
+  ),
+  entry(
+    id('2-1-3-0104'),
+    166,
+    'A car moving forwards along a flat road. The arrow labelled driving force points forwards. It is shorter than the arrow labelled resistive force, which points backwards.',
+    slowingCar,
+  ),
+  entry(
+    id('3-4-3-0102'),
+    200,
+    'A velocity-time graph: a straight line rising from 0 metres per second at 0 seconds to 8.0 metres per second at 10 seconds.',
+    velocityTime,
+    {
+      points: [
+        [0, 0],
+        [10, 8],
+      ],
+      seconds: 10,
+      metresPerSecond: 8,
+      top: '8.0',
+      times: [10],
+    },
+  ),
+  entry(
+    id('3-4-3-0103'),
+    200,
+    'A velocity-time graph: level at 12 metres per second from 0 to 5.0 seconds, then a straight line falling to 0 metres per second at 9.0 seconds.',
+    velocityTime,
+    {
+      points: [
+        [0, 12],
+        [5, 12],
+        [9, 0],
+      ],
+      seconds: 9,
+      metresPerSecond: 12,
+      top: '12',
+      times: [5, 9],
+    },
   ),
 ];

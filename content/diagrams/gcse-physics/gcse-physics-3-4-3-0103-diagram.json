@@ -1,0 +1,34 @@
+{
+  "id": "gcse-physics-3-4-3-0103-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 200\"><line class=\"d-line\" x1=\"70\" y1=\"156\" x2=\"70\" y2=\"42\"/><polygon class=\"d-solid\" points=\"70,36 65.7,46.1 74.3,46.1\"/><line class=\"d-line\" x1=\"70\" y1=\"156\" x2=\"302\" y2=\"156\"/><polygon class=\"d-solid\" points=\"308,156 297.9,151.7 297.9,160.3\"/><line class=\"d-dash\" x1=\"70\" y1=\"56\" x2=\"192.2\" y2=\"56\"/><line class=\"d-dash\" x1=\"192.2\" y1=\"156\" x2=\"192.2\" y2=\"56\"/><polyline class=\"d-accent\" points=\"70,56 192.2,56 290,156\"/><text class=\"d-small\" x=\"20\" y=\"22.9\">velocity (m/s)</text><text class=\"d-small\" x=\"270\" y=\"196.9\" text-anchor=\"middle\">time (s)</text><text class=\"d-small\" x=\"56\" y=\"160.9\" text-anchor=\"end\">0</text><text class=\"d-small\" x=\"192.2\" y=\"175.9\" text-anchor=\"middle\">5.0</text><text class=\"d-small\" x=\"290\" y=\"175.9\" text-anchor=\"middle\">9.0</text><text class=\"d-small\" x=\"56\" y=\"60.9\" text-anchor=\"end\">12</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-more.mjs",
+  "data": {
+    "points": [
+      [0, 12],
+      [5, 12],
+      [9, 0]
+    ],
+    "seconds": 9,
+    "metresPerSecond": 12,
+    "top": "12",
+    "times": [5, 9]
+  },
+  "alt": "A velocity-time graph: level at 12 metres per second from 0 to 5.0 seconds, then a straight line falling to 0 metres per second at 9.0 seconds.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Forces and motion (page 37)",
+      "quote": "interpret enclosed areas in velocity-time graphs (4a, 4b, 4c, 4d, 4f)",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}

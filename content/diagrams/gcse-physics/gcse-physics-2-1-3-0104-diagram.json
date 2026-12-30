@@ -1,0 +1,24 @@
+{
+  "id": "gcse-physics-2-1-3-0104-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 166\"><path class=\"d-shape\" d=\"M128 108 V92 H142 L150 78 H176 L184 92 H194 V108 Z\"/><circle class=\"d-solid\" cx=\"144\" cy=\"112\" r=\"8\"/><circle class=\"d-solid\" cx=\"180\" cy=\"112\" r=\"8\"/><line class=\"d-line\" x1=\"20\" y1=\"121\" x2=\"300\" y2=\"121\"/><line class=\"d-thin\" x1=\"28\" y1=\"121\" x2=\"22\" y2=\"129\"/><line class=\"d-thin\" x1=\"42\" y1=\"121\" x2=\"36\" y2=\"129\"/><line class=\"d-thin\" x1=\"56\" y1=\"121\" x2=\"50\" y2=\"129\"/><line class=\"d-thin\" x1=\"70\" y1=\"121\" x2=\"64\" y2=\"129\"/><line class=\"d-thin\" x1=\"84\" y1=\"121\" x2=\"78\" y2=\"129\"/><line class=\"d-thin\" x1=\"98\" y1=\"121\" x2=\"92\" y2=\"129\"/><line class=\"d-thin\" x1=\"112\" y1=\"121\" x2=\"106\" y2=\"129\"/><line class=\"d-thin\" x1=\"126\" y1=\"121\" x2=\"120\" y2=\"129\"/><line class=\"d-thin\" x1=\"140\" y1=\"121\" x2=\"134\" y2=\"129\"/><line class=\"d-thin\" x1=\"154\" y1=\"121\" x2=\"148\" y2=\"129\"/><line class=\"d-thin\" x1=\"168\" y1=\"121\" x2=\"162\" y2=\"129\"/><line class=\"d-thin\" x1=\"182\" y1=\"121\" x2=\"176\" y2=\"129\"/><line class=\"d-thin\" x1=\"196\" y1=\"121\" x2=\"190\" y2=\"129\"/><line class=\"d-thin\" x1=\"210\" y1=\"121\" x2=\"204\" y2=\"129\"/><line class=\"d-thin\" x1=\"224\" y1=\"121\" x2=\"218\" y2=\"129\"/><line class=\"d-thin\" x1=\"238\" y1=\"121\" x2=\"232\" y2=\"129\"/><line class=\"d-thin\" x1=\"252\" y1=\"121\" x2=\"246\" y2=\"129\"/><line class=\"d-thin\" x1=\"266\" y1=\"121\" x2=\"260\" y2=\"129\"/><line class=\"d-thin\" x1=\"280\" y1=\"121\" x2=\"274\" y2=\"129\"/><line class=\"d-thin\" x1=\"294\" y1=\"121\" x2=\"288\" y2=\"129\"/><line class=\"d-accent\" x1=\"128\" y1=\"98\" x2=\"34\" y2=\"98\"/><polygon class=\"d-accent-solid\" points=\"28,98 38.1,102.3 38.1,93.7\"/><line class=\"d-accent\" x1=\"194\" y1=\"98\" x2=\"238\" y2=\"98\"/><polygon class=\"d-accent-solid\" points=\"244,98 233.9,93.7 233.9,102.3\"/><text class=\"d-small\" x=\"90\" y=\"62.9\" text-anchor=\"middle\">resistive force</text><text class=\"d-small\" x=\"236\" y=\"156.9\" text-anchor=\"middle\">driving force</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-more.mjs",
+  "data": {},
+  "alt": "A car moving forwards along a flat road. The arrow labelled driving force points forwards. It is shorter than the arrow labelled resistive force, which points backwards.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Forces (page 35)",
+      "quote": "describe examples of the forces acting on an isolated solid object or system; describe, using free body diagrams, examples where several forces lead to a resultant force on an object and the special case of balanced forces when the resultant force is zero (qualitative only)",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}

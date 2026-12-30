@@ -1,0 +1,24 @@
+{
+  "id": "gcse-physics-2-1-3-0103-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 196\"><polygon class=\"d-shape\" points=\"110,88 210,88 188,116 132,116\"/><line class=\"d-accent\" x1=\"160\" y1=\"88\" x2=\"160\" y2=\"34\"/><polygon class=\"d-accent-solid\" points=\"160,28 155.7,38.1 164.3,38.1\"/><line class=\"d-accent\" x1=\"160\" y1=\"116\" x2=\"160\" y2=\"170\"/><polygon class=\"d-accent-solid\" points=\"160,176 164.3,165.9 155.7,165.9\"/><line class=\"d-accent\" x1=\"110\" y1=\"102\" x2=\"46\" y2=\"102\"/><polygon class=\"d-accent-solid\" points=\"40,102 50.1,106.3 50.1,97.7\"/><line class=\"d-accent\" x1=\"210\" y1=\"102\" x2=\"274\" y2=\"102\"/><polygon class=\"d-accent-solid\" points=\"280,102 269.9,97.7 269.9,106.3\"/></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-more.mjs",
+  "data": {},
+  "alt": "A free body diagram of a boat with four arrows. The two vertical arrows are equal in length and opposite. The two horizontal arrows are equal in length and opposite.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Forces (page 35)",
+      "quote": "describe examples of the forces acting on an isolated solid object or system; describe, using free body diagrams, examples where several forces lead to a resultant force on an object and the special case of balanced forces when the resultant force is zero (qualitative only)",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}
