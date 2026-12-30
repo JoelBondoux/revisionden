@@ -21,6 +21,8 @@ interface SetCompleteProps {
   progress: Progress | null;
   /** The map's next mission (PL3). Until it is known, Next mission opens the map. */
   next?: NextLesson | null;
+  /** Another go at the same kind of thing (PL17). */
+  again?: { href: string; label: string };
   /** Levels, topics and looks reached in this lesson (PL6). */
   moments?: LessonMoments;
 }
@@ -143,6 +145,7 @@ export function SetComplete({
   bestCombo,
   progress,
   next = null,
+  again,
   moments = NO_MOMENTS,
 }: SetCompleteProps) {
   const { play } = useSound();
@@ -157,7 +160,7 @@ export function SetComplete({
     <div className="complete set-complete">
       <Confetti />
       <p className="lesson__pip-line">{pipSays(moments, correct, marked)}</p>
-      <Card title="Lesson complete">
+      <Card title={again ? 'Puzzle complete' : 'Lesson complete'}>
         <PrizesToOpen />
         <BigMoments moments={moments} />
         <div ref={stars}>
@@ -208,10 +211,16 @@ export function SetComplete({
                 Done for today
               </ButtonLink>
             </div>
-            {next?.other && (
-              <LinkButton to={next.other.href} variant="secondary">
-                Or try {next.other.title}
+            {again ? (
+              <LinkButton to={again.href} variant="secondary">
+                {again.label}
               </LinkButton>
+            ) : (
+              next?.other && (
+                <LinkButton to={next.other.href} variant="secondary">
+                  Or try {next.other.title}
+                </LinkButton>
+              )
             )}
             {progress?.goalMet && (
               <p className="secondary-text">Or take a break. Your streak is safe for today.</p>

@@ -7,6 +7,7 @@ import { matchPath } from 'react-router-dom';
 export const LESSON_PATHS = {
   topic: '/learn/topic/:topicId',
   daily: '/learn/daily',
+  puzzle: '/puzzles/:topicId',
   practice: '/learn/subject/:subjectId/practice',
   start: '/learn/subject/:subjectId/start',
   commandWords: '/learn/command-words',

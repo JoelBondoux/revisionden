@@ -173,6 +173,11 @@ interface LessonPlayerProps {
   draftContent: boolean;
   intro?: string;
   doneHref?: string;
+  /**
+   * The match-up is all there is (PL17: a puzzle chosen on its own), and this is offered at the
+   * end. `items` are then the match-up's own.
+   */
+  again?: { href: string; label: string };
   /** Called after the last item instead of showing the set complete screen (recall checks). */
   onFinish?: () => void;
   /** Extra controls under the intro, such as a Skip button. */
@@ -308,6 +313,7 @@ function MarkedLesson({
   emptyAction,
   recall = false,
   matchUp,
+  again,
   // J14: Pip in the lesson header reacts to every marked answer unless a page passes its own.
   onAnswerReaction = reactToAnswer,
 }: LessonPlayerProps) {
@@ -518,6 +524,12 @@ function MarkedLesson({
     if (answer !== null) void submit(answer);
   }
 
+  function finish() {
+    setDone(true);
+    // PL11: the end starts at its top, where the prize is, not where the last question was.
+    if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
+  }
+
   function advance() {
     // A lesson ends on a success: after a wrong last answer, one question they know comes next.
     const extended =
@@ -527,9 +539,7 @@ function MarkedLesson({
         onFinish();
         return;
       }
-      setDone(true);
-      // PL11: the end starts at its top, where the prize is, not where the last question was.
-      if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
+      finish();
       return;
     }
     if (extended !== queue) setQueue(extended);
@@ -554,6 +564,7 @@ function MarkedLesson({
           bestCombo={bestCombo}
           progress={progress}
           next={nextLesson}
+          again={again}
           moments={moments}
         />
       </div>
@@ -579,7 +590,7 @@ function MarkedLesson({
       <ArenaProgress
         label="Lesson progress"
         value={matching ? 0 : opening + index + (result || unmarked || skipped ? 1 : 0)}
-        max={opening + queue.length}
+        max={opening + (again ? 0 : queue.length)}
       />
       <span className="lesson__xp" ref={xpRef}>
         <RollingNumber value={totals.xp} label="XP this lesson" suffix=" XP" />
@@ -601,6 +612,7 @@ function MarkedLesson({
           onDone={() => {
             shownAt.current = Date.now();
             setMatching(false);
+            if (again) finish();
           }}
         />
         {draftContent && <DraftNote />}

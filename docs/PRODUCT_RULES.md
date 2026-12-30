@@ -712,6 +712,23 @@ earns nothing; the interactive steps below keep that rule.
   that is about two thirds of topics, mostly in the sciences, whose questions are longer).
 - Tap a question, tap its answer. No dragging, no clock, and any answer can be moved until Check.
 
+## Puzzles to choose (PL17, owner decision 2026-12-30)
+
+- "Play a puzzle" on Home opens `/puzzles`: up to 12 match-ups (PL8), each made from one topic's own
+  approved questions, from the student's own subjects. Topics they have practised come first, then
+  each other subject's in turn. One is marked "Today's pick"; the others stay open, and nothing
+  counts down or runs out.
+- A puzzle is the same every time, so a replay is a chance to get it right. It says how many of its
+  three have ever been matched (this never goes down). There is no clock and no speed score.
+- Once all three are right on the same day the puzzle rests until tomorrow, so one puzzle can't be
+  repeated for XP or mastery.
+- Answers are marked and stored as in any lesson: the same XP and daily XP cap, half-weight
+  mastery, and the daily study limit. At the limit the page shows no puzzles.
+- **Changes an earlier rule:** the interactive lessons design (`docs/design/j18`) says "There is no
+  separate Games tab". There is still no tab, but there is now a page of puzzles.
+- API: `GET /v1/student/puzzles` and `GET /v1/student/puzzles/:topicId`
+  (`apps/api/src/routes/puzzles.ts`). Nothing new is stored.
+
 ## Interactive lesson pilot (workstream W8, owner decision 2026-11-26)
 
 In draft previews only, AP3 opens a single weak A4 topic with three local multiplication

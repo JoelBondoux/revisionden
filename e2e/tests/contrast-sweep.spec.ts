@@ -122,6 +122,8 @@ const SCREENS: Screen[] = [
   },
   { route: '/cards', who: 'pupil', visit: '/cards' },
   { route: '/rewards', who: 'pupil', visit: '/rewards' },
+  { route: '/puzzles', who: 'pupil', visit: '/puzzles' },
+  { route: '/puzzles/:topicId', who: 'pupil', visit: '/puzzles/demo-topic-a' },
   { route: '/den', who: 'pupil', visit: '/den' },
   { route: '/league', who: 'pupil', visit: '/league' },
   { route: '/plan', who: 'pupil', visit: '/plan' },

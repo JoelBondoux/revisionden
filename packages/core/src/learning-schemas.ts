@@ -106,6 +106,34 @@ export const MatchUpSchema = z.object({
 });
 export type MatchUp = z.infer<typeof MatchUpSchema>;
 
+/** PL17: a puzzle to choose, made from one topic's own questions. */
+export const PuzzleChoiceSchema = z.object({
+  topicId: z.string(),
+  title: z.string(),
+  subject: z.string(),
+  /** How many of its questions the student has ever got right. It never goes down. */
+  matched: z.number().int().min(0).max(MATCH_UP_SIZE),
+  /** All right today, so it rests until tomorrow. */
+  doneToday: z.boolean(),
+  /** The one picked for today. */
+  today: z.literal(true).optional(),
+});
+export type PuzzleChoice = z.infer<typeof PuzzleChoiceSchema>;
+
+export const PuzzlesSchema = z.object({
+  puzzles: z.array(PuzzleChoiceSchema),
+  /** Today's study limit is used up. */
+  limitReached: z.boolean(),
+});
+export type Puzzles = z.infer<typeof PuzzlesSchema>;
+
+export const PuzzleSchema = z.object({
+  title: z.string(),
+  matchUp: MatchUpSchema,
+  draftContent: z.boolean(),
+});
+export type Puzzle = z.infer<typeof PuzzleSchema>;
+
 export const LessonResponseSchema = z.object({
   /** Marked for the usual XP, before `items`, and not repeated in them (PL8). */
   matchUp: MatchUpSchema.optional(),

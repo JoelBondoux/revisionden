@@ -182,6 +182,12 @@
   padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom));
 }
 
+/* A starter puzzle has controls all the way down, so Check waits below it instead of lying over
+   them (AP18). Continue is pinned again once the answer is marked. */
+.lesson:has(.starter):not(:has(.feedback)) .lesson__next {
+  position: static;
+}
+
 .answer-option--dim {
   opacity: 0.55;
 }
