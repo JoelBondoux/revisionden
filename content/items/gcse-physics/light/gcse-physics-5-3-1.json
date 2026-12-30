@@ -7,6 +7,7 @@
     "learning_point": "gcse-physics-5-3-1-lp-reflection-and-refraction",
     "expected_seconds": 75,
     "prompt": "A ray of light hits a flat mirror. The angle between the ray and the surface of the mirror is 35°. Calculate the angle of reflection. Give your answer in degrees (°).",
+    "diagram_ref": "gcse-physics-5-3-1-0101-diagram",
     "answer": {
       "value": "55",
       "unit": "°"
@@ -74,6 +75,7 @@
     "learning_point": "gcse-physics-5-3-1-lp-reflection-and-refraction",
     "expected_seconds": 75,
     "prompt": "Light travels more slowly in glass than in air. A ray in air meets the surface of a glass block with an angle of incidence of 40°. Which of these could be the angle of refraction?",
+    "diagram_ref": "gcse-physics-5-3-1-0102-diagram",
     "options": ["25°", "40°", "50°", "65°"],
     "answer": {
       "option": 0
@@ -193,6 +195,7 @@
     "learning_point": "gcse-physics-5-3-1-lp-lenses",
     "expected_seconds": 60,
     "prompt": "Rays of light travel parallel to the axis of a concave lens and pass through it. What happens to the rays?",
+    "diagram_ref": "gcse-physics-5-3-1-0104-diagram",
     "options": [
       "They come together and meet at the principal focus of the lens.",
       "They spread out and seem to come from the principal focus.",
@@ -253,6 +256,7 @@
     "learning_point": "gcse-physics-5-3-1-lp-lenses",
     "expected_seconds": 90,
     "prompt": "Rays of light travelling parallel to the axis of a convex lens meet 12 cm from the centre of the lens. An object is then placed 8 cm from the lens. Is the image of the object real or virtual?",
+    "diagram_ref": "gcse-physics-5-3-1-0105-diagram",
     "answer": {
       "accepted": [
         "virtual",

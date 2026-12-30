@@ -1,0 +1,205 @@
+[
+  {
+    "id": "gcse-physics-8-3-3-0101",
+    "topic": "gcse-physics-8-3-3",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-8-3-3-lp-work-on-a-gas",
+    "expected_seconds": 90,
+    "prompt": "A cyclist blocks the outlet of a bicycle pump and pushes the handle in quickly. Why does the air inside the pump get hotter?",
+    "options": [
+      "The air particles rub together, so friction between them makes heat.",
+      "The air gains more particles, so there is more energy in the pump.",
+      "The air pressure falls, so the particles move faster than before.",
+      "Work is done on the air, so its internal energy increases."
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "A force moves the piston inwards. What does the force do to the air?",
+    "explanation": "The force on the piston does work on the air as it compresses it. This transfers energy to the air, so its internal energy increases and it gets hotter.",
+    "relies_on": ["gcse-physics-result-doing-work-on-a-gas"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.3.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 43)",
+        "quote": "explain how doing work on a gas can increase its temperature (e.g. bicycle pump).",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:18:32Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:48:59Z",
+          "notes": "The product owner was given all 9 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-8-3-3-0102",
+    "topic": "gcse-physics-8-3-3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-8-3-3-lp-work-on-a-gas",
+    "expected_seconds": 120,
+    "prompt": "A piston compresses the gas in an insulated cylinder. An average force of 150 N pushes the piston 0.20 m into the cylinder, in the direction of the force. No energy is transferred by heating, and there is no friction. Calculate the increase in the internal energy of the gas. Give your answer in joules (J).",
+    "answer": {
+      "value": "30",
+      "unit": "J"
+    },
+    "verify": {
+      "expression": "150*0.2"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for increase in internal energy = work done on the gas",
+      "M1 for 150 × 0.20",
+      "A1 for 30"
+    ],
+    "hint": "First find the work done on the gas. Work done is force multiplied by distance.",
+    "explanation": "The work done on the gas is 150 × 0.20 = 30 J. No energy is transferred by heating, so the internal energy of the gas increases by 30 J.",
+    "relies_on": ["gcse-physics-result-doing-work-on-a-gas", "gcse-physics-result-work-done"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.3.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 43)",
+        "quote": "explain how doing work on a gas can increase its temperature (e.g. bicycle pump).",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "work done = force x distance (along the line of action of the force)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:18:32Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-30T00:18:32Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:48:59Z",
+          "notes": "The product owner was given all 9 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-8-3-3-0103",
+    "topic": "gcse-physics-8-3-3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-8-3-3-lp-work-on-a-gas",
+    "expected_seconds": 75,
+    "prompt": "In which of these cases is work done on the gas in a cylinder?",
+    "options": [
+      "The gas pushes the piston outwards as it expands.",
+      "A force pushes the piston inwards and compresses the gas.",
+      "The piston is held still while the gas is heated by a flame.",
+      "The piston is held still while the gas cools down slowly."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "Work is done on the gas when a force moves something and squeezes the gas.",
+    "explanation": "A force does work on the gas when it pushes the piston inwards and compresses the gas. When the piston is held still, no work is done. When the gas pushes the piston outwards, the gas does the work.",
+    "relies_on": ["gcse-physics-result-doing-work-on-a-gas"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.3.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 43)",
+        "quote": "explain how doing work on a gas can increase its temperature (e.g. bicycle pump).",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:18:32Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:48:59Z",
+          "notes": "The product owner was given all 9 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  }
+]

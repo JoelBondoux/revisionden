@@ -1,0 +1,217 @@
+[
+  {
+    "id": "gcse-physics-8-3-1-0101",
+    "topic": "gcse-physics-8-3-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-8-3-1-lp-compressing-gases",
+    "expected_seconds": 60,
+    "prompt": "Why is it much easier to compress a gas than a liquid?",
+    "options": [
+      "The particles of a gas are softer, so they can be squashed.",
+      "The particles of a gas are not moving, so they are easy to push.",
+      "The particles of a gas are far apart, with space between them.",
+      "The particles of a gas have no mass, so they can be moved easily."
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "How are the particles arranged in a gas compared with a liquid?",
+    "explanation": "The particles of a gas are far apart, so they can be pushed closer together. The particles of a liquid are already close together, so there is very little space to reduce.",
+    "relies_on": ["gcse-physics-result-compressing-gases"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.3.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 43)",
+        "quote": "recall that gases can be compressed or expanded by pressure changes and that the pressure produces a net force at right angles to any surface",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:18:32Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:48:59Z",
+          "notes": "The product owner was given all 9 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-8-3-1-0102",
+    "topic": "gcse-physics-8-3-1",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-8-3-1-lp-compressing-gases",
+    "expected_seconds": 45,
+    "prompt": "The pressure of the gas in a box produces a net force on one flat wall of the box. What is the angle between this force and the wall? Give your answer in degrees.",
+    "answer": {
+      "accepted": [
+        "90",
+        "90°",
+        "90 °",
+        "90 degrees",
+        "90 degree",
+        "90degrees",
+        "90 deg",
+        "ninety",
+        "ninety degrees",
+        "a right angle",
+        "right angle",
+        "right angles",
+        "at right angles",
+        "at a right angle",
+        "it is 90",
+        "it is 90°",
+        "it is 90 degrees",
+        "it's 90 degrees",
+        "it’s 90 degrees",
+        "at 90 degrees",
+        "at 90°",
+        "it acts at right angles",
+        "it acts at 90 degrees",
+        "perpendicular",
+        "normal"
+      ]
+    },
+    "marks": 1,
+    "hint": "The force pushes straight out against the wall.",
+    "explanation": "The pressure of a gas produces a net force at right angles to any surface, so the angle is 90°.",
+    "relies_on": ["gcse-physics-result-compressing-gases"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.3.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 43)",
+        "quote": "recall that gases can be compressed or expanded by pressure changes and that the pressure produces a net force at right angles to any surface",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:18:32Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:48:59Z",
+          "notes": "The product owner was given all 9 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-8-3-1-0103",
+    "topic": "gcse-physics-8-3-1",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-8-3-1-lp-compressing-gases",
+    "expected_seconds": 60,
+    "prompt": "A sealed, stretchy balloon is moved to a place where the air pressure around it is lower. No gas escapes, and the temperature stays the same. Does the volume of the gas in the balloon increase, decrease or stay the same?",
+    "answer": {
+      "accepted": [
+        "increase",
+        "increases",
+        "it increases",
+        "it will increase",
+        "increased",
+        "it gets larger",
+        "gets larger",
+        "it gets bigger",
+        "gets bigger",
+        "bigger",
+        "larger",
+        "it becomes larger",
+        "becomes larger",
+        "it becomes bigger",
+        "it expands",
+        "expands",
+        "it goes up",
+        "goes up",
+        "the volume increases",
+        "it rises"
+      ]
+    },
+    "marks": 1,
+    "hint": "There is now a smaller pressure pushing in on the balloon.",
+    "explanation": "The pressure on the gas has been reduced and its temperature has not changed, so the gas expands. Its volume increases.",
+    "relies_on": ["gcse-physics-result-compressing-gases"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.3.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 43)",
+        "quote": "recall that gases can be compressed or expanded by pressure changes and that the pressure produces a net force at right angles to any surface",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:18:32Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:48:59Z",
+          "notes": "The product owner was given all 9 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "id": "gcse-chemistry-3-4-1-0103-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 200\"><path class=\"d-shape\" d=\"M42 76 V148 Q42 170 64 170 Q86 170 86 148 V76 Z\"/><path class=\"d-line\" d=\"M42 30 V148 Q42 170 64 170 Q86 170 86 148 V30\"/><polygon class=\"d-solid\" points=\"52,162 58,152 72,156 76,164\"/><circle class=\"d-line\" cx=\"60\" cy=\"140\" r=\"3.5\"/><circle class=\"d-line\" cx=\"55\" cy=\"116\" r=\"3.5\"/><circle class=\"d-line\" cx=\"62\" cy=\"92\" r=\"3.5\"/><text class=\"d-label\" x=\"64\" y=\"193.6\" text-anchor=\"middle\">P</text><path class=\"d-shape\" d=\"M138 76 V148 Q138 170 160 170 Q182 170 182 148 V76 Z\"/><path class=\"d-line\" d=\"M138 30 V148 Q138 170 160 170 Q182 170 182 148 V30\"/><polygon class=\"d-solid\" points=\"148,162 154,152 168,156 172,164\"/><circle class=\"d-line\" cx=\"156\" cy=\"140\" r=\"3.5\"/><circle class=\"d-line\" cx=\"168\" cy=\"128\" r=\"3.5\"/><circle class=\"d-line\" cx=\"151\" cy=\"116\" r=\"3.5\"/><circle class=\"d-line\" cx=\"163\" cy=\"104\" r=\"3.5\"/><circle class=\"d-line\" cx=\"172\" cy=\"144\" r=\"3.5\"/><circle class=\"d-line\" cx=\"148\" cy=\"130\" r=\"3.5\"/><circle class=\"d-line\" cx=\"170\" cy=\"112\" r=\"3.5\"/><circle class=\"d-line\" cx=\"158\" cy=\"92\" r=\"3.5\"/><circle class=\"d-line\" cx=\"147\" cy=\"100\" r=\"3.5\"/><circle class=\"d-line\" cx=\"173\" cy=\"96\" r=\"3.5\"/><circle class=\"d-line\" cx=\"161\" cy=\"120\" r=\"3.5\"/><circle class=\"d-line\" cx=\"166\" cy=\"154\" r=\"3.5\"/><text class=\"d-label\" x=\"160\" y=\"193.6\" text-anchor=\"middle\">Q</text><path class=\"d-shape\" d=\"M234 76 V148 Q234 170 256 170 Q278 170 278 148 V76 Z\"/><path class=\"d-line\" d=\"M234 30 V148 Q234 170 256 170 Q278 170 278 148 V30\"/><polygon class=\"d-solid\" points=\"244,162 250,152 264,156 268,164\"/><text class=\"d-label\" x=\"256\" y=\"193.6\" text-anchor=\"middle\">R</text><text class=\"d-small\" x=\"160\" y=\"18.9\" text-anchor=\"middle\">dilute acid</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-chemistry.mjs",
+  "data": {},
+  "alt": "Three test tubes of dilute acid, each with a piece of metal. Tube P has a few bubbles, tube Q has many bubbles and tube R has none.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Chemistry: Chemical changes (page 24)",
+      "quote": "explain how the reactivity of metals with water or dilute acids is related to the tendency of the metal to form its positive ion",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T00:49:19Z",
+        "notes": "The product owner approved the drawing on 2026-12-30, after looking at pictures of the 47 new ones and asking for changes to four others. This covers the drawing, not its question's wording or its text for read aloud."
+      }
+    ]
+  }
+}

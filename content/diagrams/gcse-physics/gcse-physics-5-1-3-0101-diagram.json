@@ -1,0 +1,37 @@
+{
+  "id": "gcse-physics-5-1-3-0101-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 196\"><rect class=\"d-shape-2\" x=\"118\" y=\"6\" width=\"156\" height=\"24\"/><text class=\"d-small\" x=\"196\" y=\"22.9\" text-anchor=\"middle\">radio</text><rect class=\"d-shape\" x=\"118\" y=\"33\" width=\"156\" height=\"24\"/><text class=\"d-small\" x=\"196\" y=\"49.9\" text-anchor=\"middle\">microwave</text><rect class=\"d-shape-2\" x=\"118\" y=\"60\" width=\"156\" height=\"24\"/><text class=\"d-label d-ask\" x=\"196\" y=\"77.6\" text-anchor=\"middle\">?</text><rect class=\"d-shape\" x=\"118\" y=\"87\" width=\"156\" height=\"24\"/><text class=\"d-small\" x=\"196\" y=\"103.9\" text-anchor=\"middle\">visible</text><rect class=\"d-shape-2\" x=\"118\" y=\"114\" width=\"156\" height=\"24\"/><text class=\"d-small\" x=\"196\" y=\"130.9\" text-anchor=\"middle\">ultra-violet</text><rect class=\"d-shape\" x=\"118\" y=\"141\" width=\"156\" height=\"24\"/><text class=\"d-small\" x=\"196\" y=\"157.9\" text-anchor=\"middle\">X-rays</text><rect class=\"d-shape-2\" x=\"118\" y=\"168\" width=\"156\" height=\"24\"/><text class=\"d-small\" x=\"196\" y=\"184.9\" text-anchor=\"middle\">gamma-rays</text><line class=\"d-line\" x1=\"58\" y1=\"40\" x2=\"58\" y2=\"150\"/><polygon class=\"d-solid\" points=\"58,156 62.3,145.9 53.7,145.9\"/><text class=\"d-small\" x=\"58\" y=\"26.9\" text-anchor=\"middle\">longest</text><text class=\"d-small\" x=\"58\" y=\"180.9\" text-anchor=\"middle\">shortest</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-more.mjs",
+  "data": {},
+  "alt": "A list of the electromagnetic spectrum from longest to shortest wavelength: radio, microwave, a missing group marked with a question mark, visible, ultra-violet, X-rays, gamma-rays.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Light and electromagnetic waves (page 38)",
+      "quote": "describe the main groupings of the spectrum – radio, microwave, infra-red, visible (red to violet), ultra-violet, X-rays and gamma-rays, that these range from long to short wavelengths and from low to high frequencies, and that our eyes can only detect a limited range.",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T00:49:19Z",
+        "notes": "The product owner approved the drawing on 2026-12-30, after looking at pictures of the 47 new ones and asking for changes to four others. This covers the drawing, not its question's wording or its text for read aloud."
+      }
+    ]
+  }
+}

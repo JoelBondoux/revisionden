@@ -73,6 +73,7 @@
     "learning_point": "gcse-physics-10-1-2-lp-circular-orbits",
     "expected_seconds": 90,
     "prompt": "Two satellites are in stable circular orbits around the Earth. The orbit of satellite A has a smaller radius than the orbit of satellite B. Which satellite moves faster?",
+    "diagram_ref": "gcse-physics-10-1-2-0102-diagram",
     "options": [
       "Satellite A, because the effect of gravity is stronger closer to the Earth.",
       "Satellite B, because it has further to travel in each complete orbit.",

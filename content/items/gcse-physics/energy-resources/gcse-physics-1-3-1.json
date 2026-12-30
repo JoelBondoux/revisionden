@@ -7,6 +7,7 @@
     "learning_point": "gcse-physics-1-3-1-lp-choosing-equations",
     "expected_seconds": 150,
     "prompt": "A ball of mass 0.50 kg is dropped from rest and falls 7.2 m. No energy is dissipated as it falls. The gravitational field strength is 10 N/kg. Calculate the speed of the ball after it has fallen 7.2 m. Give your answer in metres per second (m/s).",
+    "diagram_ref": "gcse-physics-1-3-1-0101-diagram",
     "answer": {
       "value": "12",
       "unit": "m/s"
@@ -240,6 +241,7 @@
     "learning_point": "gcse-physics-1-3-1-lp-choosing-equations",
     "expected_seconds": 180,
     "prompt": "An electric motor lifts a load of mass 16 kg through a height of 1.8 m in 10 s. The potential difference across the motor is 12 V and the current through it is 4.0 A. The gravitational field strength is 10 N/kg. The useful output is the gravitational potential energy gained by the load. Calculate the efficiency of the motor. Give your answer as a decimal.",
+    "diagram_ref": "gcse-physics-1-3-1-0103-diagram",
     "answer": {
       "value": "0.6"
     },
