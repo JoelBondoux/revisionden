@@ -2880,6 +2880,10 @@ Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md
 - **Lesson complete** says when the lesson reached a level, mastered a topic or unlocked a look.
   Next mission and Done for today are equal in size. Learn mode answers carry optional `level` and
   `topic`. (PL6)
+- **First run:** avatar, privacy notice (short version first), one real question with Pip, then
+  Home; it can be skipped. Until three topics are tried Home offers the starting test as "Show Pip
+  what you know". **Welcome back:** after 7 days without an answer Home offers an easy
+  three-question start, with no mention of time away or a lost streak. (PL7)
 
 ## Rewards progression
 
