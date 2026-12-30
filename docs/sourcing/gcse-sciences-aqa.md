@@ -726,6 +726,17 @@ without opening the skull (4-1-6-0102), one case of brain damage cannot show tha
 involved (4-1-6-0103), impulses cannot pass badly damaged axons in the spinal cord (4-1-7-0101), and the
 pituitary gland is called the "master gland" and is just below the brain (4-2-1-0103).
 
+## Biology set 11: homeostasis and limiting factors
+
+**6 draft items, written by hand (2026-12-30)**, in `content/items/gcse-biology/homeostasis-limiting/`:
+DfE-B4.4.1 (both tiers) and DfE-B5.1.4 (Higher only), three each, both in Combined Science too. They
+wait for the owner's approval. Sourced as set 1. The blood glucose concentrations and the rates of
+photosynthesis are made up for the questions.
+
+Point not in a verified row: a very high fever may slow vital reactions because enzymes work less
+well (4-4-1-0102); the row says only that relatively constant conditions help enzymes and cells to
+work properly.
+
 ## Chemistry set 1: atomic structure
 
 **16 draft items, written by hand (2026-12-29)**, in `content/items/gcse-chemistry/atomic-structure/`:

@@ -438,9 +438,17 @@ describe('a counted number of forces, and speed in words', () => {
       '25 times as great',
       '25 times greater',
       '25 Times Greater',
+      '25 times as likely',
+      '25 times more likely',
     ])
       expect(withoutUnit(answer, 'times'), answer).toBe('25');
-    for (const answer of ['25 times smaller', '25 times less', '25 times as small', '25 bigger'])
+    for (const answer of [
+      '25 times smaller',
+      '25 times less',
+      '25 times as small',
+      '25 times less likely',
+      '25 bigger',
+    ])
       expect(withoutUnit(answer, 'times'), answer).toBe(answer);
   });
 
