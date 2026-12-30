@@ -7,6 +7,7 @@
     "learning_point": "gcse-physics-2-1-1-lp-forces-between-objects",
     "expected_seconds": 75,
     "prompt": "A magnet lies at rest on a rough wooden table. A second magnet, which is not touching it, pulls it sideways, but it does not move. Four forces act on the first magnet: its weight, a normal contact force, friction and a magnetic force. How many of these four are contact forces?",
+    "diagram_ref": "gcse-physics-2-1-1-0101-diagram",
     "answer": {
       "value": "2",
       "unit": "forces"

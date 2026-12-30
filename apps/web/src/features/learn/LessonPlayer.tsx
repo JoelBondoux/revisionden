@@ -4,6 +4,7 @@ import { LinePlotterLesson } from '../interactive/LinePlotterLesson';
 import { OutcomeGridLesson } from '../interactive/OutcomeGridLesson';
 import { BarModelLesson } from '../interactive/BarModelLesson';
 import { NumberLineLesson } from '../interactive/NumberLineLesson';
+import { FrequencyTreeLesson } from '../interactive/FrequencyTreeLesson';
 import { MoveCardsLesson } from '../interactive/MoveCardsLesson';
 import { BalanceStep } from '../interactive/BalanceStep';
 import { FactorGrid } from '../interactive/FactorGrid';
@@ -159,6 +160,7 @@ interface LessonPlayerProps {
   outcomeGrid?: import('@revisionden/core').LessonResponse['outcomeGrid'];
   barModel?: import('@revisionden/core').LessonResponse['barModel'];
   numberLine?: import('@revisionden/core').LessonResponse['numberLine'];
+  frequencyTree?: import('@revisionden/core').LessonResponse['frequencyTree'];
   title: string;
   factorGrid?: boolean;
   items: LearnItem[];
@@ -261,6 +263,13 @@ export function LessonPlayer(props: LessonPlayerProps) {
     return (
       <>
         <NumberLineLesson lesson={props.numberLine} onFinish={() => setReady(true)} />
+        <DraftNote />
+      </>
+    );
+  if (!ready && props.frequencyTree)
+    return (
+      <>
+        <FrequencyTreeLesson lesson={props.frequencyTree} onFinish={() => setReady(true)} />
         <DraftNote />
       </>
     );
