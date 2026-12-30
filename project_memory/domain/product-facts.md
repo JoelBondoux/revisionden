@@ -77,6 +77,10 @@ Tags: #product #rules #limits #defaults
   batches made from drafts are not affected). Larger is 413 `body_too_large`. This is what keeps
   zod 3's memory flaw (GHSA-mrhx-c7xc-m3w5, fixed only in zod 4.6.6) out of reach, so do not raise
   it without upgrading zod. Implemented in `apps/api/src/body-limit.ts`.
+- Security audit of 2026-12-30 (`pnpm audit`, `pip-audit`): with the T-deps updates, `dev` has one open
+  alert, zod 3 (see the size limit above). GitHub's own alert list scans `main`, so it goes on showing
+  alerts already fixed on `dev` until the next release. Fixed versions of packages we only get through
+  others are held under `overrides` in `pnpm-workspace.yaml`.
 
 ## Subjects
 
