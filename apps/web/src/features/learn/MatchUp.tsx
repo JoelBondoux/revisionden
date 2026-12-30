@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { LearnAttemptResponse, LearnItem, MatchUp as MatchUpData } from '@revisionden/core';
 import { Button } from '../../components/Button';
 import { MathText } from '../../components/MathText';
-import { NewRewards } from './NewRewards';
+import { PrizeWon } from './PrizeWon';
 import './match-up.css';
 
 type Results = Record<string, LearnAttemptResponse>;
@@ -145,7 +145,7 @@ export function MatchUp({ data: { items, answers }, submit, onDone }: MatchUpPro
           {right === items.length ? 'All three right!' : `${right} of ${items.length} right`}
         </p>
       )}
-      {done && <NewRewards rewards={marked.flatMap((r) => r?.newlyEarned ?? [])} />}
+      {done && <PrizeWon rewards={marked.flatMap((r) => r?.newlyEarned ?? [])} />}
       <div className="lesson__next">
         {done ? (
           <Button block onClick={onDone}>

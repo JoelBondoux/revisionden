@@ -82,29 +82,14 @@ export function showsComboBadge(combo: number): boolean {
   return combo >= 2;
 }
 
+/** The badge grows at 3, 5 and 10 in a row (PL11). */
+export function comboTier(combo: number): 0 | 3 | 5 | 10 {
+  return combo >= 10 ? 10 : combo >= 5 ? 5 : combo >= 3 ? 3 : 0;
+}
+
 /** How many steps the correct chime rises for a combo (up to 6). */
 export function comboStep(combo: number): number {
   return Math.max(0, Math.min(combo, 6));
-}
-
-/** Pip's short line for the current question. Always encouraging; never a fail word. */
-export function pipLine({
-  index,
-  total,
-  combo,
-  recall = false,
-}: {
-  index: number;
-  total: number;
-  combo: number;
-  /** The warm-up before a lesson (PL4): its last question is not the last of the lesson. */
-  recall?: boolean;
-}): string {
-  if (total > 1 && index === total - 1)
-    return recall ? 'One more, then your lesson.' : 'Last one. Finish strong!';
-  if (showsComboBadge(combo)) return `${combo} in a row! Keep it going.`;
-  if (index === 0) return "Warm-up! Let's go.";
-  return 'Nice and steady. You’ve got this.';
 }
 
 /** Ease-out cubic: fast at first, settling gently. */

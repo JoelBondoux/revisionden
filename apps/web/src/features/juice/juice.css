@@ -148,6 +148,21 @@
   animation: pop var(--motion-medium) var(--ease-spring);
 }
 
+/* Bigger at 3, 5 and 10 in a row (PL11): size and a thicker edge, never colour alone. */
+.combo-badge[data-tier] {
+  box-shadow: 0 0 0 2px var(--arena-gold);
+}
+
+.combo-badge[data-tier='5'] {
+  font-size: 1.1em;
+  box-shadow: 0 0 0 4px var(--arena-gold);
+}
+
+.combo-badge[data-tier='10'] {
+  font-size: 1.2em;
+  box-shadow: 0 0 0 6px var(--arena-gold);
+}
+
 @keyframes pop {
   0% {
     opacity: 0;

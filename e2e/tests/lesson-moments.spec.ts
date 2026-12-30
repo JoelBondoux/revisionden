@@ -70,10 +70,6 @@ async function finishLesson(page: Page, big: boolean) {
   await page.goto('/learn/topic/demo-topic-a');
   await page.getByLabel('Your answer').fill('demo');
   await page.getByRole('button', { name: 'Check' }).click();
-  if (big) {
-    await page.getByRole('button', { name: 'Open the prize box' }).click();
-    await page.getByRole('button', { name: 'Collect' }).click();
-  }
   await page.getByRole('button', { name: 'Finish' }).click();
   await expect(page.getByRole('heading', { name: 'Lesson complete' })).toBeVisible();
 }
@@ -106,9 +102,15 @@ for (const [width, height] of [
     const moments = page.getByRole('list', { name: 'Big moments' });
     await expect(moments).toContainText('Level 3 reached');
     await expect(moments).toContainText('Topic mastered: Ordering made-up numbers');
-    // The hardest case for one screen: a level, a topic and a look at once.
+    // PL11: the end opens at its top, where the prize is, and the prize is the child's to open.
+    const prize = page.getByRole('button', { name: 'Open your prize' });
+    await expect(prize).toBeInViewport({ ratio: 1 });
+    // The hardest case for one screen: a prize, a level, a topic and a look at once.
     if (height === 844)
       await expect(page.getByRole('link', { name: 'Done for today' })).toBeInViewport({ ratio: 1 });
+    await prize.click();
+    await page.getByRole('button', { name: 'Open the prize box' }).click();
+    await page.getByRole('button', { name: 'Collect' }).click();
     await page.getByRole('button', { name: 'Try Sticker Book now' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-effect-style', 'sticker-book');
     await page.getByRole('button', { name: 'Go back to Doodle Diary' }).click();

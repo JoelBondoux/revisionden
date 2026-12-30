@@ -411,3 +411,24 @@
 .first-question__hello > * {
   margin: 0;
 }
+
+/* PL11: the last question is marked, so the end is in sight. */
+.lesson__final {
+  flex: none;
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  border: 2px solid var(--color-control-edge);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: var(--font-weight-black);
+}
+
+.prize-won {
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+}
+
+.set-complete .prizes-to-open {
+  margin-bottom: var(--space-3);
+}

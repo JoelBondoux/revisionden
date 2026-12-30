@@ -8,6 +8,7 @@ import { Button, ButtonLink } from '../../components/Button';
 import { useStudent } from '../../session/StudentContext';
 import { useLearnApi } from './learnApi';
 import { LessonPlayer } from './LessonPlayer';
+import { PrizesLeft } from '../rewards/PrizesLeft';
 import { LookChoice } from './LookChoice';
 
 /** One tap answers these, so they make the kindest first question. */
@@ -48,7 +49,13 @@ export function FirstQuestionPage() {
 
   if (first.status !== 'ready') return <LoadingOrError resource={first} />;
   if (!first.data) return <Navigate to="/home" replace />;
-  if (answered) return <LookChoice onDone={() => navigate('/home')} />;
+  if (answered)
+    return (
+      <>
+        <PrizesLeft />
+        <LookChoice onDone={() => navigate('/home')} />
+      </>
+    );
   if (started)
     return (
       <LessonPlayer

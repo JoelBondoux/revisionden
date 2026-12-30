@@ -32,7 +32,8 @@
 - **Wrong answer:** small horizontal shake (0.4 s), the right option is highlighted, soft low tone.
   No red flashes, no "fail" words.
 - **Combo:** from 2 right in a row a "COMBO ×n" badge pops in; the chime rises a step per combo
-  (up to 6). A wrong answer quietly resets it.
+  (up to 6). A wrong answer quietly resets it. The badge steps up in size and edge at 3, 5 and 10,
+  and Pip has a line for each (PL11).
 - **Progress bar:** glowing fill with a springy overshoot.
 - **Buttons:** chunky with a bottom edge, press-down on tap; the main call to action
   pulses gently and has a moving shine. A pressed button only sinks (at most 3px down, or down
@@ -53,7 +54,10 @@
   time." A slow right answer adds "Nice one. That took a little while, so it'll come back
   another day to make it stick." Same sounds as any answer; no penalty or fail words, retries
   can build a combo, and a lesson always ends on a success.
-- **Pip the fox** reacts with a short line (warm-up, combo, last question).
+- **Pip the fox** has about 60 short lines, each tied to what just happened: start, warm-up,
+  steady, right, not right, helped, a comeback, 3, 5 and 10 in a row, and the last question
+  (PL11, `juice/pip/lines.ts`). A test holds the house rules: short, and never blame, hurry,
+  comparison, streak talk or a nudge to do more. A new line goes in the list for its moment.
 - **Reward reveals** use U's tiered reward sounds with a matching visual tier (common to
   legendary). A reveal always shows exactly what was earned and why: no mystery boxes.
 - **Prize box (J17):** rewards earned by an answer or a flashcard session arrive in the den prize

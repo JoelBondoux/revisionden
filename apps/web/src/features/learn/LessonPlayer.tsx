@@ -11,6 +11,7 @@ import { FactorGrid } from '../interactive/FactorGrid';
 import { useOnScreenContent } from '../feedback/details';
 import { LessonAvatar } from '../juice/pip/LessonAvatar';
 import { LessonPip } from '../juice/pip/LessonPip';
+import { pipLine, type AfterAnswer } from '../juice/pip/lines';
 import { useMyAvatar } from '../me/MyAvatarContext';
 import { reactToAnswer } from '../juice/pip/reactions';
 import { Link } from 'react-router-dom';
@@ -38,7 +39,6 @@ import {
   Shake,
   comboStep,
   nextCombo,
-  pipLine,
   useCelebrate,
 } from '../juice';
 import { markSound, useSound } from '../sound';
@@ -47,7 +47,9 @@ import { answerReaction, type AnswerReactionEvent } from './reaction';
 import { HelpPanel } from './HelpPanel';
 import { NO_MOMENTS, momentsAfter } from './moments';
 import { MatchUp } from './MatchUp';
-import { NewRewards } from './NewRewards';
+import { useStudent } from '../../session/StudentContext';
+import { keepPrizes } from '../rewards/waitingPrizes';
+import { PrizeWon } from './PrizeWon';
 import { DraftNote, ItemInput, toAnswer, type Answer, type Draft, type OptionMark } from './parts';
 import { SetComplete } from './SetComplete';
 import { typedRow, UnreadableLineNote } from './unreadable';
@@ -196,6 +198,10 @@ function comeBackNote(entry: LessonEntry<LearnItem>): string | null {
   return null;
 }
 
+/** How the answer went, for Pip's line (PL11). */
+const afterAnswer = (result: LearnAttemptResponse, comeback: boolean): AfterAnswer =>
+  !result.correct ? 'wrong' : result.helped ? 'helped' : comeback ? 'comeback' : 'right';
+
 /** Questions that can come back after a wrong answer (not self-rated cards or long answers). */
 const canRetry = (item: LearnItem) => item.type !== 'flashcard' && item.type !== 'extended_answer';
 const isRetryEntry = (entry: LessonEntry<LearnItem>) =>
@@ -306,7 +312,9 @@ function MarkedLesson({
   onAnswerReaction = reactToAnswer,
 }: LessonPlayerProps) {
   const api = useLearnApi();
+  const { studentId } = useStudent();
   const { play } = useSound();
+  const [lineSeed] = useState(() => Math.floor(Math.random() * 100));
   const myAvatar = useMyAvatar();
   const [queue, setQueue] = useState<LessonEntry<LearnItem>[]>(() =>
     items.map((item) => ({ item })),
@@ -429,6 +437,8 @@ function MarkedLesson({
     });
     setProgress(marked.progress);
     setMoments((so) => momentsAfter(so, marked));
+    // PL11: opened together at the end, so a prize never breaks into the questions.
+    keepPrizes(studentId, marked.newlyEarned);
     setCombo(streak);
     setBestCombo((best) => Math.max(best, streak));
     setTotals((t) => ({
@@ -518,6 +528,8 @@ function MarkedLesson({
         return;
       }
       setDone(true);
+      // PL11: the end starts at its top, where the prize is, not where the last question was.
+      if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
       return;
     }
     if (extended !== queue) setQueue(extended);
@@ -556,6 +568,7 @@ function MarkedLesson({
     extra: result?.correct && option === right ? <RightAnswerEffects combo={combo} /> : null,
   });
   const opening = matchUp ? 1 : 0;
+  const final = isLast && queue.length > 1 && !recall && entry.reason !== 'confidence';
   const header = (
     <div className="lesson__top">
       {/* J14b: Pip, the Home button, in the lesson's own header row. */}
@@ -603,7 +616,15 @@ function MarkedLesson({
         {/* J14b: one Pip (in the header above); his line sits beside the student's avatar. */}
         <div className="lesson__pip">
           <p className="lesson__pip-line">
-            {pipLine({ index, total: queue.length, combo, recall })}
+            {pipLine({
+              index,
+              total: queue.length,
+              combo,
+              recall,
+              closing: entry.reason === 'confidence',
+              after: result && afterAnswer(result, comeback),
+              seed: lineSeed,
+            })}
           </p>
           <ComboBadge combo={combo} />
           <LessonAvatar code={myAvatar?.code} />
@@ -611,6 +632,7 @@ function MarkedLesson({
         {/* PL4: one short row. The daily goal waits for the end of the lesson. */}
         <div className="lesson__title">
           <h1>{title}</h1>
+          {final && <p className="lesson__final">Final question</p>}
           {aside}
         </div>
         {intro && index === 0 && <p className="secondary-text lesson__intro">{intro}</p>}
@@ -676,7 +698,7 @@ function MarkedLesson({
               boxRef={feedbackRef}
             />
           )}
-          {result && <NewRewards rewards={result.newlyEarned} />}
+          {result && <PrizeWon rewards={result.newlyEarned} />}
         </div>
         {/* PL4: beside the footer, not in it, so it can stay at the bottom of the screen while the
             question above is still taller than the screen. */}

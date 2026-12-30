@@ -1,6 +1,13 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Pip, type PipMood } from '../../components/Pip';
-import { burstParticles, confettiPieces, rollValue, showsComboBadge, type Random } from './logic';
+import {
+  burstParticles,
+  confettiPieces,
+  comboTier,
+  rollValue,
+  showsComboBadge,
+  type Random,
+} from './logic';
 import { useReducedMotion } from './motion';
 import './juice.css';
 
@@ -51,7 +58,7 @@ export function Shake({ active, children }: { active: boolean; children: ReactNo
 export function ComboBadge({ combo }: { combo: number }) {
   if (!showsComboBadge(combo)) return null;
   return (
-    <p key={combo} className="combo-badge">
+    <p key={combo} className="combo-badge" data-tier={comboTier(combo) || undefined}>
       COMBO ×{combo}
     </p>
   );

@@ -1,3 +1,4 @@
+import { PIP_LINES } from '../juice/pip/lines';
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
@@ -99,13 +100,15 @@ describe('Lesson player in the arena (game feel)', () => {
     expect(screen.queryByText(/COMBO/)).not.toBeInTheDocument();
   });
 
-  it('has Pip warm up on the first question and call out the last one', async () => {
+  it('has Pip open the lesson and call out the last question', async () => {
     only(1, 2);
     renderRoute('/learn/topic/demo-topic-a');
-    expect(await screen.findByText(/warm-up/i)).toBeInTheDocument();
+    await screen.findByLabelText('Your answer');
+    const line = () => document.querySelector('.lesson__pip-line')!.textContent;
+    expect(PIP_LINES.start).toContain(line());
     await answerText('demo answer');
     await click('Continue');
-    expect(await screen.findByText(/last one/i)).toBeInTheDocument();
+    expect(PIP_LINES.last).toContain(line());
   });
 
   it('uses a glowing progress bar that moves on as each answer is marked', async () => {

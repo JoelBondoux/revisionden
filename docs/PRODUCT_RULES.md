@@ -161,11 +161,16 @@ formula and its assumptions. Summary of what is built:
   ends on leaving the page. Styles are never bought, never random and never tied to a streak. Doodle Diary
   is the free default (J10d). The child chooses in Settings
   → Effect style.
-- Rewards are celebrated where they are earned (workstream F4, product owner via lead,
-  2026-11-25): an answer or a finished flashcard session saves any new reward once and shows
-  "New reward: …" with the reward sound on that screen (the starting test waits for its results
-  screen). Those rewards are not shown again as "New!" on the Rewards page; the Rewards page
-  announces only rewards first seen there (for example the starting-test milestone).
+- Rewards are named where they are earned and opened at the end (PL11, owner decision 2026-12-30;
+  replaces F4's "celebrated where they are earned", 2026-11-25): an answer that wins a reward says
+  at once "You won …. Open it at the end." The end of the lesson has one button, "Open your prize",
+  for everything won in it, warm-up and match-up included. Leaving early, or not opening them,
+  loses nothing: the box opens on the next page outside a lesson. A finished flashcard session and
+  the starting test's results screen show the box as before. Those rewards are not shown again as
+  "New!" on the Rewards page, which announces only rewards first seen there.
+- A lesson has a shape (PL11): a warm-up when there is one, a match-up when there is one, the
+  questions, and a last one marked **Final question**. The mark is a signpost only: it is worth the
+  same XP. The easy question added after a wrong last answer is not marked as another final one.
 - Implemented: `packages/core/src/rewards.ts`, `levels.ts`, `chapters.ts`, `reward-xp.ts`,
   `reward-stats.ts`, `rewards-schemas.ts`; API `apps/api/src/routes/rewards.ts`.
 - Parent-set reward met (workstream H2): the parent gets one notification per reward on each of

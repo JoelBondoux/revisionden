@@ -6,6 +6,7 @@ import { BottomNav } from '../components/BottomNav';
 import { BugButton } from '../features/feedback/BugButton';
 import { BugButtonProvider, useBugButtonVisible } from '../features/feedback/bugButtonContext';
 import { RewardNotices } from '../features/feedback/RewardNotices';
+import { PrizesLeft } from '../features/rewards/PrizesLeft';
 import { MuteButton } from '../features/sound';
 import { PipHomeButton, usePipSubject } from '../features/juice/pip';
 import { useLessonShowsPip } from '../features/juice/pip/lessonPipRow';
@@ -124,6 +125,7 @@ function StudentLayout() {
       {/* No Get help link here: it lives on Settings, reached from Me (owner, 2026-11-26). The
           version line is on About only (UX-1). */}
       <RewardNotices />
+      <PrizesLeft />
     </div>
   );
 }
