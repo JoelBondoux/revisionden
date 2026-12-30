@@ -46,6 +46,8 @@ import {
   weakSpotsTurnedStrong,
   type ItemType,
   type ParentReward,
+  levelProgress,
+  type LevelNow,
   type RewardCardResponse,
   type RewardStats,
   type StudentRewardsResponse,
@@ -133,7 +135,10 @@ async function loadStats(
   const correct = answerRows.filter((a) => a.correct);
   // Bug Hunter XP (workstream L) is given by the operator, so it counts for levels as it stands;
   // it is not an answer, so it does not fill year chapters.
-  const totalRewardXp = rewardableXp(xpEvents) + (await bugRewardXp(db, studentId));
+  const bugXp = await bugRewardXp(db, studentId);
+  const totalRewardXp = rewardableXp(xpEvents) + bugXp;
+  // PL6: what it was before anything earned at this moment, so a level-up can be told apart.
+  const rewardXpBefore = rewardableXp(xpEvents.filter((e) => e.at < now)) + bugXp;
   const stats: Partial<RewardStats> = {
     ...progressionStats({ xpEvents, yearGroup, today: localDate(now), totalRewardXp }),
     ...masteryStats(await courseMastery(db, studentId)),
@@ -195,7 +200,7 @@ async function loadStats(
     correctAnswersAt: correct.map((a) => a.at),
     goalDays: goalDays.map((g) => g.day),
   });
-  return { stats, seasonProgress, totalRewardXp };
+  return { stats, seasonProgress, totalRewardXp, rewardXpBefore };
 }
 
 /** When the student's completed flashcard sessions finished (Founding Tester, R5). */
@@ -315,20 +320,29 @@ async function earnRewards(
 
 /**
  * Saves rewards the student has just earned and returns them, for the screens where they are
- * earned (an answer, a finished flashcard session), so the reward sound plays there (F4).
+ * earned (an answer, a finished flashcard session), so the reward sound plays there (F4). Also says
+ * the student's level now and whether this moment's XP reached it (PL6).
  */
 export async function saveNewRewards(
   db: Database,
   studentId: string,
   now: Date,
   options: RewardOptions = {},
-): Promise<RewardCardResponse[]> {
+): Promise<{ newlyEarned: RewardCardResponse[]; level: LevelNow }> {
   const [student] = await db
     .select({ id: students.id, yearGroup: students.yearGroup })
     .from(students)
     .where(eq(students.id, studentId));
   if (!student) throw notFound('Student not found');
-  return (await earnRewards(db, student, now, options)).newlyEarned;
+  const { newlyEarned, totalRewardXp, rewardXpBefore } = await earnRewards(
+    db,
+    student,
+    now,
+    options,
+  );
+  const { level, xpIntoLevel, xpForNext } = levelProgress(totalRewardXp);
+  const up = level > levelProgress(rewardXpBefore).level;
+  return { newlyEarned, level: { level, xpIntoLevel, xpForNext, up } };
 }
 
 /** Loads progress, saves anything newly earned and builds the rewards view. */

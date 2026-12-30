@@ -1,8 +1,12 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import type { Progress } from '@revisionden/core';
 import { stubReducedMotion } from '../juice/testing';
 import { resetParticles } from '../juice/particles/burst';
+import { EffectStyleProvider } from '../juice/styles';
+import { StudentProvider } from '../../session/StudentContext';
+import { NO_MOMENTS, momentsAfter } from './moments';
 import { SetComplete } from './SetComplete';
 
 const progress = (over: Partial<Progress> = {}): Progress => ({
@@ -138,5 +142,155 @@ describe('Set complete', () => {
       screen.getByRole('link', { name: 'Great work today. See you tomorrow' }),
     ).toHaveAttribute('href', '/home');
     expect(screen.queryByText('Start: Topic b')).not.toBeInTheDocument();
+  });
+});
+
+// PL6: levelling up, mastering a topic and unlocking a look passed without a word.
+describe('the big moments', () => {
+  const level = { level: 4, xpIntoLevel: 20, xpForNext: 450, up: true };
+  const topic = {
+    topicId: 'a',
+    title: 'Ordering numbers',
+    masteryPercent: 82,
+    mastered: true,
+    justMastered: true,
+  };
+  const big = () => screen.getByRole('list', { name: 'Big moments' });
+
+  it('says a level was reached, with Pip', () => {
+    show({ moments: { ...NO_MOMENTS, level, levelUp: true } });
+    expect(within(big()).getByText('Level 4 reached')).toBeInTheDocument();
+    expect(screen.getByText('Level 4! You earned that.')).toBeInTheDocument();
+  });
+
+  it('shows how the level and the topic stand on the way there', () => {
+    show({
+      moments: {
+        ...NO_MOMENTS,
+        level: { ...level, up: false },
+        topic: { ...topic, masteryPercent: 62, mastered: false, justMastered: false },
+      },
+    });
+    expect(screen.getByRole('progressbar', { name: 'Ordering numbers' })).toHaveAttribute(
+      'aria-valuetext',
+      '62% mastered',
+    );
+    expect(screen.getByRole('progressbar', { name: 'Level 4' })).toHaveAttribute(
+      'aria-valuetext',
+      '20 of 450 XP to level 5',
+    );
+  });
+
+  it('says a topic was mastered', () => {
+    show({ moments: { ...NO_MOMENTS, topic, mastered: ['Ordering numbers'] } });
+    expect(within(big()).getByText('Topic mastered: Ordering numbers')).toBeInTheDocument();
+  });
+
+  it('shows no big moments, and no missing numbers, on an ordinary lesson', () => {
+    show({ moments: { ...NO_MOMENTS, level: { ...level, up: false } } });
+    expect(screen.queryByRole('list', { name: 'Big moments' })).not.toBeInTheDocument();
+    expect(screen.queryByText(/reached/)).not.toBeInTheDocument();
+  });
+
+  it('lets a new look be worn at once, and taken off again', async () => {
+    window.localStorage.setItem('revisionden.studentId', 'student-1');
+    render(
+      <MemoryRouter>
+        <StudentProvider>
+          <EffectStyleProvider loadUnlocked={async () => ['sticker-book']}>
+            <SetComplete
+              correct={5}
+              marked={5}
+              xp={50}
+              bestCombo={5}
+              progress={progress()}
+              moments={{ ...NO_MOMENTS, newStyles: ['sticker-book'] }}
+            />
+          </EffectStyleProvider>
+        </StudentProvider>
+      </MemoryRouter>,
+    );
+    expect(within(big()).getByText('New look: Sticker Book')).toBeInTheDocument();
+    const look = () => document.documentElement.dataset.effectStyle;
+    expect(look()).toBe('doodle-diary');
+    await userEvent.click(await screen.findByRole('button', { name: 'Try Sticker Book now' }));
+    expect(look()).toBe('sticker-book');
+    await userEvent.click(screen.getByRole('button', { name: 'Go back to Doodle Diary' }));
+    expect(look()).toBe('doodle-diary');
+  });
+});
+
+describe('what to do next', () => {
+  it('offers stopping as plainly as going on: same kind of button, no pulsing', () => {
+    show({ next: { href: '/learn/topic/b', title: 'Start: Topic b' } });
+    const next = screen.getByRole('link', { name: 'Next mission' });
+    const done = screen.getByRole('link', { name: 'Done for today' });
+    expect(done).toHaveAttribute('href', '/home');
+    expect(done).toHaveClass('btn', 'btn--block');
+    expect(next).not.toHaveClass('cta-pulse');
+  });
+
+  it('offers a second topic to choose from when there is one', () => {
+    show({
+      next: {
+        href: '/learn/topic/b',
+        title: 'Start: Topic b',
+        other: { href: '/learn/topic/c', title: 'Topic c' },
+      },
+    });
+    expect(screen.getByRole('link', { name: 'Or try Topic c' })).toHaveAttribute(
+      'href',
+      '/learn/topic/c',
+    );
+  });
+});
+
+describe('collecting a lesson’s moments', () => {
+  const answer = (over: object) => ({ newlyEarned: [], ...over }) as never;
+  const topic = (topicId: string, justMastered = false) => ({
+    topicId,
+    title: topicId,
+    masteryPercent: 50,
+    mastered: justMastered,
+    justMastered,
+  });
+
+  it('keeps a level-up from the middle of the lesson and the latest standing', () => {
+    let m = momentsAfter(
+      NO_MOMENTS,
+      answer({ level: { level: 2, xpIntoLevel: 5, xpForNext: 350, up: true } }),
+    );
+    m = momentsAfter(
+      m,
+      answer({ level: { level: 2, xpIntoLevel: 15, xpForNext: 350, up: false } }),
+    );
+    expect(m.levelUp).toBe(true);
+    expect(m.level?.xpIntoLevel).toBe(15);
+  });
+
+  it('shows one topic’s standing only when the whole lesson was on it', () => {
+    const one = momentsAfter(NO_MOMENTS, answer({ topic: topic('a') }));
+    expect(momentsAfter(one, answer({ topic: topic('a') })).topic?.topicId).toBe('a');
+    const mixed = momentsAfter(one, answer({ topic: topic('b') }));
+    expect(mixed.topic).toBeNull();
+    const more = momentsAfter(mixed, answer({ topic: topic('a', true) }));
+    expect(more.topic).toBeNull();
+    // Mastering one in a 5-a-day still counts.
+    expect(more.mastered).toEqual(['a']);
+  });
+
+  it('picks out new looks, and copes with an older API that sends none of this', () => {
+    const earned = [
+      {
+        items: [
+          { kind: 'effectStyle', id: 'pop-burst' },
+          { kind: 'badge', id: 'x' },
+        ],
+      },
+    ];
+    expect(momentsAfter(NO_MOMENTS, answer({ newlyEarned: earned })).newStyles).toEqual([
+      'pop-burst',
+    ]);
+    expect(momentsAfter(NO_MOMENTS, answer({}))).toEqual(NO_MOMENTS);
   });
 });

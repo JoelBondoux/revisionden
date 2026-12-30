@@ -39,7 +39,9 @@ import {
   xpForAnswer,
   type Candidate,
   type ItemType,
+  MASTERED_TOPIC_PERCENT,
   type LearnAttemptResponse,
+  type TopicNow,
   type LearnItem,
   type TopicMastery,
 } from '@revisionden/core';
@@ -113,7 +115,12 @@ function lessonResponse(list: LearnItem[]) {
 }
 
 /** Mastery (0–100) recomputed from the student's latest attempts in a topic. */
+/** Saves the topic's mastery after an answer; returns it before and after, 0 to 100. */
 async function updateMastery(db: Database, studentId: string, topicId: string, now: Date) {
+  const [old] = await db
+    .select({ value: mastery.value })
+    .from(mastery)
+    .where(and(eq(mastery.studentId, studentId), eq(mastery.topicId, topicId)));
   const recent = await db
     .select({
       score: attempts.score,
@@ -150,6 +157,27 @@ async function updateMastery(db: Database, studentId: string, topicId: string, n
       target: [mastery.studentId, mastery.topicId],
       set: { value: value / 100, updatedAt: now },
     });
+  return { before: Math.round((old?.value ?? 0) * 100), after: value };
+}
+
+/** How the topic stands, in words the app can show (PL6). */
+async function topicNow(
+  db: Database,
+  topicId: string,
+  { before, after }: { before: number; after: number },
+): Promise<TopicNow> {
+  const [topic] = await db
+    .select({ title: topics.title })
+    .from(topics)
+    .where(eq(topics.id, topicId));
+  const mastered = after >= MASTERED_TOPIC_PERCENT;
+  return {
+    topicId,
+    title: topic!.title,
+    masteryPercent: after,
+    mastered,
+    justMastered: mastered && before < MASTERED_TOPIC_PERCENT,
+  };
 }
 
 export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
@@ -712,7 +740,8 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
       })
       .returning({ id: attempts.id, createdAt: attempts.createdAt });
     // A flashcard is a self-rating: it never changes mastery (or the predicted grade).
-    if (row.type !== 'flashcard') await updateMastery(db, studentId, row.topicId, now);
+    const topicChange =
+      row.type === 'flashcard' ? null : await updateMastery(db, studentId, row.topicId, now);
 
     // Learning from mistakes (F5): slow right answers are shaky; wrong and shaky answers put the
     // learning point on the review ladder; a wrong answer offers a similar question.
@@ -753,6 +782,7 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
         ? await addWrongAnswerCard(db, studentId, row, now)
         : false;
     const progress = await awardXp(db, studentId, xpEarned, now);
+    const settled = await saveNewRewards(db, studentId, now, { betaEndsAt: config.betaEndsAt });
     const explanation = explanationOf(row);
     const response: LearnAttemptResponse = {
       id: saved!.id,
@@ -778,7 +808,10 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
       combo,
       comboBonusXp: comboBonus,
       ...(timed ? { shaky, ...help } : {}),
-      newlyEarned: await saveNewRewards(db, studentId, now, { betaEndsAt: config.betaEndsAt }),
+      newlyEarned: settled.newlyEarned,
+      // PL6: for the end of a lesson. Test mode stays quiet until its results.
+      ...(learning ? { level: settled.level } : {}),
+      ...(learning && topicChange ? { topic: await topicNow(db, row.topicId, topicChange) } : {}),
     };
     return c.json(response);
   });

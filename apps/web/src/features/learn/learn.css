@@ -261,6 +261,71 @@
   margin-bottom: var(--space-4);
 }
 
+.set-complete {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: 0;
+}
+
+.set-complete > .card {
+  width: 100%;
+}
+
+.set-complete .lesson__pip-line {
+  flex: none;
+  align-self: flex-start;
+}
+
+/* PL6: a level, a topic or a look reached in this lesson, one line each. */
+.big-moments {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.big-moment {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-success-soft);
+  color: var(--color-success-edge);
+  font-weight: var(--font-weight-black);
+  overflow-wrap: anywhere;
+}
+
+.set-complete .big-moment .btn {
+  width: auto;
+}
+
+.standing {
+  display: grid;
+  gap: var(--space-1);
+  margin-bottom: var(--space-3);
+}
+
+.standing > span {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-3);
+  font-size: var(--font-size-sm);
+  text-align: start;
+}
+
+.set-complete__choice {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: var(--space-3);
+  margin-block: var(--space-2);
+}
+
 .set-complete__next {
   margin: 0;
   text-align: center;

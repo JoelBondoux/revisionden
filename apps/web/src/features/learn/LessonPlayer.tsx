@@ -45,6 +45,7 @@ import { markSound, useSound } from '../sound';
 import { useLearnApi } from './learnApi';
 import { answerReaction, type AnswerReactionEvent } from './reaction';
 import { HelpPanel } from './HelpPanel';
+import { NO_MOMENTS, momentsAfter } from './moments';
 import { NewRewards } from './NewRewards';
 import { DraftNote, ItemInput, toAnswer, type Answer, type Draft, type OptionMark } from './parts';
 import { SetComplete } from './SetComplete';
@@ -325,6 +326,7 @@ function MarkedLesson({
   const [totals, setTotals] = useState({ correct: 0, marked: 0, xp: 0 });
   const [combo, setCombo] = useState(0);
   const [bestCombo, setBestCombo] = useState(0);
+  const [moments, setMoments] = useState(NO_MOMENTS);
   const [done, setDone] = useState(false);
   const nextLesson = useNextLesson(done);
   const shownAt = useRef(Date.now());
@@ -459,6 +461,7 @@ function MarkedLesson({
       });
       setResult(marked);
       setProgress(marked.progress);
+      setMoments((so) => momentsAfter(so, marked));
       setCombo(streak);
       setBestCombo((best) => Math.max(best, streak));
       setTotals((t) => ({
@@ -512,6 +515,7 @@ function MarkedLesson({
           bestCombo={bestCombo}
           progress={progress}
           next={nextLesson}
+          moments={moments}
         />
       </div>
     );
