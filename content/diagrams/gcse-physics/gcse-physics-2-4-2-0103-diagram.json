@@ -1,0 +1,37 @@
+{
+  "id": "gcse-physics-2-4-2-0103-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 180\"><polygon class=\"d-white\" points=\"114.4,101.8 121.8,100.1 121.8,91.9 114.4,90.2 112.4,84 117.3,78.3 112.6,71.7 105.6,74.6 100.3,70.8 100.9,63.2 93.2,60.7 89.3,67.2 82.7,67.2 78.8,60.7 71.1,63.2 71.7,70.8 66.4,74.6 59.4,71.7 54.7,78.3 59.6,84 57.6,90.2 50.2,91.9 50.2,100.1 57.6,101.8 59.6,108 54.7,113.7 59.4,120.3 66.4,117.4 71.7,121.2 71.1,128.8 78.8,131.3 82.7,124.8 89.3,124.8 93.2,131.3 100.9,128.8 100.3,121.2 105.6,117.4 112.6,120.3 117.3,113.7 112.4,108\"/><circle class=\"d-solid\" cx=\"86\" cy=\"96\" r=\"3.5\"/><polygon class=\"d-white\" points=\"244.7,102.1 251.9,99.8 251.9,92.2 244.7,89.9 243.6,83.1 249.8,78.7 247.4,71.4 239.8,71.4 236.7,65.3 241.2,59.2 236.7,53 229.5,55.4 224.6,50.5 227,43.3 220.8,38.8 214.7,43.3 208.6,40.2 208.6,32.6 201.3,30.2 196.9,36.4 190.1,35.3 187.8,28.1 180.2,28.1 177.9,35.3 171.1,36.4 166.7,30.2 159.4,32.6 159.4,40.2 153.3,43.3 147.2,38.8 141,43.3 143.4,50.5 138.5,55.4 131.3,53 126.8,59.2 131.3,65.3 128.2,71.4 120.6,71.4 118.2,78.7 124.4,83.1 123.3,89.9 116.1,92.2 116.1,99.8 123.3,102.1 124.4,108.9 118.2,113.3 120.6,120.6 128.2,120.6 131.3,126.7 126.8,132.8 131.3,139 138.5,136.6 143.4,141.5 141,148.7 147.2,153.2 153.3,148.7 159.4,151.8 159.4,159.4 166.7,161.8 171.1,155.6 177.9,156.7 180.2,163.9 187.8,163.9 190.1,156.7 196.9,155.6 201.3,161.8 208.6,159.4 208.6,151.8 214.7,148.7 220.8,153.2 227,148.7 224.6,141.5 229.5,136.6 236.7,139 241.2,132.8 236.7,126.7 239.8,120.6 247.4,120.6 249.8,113.3 243.6,108.9\"/><circle class=\"d-solid\" cx=\"184\" cy=\"96\" r=\"3.5\"/><text class=\"d-small\" x=\"86\" y=\"154.9\" text-anchor=\"middle\">small gear</text><text class=\"d-small\" x=\"86\" y=\"172.9\" text-anchor=\"middle\">(driving)</text><text class=\"d-small\" x=\"266\" y=\"100.9\">large</text><text class=\"d-small\" x=\"266\" y=\"118.9\">gear</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-last.mjs",
+  "data": {},
+  "alt": "A small gear driving a larger gear, their teeth together.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Forces (page 36)",
+      "quote": "explain how levers and gears transmit the rotational effects of forces.",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T13:20:49Z",
+        "notes": "Owner approved the drawing after review in the project (the question's wording is not covered)."
+      }
+    ]
+  }
+}

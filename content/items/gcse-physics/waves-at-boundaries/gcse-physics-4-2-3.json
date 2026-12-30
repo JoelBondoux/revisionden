@@ -7,6 +7,7 @@
     "learning_point": "gcse-physics-4-2-3-lp-waves-for-detection",
     "expected_seconds": 120,
     "prompt": "A ship sends a pulse of sound straight down to the sea bed. The reflected pulse returns to the ship after 0.40 s. The speed of sound in seawater is 1500 m/s. Calculate the depth of the water below the ship. Give your answer in metres (m).",
+    "diagram_ref": "gcse-physics-4-2-3-0101-diagram",
     "answer": {
       "value": "300",
       "unit": "m"
@@ -179,6 +180,7 @@
     "learning_point": "gcse-physics-4-2-3-lp-waves-for-detection",
     "expected_seconds": 90,
     "prompt": "After an earthquake, S-waves that travel down to the Earth's core do not pass through it. What does this suggest about the core?",
+    "diagram_ref": "gcse-physics-4-2-3-0103-diagram",
     "options": [
       "The whole core is made of solid iron.",
       "The core is empty and has no mass.",

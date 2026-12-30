@@ -1,0 +1,37 @@
+{
+  "id": "gcse-physics-6-2-2-0103-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 188\"><path class=\"d-line\" d=\"M148 34 H40 V120 H72\"/><path class=\"d-line\" d=\"M128 120 H182\"/><path class=\"d-line\" d=\"M238 120 H280 V93\"/><path class=\"d-line\" d=\"M280 63 V34 H172\"/><line class=\"d-line\" x1=\"148\" y1=\"19\" x2=\"148\" y2=\"49\"/><rect class=\"d-solid\" x=\"152\" y=\"26\" width=\"4\" height=\"16\"/><line class=\"d-line\" x1=\"166\" y1=\"19\" x2=\"166\" y2=\"49\"/><rect class=\"d-solid\" x=\"170\" y=\"26\" width=\"4\" height=\"16\"/><line class=\"d-dash\" x1=\"156\" y1=\"34\" x2=\"166\" y2=\"34\"/><rect class=\"d-white\" x=\"72\" y=\"110\" width=\"56\" height=\"20\"/><path class=\"d-line\" d=\"M68 138 H80 L124 100\"/><rect class=\"d-white\" x=\"182\" y=\"110\" width=\"56\" height=\"20\"/><circle class=\"d-white\" cx=\"280\" cy=\"78\" r=\"15\"/><text class=\"d-label\" x=\"280\" y=\"83.6\" text-anchor=\"middle\">A</text><text class=\"d-small\" x=\"100\" y=\"160.9\" text-anchor=\"middle\">thermistor</text><text class=\"d-small\" x=\"100\" y=\"177.9\" text-anchor=\"middle\">(heated)</text><text class=\"d-small\" x=\"210\" y=\"160.9\" text-anchor=\"middle\">resistor</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-last.mjs",
+  "data": {},
+  "alt": "A circuit with a battery, a thermistor, a resistor and an ammeter in series. The thermistor is being heated.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Electricity (page 40)",
+      "quote": "calculate the currents, potential differences and resistances in d.c. series circuits, and explain the design and use of such circuits for measurement and testing purposes; represent them with the conventions of positive and negative terminals, and the symbols that represent common circuit elements, including diodes, LDRs and thermistors.",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T13:20:49Z",
+        "notes": "Owner approved the drawing after review in the project (the question's wording is not covered)."
+      }
+    ]
+  }
+}

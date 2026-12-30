@@ -321,6 +321,41 @@ test('a coil joined to a circuit is open between its two ends, so nothing shorts
   }
 });
 
+const FOURTH_BATCH = [
+  '2-4-2-0101',
+  '2-4-2-0102',
+  '2-4-2-0103',
+  '2-4-2-0104',
+  '2-5-1-0101',
+  '2-5-1-0102',
+  '2-5-1-0103',
+  '3-4-2-0101',
+  '3-4-2-0102',
+  '3-4-2-0103',
+  '3-4-2-0104',
+  '3-4-2-0105',
+  '4-2-1-0101',
+  '4-2-1-0103',
+  '4-2-3-0101',
+  '4-2-3-0103',
+  '4-3-2-0102',
+  '5-2-1-0102',
+  '5-6-1-0102',
+  '5-6-2-0102',
+  '5-6-2-0103',
+  '6-2-2-0101',
+  '6-2-2-0102',
+  '6-2-2-0103',
+  '6-6-2-0102',
+  '6-6-2-0103',
+  '6-6-2-0104',
+];
+
+test('each question chosen from the last physics sets has its diagram', () => {
+  const missing = FOURTH_BATCH.filter((id) => !items.get(`gcse-physics-${id}`)?.diagram_ref);
+  assert.deepEqual(missing, []);
+});
+
 test('field lines meet a bar magnet only at its two ends, never its top or bottom', () => {
   // The magnet of these two drawings runs from (100, 86) to (220, 114).
   const inside = ([x, y]) => x > 100.5 && x < 219.5 && y > 86 && y < 114;
@@ -369,4 +404,13 @@ test('a piston shows where its push takes it', () => {
 test('the decay chain picks out the nucleus the question asks for', () => {
   const boxes = rects('9-5-1-0104').map((box) => box.split(' ')[0]);
   assert.deepEqual(boxes, ['d-shape', 'd-shape', 'd-shape', 'd-shape-2']);
+});
+
+test('light in a prism starts to spread into colours at the first face', () => {
+  const svg = svgOf('5-2-1-0102');
+  const inside = [
+    ...svg.matchAll(/<line class="d-line" x1="117.5" y1="85" x2="[\d.]+" y2="([\d.]+)"/g),
+  ].map(([, y]) => Number(y));
+  assert.equal(inside.length, 3, 'three rays leave the point where the light goes in');
+  assert.ok(Math.max(...inside) - Math.min(...inside) >= 10, `they end at ${inside}`);
 });

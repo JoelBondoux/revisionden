@@ -1,0 +1,37 @@
+{
+  "id": "gcse-physics-2-4-2-0101-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 176\"><rect class=\"d-shape-2\" x=\"40\" y=\"78\" width=\"260\" height=\"8\"/><polygon class=\"d-shape\" points=\"80,86 68,108 92,108\"/><line class=\"d-line\" x1=\"56\" y1=\"108\" x2=\"104\" y2=\"108\"/><line class=\"d-thin\" x1=\"64\" y1=\"108\" x2=\"58\" y2=\"116\"/><line class=\"d-thin\" x1=\"78\" y1=\"108\" x2=\"72\" y2=\"116\"/><line class=\"d-thin\" x1=\"92\" y1=\"108\" x2=\"86\" y2=\"116\"/><line class=\"d-accent\" x1=\"45\" y1=\"32\" x2=\"45\" y2=\"72\"/><polygon class=\"d-accent-solid\" points=\"45,78 49.3,67.9 40.7,67.9\"/><text class=\"d-label\" x=\"45\" y=\"23.6\" text-anchor=\"middle\">300 N</text><line class=\"d-accent\" x1=\"290\" y1=\"32\" x2=\"290\" y2=\"72\"/><polygon class=\"d-accent-solid\" points=\"290,78 294.3,67.9 285.7,67.9\"/><text class=\"d-label d-ask\" x=\"290\" y=\"23.6\" text-anchor=\"middle\">?</text><line class=\"d-thin\" x1=\"45\" y1=\"137\" x2=\"45\" y2=\"138\"/><line class=\"d-thin\" x1=\"80\" y1=\"137\" x2=\"80\" y2=\"138\"/><line class=\"d-thin\" x1=\"45\" y1=\"134\" x2=\"80\" y2=\"134\"/><polygon class=\"d-solid\" points=\"45,134 52.4,137.1 52.4,130.9\"/><polygon class=\"d-solid\" points=\"80,134 72.6,130.9 72.6,137.1\"/><text class=\"d-label\" x=\"62.5\" y=\"148.6\" text-anchor=\"middle\"></text><line class=\"d-thin\" x1=\"80\" y1=\"137\" x2=\"80\" y2=\"138\"/><line class=\"d-thin\" x1=\"290\" y1=\"137\" x2=\"290\" y2=\"138\"/><line class=\"d-thin\" x1=\"80\" y1=\"134\" x2=\"290\" y2=\"134\"/><polygon class=\"d-solid\" points=\"80,134 87.4,137.1 87.4,130.9\"/><polygon class=\"d-solid\" points=\"290,134 282.6,130.9 282.6,137.1\"/><text class=\"d-label\" x=\"185\" y=\"148.6\" text-anchor=\"middle\">1.2 m</text><line class=\"d-dash\" x1=\"45\" y1=\"90\" x2=\"45\" y2=\"130\"/><line class=\"d-dash\" x1=\"290\" y1=\"90\" x2=\"290\" y2=\"130\"/><line class=\"d-dash\" x1=\"80\" y1=\"112\" x2=\"80\" y2=\"130\"/><text class=\"d-small\" x=\"62\" y=\"154.9\" text-anchor=\"middle\">0.20 m</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-last.mjs",
+  "data": {},
+  "alt": "A lever resting on a pivot. A load of 300 N pushes down 0.20 m to one side of the pivot. A push marked with a question mark acts downwards 1.2 m to the other side.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Forces (page 36)",
+      "quote": "explain how levers and gears transmit the rotational effects of forces.",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T13:20:49Z",
+        "notes": "Owner approved the drawing after review in the project (the question's wording is not covered)."
+      }
+    ]
+  }
+}
