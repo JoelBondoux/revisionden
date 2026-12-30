@@ -7,6 +7,7 @@
     "learning_point": "gcse-chemistry-2-4-2-lp-surface-area-to-volume",
     "expected_seconds": 90,
     "prompt": "A cube has sides 2 cm long. The ratio of its surface area (in cm²) to its volume (in cm³) can be written as n : 1. Calculate the value of n.",
+    "diagram_ref": "gcse-chemistry-2-4-2-0101-diagram",
     "answer": {
       "value": "3",
       "subject": "n"

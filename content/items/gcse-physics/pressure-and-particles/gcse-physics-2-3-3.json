@@ -7,6 +7,7 @@
     "learning_point": "gcse-physics-2-3-3-lp-liquids-and-floating",
     "expected_seconds": 60,
     "prompt": "Three small holes are made in the side of a tall bottle of water, near the top, in the middle and near the bottom. From which hole does the water come out fastest?",
+    "diagram_ref": "gcse-physics-2-3-3-0101-diagram",
     "answer": {
       "accepted": [
         "bottom",
@@ -266,6 +267,7 @@
     "learning_point": "gcse-physics-2-3-3-lp-liquids-and-floating",
     "expected_seconds": 90,
     "prompt": "When a stone hangs from a newtonmeter in air, the reading is 8.0 N. When the stone is completely under water, the reading is 5.0 N. Calculate the upthrust on the stone in the water. Give your answer in newtons (N).",
+    "diagram_ref": "gcse-physics-2-3-3-0105-diagram",
     "answer": {
       "value": "3",
       "unit": "N"

@@ -66,6 +66,7 @@
     "learning_point": "gcse-physics-4-1-3-lp-ripples-and-sound",
     "expected_seconds": 150,
     "prompt": "A student stands 85 m from a large wall and claps once. They hear the echo 0.50 s after the clap. Calculate the speed of sound in air. Give your answer in metres per second (m/s).",
+    "diagram_ref": "gcse-physics-4-1-3-0102-diagram",
     "answer": {
       "value": "340",
       "unit": "m/s"
@@ -149,6 +150,7 @@
     "learning_point": "gcse-physics-4-1-3-lp-ripples-and-sound",
     "expected_seconds": 150,
     "prompt": "Ripples are made in a tank of water. A photo shows that 8 complete ripples cover a length of 0.40 m. The frequency of the ripples is 5.0 Hz. Calculate their speed. Give your answer in metres per second (m/s).",
+    "diagram_ref": "gcse-physics-4-1-3-0103-diagram",
     "answer": {
       "value": "0.25",
       "unit": "m/s"

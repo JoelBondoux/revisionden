@@ -444,6 +444,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   numbers of cm³ (lead's ruling, 2026-12-16). In this family no item of a template shares
   one given number with another while the other is a whole multiple (lead, 2026-12-16). Chemistry has 122
   calculation items. The owner approved all 30 on 2026-12-29 (a `human-approval` check on each); they stay draft until the rest of the verification pipeline runs.
+  Tier change (owner, 2026-12-30): **finding the mass of solute in g/dm³ is for both tiers.** Its 10
+  items (5 with the volume in dm³, 5 in cm³) moved from DfE-C7.3.5 (Higher) to DfE-C7.7.3, "Changing the
+  subject of an equation" (both tiers), with the same words, numbers and answers. Finding the
+  concentration or the volume, and everything in mol/dm³, stay Higher. Reason: the owner checked the exam board's published page by hand on 2026-12-30 and reported that only the explaining point is marked Higher there.
 - GCSE Chemistry fact rows (S8, 2026-12-10): `content/fact-tables/gcse-chemistry.json` holds 56
   draft rows behind the hand-written questions (31 to 143, approved by the owner, model and quote checks still to run) and 29 rows on the curriculum route, signed off by the owner on 2026-12-10 and verified (21 formulas under DfE-C3.1.1 and 8 balanced equations
   under DfE-C3.1.3). All 29 passed the two-model check the lead ran on 2026-12-10 (spend in
@@ -842,6 +846,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     owner on 2026-12-29, a `human-approval` check on each; they stay draft until the rest of the
     verification pipeline runs. The three brain leaves are separate Biology only; `-4-1-6`, `-4-1-7`
     and `-4-2-2` are Higher only.
+  - Set 11, homeostasis and limiting factors: 6 draft items in
+    `content/items/gcse-biology/homeostasis-limiting/` on leaves `gcse-biology-4-4-1` (both tiers) and
+    `-5-1-4` (Higher only), three each, both in Combined Science too, approved by the
+    owner on 2026-12-30, a `human-approval` check on each; they stay draft until the rest of the
+    verification pipeline runs.
   - Calculations set: 12 draft items in `content/items/gcse-biology/calculations/` on leaves
     `gcse-biology-1-4-5`, `-2-5-1`, `-2-5-5` and `-5-2-5` (Higher only), three each, approved by the
     owner on 2026-12-29, a `human-approval` check on each; they stay draft until the rest of the
