@@ -1,0 +1,261 @@
+[
+  {
+    "id": "gcse-cs-ocr-2-2-1-c-0101",
+    "topic": "gcse-cs-ocr-2-2-1-c",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-cs-ocr-2-2-1-c-lp-loops",
+    "expected_seconds": 45,
+    "prompt": "How many times does this program print Hello?",
+    "code": "for i = 3 to 9\n    print(\"Hello\")\nnext i",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["7", "7 times", "seven", "seven times"] },
+    "marks": 1,
+    "hint": "The loop includes both the first number and the last number. List the values of i.",
+    "explanation": "The loop runs with i = 3, 4, 5, 6, 7, 8 and 9. That is 7 values, so it prints Hello 7 times.",
+    "facts": [
+      {
+        "statement": "In OCR Exam Reference Language, for i = a to b includes both a and b, and step sets how much i changes each time.",
+        "ask": "Which values does i take in for i = a to b, and what does step do?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR J277 specification 2.2.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+        "document_ref": "J277 Version 3.1 (May 2026)",
+        "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+        "location": "J277 2.2.1 (page 17; PDF page 19)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCSE subject content for computer science",
+        "document_ref": "Web page, updated 31 March 2025",
+        "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+        "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+        "quote": "sequence, selection and iteration",
+        "retrieved_at": "2026-12-30",
+        "supports": ["question"],
+        "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "at": "2026-12-30T15:26:13Z",
+          "notes": "Written by this session (lead); the question is original, not taken from any paper or board document. The quoted DfE line names the topic. The rules the answer needs are listed in facts. scripts/content/gcse-computing-logic-and-programs.test.mjs checks the answer."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "pseudocode 8ac6b1ecea99",
+          "at": "2026-12-30T15:26:13Z",
+          "notes": "The computing engine ran the program and the answer matches. services/maths/tests/test_gcse_computing_programs.py runs it again."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T15:26:15Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T15:23:42.667Z",
+          "notes": "Owner approval in the lead session, 2026-12-30, of all 18 questions shown in full, with their answers, hints, explanations and mark schemes. The owner asked for more accepted spellings on 2-4-1-a-0101, 2-4-1-b-0102, 2-1-2-d-0102 and 2-2-1-b-0101; the marker takes them all."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-cs-ocr-2-2-1-c-0102",
+    "topic": "gcse-cs-ocr-2-2-1-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-cs-ocr-2-2-1-c-lp-loops",
+    "expected_seconds": 60,
+    "prompt": "What is the last number this program prints?",
+    "code": "for i = 10 to 2 step -3\n    print(i)\nnext i",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["4"] },
+    "marks": 1,
+    "hint": "Keep taking 3 away, but stop before i goes below 2.",
+    "explanation": "The program prints 10, 7 and 4. The next value would be 4 − 3 = 1, which is below 2, so the loop has already ended.",
+    "facts": [
+      {
+        "statement": "In OCR Exam Reference Language, for i = a to b includes both a and b, and step sets how much i changes each time.",
+        "ask": "Which values does i take in for i = a to b, and what does step do?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR J277 specification 2.2.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+        "document_ref": "J277 Version 3.1 (May 2026)",
+        "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+        "location": "J277 2.2.1 (page 17; PDF page 19)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCSE subject content for computer science",
+        "document_ref": "Web page, updated 31 March 2025",
+        "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+        "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+        "quote": "sequence, selection and iteration",
+        "retrieved_at": "2026-12-30",
+        "supports": ["question"],
+        "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "at": "2026-12-30T15:26:13Z",
+          "notes": "Written by this session (lead); the question is original, not taken from any paper or board document. The quoted DfE line names the topic. The rules the answer needs are listed in facts. scripts/content/gcse-computing-logic-and-programs.test.mjs checks the answer."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "pseudocode 8ac6b1ecea99",
+          "at": "2026-12-30T15:26:13Z",
+          "notes": "The computing engine ran the program and the answer matches. services/maths/tests/test_gcse_computing_programs.py runs it again."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T15:26:18Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T15:23:42.667Z",
+          "notes": "Owner approval in the lead session, 2026-12-30, of all 18 questions shown in full, with their answers, hints, explanations and mark schemes. The owner asked for more accepted spellings on 2-4-1-a-0101, 2-4-1-b-0102, 2-1-2-d-0102 and 2-2-1-b-0101; the marker takes them all."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-cs-ocr-2-2-1-c-0103",
+    "topic": "gcse-cs-ocr-2-2-1-c",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "gcse-cs-ocr-2-2-1-c-lp-loops",
+    "expected_seconds": 90,
+    "prompt": "What does this program print?",
+    "code": "x = 10\ndo\n    x = x + 1\nuntil x > 5\nprint(x)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["11"] },
+    "marks": 2,
+    "mark_scheme": [
+      "M1 for stating or showing that the loop runs once before the condition is checked",
+      "A1 for 11"
+    ],
+    "hint": "Look at where the condition is. When is it checked for the first time?",
+    "explanation": "A do until loop runs its code once before it checks the condition. So x becomes 10 + 1 = 11. Then 11 > 5 is true, so the loop stops and the program prints 11.",
+    "facts": [
+      {
+        "statement": "A do until loop runs its code once before it first checks the condition, and stops when the condition is true.",
+        "ask": "When does a do until loop check its condition, and when does it stop?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR J277 specification 2.2.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+        "document_ref": "J277 Version 3.1 (May 2026)",
+        "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+        "location": "J277 2.2.1 (page 17; PDF page 19)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCSE subject content for computer science",
+        "document_ref": "Web page, updated 31 March 2025",
+        "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+        "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+        "quote": "sequence, selection and iteration",
+        "retrieved_at": "2026-12-30",
+        "supports": ["question"],
+        "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "at": "2026-12-30T15:26:13Z",
+          "notes": "Written by this session (lead); the question is original, not taken from any paper or board document. The quoted DfE line names the topic. The rules the answer needs are listed in facts. scripts/content/gcse-computing-logic-and-programs.test.mjs checks the answer."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "pseudocode 8ac6b1ecea99",
+          "at": "2026-12-30T15:26:13Z",
+          "notes": "The computing engine ran the program and the answer matches. services/maths/tests/test_gcse_computing_programs.py runs it again."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T15:26:21Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T15:23:42.667Z",
+          "notes": "Owner approval in the lead session, 2026-12-30, of all 18 questions shown in full, with their answers, hints, explanations and mark schemes. The owner asked for more accepted spellings on 2-4-1-a-0101, 2-4-1-b-0102, 2-1-2-d-0102 and 2-2-1-b-0101; the marker takes them all."
+        }
+      ]
+    }
+  }
+]

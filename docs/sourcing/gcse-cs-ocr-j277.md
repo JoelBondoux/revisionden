@@ -49,3 +49,9 @@ overflow, hexadecimal digits, shifts) are listed in the question's `facts`, and 
 needs individual human approval. `scripts/content/gcse-computing-numbers.test.mjs` works each
 answer out again from the question. Not covered yet: comparing one binary number with another, and
 text file sizes when the character set changes.
+
+Set 2, logic and following code (18 draft questions, approved by the owner on 2026-12-30): three on
+each of 2-1-2-d, 2-2-1-b to 2-2-1-d, 2-4-1-a and 2-4-1-b. Same sourcing as set 1. The 12 programs
+are original, use the syntax of OCR's Exam Reference Language and are run by the computing engine
+(`services/maths/tests/test_gcse_computing_programs.py`). Not covered yet: drawing logic circuits,
+`switch`, arrays, strings and subprograms.

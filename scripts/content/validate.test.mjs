@@ -1330,10 +1330,28 @@ test('code must stay within 30 lines of 60 characters, with spaces and no traili
   assert.match(await codeErrors({ code: 'print(1)\n' }), /code ends with a newline/);
 });
 
-test('code and code_language come together, and only on a template item', async () => {
+test('code and code_language come together, on a template item or a program that was run', async () => {
   assert.match(await codeErrors({ code_language: undefined }), /code_language/);
   assert.match(await codeErrors({ code: undefined }), /code_language without code/);
-  assert.match(await codeErrors({ template: undefined }), /code is only for template items/);
+  assert.match(await codeErrors({ template: undefined }), /code needs a template, or a passing/);
+  const ran = (changes) => {
+    const verification = draft();
+    verification.checks.push({
+      name: 'maths-engine',
+      result: 'pass',
+      tool: 'revisionden-cs-engine',
+      tool_version: '1',
+      at: '2026-12-30T00:00:00Z',
+      ...changes,
+    });
+    return { template: undefined, checked_by: ['maths-engine', 'author'], verification };
+  };
+  assert.equal(await codeErrors(ran({})), '');
+  assert.match(await codeErrors(ran({ result: 'fail' })), /code needs a template, or a passing/);
+  assert.match(
+    await codeErrors(ran({ tool: 'revisionden-maths-engine' })),
+    /code needs a template, or a passing/,
+  );
   assert.match(await codeErrors({ code_language: 'python' }), /code_language/);
 });
 
