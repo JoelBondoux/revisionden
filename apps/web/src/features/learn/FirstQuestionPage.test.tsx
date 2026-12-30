@@ -143,6 +143,7 @@ it('the first question is a real one, not an unmarked step', async () => {
 
 it('a wrong first answer still ends at Home: one question was the promise', async () => {
   newStudent();
+  unlocked([]);
   lesson([demoItems[0]]);
   server.use(
     http.post('*/v1/student/learn/attempts', () =>
