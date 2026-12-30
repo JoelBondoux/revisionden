@@ -16,6 +16,10 @@ test('the physics density and changes of state set has twelve draft questions, e
   for (const i of setItems()) {
     counts[i.topic] = (counts[i.topic] ?? 0) + 1;
     assert.equal(i.verification.status, 'draft', i.id);
+    assert.ok(
+      i.verification.checks.some((c) => c.name === 'human-approval' && c.result === 'pass'),
+      `${i.id}: human-approval`,
+    );
     if (i.type === 'numeric')
       assert.ok(
         i.verification.checks.some((c) => c.name === 'maths-engine' && c.result === 'pass'),
@@ -95,7 +99,7 @@ const DEFINITIONS = {
     'The internal energy of a system is the total kinetic energy and potential energy of all its particles. Heating a system increases its internal energy. If the temperature rises, the average kinetic energy of the particles increases. While a pure substance is melting or boiling, its temperature stays the same. The energy supplied then increases the potential energy of the particles, because it is used to overcome the forces between them.',
 };
 
-test('the three density and changes of state definitions keep their words and wait for the owner', () => {
+test('the three density and changes of state definitions keep the words the owner approved', () => {
   const { results } = content.standardResults.find((r) => r.data.subject === 'gcse-physics').data;
   for (const [id, statement] of Object.entries(DEFINITIONS)) {
     const r = results.find((x) => x.id === id);
@@ -104,9 +108,9 @@ test('the three density and changes of state definitions keep their words and wa
     assert.equal(r.needs_human_approval, true);
     const passed = (name) =>
       r.verification.checks.some((c) => c.name === name && c.result === 'pass');
-    // Verified only when the owner has approved it and the quote checker has read the DfE document.
-    const verified = passed('human-approval') && passed('quote-check');
-    assert.equal(r.verification.status, verified ? 'verified' : 'draft', id);
+    assert.ok(passed('human-approval'), id);
+    // Approved, but not verified until the quote checker has read the DfE document.
+    assert.equal(r.verification.status, passed('quote-check') ? 'verified' : 'draft', id);
   }
 });
 

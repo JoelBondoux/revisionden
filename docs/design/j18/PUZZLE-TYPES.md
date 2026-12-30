@@ -1,6 +1,6 @@
 # Reusable puzzle types (J18)
 
-Seven puzzle types a builder can reuse across many topics. Each is one interaction with
+Eight puzzle types a builder can reuse across many topics. Each is one interaction with
 the numbers supplied by a verified item, so one build serves many lessons. Topic ids and titles
 come from `content/topic-trees/gcse-maths-edexcel-1ma1-higher.json`. "Fits" means the puzzle can
 show the topic's idea; each lesson still needs its own verified items before it ships.
@@ -105,6 +105,17 @@ and columns. The pupil taps the outcomes the question asks for (AP16).
 
 - p7 Possibility spaces and combined events
 - p6, p8 and n5 (not built: each needs its own check for items that fit)
+
+## 8. Frequency tree
+
+A group split into two parts, then each part into two again, in boxes joined by lines (AP17). The
+pupil sets each box's number, with a live sum under each split, taps the boxes the question
+chooses from, then writes the probability as a fraction and simplifies it.
+
+**Fits:**
+
+- p9 Conditional probability (AP17: the items whose groups are counts)
+- p1 Frequency trees (not built yet; three of its items describe a frequency tree in words)
 
 ## What a builder needs from content
 

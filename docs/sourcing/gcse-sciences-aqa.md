@@ -281,6 +281,22 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
   as many times as the balanced equation shows, like each reactant (2H2O counts for 36 in the
   methane equation). This is the standard meaning of atom economy and what the approved
   definition's wording covers; it is why a one-product equation gives 100%.
+- Sixth batch (2026-12-16): concentration by mass with the volume given in cm³ (DfE-C7.3.5,
+  Higher): 2 templates, 10 draft items, look-alike family `concentration-volume-in-cm3`
+  (`services/maths/app/templates/gcse_chemistry_volumes.py`). Two steps: change the volume to
+  dm³, then use concentration = mass of solute ÷ volume of solution; asked for the
+  concentration and for the mass of solute (difficulty 3, two marks). They rely on two
+  owner-approved definitions, `gcse-chemistry-result-concentration-mass` and
+  `gcse-chemistry-result-dm3-cm3`, and name no substance. The concentration is a whole even
+  number of g/dm³ (2 to 80) and the volume a multiple of 50 cm³ (100 to 500), so a mass ends
+  within one decimal place (more than 1 g, at most 40 g); nothing is rounded. No answer is a
+  number the question, the hint or the working shows; answers within a template differ;
+  neither template reuses the other's numbers; a given number appears in at most two items.
+  A third template (2026-12-16) asks for the volume in cm³ (5 more draft items; 15 in the
+  family): the volume is worked out in dm³ and then changed to cm³.
+  The same family for concentration in mol/dm³ (2026-12-16, leaf 7.5.1, Higher and
+  separate-only): 3 templates, 15 draft items, relying on the verified results
+  `gcse-chemistry-result-concentration-moles` and `gcse-chemistry-result-dm3-cm3`.
 
 ## Physics understanding questions
 
@@ -333,7 +349,7 @@ DfE-P6.4.2 (3), 6.4.3 (4), 6.5.1 (4, separate Physics only), 6.5.2 (4, separate 
 - **Five new definition results** (decision 0008), because the DfE names these ideas (page 41) but does not
   state them: `gcse-physics-result-magnetic-fields`, `gcse-physics-result-compasses-and-the-earth`,
   `gcse-physics-result-field-around-a-wire`, `gcse-physics-result-solenoids`,
-  `gcse-physics-result-electric-motors`. All are drafts until the owner approves the exact words. All 15
+  `gcse-physics-result-electric-motors`. The owner approved all 15 questions and the exact words of the five definitions on 2026-12-30; the definitions stay drafts until the quote check has been run. All 15
   questions rest on them. No question needs a drawing.
 - Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
   quote checker itself has **not** been run on these items or definitions: the session could not reach the
@@ -347,8 +363,7 @@ DfE-P6.4.2 (3), 6.4.3 (4), 6.5.1 (4, separate Physics only), 6.5.2 (4, separate 
 
 - **Three new definition results** (decision 0008), because the DfE names these ideas (page 42) but does not
   state them: `gcse-physics-result-induced-potential-difference`,
-  `gcse-physics-result-alternators-and-dynamos`, `gcse-physics-result-microphones-and-loudspeakers`. All are
-  drafts until the owner approves the exact words. All 11 questions rest on them. No question needs a
+  `gcse-physics-result-alternators-and-dynamos`, `gcse-physics-result-microphones-and-loudspeakers`. The owner approved all 11 questions and the exact words of the three definitions on 2026-12-30; the definitions stay drafts until the quote check has been run. All 11 questions rest on them. No question needs a
   drawing.
 - Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
   quote checker itself has **not** been run on these items or definitions: the session could not reach the
@@ -362,7 +377,7 @@ topics that had no understanding questions.
 
 - **Three new definition results** (decision 0008), because the DfE names these ideas (page 42) but does not
   state them: `gcse-physics-result-density-and-states-of-matter`, `gcse-physics-result-changes-of-state`,
-  `gcse-physics-result-heating-a-system`. All are drafts until the owner approves the exact words. All 12
+  `gcse-physics-result-heating-a-system`. The owner approved all 12 questions and the exact words of the three definitions on 2026-12-30; the definitions stay drafts until the quote check has been run. All 12
   questions rest on them. No question needs a drawing.
 - Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
   quote checker itself has **not** been run on these items or definitions: the session could not reach the
@@ -719,6 +734,19 @@ added (2026-12-29, wording approved by the owner): `gcse-biology-fact-5-2-5-001`
 `gcse-biology-fact-2-5-5-001`, stated by the Treasury's Green Book. `gcse-biology-2-5-5-0103` and the
 three items on DfE-B5.2.5 rest on them. Percentiles are in the DfE content itself (DfE-B2.5.5, "use
 percentiles and calculate percentage gain and loss of mass"), so they are not for one board only.
+
+## Biology set 10: the brain and hormones
+
+**15 draft items, written by hand (2026-12-29)**, in `content/items/gcse-biology/brain-hormones/`:
+DfE-B4.1.5 (separate Biology), 4.1.6 and 4.1.7 (separate Biology, Higher only), 4.2.1 and 4.2.2 (Higher
+only), three each. The owner approved all 15 on 2026-12-29. Sourced as set 1. The drug concentrations, heart
+rates and volume of blood per beat are made up for the questions.
+
+Points not in a verified row: the cerebellum is at the back of the head (4-1-5-0101), the medulla is the
+lowest part of the brain stem (the hint of 4-1-5-0102), functional MRI scans can show active areas
+without opening the skull (4-1-6-0102), one case of brain damage cannot show that no other area is
+involved (4-1-6-0103), impulses cannot pass badly damaged axons in the spinal cord (4-1-7-0101), and the
+pituitary gland is called the "master gland" and is just below the brain (4-2-1-0103).
 
 ## Chemistry set 1: atomic structure
 

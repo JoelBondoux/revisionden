@@ -54,6 +54,10 @@ committed (public repository); the quote checker caches it outside the repo.
 - Pseudocode: the interpreter follows the appendix 5d guide (printed pages 32 to 37). The
   guide says learners may answer "in any style of pseudocode", so the interpreter computes
   answers to questions; it never marks a student's code. Files and classes are not built yet.
+- Input and casting (checked 2026-12-16 against the downloaded specification, Version 3.0, April
+  2026): the guide's "Casting" and "Taking Input from User" sections are on printed page 33 (PDF
+  page 39). They back `INPUT_FACT` (2.2.1 (a) `branch-boundary`), which is worded to claim only
+  what those sections show; the items cite this location, with no quote (decision 0013).
 - LMC: the simulator uses the mnemonic table on printed page 40 (PDF page 46), including the
   alternatives OCR accepts. SQL, HTML and CSS: read; not built yet.
 - Standard algorithms (2.3.1(e) and (f)): the specification names them but not their exact

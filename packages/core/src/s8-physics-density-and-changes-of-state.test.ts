@@ -63,6 +63,10 @@ describe('GCSE physics density and changes of state questions, as a student type
 describe('GCSE physics density and changes of state questions, as a student types a number', () => {
   it.each([
     ['gcse-physics-8-1-1-0103', '1700', true],
+    ['gcse-physics-8-1-1-0103', '1,700', true],
+    ['gcse-physics-8-1-1-0103', '1 700', true],
+    ['gcse-physics-8-1-1-0103', '1,700 times', true],
+    ['gcse-physics-8-1-1-0103', '1 700 times', true],
     ['gcse-physics-8-1-1-0103', '1700 times', true],
     ['gcse-physics-8-1-1-0103', '1.7', false],
     ['gcse-physics-8-1-1-0103', '1000', false],

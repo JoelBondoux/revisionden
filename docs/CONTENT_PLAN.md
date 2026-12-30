@@ -301,8 +301,8 @@ compressing gases. They rest on three further draft definitions.
 `content/standard-results/gcse-chemistry.json` declares 22 draft chemistry results: nine formula
 and unit definitions, the DfE's 24 dm³ molar gas volume, and twelve relative atomic masses
 "taken as" rounded values citing CIAAW by page only (`sourcing/gcse-sciences-aqa.md`).
-`content/items/gcse-chemistry/templated/` holds the first 92 draft chemistry items (percentage
-yield, concentration in g/dm³ and mol/dm³, moles from mass, gas volume, relative formula mass
+`content/items/gcse-chemistry/templated/` holds the first 122 draft chemistry items (percentage
+yield, concentration in g/dm³ (with the volume in dm³ or cm³) and mol/dm³, moles from mass, gas volume, relative formula mass
 from the owner-approved formula rows, and atom economy from the owner-approved equations).
 
 `content/items/gcse-physics/waves/` holds 13 more draft physics understanding questions, on waves in matter,
@@ -470,6 +470,11 @@ letter given, the values of the other two that show a student's misapplied rule 
 Karnaugh map forms (lead 2026-12-15, toward 10 families on 1.4.3 (b)): 14 draft items, the
 fewest groups that cover every 1 in a map and which product term a named group gives, taking
 1.4.3 (b) from two families to four. All 14 list `facts` and need individual human approval.
+
+Program forms (lead 2026-12-16, toward 10 families on 2.2.1 (a)): 14 draft items, how many times
+one line of a loop runs, and the smallest or largest whole number typed in that makes a
+branching program print a given word, taking 2.2.1 (a) from two families to four. All 14 list
+`facts` and need individual human approval. The owner approved all 14 on 2026-12-29 (a `human-approval` check on each); they stay draft until the rest of the verification pipeline runs.
 
 Flip-flop and adder forms (lead 2026-12-15, toward 10 families on 1.4.3 (e)): 14 draft items, how
 many full adders in a 4-bit chain give a carry out, and Q after each rising edge when D is given
