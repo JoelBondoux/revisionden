@@ -3001,6 +3001,14 @@
             "tool_version": "S8 writer 2026-12-30",
             "at": "2026-12-30T00:18:32Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content states that gases can be compressed or expanded and that the pressure acts at right angles to a surface (page 43), but not why. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T00:48:59Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }
@@ -3036,6 +3044,14 @@
             "tool_version": "S8 writer 2026-12-30",
             "at": "2026-12-30T00:18:32Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the link between a larger volume and a lower pressure at constant temperature (page 43) but does not explain it. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T00:48:59Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }
@@ -3071,6 +3087,14 @@
             "tool_version": "S8 writer 2026-12-30",
             "at": "2026-12-30T00:18:32Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the effect and the example of a bicycle pump (page 43) but does not explain it. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T00:48:59Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }

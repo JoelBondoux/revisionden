@@ -29,6 +29,7 @@ const RIGHT: Record<string, string[]> = {
   ],
   'gcse-physics-8-3-2-0102': ['decreases', 'it decreases', 'decrease', 'it falls', 'it goes down'],
   'gcse-physics-8-3-2-0103': [
+    'stays the same',
     'stay the same',
     'it stays the same',
     'Stays the same',
