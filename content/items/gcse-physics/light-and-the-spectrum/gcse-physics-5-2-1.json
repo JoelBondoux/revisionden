@@ -9,6 +9,7 @@
     "prompt": "Light slows down when it passes from air into glass. Its frequency stays the same. What happens to its wavelength?",
     "answer": {
       "accepted": [
+        "it gets shorter",
         "shorter",
         "it is shorter",
         "it's shorter",
@@ -17,7 +18,6 @@
         "it is smaller",
         "it's smaller",
         "it’s smaller",
-        "it gets shorter",
         "gets shorter",
         "it becomes shorter",
         "becomes shorter",
@@ -74,7 +74,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-30T01:22:22Z",
+          "at": "2026-12-30T11:10:23Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
         }
       ]
@@ -126,7 +126,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-30T01:22:22Z",
+          "at": "2026-12-30T11:10:23Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
         }
       ]
@@ -178,7 +178,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-30T01:22:22Z",
+          "at": "2026-12-30T11:10:23Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
         }
       ]
