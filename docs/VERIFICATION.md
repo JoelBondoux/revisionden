@@ -392,7 +392,9 @@ Two rules hold for every one of these methods:
   `partial_fractions` item the app also sends `form: "partial_fractions"` and the question's
   fraction (`verify.expression`), with `variable` when it is not x (engine side S6 #910; app side
   F48): the route marks the final line with the content check itself, so the unsplit fraction is
-  not accepted.
+  not accepted. For the general solution of a `second_order_equation` or `coupled_equations` item
+  it also sends `constants: ["A", "B"]`, so the answer is right with the two constants either way
+  round.
 - **An answer with a point removed is not the answer.** The answer as written must be defined
   wherever the right answer is, for every method that compares an expression (`derivative`,
   `integral`, `compose`, `inverse` on every path, `tangent`, `parametric_derivative`,

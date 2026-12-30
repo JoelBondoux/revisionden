@@ -85,6 +85,22 @@ export interface LiveExpected {
   mode?: string;
   euler?: true;
   real?: true;
+  /** The two arbitrary constants of a general solution: a learner may name them either way round. */
+  constants?: string[];
+}
+
+/** Methods whose answer is a general solution unless this field of `verify` fixes the constants. */
+const GENERAL_SOLUTION_UNLESS: Readonly<Record<string, string>> = {
+  second_order_equation: 'conditions',
+  coupled_equations: 'initial',
+};
+
+/** The two capital letters that stand for the constants of a general solution, if it is one. */
+function arbitraryConstants(expression: string, verify: LiveVerify): string[] | undefined {
+  const fixedBy = GENERAL_SOLUTION_UNLESS[verify.method ?? ''];
+  if (fixedBy === undefined || verify[fixedBy] !== undefined) return undefined;
+  const letters = [...new Set(expression.match(/[A-Z]/g))].sort();
+  return letters.length === 2 ? letters : undefined;
 }
 
 /**
@@ -138,9 +154,11 @@ export function liveExpectedAnswer(answer: LiveAnswer, verify: LiveVerify): Live
     return { equation: expression, ...(live.euler ? { euler: true as const } : {}) };
   }
   const form = answer.form ?? (method === 'expression' ? verify.form : undefined);
+  const constants = arbitraryConstants(expression, verify);
   return {
     expression,
     ...live,
+    ...(constants ? { constants } : {}),
     ...(form ? { form } : {}),
     ...(answer.subject ? { subject: answer.subject } : {}),
   };

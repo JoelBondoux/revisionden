@@ -140,4 +140,32 @@ describe('partial fractions and equation answers live (F48, Codex on #639)', () 
       liveExpectedAnswer({ expression: 'y = 3x - 1' }, { method: 'line', through: ['(1, 2)'] }),
     ).toEqual({ equation: 'y = 3x - 1', euler: true });
   });
+
+  it('names the two constants of a general solution, so that they can be swapped', () => {
+    const second = { method: 'second_order_equation', coefficients: ['1', '5', '6'] };
+    const coupled = { method: 'coupled_equations', find: 'x' };
+    for (const verify of [second, coupled])
+      expect(
+        liveExpectedAnswer({ expression: 'A*e^(-2*x) + B*e^(-3*x)', subject: 'y' }, verify),
+      ).toEqual({
+        expression: 'A*e^(-2*x) + B*e^(-3*x)',
+        subject: 'y',
+        constants: ['A', 'B'],
+        euler: true,
+        real: true,
+      });
+  });
+
+  it('names no constants when the solution is fixed, or for any other method', () => {
+    const answer = { expression: 'A*e^x + B*e^(-x)' };
+    for (const verify of [
+      { method: 'second_order_equation', conditions: [] },
+      { method: 'coupled_equations', initial: {} },
+      { method: 'expression', expression: 'A*e^x + B*e^(-x)' },
+    ])
+      expect(liveExpectedAnswer(answer, verify)).not.toHaveProperty('constants');
+    expect(
+      liveExpectedAnswer({ expression: 'A*e^x' }, { method: 'second_order_equation' }),
+    ).not.toHaveProperty('constants');
+  });
 });

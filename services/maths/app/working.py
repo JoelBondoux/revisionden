@@ -347,9 +347,20 @@ def _final_answer_correct(line: Line, expected: dict, read=parse) -> bool:
         return any(_same_sets(FiniteSet(*values), wanted) for values in product(*candidates))
     if line.is_equation:
         return False
-    return _same_values(line.expression, read(expected["expression"])) and _in_form(
-        line, expected.get("form"), read, expected
-    )
+    wanted = read(expected["expression"])
+    return any(
+        _same_values(line.expression, reading)
+        for reading in _namings(wanted, expected.get("constants"), read)
+    ) and _in_form(line, expected.get("form"), read, expected)
+
+
+def _namings(wanted: Expr, constants: list[str] | None, read=parse):
+    """The answer as it is written, then with its two arbitrary constants swapped: which one is
+    called A and which B is the learner's choice."""
+    yield wanted
+    if constants:
+        first, second = (read(name) for name in constants)
+        yield wanted.subs({first: second, second: first}, simultaneous=True)
 
 
 def check_working(lines: list[str], expected: dict | None = None) -> WorkingResult:
@@ -361,7 +372,8 @@ def check_working(lines: list[str], expected: dict | None = None) -> WorkingResu
     answer form from ``app/forms.py``), either with an
     optional ``subject`` that the final line may state (``t = ...``). ``euler: true`` reads the
     letter e as Euler's number and ``real: true`` reads every letter as a real number, as the
-    item's content check did (``app.equivalence.reader``). With ``mode: "complex"`` the lines are
+    item's content check did (``app.equivalence.reader``). ``constants: ["A", "B"]`` names the two
+    arbitrary constants of a general solution, which the final line may use either way round. With ``mode: "complex"`` the lines are
     read in complex mode (``app/complex_numbers.py``) and ``form`` may be ``cartesian``,
     ``modulus_argument`` or ``exponential``.
     """
