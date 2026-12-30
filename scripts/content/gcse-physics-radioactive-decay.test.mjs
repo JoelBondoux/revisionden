@@ -22,6 +22,10 @@ test('the physics radioactive decay set has eighteen draft questions, each with 
   for (const i of setItems()) {
     counts[i.topic] = (counts[i.topic] ?? 0) + 1;
     assert.equal(i.verification.status, 'draft', i.id);
+    assert.ok(
+      i.verification.checks.some((c) => c.name === 'human-approval' && c.result === 'pass'),
+      `${i.id}: human-approval`,
+    );
     if (i.type === 'numeric')
       assert.ok(
         i.verification.checks.some((c) => c.name === 'maths-engine' && c.result === 'pass'),
@@ -103,7 +107,7 @@ const DEFINITIONS = {
     'Radioactive decay is random. Nobody can predict which nucleus will decay next, or when a particular nucleus will decay. Every nucleus of the same isotope has the same chance of decaying in a given time, however long it has already existed. In a sample with a very large number of these nuclei, about half of them decay in each half-life. The half-life is the time it takes for the number of nuclei of the isotope in a sample to halve.',
 };
 
-test('the four radioactive decay definitions keep their words and wait for the owner', () => {
+test('the four radioactive decay definitions keep the words the owner approved', () => {
   const { results } = content.standardResults.find((r) => r.data.subject === 'gcse-physics').data;
   for (const [id, statement] of Object.entries(DEFINITIONS)) {
     const r = results.find((x) => x.id === id);
@@ -112,9 +116,9 @@ test('the four radioactive decay definitions keep their words and wait for the o
     assert.equal(r.needs_human_approval, true);
     const passed = (name) =>
       r.verification.checks.some((c) => c.name === name && c.result === 'pass');
-    // Verified only when the owner has approved it and the quote checker has read the DfE document.
-    const verified = passed('human-approval') && passed('quote-check');
-    assert.equal(r.verification.status, verified ? 'verified' : 'draft', id);
+    assert.ok(passed('human-approval'), id);
+    // Approved, but not verified until the quote checker has read the DfE document.
+    assert.equal(r.verification.status, passed('quote-check') ? 'verified' : 'draft', id);
   }
 });
 
