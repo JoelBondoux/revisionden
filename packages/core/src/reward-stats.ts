@@ -10,13 +10,22 @@ import { isLateNight } from './reward-xp';
 export const MASTERED_TOPIC_PERCENT = 80;
 
 export function masteryStats(
-  topics: readonly { subjectId: string; masteryPercent: number }[],
+  topics: readonly {
+    subjectId: string;
+    masteryPercent: number;
+    /** Learnt on a tier or course they have since left (PL2): an achievement, never a share. */
+    outsideCourse?: boolean;
+  }[],
 ): Pick<RewardStats, 'topicsMastered' | 'bestSubjectTopicsMastered' | 'bestSubjectMasteryPercent'> {
-  const bySubject = new Map<string, { mastered: number; total: number }>();
+  const bySubject = new Map<string, { mastered: number; done: number; total: number }>();
   for (const t of topics) {
-    const s = bySubject.get(t.subjectId) ?? { mastered: 0, total: 0 };
-    s.total += 1;
-    if (t.masteryPercent >= MASTERED_TOPIC_PERCENT) s.mastered += 1;
+    const s = bySubject.get(t.subjectId) ?? { mastered: 0, done: 0, total: 0 };
+    const mastered = t.masteryPercent >= MASTERED_TOPIC_PERCENT;
+    if (mastered) s.mastered += 1;
+    if (!t.outsideCourse) {
+      s.total += 1;
+      if (mastered) s.done += 1;
+    }
     bySubject.set(t.subjectId, s);
   }
   const subjects = [...bySubject.values()];
@@ -25,7 +34,7 @@ export function masteryStats(
     bestSubjectTopicsMastered: Math.max(0, ...subjects.map((s) => s.mastered)),
     bestSubjectMasteryPercent: Math.max(
       0,
-      ...subjects.map((s) => Math.floor((s.mastered / s.total) * 100)),
+      ...subjects.map((s) => (s.total === 0 ? 0 : Math.floor((s.done / s.total) * 100))),
     ),
   };
 }
