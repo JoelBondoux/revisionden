@@ -26,13 +26,15 @@ const RIGHT: Record<string, string[]> = {
     'the plum pudding model',
     'Plum-pudding model',
     'plum pudding model',
+    'Plum pudding model',
   ],
-  'gcse-physics-9-1-3-0104': ['neutrons', 'neutron', 'Neutrons', 'the neutron'],
+  'gcse-physics-9-1-3-0104': ['neutrons', 'neutron', 'Neutrons', 'the neutron', 'the neutrons'],
   'gcse-physics-9-1-5-0103': [
     'atomic number',
     'the atomic number',
     'Atomic number',
     'proton number',
+    'the proton number',
   ],
 };
 const WRONG: Record<string, string[]> = {
@@ -40,7 +42,7 @@ const WRONG: Record<string, string[]> = {
   'gcse-physics-9-1-1-0103': ['protons', 'neutrons', 'protons and neutrons', 'nuclei'],
   'gcse-physics-9-1-3-0101': ['nuclear model', 'the Bohr model', 'solar system', 'nuclear'],
   'gcse-physics-9-1-3-0104': ['electrons', 'protons', 'neutral', 'nuclei'],
-  'gcse-physics-9-1-5-0103': ['mass number', 'the mass number', 'both', 'neither'],
+  'gcse-physics-9-1-5-0103': ['atomic', 'mass number', 'the mass number', 'both', 'neither'],
 };
 
 describe('GCSE physics models of the atom questions, as a student types a word', () => {
@@ -60,6 +62,13 @@ describe('GCSE physics models of the atom questions, as a student types a number
     ['gcse-physics-9-1-2-0102', '10,000', true],
     ['gcse-physics-9-1-2-0102', '10 000', true],
     ['gcse-physics-9-1-2-0102', '10000 times', true],
+    ['gcse-physics-9-1-2-0102', '10 000 times', true],
+    ['gcse-physics-9-1-2-0102', '10,000 times', true],
+    ['gcse-physics-9-1-2-0102', '1 × 10⁴', true],
+    ['gcse-physics-9-1-2-0102', '1 x 10^4', true],
+    ['gcse-physics-9-1-2-0102', '1 × 10^4', true],
+    ['gcse-physics-9-1-2-0102', '10^5', false],
+    ['gcse-physics-9-1-2-0102', '10⁻⁴', false],
     ['gcse-physics-9-1-2-0102', '1000', false],
     ['gcse-physics-9-1-2-0102', '4', false],
     ['gcse-physics-9-1-5-0101', '33', true],
