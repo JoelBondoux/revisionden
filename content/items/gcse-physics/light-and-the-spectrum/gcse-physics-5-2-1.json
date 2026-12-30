@@ -1,0 +1,211 @@
+[
+  {
+    "id": "gcse-physics-5-2-1-0101",
+    "topic": "gcse-physics-5-2-1",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-5-2-1-lp-wavelength-and-materials",
+    "expected_seconds": 60,
+    "prompt": "Light slows down when it passes from air into glass. Its frequency stays the same. What happens to its wavelength?",
+    "answer": {
+      "accepted": [
+        "it gets shorter",
+        "shorter",
+        "it is shorter",
+        "it's shorter",
+        "it’s shorter",
+        "smaller",
+        "it is smaller",
+        "it's smaller",
+        "it’s smaller",
+        "gets shorter",
+        "it becomes shorter",
+        "becomes shorter",
+        "it decreases",
+        "decreases",
+        "decrease",
+        "it gets smaller",
+        "gets smaller",
+        "it becomes smaller",
+        "it shortens",
+        "it is reduced",
+        "short",
+        "it will get shorter"
+      ]
+    },
+    "marks": 1,
+    "hint": "Use wave speed = frequency × wavelength. Only the frequency is constant.",
+    "explanation": "Wave speed = frequency × wavelength. The speed falls and the frequency stays the same, so the wavelength gets shorter.",
+    "relies_on": ["gcse-physics-result-wavelength-and-materials", "gcse-physics-result-wave-speed"],
+    "source_ref": "DfE GCSE physics subject content DfE-P5.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 39)",
+        "quote": "recall that different substances may absorb, transmit, refract, or reflect these waves in ways that vary with wavelength; explain how some effects are related to differences in the velocity of the waves in different substances",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "wave speed = frequency x wavelength",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T11:10:23Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T11:26:06Z",
+          "notes": "The product owner was given all 15 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-5-2-1-0102",
+    "topic": "gcse-physics-5-2-1",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-5-2-1-lp-wavelength-and-materials",
+    "expected_seconds": 90,
+    "prompt": "A glass prism splits white light into its colours. Why does this happen?",
+    "options": [
+      "The glass absorbs all of the colours except red and violet.",
+      "Colours with different wavelengths travel at different speeds in glass.",
+      "The glass adds new colours to the light as it passes through.",
+      "The colours have different speeds in the air before they reach the glass."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "Refraction happens because the speed of the light changes.",
+    "explanation": "In glass, violet light travels slightly more slowly than red light. So violet light changes direction more than red light, and the colours spread out.",
+    "relies_on": ["gcse-physics-result-wavelength-and-materials"],
+    "source_ref": "DfE GCSE physics subject content DfE-P5.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 39)",
+        "quote": "recall that different substances may absorb, transmit, refract, or reflect these waves in ways that vary with wavelength; explain how some effects are related to differences in the velocity of the waves in different substances",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T11:10:23Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T11:26:06Z",
+          "notes": "The product owner was given all 15 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-5-2-1-0103",
+    "topic": "gcse-physics-5-2-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-5-2-1-lp-wavelength-and-materials",
+    "expected_seconds": 75,
+    "prompt": "Radio signals can reach a phone inside a brick house, but visible light cannot pass through the brick. What does this show about the brick?",
+    "options": [
+      "It transmits every type of electromagnetic wave equally well.",
+      "It makes radio waves travel faster than light.",
+      "It turns visible light into radio waves.",
+      "It affects waves of different wavelengths differently."
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "Radio waves and visible light are both electromagnetic waves. What is different about them?",
+    "explanation": "Radio waves have much longer wavelengths than visible light. The brick transmits some radio waves but does not transmit visible light, so its effect depends on the wavelength.",
+    "relies_on": ["gcse-physics-result-wavelength-and-materials"],
+    "source_ref": "DfE GCSE physics subject content DfE-P5.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 39)",
+        "quote": "recall that different substances may absorb, transmit, refract, or reflect these waves in ways that vary with wavelength; explain how some effects are related to differences in the velocity of the waves in different substances",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T11:10:23Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T11:26:06Z",
+          "notes": "The product owner was given all 15 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  }
+]

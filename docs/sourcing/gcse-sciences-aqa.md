@@ -444,6 +444,66 @@ questions.
   quote checker itself has **not** been run on these items or definitions: the session could not reach the
   DfE document. Run `pnpm content:quote-check` before any release.
 
+## Physics set: waves at boundaries
+
+**13 draft items, written by hand (2026-12-30)**, in `content/items/gcse-physics/waves-at-boundaries/`:
+DfE-P4.2.1 (3, separate Physics only), 4.2.2 (3, Higher and separate Physics only), 4.2.3 (4, Higher and
+separate Physics only), 4.3.2 (3, separate Physics only). They cover topics that had no understanding
+questions.
+
+- **Four new definition results** (decision 0008), because the DfE names these ideas (page 38) but does not
+  state them: `gcse-physics-result-waves-at-boundaries`, `gcse-physics-result-sound-and-hearing`,
+  `gcse-physics-result-waves-for-detection`, `gcse-physics-result-sound-changing-medium`. The owner approved all 13 questions and the exact words of the four definitions on 2026-12-30; the definitions stay drafts until the quote check has been run. All 13 questions rest on them. All of it is separate Physics
+  only. No question needs a drawing.
+- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
+  quote checker itself has **not** been run on these items or definitions: the session could not reach the
+  DfE document. Run `pnpm content:quote-check` before any release.
+
+## Physics set: light and the spectrum
+
+**15 draft items, written by hand (2026-12-30)**, in `content/items/gcse-physics/light-and-the-spectrum/`:
+DfE-P5.1.1 (3), 5.2.1 (3, Higher only), 5.2.3 (3), 5.6.1 (3), 5.6.2 (3, separate Physics only). They cover
+topics that had no understanding questions.
+
+- **Four new definition results** (decision 0008), because the DfE names these ideas (pages 38 and 39) but
+  does not state them: `gcse-physics-result-light-as-a-wave`,
+  `gcse-physics-result-wavelength-and-materials`, `gcse-physics-result-radiation-from-atoms-and-nuclei`,
+  `gcse-physics-result-drawing-ray-diagrams`. The owner approved all 15 questions and the exact words of the four definitions on 2026-12-30; the definitions stay drafts until the quote check has been run.
+  Thirteen of the 15 questions rest on them. The ray diagram questions describe each drawing in words, so no
+  question needs a drawing.
+- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
+  quote checker itself has **not** been run on these items or definitions: the session could not reach the
+  DfE document. Run `pnpm content:quote-check` before any release.
+
+## Physics set: levers, vectors and motion graphs
+
+**13 draft items, written by hand (2026-12-30)**, in
+`content/items/gcse-physics/levers-vectors-and-motion-graphs/`: DfE-P2.4.2 (4, separate Physics only), 2.5.1
+(4, Higher only), 3.4.2 (5). They cover topics that had no understanding questions.
+
+- **Three new definition results** (decision 0008), because the DfE names these ideas (pages 36 and 37) but
+  does not state them: `gcse-physics-result-levers-and-gears`, `gcse-physics-result-vector-diagrams`,
+  `gcse-physics-result-reading-motion-graphs`. The owner approved all 13 questions and the exact words of the three definitions on 2026-12-30; the definitions stay drafts until the quote check has been run. All
+  13 questions rest on them. The graph and scale drawing questions describe each drawing in words, so no
+  question needs a drawing.
+- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
+  quote checker itself has **not** been run on these items or definitions: the session could not reach the
+  DfE document. Run `pnpm content:quote-check` before any release.
+
+## Physics set: circuits and the solar system
+
+**12 draft items, written by hand (2026-12-30)**, in
+`content/items/gcse-physics/circuits-and-the-solar-system/`: DfE-P6.2.2 (4), 6.6.2 (4), 10.1.1 (4, separate
+Physics only). They cover topics that had no understanding questions.
+
+- **Three new definition results** (decision 0008), because the DfE names these ideas (pages 40, 41 and 45)
+  but does not state them: `gcse-physics-result-series-circuits-and-components`,
+  `gcse-physics-result-graphs-of-components`, `gcse-physics-result-the-solar-system`. The owner approved all 12 questions and the exact words of the three definitions on 2026-12-30; the definitions stay drafts until the quote check has been run. All 12 questions rest on them. The graph questions describe each graph
+  in words, so no question needs a drawing.
+- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
+  quote checker itself has **not** been run on these items or definitions: the session could not reach the
+  DfE document. Run `pnpm content:quote-check` before any release.
+
 ## Physics understanding questions: energy transfers
 
 **Set 1b, energy transfers (2026-12-23):** 15 draft items, written by hand, in

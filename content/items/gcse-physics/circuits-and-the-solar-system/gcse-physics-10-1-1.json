@@ -1,0 +1,252 @@
+[
+  {
+    "id": "gcse-physics-10-1-1-0101",
+    "topic": "gcse-physics-10-1-1",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-10-1-1-lp-the-solar-system",
+    "expected_seconds": 30,
+    "prompt": "Which planet is closest to the Sun?",
+    "answer": {
+      "accepted": [
+        "Mercury",
+        "it is Mercury",
+        "it's Mercury",
+        "it’s Mercury",
+        "the planet Mercury",
+        "planet Mercury"
+      ]
+    },
+    "marks": 1,
+    "hint": "It is also the smallest of the eight planets.",
+    "explanation": "Mercury is the closest planet to the Sun, followed by Venus, Earth and Mars.",
+    "relies_on": ["gcse-physics-result-the-solar-system"],
+    "source_ref": "DfE GCSE physics subject content DfE-P10.1.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Space physics (page 45)",
+        "quote": "recall the main features of our solar system, including the similarities and distinctions between the planets, their moons, and artificial satellites",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T11:12:31Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T11:26:15Z",
+          "notes": "The product owner was given all 12 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-10-1-1-0102",
+    "topic": "gcse-physics-10-1-1",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-10-1-1-lp-the-solar-system",
+    "expected_seconds": 45,
+    "prompt": "How is the Moon different from an artificial satellite of the Earth?",
+    "options": [
+      "It orbits the Earth, but the satellite does not.",
+      "It gives out its own light, but the satellite does not.",
+      "It has no mass, but the satellite does have a mass.",
+      "It is natural, but the satellite was made by people."
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "What does the word \"artificial\" mean?",
+    "explanation": "The Moon and an artificial satellite both orbit the Earth. The Moon is a natural satellite, but an artificial satellite is made by people and launched into orbit.",
+    "relies_on": ["gcse-physics-result-the-solar-system"],
+    "source_ref": "DfE GCSE physics subject content DfE-P10.1.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Space physics (page 45)",
+        "quote": "recall the main features of our solar system, including the similarities and distinctions between the planets, their moons, and artificial satellites",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T11:12:31Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T11:26:15Z",
+          "notes": "The product owner was given all 12 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-10-1-1-0103",
+    "topic": "gcse-physics-10-1-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-10-1-1-lp-the-solar-system",
+    "expected_seconds": 60,
+    "prompt": "How do the four planets closest to the Sun compare with the other four planets?",
+    "options": [
+      "They are larger and take longer to orbit the Sun.",
+      "They are smaller and take less time to orbit the Sun.",
+      "They are the same size but have many more moons.",
+      "They are smaller and do not orbit the Sun at all."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "Compare the Earth with Jupiter.",
+    "explanation": "Mercury, Venus, Earth and Mars are small, rocky planets. They are closer to the Sun, so they take less time to orbit it. The other four planets are much larger.",
+    "relies_on": ["gcse-physics-result-the-solar-system"],
+    "source_ref": "DfE GCSE physics subject content DfE-P10.1.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Space physics (page 45)",
+        "quote": "recall the main features of our solar system, including the similarities and distinctions between the planets, their moons, and artificial satellites",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T11:12:31Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T11:26:15Z",
+          "notes": "The product owner was given all 12 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-10-1-1-0104",
+    "topic": "gcse-physics-10-1-1",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-10-1-1-lp-the-solar-system",
+    "expected_seconds": 45,
+    "prompt": "Pluto orbits the Sun, but it is not one of the eight planets. What type of object is Pluto?",
+    "answer": {
+      "accepted": [
+        "a dwarf planet",
+        "it is a dwarf planet",
+        "it's a dwarf planet",
+        "it’s a dwarf planet",
+        "dwarf planet",
+        "it is dwarf planet",
+        "it's dwarf planet",
+        "it’s dwarf planet",
+        "dwarf planets",
+        "the dwarf planets",
+        "a dwarf-planet",
+        "dwarf-planet",
+        "Pluto is a dwarf planet",
+        "dwarf"
+      ]
+    },
+    "marks": 1,
+    "hint": "Its name includes a word that means \"very small\".",
+    "explanation": "Pluto is a dwarf planet. Dwarf planets orbit the Sun, but they are not counted among the eight planets.",
+    "relies_on": ["gcse-physics-result-the-solar-system"],
+    "source_ref": "DfE GCSE physics subject content DfE-P10.1.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Space physics (page 45)",
+        "quote": "recall the main features of our solar system, including the similarities and distinctions between the planets, their moons, and artificial satellites",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T11:12:31Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T11:26:15Z",
+          "notes": "The product owner was given all 12 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  }
+]

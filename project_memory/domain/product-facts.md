@@ -673,6 +673,28 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   (4), 9.4.2 (4). The owner approved all 14 and the four definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run: `gcse-physics-result-half-life-and-hazard`, `gcse-physics-result-radiation-in-medicine`,
   `gcse-physics-result-nuclear-fission`, `gcse-physics-result-nuclear-fusion`. The quote checker still has
   to be run on them.
+- GCSE Physics waves at boundaries (S8, 2026-12-30): 13 draft items in
+  `content/items/gcse-physics/waves-at-boundaries/` on DfE-P4.2.1 (3, separate Physics only), 4.2.2 (3,
+  Higher and separate Physics only), 4.2.3 (4, Higher and separate Physics only), 4.3.2 (3, separate Physics
+  only). The owner approved all 13 and the four definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run:
+  `gcse-physics-result-waves-at-boundaries`, `gcse-physics-result-sound-and-hearing`,
+  `gcse-physics-result-waves-for-detection`, `gcse-physics-result-sound-changing-medium`. The quote checker
+  still has to be run on them.
+- GCSE Physics light and the spectrum (S8, 2026-12-30): 15 draft items in
+  `content/items/gcse-physics/light-and-the-spectrum/` on DfE-P5.1.1 (3), 5.2.1 (3, Higher only), 5.2.3 (3),
+  5.6.1 (3), 5.6.2 (3, separate Physics only). The owner approved all 15 and the four definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run: `gcse-physics-result-light-as-a-wave`,
+  `gcse-physics-result-wavelength-and-materials`, `gcse-physics-result-radiation-from-atoms-and-nuclei`,
+  `gcse-physics-result-drawing-ray-diagrams`. The quote checker still has to be run on them.
+- GCSE Physics levers, vectors and motion graphs (S8, 2026-12-30): 13 draft items in
+  `content/items/gcse-physics/levers-vectors-and-motion-graphs/` on DfE-P2.4.2 (4, separate Physics only),
+  2.5.1 (4, Higher only), 3.4.2 (5). The owner approved all 13 and the three definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run: `gcse-physics-result-levers-and-gears`,
+  `gcse-physics-result-vector-diagrams`, `gcse-physics-result-reading-motion-graphs`. The quote checker
+  still has to be run on them.
+- GCSE Physics circuits and the solar system (S8, 2026-12-30): 12 draft items in
+  `content/items/gcse-physics/circuits-and-the-solar-system/` on DfE-P6.2.2 (4), 6.6.2 (4), 10.1.1 (4,
+  separate Physics only). The owner approved all 12 and the three definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run: `gcse-physics-result-series-circuits-and-components`,
+  `gcse-physics-result-graphs-of-components`, `gcse-physics-result-the-solar-system`. The quote checker
+  still has to be run on them.
 - GCSE Physics squared-term questions (S8, 2026-12-15): equations of the form y = 0.5 × a × b²
   come from `services/maths/app/templates/gcse_physics_squares.py`, three templates per relation
   (find y, difficulty 2; find a, 3; find b by an exact square root, 4, three marks), one
