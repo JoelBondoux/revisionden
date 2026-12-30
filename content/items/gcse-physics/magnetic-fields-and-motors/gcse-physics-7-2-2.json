@@ -1,0 +1,162 @@
+[
+  {
+    "id": "gcse-physics-7-2-2-0101",
+    "topic": "gcse-physics-7-2-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-7-2-2-lp-field-strength",
+    "expected_seconds": 60,
+    "prompt": "Four points are each close to a different long straight wire. At which point is the magnetic field of the wire strongest?",
+    "options": [
+      "4 cm from a wire carrying 3 A",
+      "2 cm from a wire carrying 3 A",
+      "2 cm from a wire carrying 6 A",
+      "4 cm from a wire carrying 6 A"
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "How do the size of the current and the distance from the wire each affect the field?",
+    "explanation": "The field is stronger when the current is larger and when the point is closer to the wire. The strongest field is at the smallest distance, 2 cm, from the wire with the largest current, 6 A.",
+    "relies_on": ["gcse-physics-result-solenoids"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.2.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 41)",
+        "quote": "recall that the strength of the field depends on the current and the distance from the conductor, and explain how solenoid arrangements can enhance the magnetic effect",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:02:38Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-7-2-2-0102",
+    "topic": "gcse-physics-7-2-2",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-7-2-2-lp-field-strength",
+    "expected_seconds": 45,
+    "prompt": "A wire is wound into a long coil to make a strong magnetic field when it carries a current. What is the scientific name for a long coil like this?",
+    "answer": {
+      "accepted": [
+        "solenoid",
+        "a solenoid",
+        "the solenoid",
+        "solenoids",
+        "it is a solenoid",
+        "it's a solenoid",
+        "it’s a solenoid",
+        "it is called a solenoid",
+        "solenoid coil"
+      ]
+    },
+    "marks": 1,
+    "hint": "The word begins with \"sol\".",
+    "explanation": "A long coil of wire is called a solenoid. The magnetic fields of its turns add together to make a strong field inside it.",
+    "relies_on": ["gcse-physics-result-solenoids"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.2.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 41)",
+        "quote": "recall that the strength of the field depends on the current and the distance from the conductor, and explain how solenoid arrangements can enhance the magnetic effect",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:02:38Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-7-2-2-0103",
+    "topic": "gcse-physics-7-2-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-7-2-2-lp-field-strength",
+    "expected_seconds": 75,
+    "prompt": "Why is the magnetic field inside a solenoid stronger than the field near a single straight wire that carries the same current?",
+    "options": [
+      "The magnetic fields of all its turns add together.",
+      "Winding the wire into a coil makes the current larger.",
+      "The turns of the coil remove the resistance of the wire.",
+      "The magnetic field of each turn cancels the next one."
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "A solenoid has many turns. What does each turn have around it?",
+    "explanation": "Each turn of the solenoid has its own magnetic field. Inside the solenoid these fields add together, which makes a strong field.",
+    "relies_on": ["gcse-physics-result-solenoids"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.2.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 41)",
+        "quote": "recall that the strength of the field depends on the current and the distance from the conductor, and explain how solenoid arrangements can enhance the magnetic effect",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:02:38Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  }
+]

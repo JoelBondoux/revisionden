@@ -1,0 +1,167 @@
+[
+  {
+    "id": "gcse-physics-7-1-2-0101",
+    "topic": "gcse-physics-7-1-2",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-7-1-2-lp-magnetic-fields",
+    "expected_seconds": 45,
+    "prompt": "A diagram shows the magnetic field lines around a magnet. The lines are closer together at point X than at point Y. At which point is the magnetic field stronger?",
+    "answer": {
+      "accepted": [
+        "X",
+        "point X",
+        "at X",
+        "at point X",
+        "it is X",
+        "it's X",
+        "it’s X",
+        "the point X",
+        "it is point X",
+        "it is stronger at X",
+        "stronger at X",
+        "it is stronger at point X",
+        "the field is stronger at X",
+        "the field is stronger at point X"
+      ]
+    },
+    "marks": 1,
+    "hint": "What does the spacing of the field lines tell you?",
+    "explanation": "The field is stronger where the field lines are closer together, so it is stronger at point X.",
+    "relies_on": ["gcse-physics-result-magnetic-fields"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.1.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 41)",
+        "quote": "describe the characteristics of the magnetic field of a magnet, showing how strength and direction change from one point to another",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:02:38Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-7-1-2-0102",
+    "topic": "gcse-physics-7-1-2",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-7-1-2-lp-magnetic-fields",
+    "expected_seconds": 45,
+    "prompt": "In which direction do the magnetic field lines point in the space outside a bar magnet?",
+    "options": [
+      "From the north pole to the south pole",
+      "From the south pole to the north pole",
+      "Outwards from both of the poles",
+      "Inwards towards both of the poles"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Which way would the magnet push or pull a north pole placed near it?",
+    "explanation": "The direction of a field is the direction of the force on a north pole. A north pole is repelled by the magnet's north pole and attracted to its south pole, so the lines point from north to south.",
+    "relies_on": ["gcse-physics-result-magnetic-fields"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.1.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 41)",
+        "quote": "describe the characteristics of the magnetic field of a magnet, showing how strength and direction change from one point to another",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:02:38Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-7-1-2-0103",
+    "topic": "gcse-physics-7-1-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-7-1-2-lp-magnetic-fields",
+    "expected_seconds": 60,
+    "prompt": "A student moves a steel pin to different places around a bar magnet. Where would the magnet pull on the pin most strongly?",
+    "options": [
+      "Beside the middle of the magnet",
+      "Close to either end of the magnet",
+      "Far away from the north pole only",
+      "It is the same at every place"
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "Where are the poles of a bar magnet?",
+    "explanation": "The poles are near the two ends of the magnet, and the field is strongest close to the poles. So the pull on the pin is strongest close to either end.",
+    "relies_on": ["gcse-physics-result-magnetic-fields"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.1.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 41)",
+        "quote": "describe the characteristics of the magnetic field of a magnet, showing how strength and direction change from one point to another",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:02:38Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  }
+]

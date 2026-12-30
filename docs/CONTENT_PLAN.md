@@ -286,6 +286,9 @@ waves, reworked from pull request 1131.
 `content/items/gcse-physics/static-and-the-grid/` holds 15 more draft physics understanding questions, on
 static electricity and the grid. They rest on four further draft definitions.
 
+`content/items/gcse-physics/magnetic-fields-and-motors/` holds 15 more draft physics understanding
+questions, on magnetic fields and motors. They rest on five further draft definitions.
+
 `content/standard-results/gcse-chemistry.json` declares 22 draft chemistry results: nine formula
 and unit definitions, the DfE's 24 dm³ molar gas volume, and twelve relative atomic masses
 "taken as" rounded values citing CIAAW by page only (`sourcing/gcse-sciences-aqa.md`).

@@ -1,0 +1,181 @@
+[
+  {
+    "id": "gcse-physics-7-1-3-0101",
+    "topic": "gcse-physics-7-1-3",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-7-1-3-lp-compasses",
+    "expected_seconds": 45,
+    "prompt": "Even when there are no magnets or electric currents nearby, a compass needle turns to line up in one direction. What type of field around the Earth makes the needle turn?",
+    "answer": {
+      "accepted": [
+        "magnetic",
+        "magnetic field",
+        "a magnetic field",
+        "the magnetic field",
+        "magnetic fields",
+        "it is magnetic",
+        "it's magnetic",
+        "it’s magnetic",
+        "it is a magnetic field",
+        "it's a magnetic field",
+        "it’s a magnetic field",
+        "the Earth's magnetic field",
+        "the Earth’s magnetic field",
+        "Earth's magnetic field",
+        "Earth’s magnetic field",
+        "magnetism"
+      ]
+    },
+    "marks": 1,
+    "hint": "A compass needle is a small magnet. What makes a magnet turn?",
+    "explanation": "The needle is a small magnet, so it lines up with a magnetic field. This shows that the Earth has a magnetic field.",
+    "relies_on": ["gcse-physics-result-compasses-and-the-earth"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.1.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 41)",
+        "quote": "explain how the behaviour of a magnetic compass is related to evidence that the core of the Earth must be magnetic.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:02:38Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-7-1-3-0102",
+    "topic": "gcse-physics-7-1-3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-7-1-3-lp-compasses",
+    "expected_seconds": 75,
+    "prompt": "Compasses at places all over the Earth show that its magnetic field has a pattern like that of a bar magnet. What is this evidence for?",
+    "options": [
+      "The Earth has an electric charge.",
+      "The Earth has very strong gravity.",
+      "The Earth has a magnetic core.",
+      "The Earth has a very hot surface."
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "Where could a magnetic field like this be coming from?",
+    "explanation": "The field is like that of a bar magnet, as if there were a magnet inside the Earth. This is evidence that the Earth's core is magnetic.",
+    "relies_on": ["gcse-physics-result-compasses-and-the-earth"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.1.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 41)",
+        "quote": "explain how the behaviour of a magnetic compass is related to evidence that the core of the Earth must be magnetic.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:02:38Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-7-1-3-0103",
+    "topic": "gcse-physics-7-1-3",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-7-1-3-lp-compasses",
+    "expected_seconds": 60,
+    "prompt": "A strong magnet is held beside a compass in the UK, and the needle swings away from its usual direction. The magnet is then taken far away. Roughly which direction does the north pole of the needle point in now: north, south, east or west?",
+    "answer": {
+      "accepted": [
+        "north",
+        "N",
+        "to the north",
+        "towards the north",
+        "towards north",
+        "northwards",
+        "north again",
+        "it points north",
+        "it points to the north",
+        "points north",
+        "roughly north",
+        "due north",
+        "it is north",
+        "back to north",
+        "it points north again",
+        "it points roughly north",
+        "the north"
+      ]
+    },
+    "marks": 1,
+    "hint": "With the magnet gone, which magnetic field does the needle line up with?",
+    "explanation": "With the magnet far away, the needle lines up with the Earth's magnetic field again. Its north pole points roughly north.",
+    "relies_on": ["gcse-physics-result-compasses-and-the-earth"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.1.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 41)",
+        "quote": "explain how the behaviour of a magnetic compass is related to evidence that the core of the Earth must be magnetic.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:02:38Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  }
+]

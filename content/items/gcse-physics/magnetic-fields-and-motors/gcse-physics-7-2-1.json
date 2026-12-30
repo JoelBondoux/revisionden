@@ -1,0 +1,192 @@
+[
+  {
+    "id": "gcse-physics-7-2-1-0101",
+    "topic": "gcse-physics-7-2-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-7-2-1-lp-field-around-a-wire",
+    "expected_seconds": 75,
+    "prompt": "Which test would show that a current in a wire creates a magnetic field?",
+    "options": [
+      "Hold a thermometer against the wire and see if the reading rises.",
+      "Hang a light plastic ball near the wire and see if it is attracted.",
+      "Connect a voltmeter across the wire and see if there is a reading.",
+      "Hold a compass near the wire and see if the needle turns."
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "Which of these pieces of equipment responds to a magnetic field?",
+    "explanation": "A compass needle is a small magnet, so it can turn when the magnetic field around it changes. If it turns when the current is switched on, the current has created a magnetic field.",
+    "relies_on": ["gcse-physics-result-field-around-a-wire"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 41)",
+        "quote": "describe how to show that a current can create a magnetic effect and describe the directions of the magnetic field around a conducting wire",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:02:38Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-7-2-1-0102",
+    "topic": "gcse-physics-7-2-1",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-7-2-1-lp-field-around-a-wire",
+    "expected_seconds": 45,
+    "prompt": "What shape are the magnetic field lines around a long straight wire that carries a current?",
+    "answer": {
+      "accepted": [
+        "circles",
+        "circle",
+        "circular",
+        "a circle",
+        "concentric circles",
+        "concentric",
+        "they are circles",
+        "they are circular",
+        "circular lines",
+        "in circles",
+        "rings",
+        "they are concentric circles",
+        "loops",
+        "circular loops"
+      ]
+    },
+    "marks": 1,
+    "hint": "Imagine placing small compasses all the way round the wire.",
+    "explanation": "The field lines are circles with the wire at their centre.",
+    "relies_on": ["gcse-physics-result-field-around-a-wire"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 41)",
+        "quote": "describe how to show that a current can create a magnetic effect and describe the directions of the magnetic field around a conducting wire",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:02:38Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-7-2-1-0103",
+    "topic": "gcse-physics-7-2-1",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-7-2-1-lp-field-around-a-wire",
+    "expected_seconds": 90,
+    "prompt": "A straight vertical wire carries a current upwards. Imagine looking down on the wire from above. Is the direction of the magnetic field around the wire clockwise or anticlockwise?",
+    "answer": {
+      "accepted": [
+        "anticlockwise",
+        "it is anticlockwise",
+        "it's anticlockwise",
+        "it’s anticlockwise",
+        "anti-clockwise",
+        "it is anti-clockwise",
+        "it's anti-clockwise",
+        "it’s anti-clockwise",
+        "anti clockwise",
+        "it is anti clockwise",
+        "it's anti clockwise",
+        "it’s anti clockwise",
+        "counterclockwise",
+        "it is counterclockwise",
+        "it's counterclockwise",
+        "it’s counterclockwise",
+        "counter-clockwise",
+        "it is counter-clockwise",
+        "it's counter-clockwise",
+        "it’s counter-clockwise",
+        "counter clockwise",
+        "it is counter clockwise",
+        "it's counter clockwise",
+        "it’s counter clockwise",
+        "the field is anticlockwise",
+        "the field goes anticlockwise",
+        "it goes anticlockwise",
+        "goes anticlockwise",
+        "it goes anti-clockwise",
+        "in an anticlockwise direction"
+      ]
+    },
+    "marks": 1,
+    "hint": "Point the thumb of your right hand upwards. Which way do your fingers curl when you look from above?",
+    "explanation": "With the right-hand thumb pointing upwards along the current, the curled fingers show the direction of the field. Seen from above, they curl anticlockwise.",
+    "relies_on": ["gcse-physics-result-field-around-a-wire"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 41)",
+        "quote": "describe how to show that a current can create a magnetic effect and describe the directions of the magnetic field around a conducting wire",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:02:38Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  }
+]
