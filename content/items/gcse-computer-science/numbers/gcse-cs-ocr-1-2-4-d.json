@@ -4,7 +4,7 @@
     "topic": "gcse-cs-ocr-1-2-4-d",
     "type": "short_answer",
     "difficulty": 1,
-    "learning_point": "gcse-cs-ocr-1-2-4-d-lp-left-shift",
+    "learning_point": "gcse-cs-ocr-1-2-4-d-lp-binary-shifts",
     "expected_seconds": 45,
     "prompt": "Shift the binary number 00010110 left by 2 places. Give your answer as 8 bits.",
     "answer": { "accepted": ["01011000", "0101 1000"] },
@@ -79,7 +79,7 @@
     "topic": "gcse-cs-ocr-1-2-4-d",
     "type": "short_answer",
     "difficulty": 1,
-    "learning_point": "gcse-cs-ocr-1-2-4-d-lp-shifts-as-multiplying",
+    "learning_point": "gcse-cs-ocr-1-2-4-d-lp-binary-shifts",
     "expected_seconds": 45,
     "prompt": "A binary number is shifted left by 3 places. No 1s are lost. What has the number been multiplied by? Give your answer in denary.",
     "answer": {
@@ -167,7 +167,7 @@
     "topic": "gcse-cs-ocr-1-2-4-d",
     "type": "multiple_choice",
     "difficulty": 2,
-    "learning_point": "gcse-cs-ocr-1-2-4-d-lp-right-shift",
+    "learning_point": "gcse-cs-ocr-1-2-4-d-lp-binary-shifts",
     "expected_seconds": 60,
     "prompt": "Shifting 00101101 (45 in denary) right by 2 places gives 00001011 (11 in denary). But 45 ÷ 4 is 11.25. Why are the two results different?",
     "options": [
