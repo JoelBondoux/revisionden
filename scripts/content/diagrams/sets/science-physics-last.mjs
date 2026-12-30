@@ -334,7 +334,7 @@ function twoInSeries(d) {
   resistor(d, [210, 120]);
   d.label([160, 66], '9.0 V');
   d.label([110, 146], '4.0 Ω').label([210, 146], '14 Ω');
-  d.head([40, 82], 90);
+  d.head([40, 82], 270);
   ask(d, [62, 82], 'I = ?');
 }
 
