@@ -47,6 +47,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:01:12Z",
           "notes": "citation 1: found on page 15 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-adjectives-agreement-01 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:08:29Z",
+          "notes": "The owner read the before and after wording of every previously approved question that the question bank review changed, commented on four others, and approved this one as shown."
         }
       ]
     }

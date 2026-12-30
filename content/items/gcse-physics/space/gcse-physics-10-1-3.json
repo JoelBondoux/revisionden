@@ -75,17 +75,17 @@
     "expected_seconds": 75,
     "prompt": "The Sun is stable, so it does not expand or collapse. Which two effects are balanced?",
     "options": [
-      "Gravity pushing outwards and pressure from fusion pulling inwards",
-      "Gravity pulling inwards and pressure from fusion pushing outwards",
+      "Gravity pushing outwards and the pressure of hot gas and radiation pulling inwards",
+      "Gravity pulling inwards and the pressure of hot gas and radiation pushing outwards",
       "Gravity pulling inwards and the planets pulling outwards",
-      "Light pushing outwards and pressure from fusion pulling inwards"
+      "Light pushing outwards and the pressure of hot gas and radiation pulling inwards"
     ],
     "answer": {
       "option": 1
     },
     "marks": 1,
     "hint": "One effect would make the Sun collapse and the other would make it expand.",
-    "explanation": "Gravity tends to make the Sun collapse. The energy from fusion tends to make it expand. These two effects are in equilibrium, so the Sun is stable.",
+    "explanation": "Gravity pulls inwards and tends to make the Sun collapse. Fusion releases energy that keeps the gas very hot, and the pressure of the hot gas and radiation pushes outwards. These two effects are in equilibrium, so the Sun is stable.",
     "source_ref": "DfE GCSE physics subject content DfE-P10.1.3",
     "checked_by": ["author"],
     "citations": [

@@ -27,7 +27,7 @@ const RIGHT: Record<string, string[]> = {
   'gcse-chemistry-3-6-1-0102': ['carbon', 'Carbon', 'C', 'the carbon'],
   'gcse-chemistry-3-6-1-0103': ['iron(III) oxide', 'iron oxide', 'Iron oxide', 'Fe2O3'],
   'gcse-chemistry-3-6-2-0102': ['oxidised', 'Oxidised', 'oxidized', 'they are oxidised'],
-  'gcse-chemistry-3-6-2-0103': ['Fe2+', 'Fe²⁺', 'Fe 2+'],
+  'gcse-chemistry-3-6-2-0103': ['Fe2+', 'Fe²⁺', 'Fe 2+', 'Fe+2', 'iron(II) ions', 'iron ions'],
 };
 const WRONG: Record<string, string[]> = {
   'gcse-chemistry-3-5-2-0102': ['lead', 'bromide', 'Br-', 'oxygen'],
@@ -37,7 +37,7 @@ const WRONG: Record<string, string[]> = {
   'gcse-chemistry-3-6-1-0102': ['copper', 'oxygen', 'copper oxide', 'carbon dioxide'],
   'gcse-chemistry-3-6-1-0103': ['carbon monoxide', 'iron', 'carbon dioxide', 'CO'],
   'gcse-chemistry-3-6-2-0102': ['reduced', 'reduction'],
-  'gcse-chemistry-3-6-2-0103': ['Mg', 'Fe', 'Mg2+', 'Fe3+', 'Fe2-', 'iron ions', 'iron(II) ions'],
+  'gcse-chemistry-3-6-2-0103': ['Mg', 'Fe', 'Mg2+', 'Fe3+', 'Fe2-', 'iron', 'magnesium ions'],
 };
 const pairs = (table: Record<string, string[]>) =>
   Object.entries(table).flatMap(([id, typed]) => typed.map((t): [string, string] => [id, t]));

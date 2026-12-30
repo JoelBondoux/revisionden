@@ -3222,49 +3222,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 0110
 - **Explanation:** Q is 0 before the first edge. D is 0 at t = 2, 1 at t = 4, 1 at t = 6 and 0 at t = 8, so Q is 0, 1, 1 and 0 just after the edges: 0110. The pulse in D from t = 4.5 to t = 5.5 starts and ends between two rising edges, so Q never shows it.
 - **Hint:** Find the value of D at each rising edge; changes of D between edges do not matter on their own.
-- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-flip-flop-timeline-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-flip-flop-timeline-01`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 2. Q of a D type flip-flop is 0 before the first rising edge of the clock. The clock has rising edges at t = 2, 4, 6 and 8; at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. D is 1 at t = 0 and changes value only at t = 2.5, 6.5 and 7.5. What is Q just after each of the four rising edges? Give the four values as bits, first edge first (for example 0101).
 
 - **Answer:** 1000
 - **Explanation:** Q is 0 before the first edge. D is 1 at t = 2, 0 at t = 4, 0 at t = 6 and 0 at t = 8, so Q is 1, 0, 0 and 0 just after the edges: 1000. The pulse in D from t = 6.5 to t = 7.5 starts and ends between two rising edges, so Q never shows it.
 - **Hint:** Find the value of D at each rising edge; changes of D between edges do not matter on their own.
-- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-flip-flop-timeline-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-flip-flop-timeline-02`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 3. Q of a D type flip-flop is 0 before the first rising edge of the clock. The clock has rising edges at t = 2, 4, 6 and 8; at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. D is 1 at t = 0 and changes value only at t = 1.5, 4.5, 6.5 and 7.5. What is Q just after each of the four rising edges? Give the four values as bits, first edge first (for example 0101).
 
 - **Answer:** 0011
 - **Explanation:** Q is 0 before the first edge. D is 0 at t = 2, 0 at t = 4, 1 at t = 6 and 1 at t = 8, so Q is 0, 0, 1 and 1 just after the edges: 0011. The pulse in D from t = 6.5 to t = 7.5 starts and ends between two rising edges, so Q never shows it.
 - **Hint:** Find the value of D at each rising edge; changes of D between edges do not matter on their own.
-- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-flip-flop-timeline-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-flip-flop-timeline-03`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 4. Q of a D type flip-flop is 1 before the first rising edge of the clock. The clock has rising edges at t = 2, 4, 6 and 8; at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. D is 0 at t = 0 and changes value only at t = 0.5, 1.5, 3.5 and 5.5. What is Q just after each of the four rising edges? Give the four values as bits, first edge first (for example 0101).
 
 - **Answer:** 0100
 - **Explanation:** Q is 1 before the first edge. D is 0 at t = 2, 1 at t = 4, 0 at t = 6 and 0 at t = 8, so Q is 0, 1, 0 and 0 just after the edges: 0100. The pulse in D from t = 0.5 to t = 1.5 starts and ends before the first rising edge, so Q never shows it.
 - **Hint:** Find the value of D at each rising edge; changes of D between edges do not matter on their own.
-- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-flip-flop-timeline-04`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-flip-flop-timeline-04`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 5. Q of a D type flip-flop is 1 before the first rising edge of the clock. The clock has rising edges at t = 2, 4, 6 and 8; at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. D is 1 at t = 0 and changes value only at t = 2.5, 3.5 and 5.5. What is Q just after each of the four rising edges? Give the four values as bits, first edge first (for example 0101).
 
 - **Answer:** 1100
 - **Explanation:** Q is 1 before the first edge. D is 1 at t = 2, 1 at t = 4, 0 at t = 6 and 0 at t = 8, so Q is 1, 1, 0 and 0 just after the edges: 1100. The pulse in D from t = 2.5 to t = 3.5 starts and ends between two rising edges, so Q never shows it.
 - **Hint:** Find the value of D at each rising edge; changes of D between edges do not matter on their own.
-- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-flip-flop-timeline-07`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-flip-flop-timeline-07`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 6. Q of a D type flip-flop is 1 before the first rising edge of the clock. The clock has rising edges at t = 2, 4, 6 and 8; at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. D is 1 at t = 0 and changes value only at t = 0.5, 2.5, 3.5 and 6.5. What is Q just after each of the four rising edges? Give the four values as bits, first edge first (for example 0101).
 
 - **Answer:** 0001
 - **Explanation:** Q is 1 before the first edge. D is 0 at t = 2, 0 at t = 4, 0 at t = 6 and 1 at t = 8, so Q is 0, 0, 0 and 1 just after the edges: 0001. The pulse in D from t = 2.5 to t = 3.5 starts and ends between two rising edges, so Q never shows it.
 - **Hint:** Find the value of D at each rising edge; changes of D between edges do not matter on their own.
-- Seed 18, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-flip-flop-timeline-18`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 18, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-flip-flop-timeline-18`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ### 7. Q of a D type flip-flop is 0 before the first rising edge of the clock. The clock has rising edges at t = 2, 4, 6 and 8; at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. D is 0 at t = 0 and changes value only at t = 1.5, 4.5, 5.5 and 7.5. What is Q just after each of the four rising edges? Give the four values as bits, first edge first (for example 0101).
 
 - **Answer:** 1110
 - **Explanation:** Q is 0 before the first edge. D is 1 at t = 2, 1 at t = 4, 1 at t = 6 and 0 at t = 8, so Q is 1, 1, 1 and 0 just after the edges: 1110. The pulse in D from t = 4.5 to t = 5.5 starts and ends between two rising edges, so Q never shows it.
 - **Hint:** Find the value of D at each rising edge; changes of D between edges do not matter on their own.
-- Seed 27, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-flip-flop-timeline-27`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 27, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-flip-flop-timeline-27`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ## alevel-cs-ocr-2-3-1-f-bubble-sort-pass (alevel-cs-ocr-2-3-1-f, 7 questions)
 

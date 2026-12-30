@@ -267,6 +267,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T05:50:12Z",
           "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:08:29Z",
+          "notes": "The owner read the before and after wording of every previously approved question that the question bank review changed, commented on four others, and approved this one as shown."
         }
       ]
     }
@@ -278,12 +286,12 @@
     "difficulty": 2,
     "learning_point": "alevel-maths-n3-lp-where-a-normal-model-breaks",
     "expected_seconds": 120,
-    "prompt": "The marks in a test out of 20 are modelled by a Normal distribution with mean 17 marks and standard deviation 2 marks. In a Normal model, almost all values lie within 3 standard deviations of the mean. According to this model, find the highest mark that lies within 3 standard deviations of the mean.",
+    "prompt": "The marks in a test out of 20 are modelled by a Normal distribution with mean 17 marks and standard deviation 2 marks. In a Normal model, almost all values lie within 3 standard deviations of the mean. Find the model's upper three-standard-deviation boundary.",
     "answer": { "value": "23", "unit": "marks" },
     "verify": { "expression": "17 + 3*2" },
     "marks": 3,
     "hint": "Go 3 standard deviations above the mean, then compare with the highest mark that is possible.",
-    "explanation": "Highest value = mean + 3 × standard deviation = 17 + 6 = 23 marks. The test is out of 20, yet the model gives a probability of about 6.68% to a mark above 20: the marks are bunched up against the top of the scale, and a Normal model is not appropriate.",
+    "explanation": "Upper boundary = mean + 3 × standard deviation = 17 + 6 = 23 marks. Nobody can score 23, as the test is out of 20, yet the model gives a probability of about 6.68% to a mark above 20: the marks are bunched up against the top of the scale, and a Normal model is not appropriate.",
     "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference N3",
     "checked_by": ["maths-engine", "author"],
     "facts": [

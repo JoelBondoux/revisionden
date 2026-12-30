@@ -1952,7 +1952,7 @@ test("the owner's review edits to the N3 items are kept", () => {
     },
     'alevel-maths-n3-0105': {
       explanation:
-        'Highest value = mean + 3 × standard deviation = 17 + 6 = 23 marks. The test is out of 20, yet the model gives a probability of about 6.68% to a mark above 20: the marks are bunched up against the top of the scale, and a Normal model is not appropriate.',
+        'Upper boundary = mean + 3 × standard deviation = 17 + 6 = 23 marks. Nobody can score 23, as the test is out of 20, yet the model gives a probability of about 6.68% to a mark above 20: the marks are bunched up against the top of the scale, and a Normal model is not appropriate.',
     },
     'alevel-maths-n3-0106': {
       explanation:

@@ -17,7 +17,6 @@ const NOT_ACCEPTED = {
   'gcse-biology-2-3-1-0102': ['aorta', 'the aorta'],
   'gcse-biology-2-3-1-0103': ['heart valves'],
   'gcse-biology-2-4-2-0102': ['area', 'the area'],
-  'gcse-chemistry-3-6-2-0103': ['Fe+2', 'iron ion', 'iron(II) ions', 'the iron ions'],
   'gcse-chemistry-4-1-3-0101': ['activation'],
   'gcse-chemistry-4-2-1-0101': ['oil', 'crude'],
   'gcse-physics-2-1-1-0103': ['static', "it's static", 'static electricity', 'static force'],
@@ -27,6 +26,29 @@ test('loose or wrong typed answers are not in the answer lists', () => {
   for (const [id, wrong] of Object.entries(NOT_ACCEPTED))
     for (const typed of wrong)
       assert.ok(!get(id).answer.accepted.includes(typed), `${id}: ${typed}`);
+});
+
+test('the reduced ion can be typed as its formula or its name', () => {
+  const { accepted } = get('gcse-chemistry-3-6-2-0103').answer;
+  for (const typed of ['Fe2+', 'Fe²⁺', 'Fe+2', 'iron(II) ion', 'iron(II) ions', 'iron ions'])
+    assert.ok(accepted.includes(typed), typed);
+});
+
+test('the stable Sun question says what the outward pressure is and what keeps it up', () => {
+  const { options, answer, explanation } = get('gcse-physics-10-1-3-0102');
+  assert.match(options[answer.option], /pressure of hot gas and radiation pushing outwards/);
+  assert.match(explanation, /Fusion releases energy that keeps the gas very hot/);
+  assert.ok(!options.join().includes('pressure from fusion'));
+});
+
+test('the Newton-Raphson question says that the formula would divide by zero', () => {
+  assert.match(get('alevel-maths-i2-0111').explanation, /would involve division by zero/);
+});
+
+test('the test marks question asks for the boundary in the model, not for a mark', () => {
+  const { prompt } = get('alevel-maths-n3-0105');
+  assert.match(prompt, /model's upper three-standard-deviation boundary/);
+  assert.doesNotMatch(prompt, /highest mark/);
 });
 
 test('the comb question still takes electric, electrical and electrostatic', () => {

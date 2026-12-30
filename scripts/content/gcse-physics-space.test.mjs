@@ -157,7 +157,7 @@ const KEYS = {
   'gcse-physics-10-1-3-0101': [1, 'gravity'],
   'gcse-physics-10-1-3-0102': [
     1,
-    'Gravity pulling inwards and pressure from fusion pushing outwards',
+    'Gravity pulling inwards and the pressure of hot gas and radiation pushing outwards',
   ],
   'gcse-physics-10-1-3-0103': [1, 'It had to collapse and become hotter.'],
   'gcse-physics-10-1-3-0104': [1, 'contracts'],
@@ -189,7 +189,7 @@ const WORDING = {
   'gcse-physics-10-1-2-0103': '56d9d09fc756',
   'gcse-physics-10-1-2-0104': '9b2c69227eda',
   'gcse-physics-10-1-3-0101': 'b167ccb5155b',
-  'gcse-physics-10-1-3-0102': '3c0c4f7afefa',
+  'gcse-physics-10-1-3-0102': 'c35e75863a9f',
   'gcse-physics-10-1-3-0103': 'f45be7ce8f83',
   'gcse-physics-10-1-3-0104': 'a8274d41004e',
   'gcse-physics-10-2-1-0101': '0ce84b833dc3',
