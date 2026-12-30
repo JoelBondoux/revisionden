@@ -1246,6 +1246,11 @@ function controlCharacterErrors(content) {
 // Lead ruling 2026-12-01 (S5 strand 4): a program is shown in `code` under the prompt.
 export const CODE_LIMITS = { lines: 30, width: 60 };
 
+const ranProgram = (check) =>
+  check.name === 'maths-engine' &&
+  check.tool === 'revisionden-cs-engine' &&
+  check.result === 'pass';
+
 export function codeErrors(item) {
   const errors = [];
   if (item.code_language !== undefined && item.code === undefined) {
@@ -1253,7 +1258,10 @@ export function codeErrors(item) {
   }
   if (item.code === undefined) return errors;
   if (item.code_language === undefined) errors.push('code needs a code_language');
-  if (!item.template) errors.push('code is only for template items');
+  // Nobody types a program's answer by hand: a template computes it, or the engine ran it.
+  if (!item.template && !item.verification?.checks?.some(ranProgram)) {
+    errors.push('code needs a template, or a passing maths-engine check by revisionden-cs-engine');
+  }
   if (/\n/.test(item.prompt ?? '')) {
     errors.push('the prompt has a line break; the program belongs in code');
   }
