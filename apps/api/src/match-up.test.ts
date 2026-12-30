@@ -56,6 +56,15 @@ describe('a lesson opens with a match-up (PL8)', () => {
     expect(items.length + 3).toBe(7);
   });
 
+  it('leaves a short lesson as it was: a match-up would take all its questions', async () => {
+    const { headers } = await t.familyStudent('match_short');
+    for (const count of [1, 2, 3, 4]) {
+      const short = await lesson(headers, `topicId=test-topic-b&count=${count}`);
+      expect(short.matchUp).toBeUndefined();
+      expect(short.items).toHaveLength(count);
+    }
+  });
+
   it('looks through the rest of the topic when the lesson has no fair three, at the same length', async () => {
     const { headers } = await t.familyStudent('short_kid');
     const { items, matchUp } = await lesson(headers, 'topicId=test-topic-b&count=5');

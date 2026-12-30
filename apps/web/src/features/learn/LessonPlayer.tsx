@@ -184,6 +184,8 @@ interface LessonPlayerProps {
   aside?: ReactNode;
   /** UX-3: a way on when there are no questions (a topic that's ready), shown before Back. */
   emptyAction?: ReactNode;
+  /** Exactly the questions given (PL7): a miss adds no retry and no easier last one. */
+  fixedLength?: boolean;
   /** Recall check answers (Q4): sent as recall, so a wrong one never resets the combo. */
   recall?: boolean;
   /**
@@ -231,6 +233,10 @@ function RightAnswerEffects({ combo }: { combo: number }) {
   useEffect(() => void celebrate('correct', anchor.current?.parentElement, { combo }), []);
   return <span ref={anchor} className="fx-anchor" aria-hidden="true" />;
 }
+
+/** The questions of a lesson, without the unmarked balance steps it may open with. */
+export const markedOnly = (items: readonly LearnItem[]) =>
+  items.filter((i) => i.type !== 'balance');
 
 /**
  * Runs a lesson in Learn mode on the dark arena (docs/GAME_FEEL.md): every answer is marked
@@ -295,12 +301,7 @@ export function LessonPlayer(props: LessonPlayerProps) {
         {props.draftContent && <DraftNote />}
       </>
     );
-  return (
-    <MarkedLesson
-      {...props}
-      items={puzzles.length ? props.items.filter((i) => i.type !== 'balance') : props.items}
-    />
-  );
+  return <MarkedLesson {...props} items={puzzles.length ? markedOnly(props.items) : props.items} />;
 }
 function MarkedLesson({
   title,
@@ -314,6 +315,7 @@ function MarkedLesson({
   recall = false,
   matchUp,
   again,
+  fixedLength = false,
   // J14: Pip in the lesson header reacts to every marked answer unless a page passes its own.
   onAnswerReaction = reactToAnswer,
 }: LessonPlayerProps) {
@@ -418,7 +420,8 @@ function MarkedLesson({
   const answer = toAnswer(item, draft);
   /** True when Continue really ends the lesson (no question they know is about to be added). */
   const finishing =
-    isLast && (!result || endOnSuccess(queue, result.correct, result.confidence) === queue);
+    isLast &&
+    (!result || fixedLength || endOnSuccess(queue, result.correct, result.confidence) === queue);
 
   /** One marked answer: its sound, reaction and rewards, and the lesson's totals. */
   function record(marked: LearnAttemptResponse) {
@@ -493,7 +496,7 @@ function MarkedLesson({
       // Learning from mistakes (F5, owner guardrails): one retry per point and 2 per lesson, a
       // confidence question before each retry, and a step down after a second miss.
       // A helped answer (F10) is practised like a miss.
-      if ((!marked.correct || marked.helped) && !recall && canRetry(item)) {
+      if ((!marked.correct || marked.helped) && !recall && !fixedLength && canRetry(item)) {
         const plan = planAfterMiss(
           queue,
           index,
@@ -533,7 +536,9 @@ function MarkedLesson({
   function advance() {
     // A lesson ends on a success: after a wrong last answer, one question they know comes next.
     const extended =
-      isLast && result ? endOnSuccess(queue, result.correct, result.confidence) : queue;
+      isLast && result && !fixedLength
+        ? endOnSuccess(queue, result.correct, result.confidence)
+        : queue;
     if (isLast && extended === queue) {
       if (onFinish) {
         onFinish();

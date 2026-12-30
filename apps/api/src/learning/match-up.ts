@@ -10,8 +10,8 @@ import { correctAnswerText, markItem, type ItemRow } from './items';
 /** Longest question and answer that still fit three to a phone screen. */
 const MAX_PROMPT = 130;
 const MAX_ANSWER = 22;
-/** A lesson keeps at least this many ordinary questions. */
-const MIN_LEFT = 2;
+/** A lesson keeps at least two ordinary questions, so a shorter one than this has no match-up. */
+export const MIN_LESSON = MATCH_UP_SIZE + 2;
 
 interface Candidate {
   item: LearnItem;
@@ -65,7 +65,7 @@ export async function matchUpFrom(
   list: readonly LearnItem[],
   rows: readonly ItemRow[],
 ): Promise<MatchUp | null> {
-  if (list.length < MATCH_UP_SIZE + MIN_LEFT) return null;
+  if (list.length < MIN_LESSON) return null;
   const byId = new Map(rows.map((r) => [r.id, r]));
   const found = await Promise.all(list.map((i) => candidate(i, byId.get(i.id))));
   const candidates = found.filter((c) => c !== null);
