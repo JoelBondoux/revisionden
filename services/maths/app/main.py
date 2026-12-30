@@ -2,7 +2,7 @@
 
 import threading
 from contextlib import asynccontextmanager
-from typing import Literal
+from typing import Annotated, Literal
 
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
@@ -99,6 +99,9 @@ class ExpectedAnswer(BaseModel):
     # How the item reads what is typed (A-Level items): e as Euler's number, letters as real.
     euler: bool = False
     real: bool = False
+    # The two arbitrary constants of a general solution: the final line may swap them.
+    constants: list[Annotated[str, Field(pattern=r"^[A-Z]$")]] | None = Field(
+        default=None, min_length=2, max_length=2)
     # An answer that is itself an equation, right in any form (a line, a circle): app/equation.py.
     equation: str | None = None
 
@@ -127,6 +130,11 @@ class ExpectedAnswer(BaseModel):
             raise ValueError("Partial fractions is the form of an expression, with no mode")
         if self.variable is not None and self.form != "partial_fractions":
             raise ValueError("variable is only read with form: partial_fractions")
+        if self.constants is not None:
+            if self.mode is not None or self.expression is None:
+                raise ValueError("constants name the letters of an expression, with no mode")
+            if self.constants[0] == self.constants[1]:
+                raise ValueError("The two constants must be different letters")
         if self.where is not None and self.mode != "matrix":
             raise ValueError("Named matrices (where) need mode: matrix")
         if self.mode == "matrix" and (self.form is not None or self.expression is None):

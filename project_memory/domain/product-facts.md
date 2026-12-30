@@ -2153,7 +2153,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   restrictions as written: y = 1/x is not xy = 1). An unreadable line is still reported. Two
   options say how the item reads what is typed, both false by default: `euler` (e is Euler's
   number; applies to all three kinds) and `real` (letters are real numbers; not used by
-  `equation`). The same rule is the engine's `equation` check kind for content. An equation of
+  `equation`). `constants` (two capital letters) lets the final line of a general solution use its
+  two arbitrary constants either way round; a new letter or a changed sign is still wrong. The same rule is the engine's `equation` check kind for content. An equation of
   more than 500 terms, or of degree above 50, when multiplied out, counted from how it is written
   before anything is expanded, is refused (marked not correct in live marking). `docs/VERIFICATION.md`, "The same
   equation".

@@ -23,6 +23,8 @@ export interface ExpectedAnswer {
   /** F47: A-Level reading: e is Euler's number, letters are real. */
   euler?: true;
   real?: true;
+  /** The two arbitrary constants of a general solution, which a learner may swap. */
+  constants?: string[];
 }
 
 export interface MathsEngine {
