@@ -28,6 +28,7 @@ import {
 import { StartingTestPage } from './features/learn/StartingTestPage';
 import { DailyPage } from './features/daily';
 import { ParentRewardsPage, RewardsPage } from './features/rewards';
+import { SchoolReportPage } from './features/school-report';
 import { LegalIndexPage, PolicyPage } from './features/legal/pages';
 import { PolicyGate } from './features/legal/acceptance';
 import { YoungPeopleNoticePage } from './features/legal/youngPeopleNotice';
@@ -89,6 +90,8 @@ const screens: RouteObject[] = [
       { path: '/parent/stats', element: <ParentDashboardPage /> },
       // A child's subjects after onboarding (workstream E5).
       { path: '/parent/subjects/:studentId', element: <SubjectsPage /> },
+      // Add a child's school report (workstream SR1).
+      { path: '/parent/school-report/:studentId', element: <SchoolReportPage /> },
       // Formal complaints (workstream O4).
       { path: '/complaints', element: <ComplaintsPage /> },
       { path: '/ask-a-parent', element: <AskParentPage /> },

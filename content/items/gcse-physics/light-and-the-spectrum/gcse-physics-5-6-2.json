@@ -70,6 +70,7 @@
     "learning_point": "gcse-physics-5-6-2-lp-drawing-ray-diagrams",
     "expected_seconds": 120,
     "prompt": "Two flat mirrors are joined at an angle of 90°. A ray of light hits the first mirror with an angle of incidence of 30°. The reflected ray then hits the second mirror. Sketch a ray diagram to help you work out the angle of incidence at the second mirror. Give your answer in degrees (°).",
+    "diagram_ref": "gcse-physics-5-6-2-0102-diagram",
     "answer": {
       "value": "60",
       "unit": "°"
@@ -144,6 +145,7 @@
     "learning_point": "gcse-physics-5-6-2-lp-drawing-ray-diagrams",
     "expected_seconds": 90,
     "prompt": "A ray of light enters a glass block with parallel sides, at an angle to the normal. It leaves through the opposite side. How should the ray that leaves be drawn?",
+    "diagram_ref": "gcse-physics-5-6-2-0103-diagram",
     "options": [
       "Parallel to the ray that entered, but shifted to one side",
       "At right angles to the ray that entered the block",

@@ -62,6 +62,7 @@ import { parentDailyLimitRoutes, studentDailyLimitRoutes } from './daily-limit/r
 import { parentTargetGradeRoutes, studentTargetGradeRoutes } from './stats/target-grades';
 import { adminErrorReportRoutes, errorReportRoutes } from './feedback/error-reports';
 import type { StatsAdapters } from './stats/adapters';
+import { schoolReportRoutes } from './school-reports/routes';
 import { parentComplaintRoutes, studentComplaintRequestRoutes } from './complaints/routes';
 import { OPERATOR_BASE_PATH, operatorRoutes } from './operator/routes';
 import { triageRoutes } from './feedback/triage';
@@ -138,6 +139,7 @@ export function createApp(deps: AppDeps) {
   // Joining a family with a code is rate-limited like sign-in, so codes cannot be guessed.
   app.use('/v1/family/join', limit('auth', deps.rateLimiters.auth));
   app.use('/v1/ai/*', limit('ai', deps.rateLimiters.ai));
+  app.use('/v1/students/:id/school-report-reading', limit('ai', deps.rateLimiters.ai));
   app.use('/v1/client-errors', limit('auth', deps.rateLimiters.auth));
   app.use('/v1/error-reports', limit('auth', deps.rateLimiters.auth));
 
@@ -217,6 +219,7 @@ export function createApp(deps: AppDeps) {
   parent.route('/students', worthALookRoutes(deps));
   parent.route('/students', parentDailyLimitRoutes(deps));
   parent.route('/students', parentTargetGradeRoutes(deps));
+  parent.route('/students', schoolReportRoutes({ ...deps, gateway }));
   parent.route('/onboarding', onboardingRoutes(deps));
   parent.route('/', reportRoutes(deps.db, 'parent', deps.clock));
   parent.route('/', parentFeedbackRoutes(deps));

@@ -7,6 +7,7 @@
     "learning_point": "gcse-physics-2-4-2-lp-levers-and-gears",
     "expected_seconds": 120,
     "prompt": "A lever is used to hold up a load. The load pushes down with a force of 300 N, at a distance of 0.20 m from the pivot. A person pushes down at right angles to the other end of the lever, 1.2 m from the pivot. The weight of the lever can be ignored. What force must the person use to balance the lever? Give your answer in newtons (N).",
+    "diagram_ref": "gcse-physics-2-4-2-0101-diagram",
     "answer": {
       "value": "50",
       "unit": "N"
@@ -86,6 +87,7 @@
     "learning_point": "gcse-physics-2-4-2-lp-levers-and-gears",
     "expected_seconds": 45,
     "prompt": "The teeth of two gears fit together. The first gear turns clockwise. In which direction does the second gear turn?",
+    "diagram_ref": "gcse-physics-2-4-2-0102-diagram",
     "answer": {
       "accepted": [
         "anticlockwise",
@@ -172,6 +174,7 @@
     "learning_point": "gcse-physics-2-4-2-lp-levers-and-gears",
     "expected_seconds": 75,
     "prompt": "A small gear drives a larger gear. How does the larger gear compare with the small gear?",
+    "diagram_ref": "gcse-physics-2-4-2-0103-diagram",
     "options": [
       "It turns faster, with a larger moment.",
       "It turns faster, with a smaller moment.",
@@ -232,6 +235,7 @@
     "learning_point": "gcse-physics-2-4-2-lp-levers-and-gears",
     "expected_seconds": 120,
     "prompt": "The moment on a small gear of radius 0.020 m is 1.0 N m. Its teeth push on the teeth of a large gear of radius 0.060 m. The force on each gear is the same size. Calculate the moment of this force on the large gear. Give your answer in newton metres (N m).",
+    "diagram_ref": "gcse-physics-2-4-2-0104-diagram",
     "answer": {
       "value": "3",
       "unit": "N m"

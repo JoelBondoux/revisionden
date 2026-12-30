@@ -1,0 +1,37 @@
+{
+  "id": "gcse-physics-3-4-2-0103-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 200\"><line class=\"d-line\" x1=\"50\" y1=\"156\" x2=\"50\" y2=\"40\"/><polygon class=\"d-solid\" points=\"50,34 45.7,44.1 54.3,44.1\"/><line class=\"d-line\" x1=\"50\" y1=\"156\" x2=\"300\" y2=\"156\"/><polygon class=\"d-solid\" points=\"306,156 295.9,151.7 295.9,160.3\"/><text class=\"d-small\" x=\"20\" y=\"20.9\">distance (m)</text><text class=\"d-small\" x=\"306\" y=\"195.9\" text-anchor=\"end\">time (s)</text><line class=\"d-dash\" x1=\"50\" y1=\"127\" x2=\"118\" y2=\"127\"/><line class=\"d-dash\" x1=\"118\" y1=\"156\" x2=\"118\" y2=\"127\"/><text class=\"d-small\" x=\"44\" y=\"131.9\" text-anchor=\"end\">10</text><text class=\"d-small\" x=\"118\" y=\"175.9\" text-anchor=\"middle\">2</text><line class=\"d-dash\" x1=\"50\" y1=\"57.4\" x2=\"254\" y2=\"57.4\"/><line class=\"d-dash\" x1=\"254\" y1=\"156\" x2=\"254\" y2=\"57.4\"/><text class=\"d-small\" x=\"44\" y=\"62.3\" text-anchor=\"end\">34</text><text class=\"d-small\" x=\"254\" y=\"175.9\" text-anchor=\"middle\">6</text><line class=\"d-accent\" x1=\"118\" y1=\"127\" x2=\"254\" y2=\"57.4\"/><circle class=\"d-solid\" cx=\"118\" cy=\"127\" r=\"3.5\"/><circle class=\"d-solid\" cx=\"254\" cy=\"57.4\" r=\"3.5\"/></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-last.mjs",
+  "data": {},
+  "alt": "A distance-time graph: a straight line through the point at 2 s and 10 m and the point at 6 s and 34 m.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Forces and motion (page 37)",
+      "quote": "relate changes and differences in motion to appropriate distance-time, and velocity-time graphs, and interpret lines and slopes (4a, 4b, 4c, 4d)",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T13:20:49Z",
+        "notes": "Owner approved the drawing after review in the project (the question's wording is not covered)."
+      }
+    ]
+  }
+}

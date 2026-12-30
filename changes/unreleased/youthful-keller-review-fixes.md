@@ -21,7 +21,7 @@
 ### Changed
 
 - Blind answers for 31 changed GCSE Maths Higher questions are recorded, run by hand in the Copilot app (30 pass, 1 fails).
-- Two AI reviews are recorded for the 164 GCSE Maths Higher questions with new explanations or changed wording (159 passed both). Seven questions are reworded to say exactly what is meant; three of the 164 still need a person to decide.
+- Two AI reviews are recorded for the 164 GCSE Maths Higher questions with new explanations or changed wording (159 passed both). Seven questions are reworded to say exactly what is meant; the owner approved the three the checks disagreed on.
 - The bug button is always in a page's top row; it no longer floats anywhere.
 - The About page shows the newest five changes, with a button for the rest.
 - Home uses two columns on wide screens. The student rewards page is headed "My rewards".
@@ -29,7 +29,6 @@
 
 ### Fixed
 
-- The parent stats dashboard no longer links to "Add a school report", which can't be done yet; it says it is coming.
 - Keyboard focus moves to the feedback after Check and to the next question after Continue, instead of back to the top of the page.
 - The Friends page no longer has two sections with the same name.
 - Reviewer corrections to four GCSE Maths Higher questions: the last mark point of `gcse-maths-h-n7-0202` now gives k, the explanation of `gcse-maths-h-n3-0009` follows its working, and two questions in `pilot.json` use × instead of x.

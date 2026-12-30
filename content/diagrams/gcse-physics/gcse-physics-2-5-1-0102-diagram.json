@@ -1,0 +1,37 @@
+{
+  "id": "gcse-physics-2-5-1-0102-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 164\"><rect class=\"d-shape-2\" x=\"80\" y=\"110\" width=\"44\" height=\"34\"/><circle class=\"d-solid\" cx=\"102\" cy=\"127\" r=\"3.5\"/><line class=\"d-accent\" x1=\"102\" y1=\"127\" x2=\"102\" y2=\"43\"/><polygon class=\"d-accent-solid\" points=\"102,37 97.7,47.1 106.3,47.1\"/><line class=\"d-accent\" x1=\"102\" y1=\"127\" x2=\"216\" y2=\"127\"/><polygon class=\"d-accent-solid\" points=\"222,127 211.9,122.7 211.9,131.3\"/><polyline class=\"d-line\" points=\"102,115 114,115 114,127\"/><text class=\"d-label\" x=\"92\" y=\"57.6\" text-anchor=\"end\">30 N</text><text class=\"d-label\" x=\"196\" y=\"113.6\" text-anchor=\"middle\">40 N</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-last.mjs",
+  "data": {},
+  "alt": "A box with two forces at right angles to each other: 30 N upwards and 40 N to the right.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Forces (page 36)",
+      "quote": "use vector diagrams to illustrate resolution of forces, a net force, and equilibrium situations (scale drawings only) (4a, 5a, 5b)",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T13:20:49Z",
+        "notes": "Owner approved the drawing after review in the project (the question's wording is not covered)."
+      }
+    ]
+  }
+}

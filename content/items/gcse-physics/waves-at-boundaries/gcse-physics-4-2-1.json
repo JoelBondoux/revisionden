@@ -7,6 +7,7 @@
     "learning_point": "gcse-physics-4-2-1-lp-waves-at-boundaries",
     "expected_seconds": 45,
     "prompt": "A hiker shouts towards a cliff and hears an echo. What happened to the sound wave at the cliff: was it reflected, transmitted or absorbed?",
+    "diagram_ref": "gcse-physics-4-2-1-0101-diagram",
     "answer": {
       "accepted": [
         "reflected",
@@ -139,6 +140,7 @@
     "learning_point": "gcse-physics-4-2-1-lp-waves-at-boundaries",
     "expected_seconds": 75,
     "prompt": "A sound wave transfers 40 J of energy to a wall. At the wall, 28 J is reflected and 3 J is transmitted. The rest is absorbed. How much energy does the wall absorb? Give your answer in joules (J).",
+    "diagram_ref": "gcse-physics-4-2-1-0103-diagram",
     "answer": {
       "value": "9",
       "unit": "J"

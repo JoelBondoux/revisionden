@@ -1,0 +1,37 @@
+{
+  "id": "gcse-physics-4-2-3-0103-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 200\"><circle class=\"d-white\" cx=\"160\" cy=\"110\" r=\"88\"/><circle class=\"d-white\" cx=\"160\" cy=\"110\" r=\"48\"/><circle class=\"d-solid\" cx=\"160\" cy=\"22\" r=\"3.5\"/><path class=\"d-accent\" d=\"M160 22 Q136 46 138 67\"/><path class=\"d-accent\" d=\"M160 22 Q160 46 160 62\"/><path class=\"d-accent\" d=\"M160 22 Q184 46 182 67\"/><polygon class=\"d-accent-solid\" points=\"138,67 140,58.2 133.1,59.5\"/><polygon class=\"d-accent-solid\" points=\"160,62 163.5,53.7 156.5,53.7\"/><polygon class=\"d-accent-solid\" points=\"182,67 186.9,59.5 180,58.2\"/><text class=\"d-small\" x=\"160\" y=\"14.9\" text-anchor=\"middle\">earthquake</text><text class=\"d-small\" x=\"160\" y=\"116.9\" text-anchor=\"middle\">core</text><text class=\"d-small\" x=\"8\" y=\"40.9\">S-waves</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-last.mjs",
+  "data": {},
+  "alt": "A cut through the Earth. S-waves from an earthquake at the surface travel down as far as the core.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Waves in matter (page 38)",
+      "quote": "explain, in qualitative terms, how the differences in velocity, absorption and reflection between different types of waves in solids and liquids can be used both for detection and for exploration of structures which are hidden from direct observation, notably in our bodies, in the earth’s core and in deep water.",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T13:20:49Z",
+        "notes": "Owner approved the drawing after review in the project (the question's wording is not covered)."
+      }
+    ]
+  }
+}

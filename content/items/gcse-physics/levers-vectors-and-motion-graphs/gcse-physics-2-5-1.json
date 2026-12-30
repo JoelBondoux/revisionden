@@ -7,6 +7,7 @@
     "learning_point": "gcse-physics-2-5-1-lp-vector-diagrams",
     "expected_seconds": 60,
     "prompt": "In a scale drawing, 1 cm represents 20 N. An arrow in the drawing is 7.5 cm long. What size of force does it show? Give your answer in newtons (N).",
+    "diagram_ref": "gcse-physics-2-5-1-0101-diagram",
     "answer": {
       "value": "150",
       "unit": "N"
@@ -74,6 +75,7 @@
     "learning_point": "gcse-physics-2-5-1-lp-vector-diagrams",
     "expected_seconds": 120,
     "prompt": "Two forces act on a box at right angles to each other. One is 30 N and the other is 40 N. Use a scale drawing (or Pythagoras' theorem) to find the size of the resultant force. Give your answer in newtons (N).",
+    "diagram_ref": "gcse-physics-2-5-1-0102-diagram",
     "answer": {
       "value": "50",
       "unit": "N",
@@ -145,6 +147,7 @@
     "learning_point": "gcse-physics-2-5-1-lp-vector-diagrams",
     "expected_seconds": 150,
     "prompt": "A rope pulls a sledge with a force of 65 N, at an angle above the horizontal. The horizontal component of the force is 60 N. Use a scale drawing (or Pythagoras' theorem) to find the vertical component. Give your answer in newtons (N).",
+    "diagram_ref": "gcse-physics-2-5-1-0103-diagram",
     "answer": {
       "value": "25",
       "unit": "N",

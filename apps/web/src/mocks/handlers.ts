@@ -13,6 +13,7 @@ import { dailyLimitHandlers, statsHandlers } from '../features/stats/mocks';
 import { familyDataHandlers } from '../features/family-data/mocks';
 import { parentsHandlers } from '../features/parents/mocks';
 import { whatsNewHandlers } from '../features/whats-new/mocks';
+import { schoolReportHandlers } from '../features/school-report/mocks';
 
 /**
  * Mock API for development and tests. Every handler uses a real API path exactly (checked by
@@ -33,6 +34,7 @@ export const handlers: RequestHandler[] = [
   http.get('*/v1/student/map', () => HttpResponse.json(topicMap)),
   http.get('*/v1/student/cards/due', () => HttpResponse.json(cardsDue)),
   ...whatsNewHandlers,
+  ...schoolReportHandlers,
 
   // Error reports from the web app (reference codes).
   http.post('*/v1/client-errors', () => new HttpResponse(null, { status: 204 })),

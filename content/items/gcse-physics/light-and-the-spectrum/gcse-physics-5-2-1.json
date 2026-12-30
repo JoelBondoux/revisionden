@@ -96,6 +96,7 @@
     "learning_point": "gcse-physics-5-2-1-lp-wavelength-and-materials",
     "expected_seconds": 90,
     "prompt": "A glass prism splits white light into its colours. Why does this happen?",
+    "diagram_ref": "gcse-physics-5-2-1-0102-diagram",
     "options": [
       "The glass absorbs all of the colours except red and violet.",
       "Colours with different wavelengths travel at different speeds in glass.",

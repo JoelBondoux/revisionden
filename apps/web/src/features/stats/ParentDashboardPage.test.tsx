@@ -63,11 +63,14 @@ describe('Parent stats dashboard', () => {
     expect(weak).toHaveTextContent('30% → 35%');
   });
 
-  it('says school reports cannot be added yet, with no link to somewhere that cannot do it', async () => {
+  it('links to adding a school report when there are no effort scores', async () => {
     await open();
     const panel = screen.getByRole('region', { name: 'School report effort' });
-    expect(panel).toHaveTextContent('Adding school reports is coming in a later update.');
-    expect(within(panel).queryByRole('link')).not.toBeInTheDocument();
+    expect(panel).toHaveTextContent('No effort scores yet.');
+    expect(within(panel).getByRole('link', { name: 'School reports' })).toHaveAttribute(
+      'href',
+      expect.stringMatching(/^\/parent\/school-report\/.+/),
+    );
   });
 
   it('shows healthy habits, the AI marking allowance and recent activity', async () => {
@@ -128,6 +131,7 @@ describe('Parent stats dashboard', () => {
     expect(screen.getByRole('region', { name: 'School report effort' })).toHaveTextContent(
       'Commitment: 3 (1 to 4)',
     );
+    expect(screen.getByText('From the report of 1 November 2026')).toBeInTheDocument();
   });
 
   it('shows subjects for fun in their own table with no grade columns (F36)', async () => {

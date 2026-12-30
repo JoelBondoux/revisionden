@@ -1,0 +1,37 @@
+{
+  "id": "gcse-physics-4-2-1-0101-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 164\"><line class=\"d-line\" x1=\"10\" y1=\"150\" x2=\"262\" y2=\"150\"/><line class=\"d-thin\" x1=\"18\" y1=\"150\" x2=\"12\" y2=\"158\"/><line class=\"d-thin\" x1=\"32\" y1=\"150\" x2=\"26\" y2=\"158\"/><line class=\"d-thin\" x1=\"46\" y1=\"150\" x2=\"40\" y2=\"158\"/><line class=\"d-thin\" x1=\"60\" y1=\"150\" x2=\"54\" y2=\"158\"/><line class=\"d-thin\" x1=\"74\" y1=\"150\" x2=\"68\" y2=\"158\"/><line class=\"d-thin\" x1=\"88\" y1=\"150\" x2=\"82\" y2=\"158\"/><line class=\"d-thin\" x1=\"102\" y1=\"150\" x2=\"96\" y2=\"158\"/><line class=\"d-thin\" x1=\"116\" y1=\"150\" x2=\"110\" y2=\"158\"/><line class=\"d-thin\" x1=\"130\" y1=\"150\" x2=\"124\" y2=\"158\"/><line class=\"d-thin\" x1=\"144\" y1=\"150\" x2=\"138\" y2=\"158\"/><line class=\"d-thin\" x1=\"158\" y1=\"150\" x2=\"152\" y2=\"158\"/><line class=\"d-thin\" x1=\"172\" y1=\"150\" x2=\"166\" y2=\"158\"/><line class=\"d-thin\" x1=\"186\" y1=\"150\" x2=\"180\" y2=\"158\"/><line class=\"d-thin\" x1=\"200\" y1=\"150\" x2=\"194\" y2=\"158\"/><line class=\"d-thin\" x1=\"214\" y1=\"150\" x2=\"208\" y2=\"158\"/><line class=\"d-thin\" x1=\"228\" y1=\"150\" x2=\"222\" y2=\"158\"/><line class=\"d-thin\" x1=\"242\" y1=\"150\" x2=\"236\" y2=\"158\"/><line class=\"d-thin\" x1=\"256\" y1=\"150\" x2=\"250\" y2=\"158\"/><polygon class=\"d-shape-2\" points=\"262,150 252,108 266,76 256,30 306,30 306,150\"/><circle class=\"d-line\" cx=\"52\" cy=\"92\" r=\"10\"/><line class=\"d-line\" x1=\"52\" y1=\"102\" x2=\"52\" y2=\"128\"/><line class=\"d-line\" x1=\"52\" y1=\"128\" x2=\"42\" y2=\"150\"/><line class=\"d-line\" x1=\"52\" y1=\"128\" x2=\"62\" y2=\"150\"/><line class=\"d-line\" x1=\"52\" y1=\"110\" x2=\"68\" y2=\"100\"/><path class=\"d-accent\" d=\"M 88.5,103 A 26 26 0 0 0 88.5,77\"/><path class=\"d-accent\" d=\"M 105.8,113 A 46 46 0 0 0 105.8,67\"/><path class=\"d-accent\" d=\"M 123.2,123 A 66 66 0 0 0 123.2,57\"/><text class=\"d-small\" x=\"110\" y=\"34.9\" text-anchor=\"middle\">shout</text><text class=\"d-small\" x=\"280\" y=\"24.9\" text-anchor=\"middle\">cliff</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-last.mjs",
+  "data": {},
+  "alt": "A person shouting towards a tall cliff, with sound waves spreading towards it.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Waves in matter (page 38)",
+      "quote": "describe the effects of reflection, transmission, and absorption of waves at material interfaces",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T13:20:49Z",
+        "notes": "Owner approved the drawing after review in the project (the question's wording is not covered)."
+      }
+    ]
+  }
+}

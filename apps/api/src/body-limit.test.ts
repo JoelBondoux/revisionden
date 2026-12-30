@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { ApiErrorSchema } from '@revisionden/core';
-import { MAX_BATCH_BODY_BYTES, MAX_BODY_BYTES } from './body-limit';
+import { MAX_BATCH_BODY_BYTES, MAX_BODY_BYTES, MAX_PHOTO_BODY_BYTES } from './body-limit';
 import { createTestContext, jsonRequest, TEST_CONFIG, type TestContext } from './test/helpers';
 
 /** A JSON body of exactly `bytes` bytes: a list with one wrong entry after another. */
@@ -38,6 +38,15 @@ describe('request size limit', () => {
     expect(error.code).toBe('body_too_large');
     expect(error.details).toBeUndefined();
     expect(error.ref).toMatch(/^RD-/);
+  });
+
+  it('lets only the school report photo route take a photo, up to its own limit', async () => {
+    const status = async (path: string, bytes: number) =>
+      (await t.app.request(path, post(oversizedList('image', bytes)))).status;
+    const reading = '/v1/students/some-child/school-report-reading';
+    expect(await status(reading, MAX_PHOTO_BODY_BYTES)).toBe(401); // Past the size check.
+    expect(await status(reading, MAX_PHOTO_BODY_BYTES + 1)).toBe(413);
+    expect(await status('/v1/students/some-child/school-reports', MAX_BODY_BYTES + 1)).toBe(413);
   });
 
   it('refuses a body whose stated length is over the limit', async () => {

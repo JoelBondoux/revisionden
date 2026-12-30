@@ -89,6 +89,7 @@
     "learning_point": "gcse-physics-4-3-2-lp-sound-changing-medium",
     "expected_seconds": 120,
     "prompt": "In air, a sound wave has a frequency of 500 Hz and a speed of 340 m/s. The wave passes into water, where its speed is 1500 m/s. Calculate the wavelength of the wave in the water. Give your answer in metres (m).",
+    "diagram_ref": "gcse-physics-4-3-2-0102-diagram",
     "answer": {
       "value": "3",
       "unit": "m"
