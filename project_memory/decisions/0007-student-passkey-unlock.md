@@ -73,11 +73,19 @@ chosen for now.
 - **When it fails.** Plain words, as for E8: could not reach the phone (Bluetooth off, phone too far
   away, cancelled or timed out; browsers report these the same way), this browser cannot use a
   phone (try Chrome, Edge or Safari), or that passkey is not linked (ask a parent). A
-  "Details: <error name> (RD-…)" line; only the error name is reported (client error kind
+  "Details: <error name> (RD-…)" line (since E11 only "If you ask for help, give this code: RD-…"
+  is shown); only the error name is reported (client error kind
   `passkey`, path `/unlock`).
 - **Checked by hand on real devices.** Browser virtual authenticators cannot act as a phone, so
   tests cover the options and the screen; the QR and Bluetooth flow needs a real computer and
   phone.
+
+## Refused passkeys and waiting (E11, 2026-12-30)
+
+- A refused passkey (`passkey_not_verified`) has its own message on both paths, "That passkey
+  didn't work", with next steps. It is no longer worded as "No RevisionDen passkey was found".
+- The buttons are not greyed out while signing in. The pressed one says what it is waiting for; the
+  other stays usable until the passkey is given, and pressing it replaces the first try.
 
 Implemented: `apps/web/src/features/onboarding/{StudentUnlock,UnlockPage}.tsx`,
 `apps/web/src/api/{unlock.ts,LoadingOrError.tsx}`, `apps/web/src/session/deviceMarker.ts`,
