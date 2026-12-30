@@ -2498,6 +2498,608 @@
       }
     },
     {
+      "id": "gcse-physics-result-magnetic-fields",
+      "statement": "A magnet has a magnetic field around it, where another magnet or a magnetic material experiences a force. The direction of the field at any point is the direction of the force on a north pole placed there. Outside a bar magnet, the field lines point from the north pole to the south pole. The field is stronger where the field lines are closer together. The field of a bar magnet is strongest close to its poles, and gets weaker further away from the magnet.",
+      "ask": "How do the strength and direction of the magnetic field of a magnet change from place to place?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Magnetism and electromagnetism (page 41)",
+          "quote": "describe the characteristics of the magnetic field of a magnet, showing how strength and direction change from one point to another",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T00:02:38Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks how the strength and direction of the field of a magnet change from point to point (page 41) but does not say how. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T00:46:11Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-compasses-and-the-earth",
+      "statement": "The needle of a compass is a small magnet that is free to turn, so it lines up with the magnetic field around it. When there are no magnets or electric currents nearby, the north pole of the needle points roughly north at most places on the Earth. This shows that the Earth has a magnetic field. The pattern of the Earth's field is similar to that of a bar magnet, which is evidence that the Earth's core is magnetic.",
+      "ask": "How does a compass give evidence about the Earth's core?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Magnetism and electromagnetism (page 41)",
+          "quote": "explain how the behaviour of a magnetic compass is related to evidence that the core of the Earth must be magnetic.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T00:02:38Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content links the behaviour of a compass to evidence that the Earth's core must be magnetic (page 41) but does not explain the link. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T00:46:11Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-field-around-a-wire",
+      "statement": "A current in a wire creates a magnetic field around the wire. A compass can show this: when the current is switched on, the needle of a compass held near the wire can turn to a new direction. The field lines around a long straight wire are circles with the wire at their centre. The right-hand grip rule gives the direction of the field: if the thumb of the right hand points in the direction of the current, the curled fingers show the direction of the field. Reversing the current reverses the direction of the field.",
+      "ask": "What is the magnetic field around a straight wire carrying a current like?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Magnetism and electromagnetism (page 41)",
+          "quote": "describe how to show that a current can create a magnetic effect and describe the directions of the magnetic field around a conducting wire",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T00:02:38Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the magnetic effect of a current and the directions of the field around a wire (page 41) but does not state them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T00:46:11Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-solenoids",
+      "statement": "The magnetic field around a straight wire is stronger when the current is larger, and stronger closer to the wire. A solenoid is a long coil of wire. When there is a current in a solenoid, the magnetic fields of all the turns add together, so the field inside the solenoid is strong and almost the same strength and direction everywhere except near the ends. Outside the solenoid, the field has a similar shape to the field of a bar magnet. Putting an iron core inside the solenoid makes its magnetic field stronger.",
+      "ask": "What affects the strength of the magnetic field of a wire, and why is a solenoid used?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Magnetism and electromagnetism (page 41)",
+          "quote": "recall that the strength of the field depends on the current and the distance from the conductor, and explain how solenoid arrangements can enhance the magnetic effect",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T00:02:38Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content states that the strength of the field depends on the current and the distance from the conductor (page 41), but not in which way, or how a solenoid enhances it. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T00:46:11Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-electric-motors",
+      "statement": "A simple electric motor has a coil of wire that carries a current in a magnetic field. The current flows in opposite directions in the two opposite sides of the coil, so the forces on these two sides act in opposite directions. The two forces make the coil turn. In a direct current motor, a split-ring commutator reverses the current in the coil every half turn, so the coil keeps turning in the same direction. Reversing either the supply connections or the magnetic field makes the motor turn the other way.",
+      "ask": "How does a simple electric motor turn?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Magnetism and electromagnetism (page 41)",
+          "quote": "explain how this force is used to cause rotation in electric motors.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T00:02:38Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks how the force on a conductor causes rotation in electric motors (page 41) but does not say how. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T00:46:11Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-induced-potential-difference",
+      "statement": "When the magnetic field around a conductor changes, or a conductor moves across magnetic field lines, a potential difference is induced across the ends of the conductor. If the conductor is part of a complete circuit, the induced potential difference drives a current. The magnetic field of this current opposes the change that caused it. The induced potential difference is larger when the change is faster. It reverses when the direction of the change is reversed.",
+      "ask": "When is a potential difference induced across a conductor?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Magnetism and electromagnetism (page 42)",
+          "quote": "recall that a change in the magnetic field around a conductor can give rise to an induced potential difference across its ends, which could drive a current, generating a magnetic field that would oppose the original change; hence explain how this effect is used in an alternator to generate a.c.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T00:06:16Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content states that a changing magnetic field can induce a potential difference, and that the current it drives opposes the change (page 42), but not what affects its size or direction. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T00:48:50Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-alternators-and-dynamos",
+      "statement": "In an alternator, a coil turns in a magnetic field, so a potential difference is induced across the coil. Each side of the coil crosses the magnetic field in one direction and then, half a turn later, in the opposite direction. This makes the induced potential difference alternate, so an alternator generates an alternating current (a.c.). A dynamo uses a split-ring commutator to swap over the connections every half turn, so the current it supplies always flows in the same direction (d.c.). Turning the coil faster increases the maximum induced potential difference.",
+      "ask": "How do alternators and dynamos generate a current?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Magnetism and electromagnetism (page 42)",
+          "quote": "recall that a change in the magnetic field around a conductor can give rise to an induced potential difference across its ends, which could drive a current, generating a magnetic field that would oppose the original change; hence explain how this effect is used in an alternator to generate a.c.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T00:06:16Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names how this effect is used to generate a current (page 42) but does not explain it. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T00:48:50Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-microphones-and-loudspeakers",
+      "statement": "In a moving-coil microphone, the pressure variations in sound waves make a diaphragm vibrate. The diaphragm moves a coil in a magnetic field, so a changing potential difference is induced across the coil. In a complete circuit, this makes a current that varies in the same pattern as the sound. Loudspeakers and headphones do the reverse. A varying current in a coil in a magnetic field makes a varying force on the coil. The coil makes a cone or diaphragm vibrate, which makes pressure variations in the air: sound waves. The sound has the same frequency as the alternating current.",
+      "ask": "How do moving-coil microphones and loudspeakers work?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Magnetism and electromagnetism (page 42)",
+          "quote": "explain the action of the microphone in converting the pressure variations in sound waves into variations in current in electrical circuits, and the reverse effect as used in loudspeakers and headphones.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T00:06:16Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the action of the microphone and its reverse in loudspeakers and headphones (page 42) but does not describe the steps. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T00:48:50Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-density-and-states-of-matter",
+      "statement": "The density of a substance is its mass per unit volume. The particles (atoms or molecules) in a solid or a liquid are close together, but the particles in a gas are much further apart. So the same mass of a substance takes up a much larger volume as a gas, and its density is much lower. Most substances are slightly denser as a solid than as a liquid, because their particles are packed more closely in the solid. Water is an exception: ice is less dense than liquid water, so ice floats on water.",
+      "ask": "Why does the density of a substance depend on its state?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Particle model of matter (page 42)",
+          "quote": "define density and explain the differences in density between the different states of matter in terms of the arrangements of the atoms or molecules",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T00:16:06Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks for the differences in density between the states of matter to be explained by how the particles are arranged (page 42) but does not explain them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T00:48:54Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-changes-of-state",
+      "statement": "Melting is a change from solid to liquid, and freezing is a change from liquid to solid. Evaporating is a change from liquid to gas, and condensing is a change from gas to liquid. Sublimating is a change from solid straight to gas. In a change of state, the number of particles stays the same, so the mass is conserved. A change of state is a physical change: no new substance is made, and the material has its original properties again if the change is reversed. A chemical change makes new substances.",
+      "ask": "What happens to a substance when it changes state?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Particle model of matter (page 42)",
+          "quote": "describe how, when substances melt, freeze, evaporate, condense or sublimate, mass is conserved, but that these physical changes differ from chemical changes because the material recovers its original properties if the change is reversed.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T00:16:06Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content states that mass is conserved and that the material recovers its original properties (page 42), but does not say what each change of state is or why mass is conserved. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T00:48:54Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-heating-a-system",
+      "statement": "The internal energy of a system is the total kinetic energy and potential energy of all its particles. Heating a system increases its internal energy. If the temperature rises, the average kinetic energy of the particles increases. While a pure substance is melting or boiling, its temperature stays the same. The energy supplied then increases the potential energy of the particles, because it is used to overcome the forces between them.",
+      "ask": "What can heating do to a system?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Particle model of matter (page 42)",
+          "quote": "describe how heating a system will change the energy stored within the system and raise its temperature or produce changes of state",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T00:16:06Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content states that heating changes the energy stored in a system and raises its temperature or changes its state (page 42), but not what happens to the particles. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T00:48:54Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-compressing-gases",
+      "statement": "The particles of a gas are far apart, with empty space between them, so a gas can be compressed into a smaller volume. At constant temperature, increasing the pressure on a fixed amount of gas makes its volume smaller, and reducing the pressure on it makes its volume larger. The particles of a gas collide with any surface they meet. Together, these collisions produce a net force at right angles to the surface.",
+      "ask": "Why can a gas be compressed, and in which direction does its pressure push?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Particle model of matter (page 43)",
+          "quote": "recall that gases can be compressed or expanded by pressure changes and that the pressure produces a net force at right angles to any surface",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T00:18:32Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content states that gases can be compressed or expanded and that the pressure acts at right angles to a surface (page 43), but not why. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T00:48:59Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-gas-volume-and-pressure",
+      "statement": "When a fixed amount of gas expands at constant temperature, the average speed of its particles stays the same. The particles are more spread out, so fewer of them hit each square metre of the walls every second. The average force on each square metre of the walls is smaller, so the pressure decreases. Making the volume smaller at constant temperature has the opposite effect, so the pressure increases.",
+      "ask": "Why does the pressure of a gas fall when its volume increases at constant temperature?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Particle model of matter (page 43)",
+          "quote": "explain how increasing the volume in which a gas is contained, at constant temperature can lead to a decrease in pressure",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T00:18:32Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the link between a larger volume and a lower pressure at constant temperature (page 43) but does not explain it. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T00:48:59Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-doing-work-on-a-gas",
+      "statement": "Work is done on a gas when a force compresses it. This transfers energy to the gas, so the internal energy of the gas increases and its temperature can rise. For example, when the handle of a bicycle pump is pushed in quickly, the force on the piston does work on the air inside the pump, and the air gets hotter. If no energy is transferred by heating, the increase in the internal energy of the gas is equal to the work done on it.",
+      "ask": "How can doing work on a gas raise its temperature?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Particle model of matter (page 43)",
+          "quote": "explain how doing work on a gas can increase its temperature (e.g. bicycle pump).",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T00:18:32Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the effect and the example of a bicycle pump (page 43) but does not explain it. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T00:48:59Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
       "id": "gcse-physics-result-deceleration",
       "statement": "When an object slows down, its acceleration in the direction it is moving is negative. Its deceleration is the size of that acceleration, written as a positive number: an acceleration of −4 m/s² is a deceleration of 4 m/s².",
       "ask": "What is meant by the deceleration of an object?",

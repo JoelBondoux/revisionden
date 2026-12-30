@@ -1,0 +1,283 @@
+[
+  {
+    "id": "gcse-physics-8-1-1-0101",
+    "topic": "gcse-physics-8-1-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-8-1-1-lp-density-and-states",
+    "expected_seconds": 60,
+    "prompt": "The density of a substance is much lower when it is a gas than when it is a liquid. Why?",
+    "options": [
+      "Its particles are much further apart as a gas.",
+      "Its particles are much smaller as a gas.",
+      "Its particles have much less mass as a gas.",
+      "Its particles are hardly moving at all as a gas."
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Do the particles themselves change, or does the space between them change?",
+    "explanation": "The particles are the same in both states, but in a gas they are much further apart. The same mass takes up a much larger volume, so the density is much lower.",
+    "relies_on": ["gcse-physics-result-density-and-states-of-matter"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.1.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 42)",
+        "quote": "define density and explain the differences in density between the different states of matter in terms of the arrangements of the atoms or molecules",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:16:21Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:48:54Z",
+          "notes": "The product owner was given all 12 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-8-1-1-0102",
+    "topic": "gcse-physics-8-1-1",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-8-1-1-lp-density-and-states",
+    "expected_seconds": 45,
+    "prompt": "What is the scientific name for the mass per unit volume of a substance?",
+    "answer": {
+      "accepted": [
+        "density",
+        "the density",
+        "its density",
+        "density of the substance",
+        "the density of the substance",
+        "it is density",
+        "it is the density",
+        "it's density",
+        "it’s density",
+        "it is called density"
+      ]
+    },
+    "marks": 1,
+    "hint": "It can be measured in kg/m³.",
+    "explanation": "The mass per unit volume of a substance is its density. It is found by dividing mass by volume.",
+    "relies_on": ["gcse-physics-result-density-and-states-of-matter"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.1.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 42)",
+        "quote": "define density and explain the differences in density between the different states of matter in terms of the arrangements of the atoms or molecules",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:16:21Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:48:54Z",
+          "notes": "The product owner was given all 12 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-8-1-1-0103",
+    "topic": "gcse-physics-8-1-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-8-1-1-lp-density-and-states",
+    "expected_seconds": 120,
+    "prompt": "A 1.0 kg sample of a substance has a volume of 0.0010 m³ as a liquid. The same sample has a volume of 1.7 m³ as a gas. How many times larger is the density of the liquid than the density of the gas?",
+    "answer": {
+      "value": "1700",
+      "unit": "times"
+    },
+    "verify": {
+      "expression": "(1/0.001)/(1/1.7)"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for using density = mass ÷ volume, or for stating that the mass is the same",
+      "M1 for 1.7 ÷ 0.0010",
+      "A1 for 1700"
+    ],
+    "hint": "The mass is the same in both states. How many times larger is the volume of the gas?",
+    "explanation": "Density is mass divided by volume, and the mass is the same in both states. The volume of the gas is 1.7 ÷ 0.0010 = 1700 times larger, so the density of the liquid is 1700 times larger.",
+    "relies_on": [
+      "gcse-physics-result-density-and-states-of-matter",
+      "gcse-physics-result-density"
+    ],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.1.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 42)",
+        "quote": "define density and explain the differences in density between the different states of matter in terms of the arrangements of the atoms or molecules",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "density = mass ÷ volume",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:16:21Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-30T00:16:21Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:48:54Z",
+          "notes": "The product owner was given all 12 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-8-1-1-0104",
+    "topic": "gcse-physics-8-1-1",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-8-1-1-lp-density-and-states",
+    "expected_seconds": 45,
+    "prompt": "Ice floats on liquid water. Which has the higher density: ice or liquid water?",
+    "answer": {
+      "accepted": [
+        "liquid water",
+        "the liquid water",
+        "water",
+        "the water",
+        "liquid",
+        "the liquid",
+        "it is liquid water",
+        "it is water",
+        "it's liquid water",
+        "it’s liquid water",
+        "liquid water is denser",
+        "the liquid water is denser",
+        "water is denser",
+        "the water is denser",
+        "water as a liquid"
+      ]
+    },
+    "marks": 1,
+    "hint": "An object floats when its density is less than the density of what it floats in.",
+    "explanation": "Ice floats, so it is less dense than liquid water. Liquid water has the higher density. Most other substances are denser as a solid than as a liquid.",
+    "relies_on": ["gcse-physics-result-density-and-states-of-matter"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.1.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 42)",
+        "quote": "define density and explain the differences in density between the different states of matter in terms of the arrangements of the atoms or molecules",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:16:21Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:48:54Z",
+          "notes": "The product owner was given all 12 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,262 @@
+[
+  {
+    "id": "gcse-physics-7-4-1-0101",
+    "topic": "gcse-physics-7-4-1",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-7-4-1-lp-microphones-and-loudspeakers",
+    "expected_seconds": 90,
+    "prompt": "Which list gives the events in a moving-coil microphone in the correct order?",
+    "options": [
+      "The coil moves, the diaphragm vibrates, sound waves are produced",
+      "The coil moves, a p.d. is induced, sound waves reach the diaphragm",
+      "The diaphragm vibrates, the coil moves, a p.d. is induced",
+      "A p.d. is induced, the diaphragm vibrates, the coil moves"
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "Sound waves arrive first. Which part of the microphone do they make move?",
+    "explanation": "Sound waves make the diaphragm vibrate. The diaphragm moves the coil in a magnetic field, and this induces a potential difference (p.d.) across the coil.",
+    "relies_on": ["gcse-physics-result-microphones-and-loudspeakers"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.4.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 42)",
+        "quote": "explain the action of the microphone in converting the pressure variations in sound waves into variations in current in electrical circuits, and the reverse effect as used in loudspeakers and headphones.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:06:16Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:48:50Z",
+          "notes": "The product owner was given all 11 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-7-4-1-0102",
+    "topic": "gcse-physics-7-4-1",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-7-4-1-lp-microphones-and-loudspeakers",
+    "expected_seconds": 45,
+    "prompt": "One device changes variations in current into sound waves. Is it a microphone or a loudspeaker?",
+    "answer": {
+      "accepted": [
+        "loudspeaker",
+        "a loudspeaker",
+        "the loudspeaker",
+        "speaker",
+        "a speaker",
+        "the speaker",
+        "loud speaker",
+        "a loud speaker",
+        "the loud speaker",
+        "it is a loudspeaker",
+        "it is the loudspeaker",
+        "it's a loudspeaker",
+        "it’s a loudspeaker",
+        "it's the loudspeaker",
+        "it’s the loudspeaker"
+      ]
+    },
+    "marks": 1,
+    "hint": "Which of the two devices do you listen to?",
+    "explanation": "A loudspeaker changes variations in current into sound waves. A microphone does the reverse.",
+    "relies_on": ["gcse-physics-result-microphones-and-loudspeakers"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.4.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 42)",
+        "quote": "explain the action of the microphone in converting the pressure variations in sound waves into variations in current in electrical circuits, and the reverse effect as used in loudspeakers and headphones.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:06:16Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:48:50Z",
+          "notes": "The product owner was given all 11 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-7-4-1-0103",
+    "topic": "gcse-physics-7-4-1",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-7-4-1-lp-microphones-and-loudspeakers",
+    "expected_seconds": 90,
+    "prompt": "An alternating current flows in the coil of a loudspeaker. The coil is in the magnetic field of a permanent magnet. Why does the coil move backwards and forwards?",
+    "options": [
+      "The magnet loses its magnetism each time the current reverses.",
+      "The force on the coil reverses each time the current reverses.",
+      "The sound waves in the room push the coil in and then out again.",
+      "The coil gets longer and shorter as the current heats and cools it."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "What happens to the force on a wire in a magnetic field when the current is reversed?",
+    "explanation": "The coil carries a current in a magnetic field, so there is a force on it. When the current reverses, the force reverses too, so the coil moves backwards and forwards.",
+    "relies_on": [
+      "gcse-physics-result-microphones-and-loudspeakers",
+      "gcse-physics-result-motor-effect"
+    ],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.4.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 42)",
+        "quote": "explain the action of the microphone in converting the pressure variations in sound waves into variations in current in electrical circuits, and the reverse effect as used in loudspeakers and headphones.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:06:16Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:48:50Z",
+          "notes": "The product owner was given all 11 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-7-4-1-0104",
+    "topic": "gcse-physics-7-4-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-7-4-1-lp-microphones-and-loudspeakers",
+    "expected_seconds": 60,
+    "prompt": "Headphones are connected to a supply that makes the current in their coils alternate with a frequency of 440 Hz. What is the frequency of the sound they produce? Give your answer in hertz (Hz).",
+    "answer": {
+      "value": "440",
+      "unit": "Hz"
+    },
+    "verify": {
+      "expression": "440"
+    },
+    "marks": 1,
+    "mark_scheme": ["B1 for 440"],
+    "hint": "How many times does the diaphragm vibrate for each cycle of the current?",
+    "explanation": "The diaphragm vibrates once for each complete cycle of the current, so the sound has the same frequency as the current: 440 Hz.",
+    "relies_on": ["gcse-physics-result-microphones-and-loudspeakers"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.4.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 42)",
+        "quote": "explain the action of the microphone in converting the pressure variations in sound waves into variations in current in electrical circuits, and the reverse effect as used in loudspeakers and headphones.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:06:16Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-30T00:06:16Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:48:50Z",
+          "notes": "The product owner was given all 11 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  }
+]

@@ -340,6 +340,63 @@ DfE-P6.4.2 (3), 6.4.3 (4), 6.5.1 (4, separate Physics only), 6.5.2 (4, separate 
   quote checker itself has **not** been run on these items or definitions: the session could not reach the
   DfE document. Run `pnpm content:quote-check` before any release.
 
+## Physics set: magnetic fields and motors
+
+**15 draft items, written by hand (2026-12-30)**, in
+`content/items/gcse-physics/magnetic-fields-and-motors/`: DfE-P7.1.2 (3), 7.1.3 (3), 7.2.1 (3), 7.2.2 (3),
+7.2.5 (3, Higher only). They cover topics that had no understanding questions.
+
+- **Five new definition results** (decision 0008), because the DfE names these ideas (page 41) but does not
+  state them: `gcse-physics-result-magnetic-fields`, `gcse-physics-result-compasses-and-the-earth`,
+  `gcse-physics-result-field-around-a-wire`, `gcse-physics-result-solenoids`,
+  `gcse-physics-result-electric-motors`. The owner approved all 15 questions and the exact words of the five definitions on 2026-12-30; the definitions stay drafts until the quote check has been run. All 15
+  questions rest on them. No question needs a drawing.
+- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
+  quote checker itself has **not** been run on these items or definitions: the session could not reach the
+  DfE document. Run `pnpm content:quote-check` before any release.
+
+## Physics set: induction and sound devices
+
+**11 draft items, written by hand (2026-12-30)**, in
+`content/items/gcse-physics/induction-and-sound-devices/`: DfE-P7.3.1 (7, Higher and separate Physics only),
+7.4.1 (4, Higher and separate Physics only). They cover topics that had no understanding questions.
+
+- **Three new definition results** (decision 0008), because the DfE names these ideas (page 42) but does not
+  state them: `gcse-physics-result-induced-potential-difference`,
+  `gcse-physics-result-alternators-and-dynamos`, `gcse-physics-result-microphones-and-loudspeakers`. The owner approved all 11 questions and the exact words of the three definitions on 2026-12-30; the definitions stay drafts until the quote check has been run. All 11 questions rest on them. No question needs a
+  drawing.
+- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
+  quote checker itself has **not** been run on these items or definitions: the session could not reach the
+  DfE document. Run `pnpm content:quote-check` before any release.
+
+## Physics set: density and changes of state
+
+**12 draft items, written by hand (2026-12-30)**, in
+`content/items/gcse-physics/density-and-changes-of-state/`: DfE-P8.1.1 (4), 8.1.2 (4), 8.2.1 (4). They cover
+topics that had no understanding questions.
+
+- **Three new definition results** (decision 0008), because the DfE names these ideas (page 42) but does not
+  state them: `gcse-physics-result-density-and-states-of-matter`, `gcse-physics-result-changes-of-state`,
+  `gcse-physics-result-heating-a-system`. The owner approved all 12 questions and the exact words of the three definitions on 2026-12-30; the definitions stay drafts until the quote check has been run. All 12
+  questions rest on them. No question needs a drawing.
+- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
+  quote checker itself has **not** been run on these items or definitions: the session could not reach the
+  DfE document. Run `pnpm content:quote-check` before any release.
+
+## Physics set: compressing gases
+
+**9 draft items, written by hand (2026-12-30)**, in `content/items/gcse-physics/compressing-gases/`:
+DfE-P8.3.1 (3, separate Physics only), 8.3.2 (3, separate Physics only), 8.3.3 (3, Higher and separate
+Physics only). They cover topics that had no understanding questions.
+
+- **Three new definition results** (decision 0008), because the DfE names these ideas (page 43) but does not
+  state them: `gcse-physics-result-compressing-gases`, `gcse-physics-result-gas-volume-and-pressure`,
+  `gcse-physics-result-doing-work-on-a-gas`. The owner approved all 9 questions and the exact words of the three definitions on 2026-12-30; the definitions stay drafts until the quote check has been run. All 9
+  questions rest on them. No question needs a drawing.
+- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
+  quote checker itself has **not** been run on these items or definitions: the session could not reach the
+  DfE document. Run `pnpm content:quote-check` before any release.
+
 ## Physics understanding questions: energy transfers
 
 **Set 1b, energy transfers (2026-12-23):** 15 draft items, written by hand, in
