@@ -103,7 +103,8 @@ carries over. Nothing resets at A-Level: level, XP and every earned item carry o
 The 50%, 75% and "Subject master" steps count every topic of the student's course, tried or not
 (PL2, 2026-12-30). Topics the student is never asked about are left out: Higher-only ones for a
 Foundation pupil, and separate-only ones for a Combined Science pupil. A topic with no questions
-yet still counts. Badges given under the old rule, which counted tried topics only, are kept.
+yet still counts. A topic learnt on a tier or course since left keeps its place in "topics mastered"
+but is no part of the percentage. Badges given under the old rule, which counted tried topics only, are kept.
 
 Streak milestones also grant gift days (7 → 1, 30 → 2, 100 → 3, 365 → 5, 1,000 → 10).
 
