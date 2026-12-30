@@ -1,0 +1,186 @@
+[
+  {
+    "id": "gcse-physics-9-2-3-0101",
+    "topic": "gcse-physics-9-2-3",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-9-2-3-lp-decay-equations",
+    "expected_seconds": 45,
+    "prompt": "In a decay equation, an alpha particle can be written as the nucleus of which element?",
+    "answer": {
+      "accepted": [
+        "helium",
+        "it is helium",
+        "it's helium",
+        "it’s helium",
+        "He",
+        "helium nucleus",
+        "a helium nucleus",
+        "the element helium",
+        "helium-4",
+        "helium 4",
+        "a helium atom",
+        "helium atom"
+      ]
+    },
+    "marks": 1,
+    "hint": "The atomic number of this element is 2.",
+    "explanation": "An alpha particle has two protons and two neutrons, so it is the same as a helium nucleus.",
+    "relies_on": ["gcse-physics-result-nuclear-emissions"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.2.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "use names and symbols of common nuclei and particles to write balanced equations that represent radioactive decay",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:59:34Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-2-3-0102",
+    "topic": "gcse-physics-9-2-3",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-9-2-3-lp-decay-equations",
+    "expected_seconds": 90,
+    "prompt": "Carbon-14 has an atomic number of 6. Its nucleus emits a beta particle. Which nucleus is produced?",
+    "options": [
+      "Carbon-13, with an atomic number of 6",
+      "Boron-14, with an atomic number of 5",
+      "Nitrogen-14, with an atomic number of 7",
+      "Beryllium-10, with an atomic number of 4"
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "A neutron has changed into a proton. How does this change each number?",
+    "explanation": "In beta decay, a neutron changes into a proton. The mass number stays at 14 and the atomic number rises from 6 to 7, so the nucleus is nitrogen-14.",
+    "relies_on": [
+      "gcse-physics-result-nuclear-emissions",
+      "gcse-physics-result-balancing-decay-equations"
+    ],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.2.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "use names and symbols of common nuclei and particles to write balanced equations that represent radioactive decay",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:59:34Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-2-3-0103",
+    "topic": "gcse-physics-9-2-3",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-9-2-3-lp-decay-equations",
+    "expected_seconds": 75,
+    "prompt": "Polonium-210 has an atomic number of 84. It decays to lead-206, which has an atomic number of 82. Which type of radiation did the nucleus emit: alpha, beta or gamma?",
+    "answer": {
+      "accepted": [
+        "alpha",
+        "it is alpha",
+        "it's alpha",
+        "it’s alpha",
+        "alpha radiation",
+        "it is alpha radiation",
+        "it's alpha radiation",
+        "it’s alpha radiation",
+        "an alpha particle",
+        "it is an alpha particle",
+        "it's an alpha particle",
+        "it’s an alpha particle",
+        "alpha particles",
+        "it is alpha particles",
+        "it's alpha particles",
+        "it’s alpha particles",
+        "alpha particle",
+        "α",
+        "alpha decay",
+        "the alpha particle"
+      ]
+    },
+    "marks": 1,
+    "hint": "By how much did the mass number change? By how much did the atomic number change?",
+    "explanation": "The mass number fell by 4 and the atomic number fell by 2. This happens when a nucleus emits an alpha particle.",
+    "relies_on": [
+      "gcse-physics-result-nuclear-emissions",
+      "gcse-physics-result-balancing-decay-equations"
+    ],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.2.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "use names and symbols of common nuclei and particles to write balanced equations that represent radioactive decay",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:59:34Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  }
+]

@@ -660,6 +660,18 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   awaiting the owner's approval. They rest on three more definition results, also awaiting approval:
   `gcse-physics-result-sizes-of-atoms`, `gcse-physics-result-atomic-models`,
   `gcse-physics-result-representing-isotopes`. The quote checker still has to be run on them.
+- GCSE Physics radioactive decay (S8, 2026-12-30): 18 draft items in
+  `content/items/gcse-physics/radioactive-decay/` on DfE-P9.2.1 (3), 9.2.2 (4), 9.2.3 (3), 9.5.1 (4), 9.2.4
+  (4), awaiting the owner's approval. They rest on four more definition results, also awaiting approval:
+  `gcse-physics-result-electrons-and-radiation`, `gcse-physics-result-nuclear-emissions`,
+  `gcse-physics-result-balancing-decay-equations`, `gcse-physics-result-half-life-and-randomness`. The quote
+  checker still has to be run on them.
+- GCSE Physics radioactive decay (S8, 2026-12-30): 18 draft items in
+  `content/items/gcse-physics/radioactive-decay/` on DfE-P9.2.1 (3), 9.2.2 (4), 9.2.3 (3), 9.2.4 (4), 9.5.1
+  (4), awaiting the owner's approval. They rest on four more definition results, also awaiting approval:
+  `gcse-physics-result-electrons-and-radiation`, `gcse-physics-result-nuclear-emissions`,
+  `gcse-physics-result-balancing-decay-equations`, `gcse-physics-result-half-life-and-randomness`. The quote
+  checker still has to be run on them.
 - GCSE Physics squared-term questions (S8, 2026-12-15): equations of the form y = 0.5 × a × b²
   come from `services/maths/app/templates/gcse_physics_squares.py`, three templates per relation
   (find y, difficulty 2; find a, 3; find b by an exact square root, 4, three marks), one

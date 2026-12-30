@@ -1,0 +1,239 @@
+[
+  {
+    "id": "gcse-physics-9-2-4-0101",
+    "topic": "gcse-physics-9-2-4",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-9-2-4-lp-half-life-and-randomness",
+    "expected_seconds": 75,
+    "prompt": "Radioactive decay is a random process. What does this mean?",
+    "options": [
+      "The half-life of an isotope changes from day to day.",
+      "All of the nuclei in a sample decay at the same moment.",
+      "The decay can be started or stopped by heating the sample.",
+      "Nobody can predict when a particular nucleus will decay."
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "Think about one nucleus on its own.",
+    "explanation": "Random means that nobody can predict when a particular nucleus will decay. The half-life of an isotope does not change.",
+    "relies_on": ["gcse-physics-result-half-life-and-randomness"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.2.4",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "explain the concept of half-life and how this is related to the random nature of radioactive decay",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:59:34Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-2-4-0102",
+    "topic": "gcse-physics-9-2-4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-9-2-4-lp-half-life-and-randomness",
+    "expected_seconds": 90,
+    "prompt": "The half-life of an isotope is 5 days. A sample contains 8 000 000 nuclei of this isotope. About how many of these nuclei have not decayed after 10 days?",
+    "answer": {
+      "value": "2000000"
+    },
+    "verify": {
+      "expression": "8000000/2/2"
+    },
+    "marks": 2,
+    "mark_scheme": [
+      "M1 for finding that 10 days is 2 half-lives, or for halving once to get 4 000 000",
+      "A1 for 2 000 000"
+    ],
+    "hint": "How many half-lives are there in 10 days? The number halves in each one.",
+    "explanation": "There are 10 ÷ 5 = 2 half-lives in 10 days. The number falls to about 4 000 000 after 5 days, and to about 2 000 000 after 10 days.",
+    "relies_on": ["gcse-physics-result-half-life-and-randomness"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.2.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "explain the concept of half-life and how this is related to the random nature of radioactive decay",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:59:34Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-30T00:59:34Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-2-4-0103",
+    "topic": "gcse-physics-9-2-4",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-9-2-4-lp-half-life-and-randomness",
+    "expected_seconds": 75,
+    "prompt": "One nucleus in a radioactive sample has not decayed after a whole half-life. Compared with before, is its chance of decaying in the next half-life higher, lower or the same?",
+    "answer": {
+      "accepted": [
+        "the same",
+        "it is the same",
+        "it's the same",
+        "it’s the same",
+        "the same chance",
+        "it is the same chance",
+        "it's the same chance",
+        "it’s the same chance",
+        "unchanged",
+        "it is unchanged",
+        "it's unchanged",
+        "it’s unchanged",
+        "same",
+        "equal",
+        "stays the same",
+        "it stays the same",
+        "no change",
+        "it does not change",
+        "it doesn't change",
+        "it doesn’t change",
+        "the chance is the same",
+        "same chance",
+        "exactly the same",
+        "the same as before",
+        "the chance stays the same"
+      ]
+    },
+    "marks": 1,
+    "hint": "Does a nucleus become more likely to decay as it gets older?",
+    "explanation": "A nucleus does not \"remember\" how long it has existed. Its chance of decaying in each half-life is always the same: one half.",
+    "relies_on": ["gcse-physics-result-half-life-and-randomness"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.2.4",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "explain the concept of half-life and how this is related to the random nature of radioactive decay",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:59:34Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-2-4-0104",
+    "topic": "gcse-physics-9-2-4",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-9-2-4-lp-half-life-and-randomness",
+    "expected_seconds": 90,
+    "prompt": "Decay is random, so why does about half of a large sample decay in each half-life?",
+    "options": [
+      "The nuclei decay in a fixed order, one after another.",
+      "There are very many nuclei, each with the same chance of decaying.",
+      "Each nucleus slowly loses half of its mass during one half-life.",
+      "The nuclei that decay first make all of the others decay as well."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "If you toss a million coins, about how many land on heads?",
+    "explanation": "It is like tossing a very large number of coins. Each nucleus has the same chance of decaying, so in a large sample about half decay in each half-life.",
+    "relies_on": ["gcse-physics-result-half-life-and-randomness"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.2.4",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "explain the concept of half-life and how this is related to the random nature of radioactive decay",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:59:34Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  }
+]

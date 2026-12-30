@@ -1,0 +1,247 @@
+[
+  {
+    "id": "gcse-physics-9-2-2-0101",
+    "topic": "gcse-physics-9-2-2",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-9-2-2-lp-nuclear-emissions",
+    "expected_seconds": 45,
+    "prompt": "A neutron in a nucleus changes into a proton, and a fast-moving electron is emitted. What type of radiation is this?",
+    "answer": {
+      "accepted": [
+        "beta",
+        "it is beta",
+        "it's beta",
+        "it’s beta",
+        "beta radiation",
+        "it is beta radiation",
+        "it's beta radiation",
+        "it’s beta radiation",
+        "a beta particle",
+        "it is a beta particle",
+        "it's a beta particle",
+        "it’s a beta particle",
+        "beta particles",
+        "it is beta particles",
+        "it's beta particles",
+        "it’s beta particles",
+        "beta particle",
+        "β",
+        "beta decay",
+        "the beta particle",
+        "they are beta particles",
+        "beta minus"
+      ]
+    },
+    "marks": 1,
+    "hint": "Alpha radiation is made of protons and neutrons, and gamma radiation is an electromagnetic wave.",
+    "explanation": "A fast-moving electron emitted by a nucleus is a beta particle, so this is beta radiation.",
+    "relies_on": ["gcse-physics-result-nuclear-emissions"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.2.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "recall that some nuclei are unstable and may emit alpha particles, beta particles, or neutrons, and electromagnetic radiation as gamma rays; relate these emissions to possible changes in the mass or the charge of the nucleus, or both",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:59:34Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-2-2-0102",
+    "topic": "gcse-physics-9-2-2",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-9-2-2-lp-nuclear-emissions",
+    "expected_seconds": 45,
+    "prompt": "What is an alpha particle made of?",
+    "options": [
+      "Two protons and two electrons",
+      "Two neutrons and two electrons",
+      "One proton and one neutron",
+      "Two protons and two neutrons"
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "It is the same as the nucleus of a helium atom.",
+    "explanation": "An alpha particle is made of two protons and two neutrons, the same as a helium nucleus.",
+    "relies_on": ["gcse-physics-result-nuclear-emissions"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.2.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "recall that some nuclei are unstable and may emit alpha particles, beta particles, or neutrons, and electromagnetic radiation as gamma rays; relate these emissions to possible changes in the mass or the charge of the nucleus, or both",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:59:34Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-2-2-0103",
+    "topic": "gcse-physics-9-2-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-9-2-2-lp-nuclear-emissions",
+    "expected_seconds": 75,
+    "prompt": "A nucleus emits a gamma ray and no particles. How do its mass number and atomic number change?",
+    "options": [
+      "The mass number falls by 4 and the atomic number falls by 2.",
+      "Neither the mass number nor the atomic number changes.",
+      "The mass number stays the same and the atomic number rises by 1.",
+      "The mass number falls by 1 and the atomic number stays the same."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "Does the nucleus lose any protons or neutrons?",
+    "explanation": "A gamma ray is electromagnetic radiation. The nucleus loses no protons or neutrons, so neither number changes.",
+    "relies_on": ["gcse-physics-result-nuclear-emissions"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.2.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "recall that some nuclei are unstable and may emit alpha particles, beta particles, or neutrons, and electromagnetic radiation as gamma rays; relate these emissions to possible changes in the mass or the charge of the nucleus, or both",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:59:34Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-2-2-0104",
+    "topic": "gcse-physics-9-2-2",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-9-2-2-lp-nuclear-emissions",
+    "expected_seconds": 60,
+    "prompt": "An unstable nucleus emits one neutron and nothing else. What happens to the charge of the nucleus?",
+    "answer": {
+      "accepted": [
+        "the same",
+        "it is the same",
+        "it's the same",
+        "it’s the same",
+        "unchanged",
+        "it is unchanged",
+        "it's unchanged",
+        "it’s unchanged",
+        "constant",
+        "it is constant",
+        "it's constant",
+        "it’s constant",
+        "stays the same",
+        "stay the same",
+        "it stays the same",
+        "no change",
+        "it does not change",
+        "it doesn't change",
+        "it doesn’t change",
+        "does not change",
+        "same",
+        "remains the same",
+        "it remains the same",
+        "nothing",
+        "it has not changed"
+      ]
+    },
+    "marks": 1,
+    "hint": "What is the charge of a neutron?",
+    "explanation": "A neutron has no charge, so the charge of the nucleus stays the same. Its mass number falls by 1.",
+    "relies_on": ["gcse-physics-result-nuclear-emissions"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.2.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "recall that some nuclei are unstable and may emit alpha particles, beta particles, or neutrons, and electromagnetic radiation as gamma rays; relate these emissions to possible changes in the mass or the charge of the nucleus, or both",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:59:34Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  }
+]

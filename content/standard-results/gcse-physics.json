@@ -3205,6 +3205,146 @@
       }
     },
     {
+      "id": "gcse-physics-result-electrons-and-radiation",
+      "statement": "The electrons in an atom are at different distances from the nucleus, in energy levels. The levels further from the nucleus have more energy. When an atom absorbs electromagnetic radiation, an electron can move to a higher energy level, further from the nucleus. When an electron moves to a lower energy level, closer to the nucleus, the atom emits electromagnetic radiation.",
+      "ask": "What happens to the electrons in an atom when it absorbs or emits radiation?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Atomic structure (page 43)",
+          "quote": "recall that in each atom its electrons are arranged at different distances from the nucleus, that such arrangements may change with absorption or emission of",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T00:58:37Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content says that electron arrangements may change (page 43) but does not say how. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-nuclear-emissions",
+      "statement": "An alpha particle is made of two protons and two neutrons, the same as a helium nucleus. When a nucleus emits one, its mass number falls by 4 and its atomic number falls by 2. A beta particle is a fast-moving electron. It is emitted when a neutron in the nucleus changes into a proton, so the mass number stays the same and the atomic number rises by 1. When a nucleus emits a neutron, its mass number falls by 1 and its atomic number stays the same. When a nucleus emits only a gamma ray, neither number changes.",
+      "ask": "How does a nucleus change when it emits radiation?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Atomic structure (page 44)",
+          "quote": "recall that some nuclei are unstable and may emit alpha particles, beta particles, or neutrons, and electromagnetic radiation as gamma rays; relate these emissions to possible changes in the mass or the charge of the nucleus, or both",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T00:58:37Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks for the changes in the mass and charge of the nucleus (page 44) but does not state them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-balancing-decay-equations",
+      "statement": "In an equation for radioactive decay, the total of the mass numbers is the same on both sides, and so is the total charge. An alpha particle has a mass number of 4 and a charge of +2. A beta particle has a mass number of 0 and a charge of −1. A gamma ray has a mass number of 0 and a charge of 0.",
+      "ask": "What must balance in an equation for radioactive decay?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Atomic structure (page 44)",
+          "quote": "balance equations representing alpha-, beta- or gamma-radiations in terms of the masses, and charges of the atoms involved (1b, 1c, 3c)",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T00:58:37Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks students to balance these equations (page 44) but does not state the rule. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-half-life-and-randomness",
+      "statement": "Radioactive decay is random. Nobody can predict which nucleus will decay next, or when a particular nucleus will decay. Every nucleus of the same isotope has the same chance of decaying in a given time, however long it has already existed. In a sample with a very large number of these nuclei, about half of them decay in each half-life. The half-life is the time it takes for the number of nuclei of the isotope in a sample to halve.",
+      "ask": "How is half-life related to the random nature of decay?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Atomic structure (page 44)",
+          "quote": "explain the concept of half-life and how this is related to the random nature of radioactive decay",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T00:58:37Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks for this explanation (page 44) but does not give it. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          }
+        ]
+      }
+    },
+    {
       "id": "gcse-physics-result-deceleration",
       "statement": "When an object slows down, its acceleration in the direction it is moving is negative. Its deceleration is the size of that acceleration, written as a positive number: an acceleration of −4 m/s² is a deceleration of 4 m/s².",
       "ask": "What is meant by the deceleration of an object?",
