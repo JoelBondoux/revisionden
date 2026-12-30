@@ -1,7 +1,7 @@
 ### Added
 
 - GCSE Biology understanding questions, set 11: homeostasis and limiting factors working together, 6
-  draft items resting on owner-approved fact rows, with sources recorded in
+  draft items approved by the owner and resting on owner-approved fact rows, with sources recorded in
   `docs/sourcing/gcse-sciences-aqa.md`.
 
 ### Fixed

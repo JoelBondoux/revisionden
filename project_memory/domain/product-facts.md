@@ -787,7 +787,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     and `-4-2-2` are Higher only.
   - Set 11, homeostasis and limiting factors: 6 draft items in
     `content/items/gcse-biology/homeostasis-limiting/` on leaves `gcse-biology-4-4-1` (both tiers) and
-    `-5-1-4` (Higher only), three each, both in Combined Science too, waiting for the owner's approval.
+    `-5-1-4` (Higher only), three each, both in Combined Science too, approved by the
+    owner on 2026-12-30, a `human-approval` check on each; they stay draft until the rest of the
+    verification pipeline runs.
   - Calculations set: 12 draft items in `content/items/gcse-biology/calculations/` on leaves
     `gcse-biology-1-4-5`, `-2-5-1`, `-2-5-5` and `-5-2-5` (Higher only), three each, approved by the
     owner on 2026-12-29, a `human-approval` check on each; they stay draft until the rest of the

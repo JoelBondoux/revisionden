@@ -2,7 +2,7 @@ import { testBiologySet } from './gcse-biology-set.mjs';
 
 testBiologySet({
   name: 'homeostasis and limiting factors',
-  approved: false,
+  approved: true,
   counts: { 'gcse-biology-4-4-1': 3, 'gcse-biology-5-1-4': 3 },
   keys: {
     'gcse-biology-4-4-1-0101': [1],

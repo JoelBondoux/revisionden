@@ -729,8 +729,8 @@ pituitary gland is called the "master gland" and is just below the brain (4-2-1-
 ## Biology set 11: homeostasis and limiting factors
 
 **6 draft items, written by hand (2026-12-30)**, in `content/items/gcse-biology/homeostasis-limiting/`:
-DfE-B4.4.1 (both tiers) and DfE-B5.1.4 (Higher only), three each, both in Combined Science too. They
-wait for the owner's approval. Sourced as set 1. The blood glucose concentrations and the rates of
+DfE-B4.4.1 (both tiers) and DfE-B5.1.4 (Higher only), three each, both in Combined Science too. The owner approved
+all six on 2026-12-30. Sourced as set 1. The blood glucose concentrations and the rates of
 photosynthesis are made up for the questions.
 
 Points not in a verified row: a very high fever may slow vital reactions because enzymes work less
