@@ -765,7 +765,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   - Set 5b, road estimates: 12 draft items in `content/items/gcse-physics/road/` on leaves
     `gcse-physics-3-4-5` to `-3-4-8`, three each, all separate-only.
     The owner approved all 12 on 2026-12-30, a `human-approval` check on each; they stay draft until
-    the rest of the verification pipeline runs. With these and every other set so far, 108 of the 123 physics leaves have questions. Every value a question needs is given in
+    the rest of the verification pipeline runs. With these and every other set so far, all 123 physics leaves have questions. Every value a question needs is given in
     it, so nothing typical has to be recalled.
 - GCSE Chemistry questions written by hand (from 2026-12-29) rework the 55 chemistry drafts of pull
   request 1131 in small sets, under the same rules as the biology sets. A fact the DfE line does not
