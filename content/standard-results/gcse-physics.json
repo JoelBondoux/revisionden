@@ -3941,7 +3941,7 @@
     },
     {
       "id": "gcse-physics-result-the-solar-system",
-      "statement": "The Sun is a star at the centre of the solar system. Eight planets orbit it. In order from the Sun, they are Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune. The four planets closest to the Sun are small and rocky, and the other four are much larger. Dwarf planets, such as Pluto, also orbit the Sun. A moon is a natural satellite that orbits a planet or a dwarf planet. An artificial satellite is made by people and launched into orbit, for example around the Earth.",
+      "statement": "The Sun is a star at the centre of the solar system. Eight planets orbit it. In order from the Sun, they are Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune. The four planets closest to the Sun are small and rocky, and they take less time to orbit the Sun. The other four are much larger. Dwarf planets, such as Pluto, also orbit the Sun. A moon is a natural satellite that orbits a planet or a dwarf planet. An artificial satellite is made by people and launched into orbit, for example around the Earth.",
       "ask": "What are the main parts of the solar system?",
       "route": "definition",
       "needs_human_approval": true,

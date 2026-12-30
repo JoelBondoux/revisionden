@@ -24,6 +24,8 @@ const RIGHT: Record<string, string[]> = {
     'an LDR',
     'light dependent resistor',
     'light-dependent resistor',
+    'a light dependent resistor',
+    'a light-dependent resistor',
   ],
   'gcse-physics-6-6-2-0102': ['diode', 'a diode', 'Diode', 'it is a diode'],
   'gcse-physics-10-1-1-0101': ['Mercury', 'mercury', 'the planet Mercury', 'it is Mercury'],
