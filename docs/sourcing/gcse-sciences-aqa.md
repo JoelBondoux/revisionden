@@ -411,20 +411,6 @@ DfE-P9.1.1 (3), 9.1.2 (3), 9.1.3 (4), 9.1.5 (4). They cover topics that had no u
   quote checker itself has **not** been run on these items or definitions: the session could not reach the
   DfE document. Run `pnpm content:quote-check` before any release.
 
-## Physics set: models of the atom
-
-**14 draft items, written by hand (2026-12-30)**, in `content/items/gcse-physics/models-of-the-atom/`:
-DfE-P9.1.1 (3), 9.1.2 (3), 9.1.3 (4), 9.1.5 (4). They cover topics that had no understanding questions.
-
-- **Three new definition results** (decision 0008), because the DfE names these ideas (page 43) but does not
-  state them: `gcse-physics-result-sizes-of-atoms`, `gcse-physics-result-atomic-models`,
-  `gcse-physics-result-representing-isotopes`. All are drafts until the owner approves the exact words.
-  Eleven of the 14 questions rest on them. The DfE line itself states the answers on 9.1.1. No question
-  needs a drawing.
-- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
-  quote checker itself has **not** been run on these items or definitions: the session could not reach the
-  DfE document. Run `pnpm content:quote-check` before any release.
-
 ## Physics understanding questions: energy transfers
 
 **Set 1b, energy transfers (2026-12-23):** 15 draft items, written by hand, in
