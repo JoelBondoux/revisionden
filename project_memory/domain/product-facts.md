@@ -2767,7 +2767,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - Level bar and parent-set rewards come from the rewards progression (same numbers as the Rewards
   page), read with the read-only `rewardsProgress`: it counts earned-but-unseen rewards and saves
   nothing, so the stats pages and the parent's parent-rewards view never use up the student's
-  "New!" rewards (the student's Rewards page, answers and flashcard sessions save and announce them). School report import is not built (onboarding's upload step stores nothing); the parent dashboard says it is coming. Plan and predicted grade panels show "Not set up yet"
+  "New!" rewards (the student's Rewards page, answers and flashcard sessions save and announce them). School report effort scores come from the latest saved report with any ("School reports" below). Plan and predicted grade panels show "Not set up yet"
   (adapters in `apps/api/src/stats/adapters.ts`) until those features land; predicted grades wait
   for verified grade boundaries.
 - Target grades (K8, owner decision 2026-11-25): two per subject, both goals to reach for. The
@@ -2796,11 +2796,25 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   once per reward, see Reminders); parent marks "given" (locked after that); no student free
   text. Workstream R5. Detail: `docs/REWARDS.md`.
 
+## School reports
+
+- Built 2026-12-30 (SR1; owner agreed that Anthropic's Claude may read report photos with names
+  covered). Parent home → School report, `/parent/school-report/:studentId`: photo or screenshot, or
+  typed in; no PDF. The parent covers names, the school and comments and ticks that they did.
+- Read by Claude Haiku 5.5 (`school_report_reading`), within the child's monthly AI cap. The photo is
+  never stored; nothing is saved until the parent has checked it and pressed Save. Reading accuracy
+  on real reports has not been measured.
+- Saved: date, effort scale, and up to 30 rows of subject, grade now, target and effort. Parents only;
+  never used for predicted or target grades. Kept until removed or the child is deleted.
+- Rules: `docs/PRODUCT_RULES.md` (School reports). Code: `apps/api/src/school-reports`,
+  `apps/web/src/features/school-report`, `packages/core/src/school-report.ts`.
+- Report reading is listed as Premium in `docs/PRICING.md`; no Premium limits exist in the app yet.
+
 ## Parent home
 
 - `/parent` (workstream P; simplified 2026-12-29, owner request): one child at a time, chosen with
   a button per child (a number on it = things to check). That child's tiles (Stats dashboard,
-  Rewards you set, Reminder times, Subjects, Friends), things to check and linked devices; then one
+  Rewards you set, Reminder times, Subjects, School report, Friends), things to check and linked devices; then one
   Family card (Children, Family feedback, Your data, App settings, Policies, Complaints, Get help),
   Parents, Family activity and Reward news. Linked devices, Parents and Family activity are folded
   until opened, or until one needs the parent. Rules: `docs/PRODUCT_RULES.md` (Parent home).

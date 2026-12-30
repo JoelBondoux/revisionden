@@ -27,7 +27,7 @@ function readingProblem(error: unknown): string {
     case 'report_not_read':
       return "We couldn't find any grades in that photo. Try a sharper one, or type them in.";
     case 'ai_limit_reached':
-      return "Your child's AI help is used up for today. Try again tomorrow, or type the grades in now.";
+      return "This month's AI allowance is used up, so photos can't be read. You can still type the grades in.";
     case 'rate_limited':
       return 'That was a lot of tries. Wait a minute, or type the grades in.';
     case 'ai_unavailable':

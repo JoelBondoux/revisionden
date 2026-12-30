@@ -32,17 +32,24 @@
 
 ## Never stored
 
-Student real name, date of birth, address, phone, email, photos, location, contacts, school name
-(except a shared school report setup in Stage 5, by choice).
+Student real name, date of birth, address, phone, email, photos, location, contacts, school name.
 
 ## Uploads
 
-R2 bucket in the EU jurisdiction (one per environment) with a lifecycle rule deleting objects after 24 hours; deleted immediately after the
+**School report photos (SR1) are never stored.** The parent covers names, the school and comments in
+the browser, which draws a new picture without the covered parts or the photo's hidden details
+(such as its location). Only that picture goes to the API, which passes it to Claude and drops it.
+A picture can't be searched for names, so the parent must tick that they are covered. Only the
+values the parent checked are saved (`school_reports`: date, effort scale, and subject, grade,
+target and effort per row; no field for a name, school, teacher or comment).
+
+For homework photos (planned): R2 bucket in the EU jurisdiction (one per environment) with a lifecycle rule deleting objects after 24 hours; deleted immediately after the
 user confirms the reading. Only extracted values and confirmed text are kept.
 
 ## AI providers
 
-Only the question, the student's answer, the topic and the mark scheme are sent. Paid API tiers
+Only the question, the student's answer, the topic and the mark scheme are sent, or a covered school
+report photo when a parent asks. Paid API tiers
 only (no free tiers that may train on data). AI Gateway logging must not store request bodies:
 every call sends `cf-aig-collect-log-payload: false`, so only tokens, cost and status are logged.
 

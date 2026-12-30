@@ -36,7 +36,7 @@ export function CoverStep({ photo, busy, onRead }: Props) {
     <div className="stack">
       <p>
         Hide your child&apos;s name, teachers&apos; names and the school before the photo is read.
-        The dark parts are never sent.
+        Hide any comments too. The dark parts are never sent.
       </p>
       <label className="school-report__field">
         Cut off the top

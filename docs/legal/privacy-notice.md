@@ -1,6 +1,6 @@
 # Privacy notice
 
-Version: 1.13
+Version: 1.14
 Effective date: {{EFFECTIVE_DATE}}
 
 ## In plain English
@@ -145,6 +145,9 @@ profile and blanks the name and picture before anything is saved.
 - **Reminders:** if the student turns reminders on, the web push address and keys that the
   student's browser gives us, the reminder settings the parent chooses, and a log of reminders
   sent (the kind, the date and our own wording);
+- **School reports a parent adds:** the report's date, and for each subject the current grade, target
+  and effort score, and the school's effort scale. No name, school, teacher or comment, and never the
+  photo (section 7);
 - **AI usage:** for each AI call made for the student, the job, the AI provider and model, the
   number of tokens and the cost. Never the question, the answer or the AI's reply;
 - feedback the student chooses to send us, and reports of a mistake in a question;
@@ -179,7 +182,7 @@ profile and blanks the name and picture before anything is saved.
   Google or Microsoft account for anything else.
 
   4.6 **Features not available yet.** Some features described in our plans are not yet built,
-  including reading photos of homework or school reports, marking long answers and essays, and
+  including reading photos of homework, marking long answers and essays, and
   friends. Where this notice describes them, it says so. We will update this notice, and tell you
   in the app, before any of them starts collecting data.
 
@@ -195,6 +198,7 @@ use it for advertising, we do not sell it, and we do not share it for anyone els
 | Create and run the parent's family account, sign the parent in                                                                                             | Parent sign-in data                                                                                                | Performance of a contract with the parent (our terms of use)                                                                                                                                                                    |
 | Create student profiles, link devices, choose questions, mark answers, track mastery, XP, streaks and rewards, build study plans, show the parent progress | Student profile, course, device and learning data                                                                  | Legitimate interests: the parent's and the student's interest in effective revision, which is the service the parent asked for. We give the student's interests and rights particular weight because they are a child (see 5.4) |
 | Send a written answer for AI marking                                                                                                                       | The question, the student's answer, the topic and the mark scheme                                                  | Legitimate interests (as above). The answer is checked and anything identifying is refused before it is sent                                                                                                                    |
+| Read a photo of a school report, when a parent asks                                                                                                        | The covered photo, and the grades, targets and effort scores the parent saves                                      | Legitimate interests (as above). The parent chooses to use it, covers names first, and can type the grades in instead                                                                                                           |
 | Reminders on the student's device                                                                                                                          | Push address and keys, reminder settings and log                                                                   | Legitimate interests, with the student's choice: reminders are off until the student turns them on and the browser asks permission. The parent can switch them off                                                              |
 | Keep the app secure, prevent abuse (for example rate limits), fix faults                                                                                   | Sessions, technical data, IP address (not stored)                                                                  | Legitimate interests in keeping the app and its users safe                                                                                                                                                                      |
 | Check questions are correct, handle reports of mistakes                                                                                                    | Reports (question, version, reason, family)                                                                        | Legitimate interests in accurate educational content                                                                                                                                                                            |
@@ -268,6 +272,13 @@ under their own terms (for example to detect abuse); see [services we use](proce
 7.4 Even with these checks, an answer a student types is still personal data, because it was
 written by them. Please remind your child not to write their name or other personal details in
 answers.
+
+7.5 **School report photos.** If a parent chooses to have a photo of a school report read, they
+first cover names, the school and comments on their own device. Only the covered picture is sent,
+through our server and Cloudflare's AI Gateway, to Anthropic's Claude, which may process it in the
+United States. We do not store the picture. Because a picture can't be checked for names
+automatically, please make sure they are covered. The parent can type the grades in instead, and
+then nothing is sent to an AI provider.
 
 ### 8. Where data is stored and international transfers
 
@@ -396,6 +407,7 @@ in the app on your next visit and ask you to confirm, and students see a plain-E
 
 ## Changes
 
+- 1.14: A parent can add a child's school report: we keep its date, grades, targets and effort scores until the parent removes it or the child's profile is deleted. A photo, if used, is covered by the parent, read by Anthropic's Claude and not kept by us.
 - 1.13: New 9.2a: a bug report can carry the short code of a problem the app showed in the last 15 minutes, as its own item you see before sending. Parents can remove it; students choose to include it. Signing out forgets it.
 - 1.12: New 9.5: if several of a student's bug reports turn out not to be bugs, the bug button takes a rest for a week, or is switched off until a parent switches it back on. Get help and "Ask a parent" are never affected.
 - 1.11: Bug reports with device details on can name the question or card you were looking at (its id only), give a short code for the last problem the screen showed, and say how the app looked (its look, light or dark mode, zoom, screen sharpness, high contrast and background pattern). They never include reading comfort or colour choices.

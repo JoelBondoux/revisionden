@@ -114,7 +114,8 @@ marked by AI. Maths lines go to the maths engine, not to AI. Every call to the m
 an 8-second time cap (F43); past it, or if the engine cannot be reached, the answer is left
 unmarked and nothing is saved, never marked wrong.
 
-**Uploads.** Files go to R2 with a lifecycle rule that deletes them within 24 hours; the API
+**Uploads.** School report photos are not stored: the API passes the covered picture to Claude and
+drops it (`apps/api/src/school-reports`). Planned homework photos go to R2 with a lifecycle rule that deletes them within 24 hours; the API
 deletes them as soon as the user confirms what was read.
 
 **AI gateway.** All AI calls go through Cloudflare AI Gateway: provider routing, logs without

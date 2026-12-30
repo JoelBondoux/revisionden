@@ -92,7 +92,7 @@ describe('adding a school report from a photo', () => {
 
   it.each([
     [422, 'report_not_read', /couldn't find any grades/],
-    [429, 'ai_limit_reached', /used up for today/],
+    [429, 'ai_limit_reached', /This month's AI allowance is used up/],
     [503, 'ai_unavailable', /isn't available right now/],
     [502, 'ai_failed', /couldn't read that photo/],
   ])('says what went wrong (%s %s) and still offers typing', async (status, code, words) => {
