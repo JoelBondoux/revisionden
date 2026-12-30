@@ -1,8 +1,9 @@
-import { useId, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode, type RefObject } from 'react';
 import {
   hasPowers,
   needsPowerKey,
   showsPowers,
+  starter,
   type LearnItem,
   type Progress,
 } from '@revisionden/core';
@@ -12,7 +13,7 @@ import { ShownDiagram } from '../../components/DiagramFigure';
 import { ShownProgram } from '../../components/ProgramBlock';
 import { Pill } from '../../components/Pill';
 import { ProgressBar } from '../../components/ProgressBar';
-import { AreaModelStep } from '../interactive';
+import { AreaModelStep, StarterPuzzle } from '../interactive';
 import { useOptionOrder } from './shuffle';
 import './learn.css';
 
@@ -286,8 +287,41 @@ function MultipleChoiceInput({
   );
 }
 
-/** The answer area for each item type. */
-export function ItemInput({
+/**
+ * The answer area: a starter question's puzzle (AP18), or the ordinary one for the item's type,
+ * which the pupil can always choose instead.
+ */
+export function ItemInput(props: ItemInputProps) {
+  const [usual, setUsual] = useState(false);
+  const area = useRef<HTMLDivElement>(null);
+  const { item, disabled, onChange, optionOrder, optionMark } = props;
+  const puzzle = item.puzzle ? starter.starterPuzzleOf(item.contentId) : undefined;
+  useEffect(() => {
+    if (usual) area.current?.querySelector<HTMLElement>('input, textarea')?.focus();
+  }, [usual]);
+  if (!puzzle) return <UsualInput {...props} />;
+  return usual ? (
+    <div ref={area}>
+      <UsualInput {...props} />
+    </div>
+  ) : (
+    <StarterPuzzle
+      item={item}
+      puzzle={puzzle}
+      optionOrder={optionOrder}
+      disabled={disabled}
+      onChange={onChange}
+      optionMark={optionMark}
+      onUsualWay={() => {
+        onChange(null);
+        setUsual(true);
+      }}
+    />
+  );
+}
+
+/** The ordinary answer area for each item type. */
+function UsualInput({
   item,
   draft,
   disabled,

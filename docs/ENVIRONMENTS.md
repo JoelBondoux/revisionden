@@ -325,6 +325,12 @@ and theme, nothing unlocked for real). No deployed Worker sets it, dev included,
 tests on dev (J20, owner 2026-12-01); a config test fails if dev, staging or production set it.
 Set it in `apps/api/.dev.vars` to use the tester locally.
 
+`STARTER_PUZZLES` (workstream AP18) is off unless set to `true`, and only works when `ENVIRONMENT`
+is `development` or `staging`. It answers the first questions of each subject's first topic with
+puzzles (`docs/PRODUCT_RULES.md`). No deployed Worker sets it until the owner decides; a config
+test fails if one does. The questions are drafts, so it needs `SERVE_DRAFT_CONTENT` too. Set both in
+`apps/api/.dev.vars` to try it locally.
+
 `FRIENDS_ENABLED` (workstream FL, lead ruling 2026-11-26) works the same way: the friends league
 (friends, codes, the league and the parent Friends page) exists only in development until
 workstream L updates the notices and the owner's solicitor has reviewed them. When it is off,

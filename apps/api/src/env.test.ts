@@ -112,6 +112,14 @@ describe('environment validation', () => {
     expect(config.serveDraftContent).toBe(false);
   });
 
+  it('has starter puzzles off unless switched on, and never in production (AP18)', () => {
+    expect(parseEnv(complete).starterPuzzles).toBe(false);
+    for (const ENVIRONMENT of ['development', 'staging', 'production'])
+      expect(parseEnv({ ...complete, ENVIRONMENT, STARTER_PUZZLES: 'true' }).starterPuzzles).toBe(
+        ENVIRONMENT !== 'production',
+      );
+  });
+
   it('turns on the style tester only when the development flag is on in development (J12c)', () => {
     expect(parseEnv(complete).styleTester).toBe(false);
     expect(parseEnv({ ...complete, STYLE_TESTER: 'false' }).styleTester).toBe(false);

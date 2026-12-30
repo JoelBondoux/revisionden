@@ -51,6 +51,8 @@ const itemBase = {
   codeLanguage: ProgramLanguageSchema.optional(),
   /** A diagram drawn by code, shown under the prompt (docs/DIAGRAMS.md). */
   diagram: DiagramSchema.optional(),
+  /** Answered with its starter puzzle (AP18, core `starter`), and still marked as usual. */
+  puzzle: z.literal(true).optional(),
 };
 
 export const LearnItemSchema = z.discriminatedUnion('type', [
