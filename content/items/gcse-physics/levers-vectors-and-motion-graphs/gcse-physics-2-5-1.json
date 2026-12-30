@@ -44,7 +44,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-30T01:26:21Z",
+          "at": "2026-12-30T11:11:19Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
         },
         {
@@ -52,7 +52,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-30T01:26:21Z",
+          "at": "2026-12-30T11:11:19Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         }
       ]
@@ -65,10 +65,11 @@
     "difficulty": 2,
     "learning_point": "gcse-physics-2-5-1-lp-vector-diagrams",
     "expected_seconds": 120,
-    "prompt": "Two forces act on a box at right angles to each other. One is 30 N and the other is 40 N. Use a scale drawing to find the size of the resultant force. Give your answer in newtons (N).",
+    "prompt": "Two forces act on a box at right angles to each other. One is 30 N and the other is 40 N. Use a scale drawing (or Pythagoras' theorem) to find the size of the resultant force. Give your answer in newtons (N).",
     "answer": {
       "value": "50",
-      "unit": "N"
+      "unit": "N",
+      "tolerance": 2
     },
     "verify": {
       "expression": "sqrt(30**2+40**2)"
@@ -76,7 +77,7 @@
     "marks": 2,
     "mark_scheme": [
       "M1 for a drawing to scale with the two arrows at right angles, tip to tail, or for √(30² + 40²)",
-      "A1 for 50"
+      "A1 for 50, allowing 48 to 52 from a drawing"
     ],
     "hint": "Draw the second arrow from the tip of the first. Then measure from the start to the finish.",
     "explanation": "With a scale of 1 cm to 10 N, the arrows are 3 cm and 4 cm long, at right angles. The line from the start of the first arrow to the tip of the second is 5 cm long, so the resultant force is 50 N.",
@@ -106,7 +107,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-30T01:26:21Z",
+          "at": "2026-12-30T11:11:19Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
         },
         {
@@ -114,7 +115,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-30T01:26:21Z",
+          "at": "2026-12-30T11:11:19Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         }
       ]
@@ -127,10 +128,11 @@
     "difficulty": 3,
     "learning_point": "gcse-physics-2-5-1-lp-vector-diagrams",
     "expected_seconds": 150,
-    "prompt": "A rope pulls a sledge with a force of 65 N, at an angle above the horizontal. The horizontal component of the force is 60 N. Use a scale drawing to find the vertical component. Give your answer in newtons (N).",
+    "prompt": "A rope pulls a sledge with a force of 65 N, at an angle above the horizontal. The horizontal component of the force is 60 N. Use a scale drawing (or Pythagoras' theorem) to find the vertical component. Give your answer in newtons (N).",
     "answer": {
       "value": "25",
-      "unit": "N"
+      "unit": "N",
+      "tolerance": 2
     },
     "verify": {
       "expression": "sqrt(65**2-60**2)"
@@ -139,7 +141,7 @@
     "mark_scheme": [
       "M1 for a right-angled triangle drawn to scale, with 60 N along one short side",
       "M1 for the 65 N force as the longest side, or for √(65² − 60²)",
-      "A1 for 25"
+      "A1 for 25, allowing 23 to 27 from a drawing"
     ],
     "hint": "The 65 N force is the longest side of a right-angled triangle.",
     "explanation": "With a scale of 1 cm to 10 N, draw a horizontal line 6 cm long and a vertical line at its end. A line 6.5 cm long from the start meets the vertical line 2.5 cm up, so the vertical component is 25 N.",
@@ -169,7 +171,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-30T01:26:21Z",
+          "at": "2026-12-30T11:11:19Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
         },
         {
@@ -177,7 +179,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-30T01:26:21Z",
+          "at": "2026-12-30T11:11:19Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         }
       ]
@@ -229,7 +231,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-30T01:26:21Z",
+          "at": "2026-12-30T11:11:19Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
         }
       ]
