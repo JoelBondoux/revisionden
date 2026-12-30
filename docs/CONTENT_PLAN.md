@@ -264,9 +264,10 @@ parallel circuits; direct and alternating voltage; the mains wires).
 `content/items/gcse-physics/templated/` holds the first 529 draft physics calculation items (113
 templates, `docs/TEMPLATES.md`), each checked by the maths engine, an independent recheck and the
 units checker. `content/items/gcse-physics/energy/`, `energy-resources/`,
-`forces/`, `motion/` and `road/` hold the understanding questions written by hand (82 draft items: 24 on energy
+`forces/`, `motion/` and `road/` hold the understanding questions written by hand (94 draft items: 24 on energy
 stores and transfers, 13 on energy resources and choosing equations, 15 on forces and Newton's laws, 6
-on scalars, vectors and circular orbits, 12 on describing motion, 12 on road safety). Record:
+on scalars, vectors and circular orbits, 12 on describing motion, 12 on road safety, 12
+on road estimates). Record:
 [`sourcing/gcse-sciences-aqa.md`](sourcing/gcse-sciences-aqa.md). Still `draft`.
 
 `content/items/gcse-physics/forces-and-graphs/` holds 10 more draft physics understanding questions, on

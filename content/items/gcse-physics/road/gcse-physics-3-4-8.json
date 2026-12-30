@@ -1,0 +1,267 @@
+[
+  {
+    "id": "gcse-physics-3-4-8-0101",
+    "topic": "gcse-physics-3-4-8",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-3-4-8-lp-estimating-large-accelerations",
+    "expected_seconds": 120,
+    "prompt": "In four crash tests, a car is brought to rest from a different speed and in a different time. In which test is the size of the car's average deceleration largest?",
+    "options": [
+      "From 30 m/s, in 0.25 s",
+      "From 20 m/s, in 0.10 s",
+      "From 6.0 m/s, in 0.040 s",
+      "From 15 m/s, in 0.50 s"
+    ],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "hint": "Does the deceleration depend on the speed, on the time, or on both?",
+    "explanation": "The size of the deceleration is the change in velocity ÷ time. The four values are 30 ÷ 0.25 = 120 m/s², 20 ÷ 0.10 = 200 m/s², 6.0 ÷ 0.040 = 150 m/s² and 15 ÷ 0.50 = 30 m/s². The largest deceleration is not in the fastest crash or in the shortest one.",
+    "relies_on": ["gcse-physics-result-acceleration", "gcse-physics-result-deceleration"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.8",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "estimate, for everyday road transport, the speed, accelerations and forces involved in large accelerations (1d, 2b, 2h, 3c).",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "acceleration = change in velocity ÷ time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:12:54Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. The equations are quoted from the DfE text. What deceleration means comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T01:12:57Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:05:50.631Z",
+          "notes": "The product owner approved all twelve questions on 2026-12-30, after being given each question in full with its answer, hint, explanation and marks."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-8-0102",
+    "topic": "gcse-physics-3-4-8",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-physics-3-4-8-lp-estimating-large-accelerations",
+    "expected_seconds": 180,
+    "prompt": "A car hits a wall and its front crumples. The passengers move a further 0.64 m while they come to rest, with a uniform deceleration of about 200 m/s². Estimate the speed of the car just before it hit the wall. Give your answer in metres per second (m/s).",
+    "answer": { "value": "16", "unit": "m/s" },
+    "verify": { "expression": "sqrt(2*200*0.64)" },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for 2 × 200 × 0.64 (or 200 × 0.64 ÷ 0.5, or 2 × 0.64 ÷ 200)",
+      "A1 for 256 (or t = 0.08 s)",
+      "A1 for 16"
+    ],
+    "hint": "You know a distance but not a time. Which equation links velocity, acceleration and distance?",
+    "explanation": "The final velocity is 0, so (initial velocity)² = 2 × 200 × 0.64 = 256. The speed was √256 = 16 m/s.",
+    "relies_on": ["gcse-physics-result-uniform-acceleration", "gcse-physics-result-deceleration"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.8",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "estimate, for everyday road transport, the speed, accelerations and forces involved in large accelerations (1d, 2b, 2h, 3c).",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "(final velocity) 2 - (initial velocity) 2 = 2 x acceleration x distance",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:09:26Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. The equations are quoted from the DfE text. What deceleration means comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-30T01:09:27Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T12:07:13Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:05:50.631Z",
+          "notes": "The product owner approved all twelve questions on 2026-12-30, after being given each question in full with its answer, hint, explanation and marks. The change to the mark scheme, which now says that 0.08 is a time in seconds, was agreed at the same time."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-8-0103",
+    "topic": "gcse-physics-3-4-8",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-physics-3-4-8-lp-estimating-large-accelerations",
+    "expected_seconds": 180,
+    "prompt": "A parked car of mass 1000 kg is hit from behind. An average resultant force of about 40 000 N acts on it for about 0.15 s. Estimate the speed of the parked car just after it is hit. Give your answer in metres per second (m/s).",
+    "answer": { "value": "6", "unit": "m/s" },
+    "verify": { "expression": "40000/1000*0.15" },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for 40 000 ÷ 1000 (or 40 000 × 0.15)",
+      "M1 for 40 × 0.15 (or 6000 ÷ 1000)",
+      "A1 for 6"
+    ],
+    "hint": "What does a resultant force do to the velocity of a car that is at rest?",
+    "explanation": "The acceleration is 40 000 ÷ 1000 = 40 m/s². In 0.15 s the velocity changes by 40 × 0.15 = 6 m/s. The car was at rest, so its speed is about 6 m/s.",
+    "relies_on": [
+      "gcse-physics-result-force-mass-acceleration",
+      "gcse-physics-result-acceleration"
+    ],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.8",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "estimate, for everyday road transport, the speed, accelerations and forces involved in large accelerations (1d, 2b, 2h, 3c).",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "force = mass x acceleration",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "acceleration = change in velocity ÷ time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:09:26Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-30T01:09:27Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T01:09:38Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:05:50.631Z",
+          "notes": "The product owner approved all twelve questions on 2026-12-30, after being given each question in full with its answer, hint, explanation and marks."
+        }
+      ]
+    }
+  }
+]

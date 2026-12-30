@@ -1,0 +1,279 @@
+[
+  {
+    "id": "gcse-physics-3-4-7-0101",
+    "topic": "gcse-physics-3-4-7",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-3-4-7-lp-force-mass-and-acceleration-linked",
+    "expected_seconds": 90,
+    "prompt": "The resultant force on a sledge is halved. At the same time, more children climb on, so that the total mass is doubled. What happens to the sledge's acceleration?",
+    "options": [
+      "It stays the same as before.",
+      "It becomes half as big.",
+      "It becomes four times as big.",
+      "It becomes a quarter as big."
+    ],
+    "answer": { "option": 3 },
+    "marks": 1,
+    "hint": "Acceleration = force ÷ mass. Both numbers change.",
+    "explanation": "Acceleration = force ÷ mass. Half the force makes the acceleration half as big, and twice the mass halves it again. 0.5 ÷ 2 = 0.25, so the acceleration is a quarter as big.",
+    "relies_on": ["gcse-physics-result-force-mass-acceleration"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.7",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating force, mass, velocity and acceleration to explain how the changes involved are inter-related (3b, 3c, 3d)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "force = mass x acceleration",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:09:26Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T01:09:33Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:05:50.631Z",
+          "notes": "The product owner approved all twelve questions on 2026-12-30, after being given each question in full with its answer, hint, explanation and marks."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-7-0102",
+    "topic": "gcse-physics-3-4-7",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-physics-3-4-7-lp-force-mass-and-acceleration-linked",
+    "expected_seconds": 180,
+    "prompt": "An empty van of mass 1200 kg takes 8.0 s to reach 16 m/s from rest. It is then loaded so that its total mass is 1500 kg. The resultant force on the van is the same as before. How long does the loaded van take to reach 16 m/s from rest? Give your answer in seconds (s).",
+    "answer": { "value": "10", "unit": "s" },
+    "verify": { "expression": "16/((1200*16/8)/1500)" },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for 1200 × 16 ÷ 8.0 (or 1500 ÷ 1200)",
+      "M1 for 2400 ÷ 1500 (or 8.0 × 1.25, or 1500 × 16 ÷ 2400)",
+      "A1 for 10"
+    ],
+    "hint": "The force is the same. What does a bigger mass do to the acceleration, and then to the time?",
+    "explanation": "The empty van's acceleration is 16 ÷ 8.0 = 2 m/s², so the force is 1200 × 2 = 2400 N. The loaded van's acceleration is 2400 ÷ 1500 = 1.6 m/s², so it takes 16 ÷ 1.6 = 10 s. The mass is 1.25 times as big, and so is the time.",
+    "relies_on": [
+      "gcse-physics-result-force-mass-acceleration",
+      "gcse-physics-result-acceleration"
+    ],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating force, mass, velocity and acceleration to explain how the changes involved are inter-related (3b, 3c, 3d)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "force = mass x acceleration",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "acceleration = change in velocity ÷ time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:09:26Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-30T01:09:27Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T01:09:34Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:05:50.631Z",
+          "notes": "The product owner approved all twelve questions on 2026-12-30, after being given each question in full with its answer, hint, explanation and marks."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-7-0103",
+    "topic": "gcse-physics-3-4-7",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-3-4-7-lp-force-mass-and-acceleration-linked",
+    "expected_seconds": 120,
+    "prompt": "A car is brought to rest from a certain speed in 6 s by an average resultant force of size 3000 N. What size of average resultant force would bring the same car to rest from the same speed in 2 s? Give your answer in newtons (N).",
+    "answer": { "value": "9000", "unit": "N" },
+    "verify": { "expression": "3000*6/2" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 6 ÷ 2 = 3 times as great (or 3000 × 6)", "A1 for 9000"],
+    "hint": "The change in velocity and the mass are the same. What happens to the deceleration if the time is shorter?",
+    "explanation": "The time is a third as long, so the deceleration is 3 times as great. The mass is the same, so the force is 3 times as great: 3 × 3000 = 9000 N.",
+    "relies_on": [
+      "gcse-physics-result-force-mass-acceleration",
+      "gcse-physics-result-acceleration",
+      "gcse-physics-result-deceleration"
+    ],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating force, mass, velocity and acceleration to explain how the changes involved are inter-related (3b, 3c, 3d)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "force = mass x acceleration",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "acceleration = change in velocity ÷ time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T04:58:39Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. The equations are quoted from the DfE text. What deceleration means comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-23T04:58:39Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T04:58:51Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:05:50.631Z",
+          "notes": "The product owner approved all twelve questions on 2026-12-30, after being given each question in full with its answer, hint, explanation and marks."
+        }
+      ]
+    }
+  }
+]
