@@ -64,7 +64,10 @@ export function testComputingSet({ leaves, worked, choices, sums, wording }) {
   test('multiple choice does not give the answer away, and no hint contains the answer', () => {
     const choice = items.filter((i) => i.type === 'multiple_choice');
     assert.equal(choice.length, choices);
-    assert.equal(new Set(choice.map((i) => i.answer.option)).size, choices);
+    for (const n of [0, 1, 2, 3]) {
+      const here = choice.filter((i) => i.answer.option === n).length;
+      assert.ok(here <= Math.ceil(choices / 4), `option ${n + 1} is right ${here} times`);
+    }
     for (const i of choice) {
       const wrong = i.options.filter((_, n) => n !== i.answer.option).map((o) => o.length);
       assert.equal(i.marks, 1, i.id);

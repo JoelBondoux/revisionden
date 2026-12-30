@@ -53,5 +53,11 @@ text file sizes when the character set changes.
 Set 2, logic and following code (18 draft questions, approved by the owner on 2026-12-30): three on
 each of 2-1-2-d, 2-2-1-b to 2-2-1-d, 2-4-1-a and 2-4-1-b. Same sourcing as set 1. The 12 programs
 are original, use the syntax of OCR's Exam Reference Language and are run by the computing engine
-(`services/maths/tests/test_gcse_computing_programs.py`). Not covered yet: drawing logic circuits,
-`switch`, arrays, strings and subprograms.
+(`services/maths/tests/test_gcse_computing_programs.py`). Not covered yet: drawing logic circuits
+and `switch`.
+
+Set 3, algorithms and data (24 draft questions, approved by the owner on 2026-12-30): three on each
+of 2-1-3-a to 2-1-3-e, 2-2-3-a, 2-2-3-d and 2-2-3-e. Same sourcing as set 1; nine show a program
+that the computing engine ran. Textbooks differ on which item a binary search checks when two are
+in the middle, so every binary search question has one middle item at each step. Not covered yet:
+two-dimensional arrays, `upper` and `lower`, `ASC` and `CHR`, and naming a sort from its steps.

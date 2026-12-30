@@ -347,7 +347,7 @@ owner on 2026-12-30, still `draft`. Set 1 (18 draft questions, approved by the o
 covers data units, file sizes, binary, binary addition, hexadecimal and shifts, in
 `content/items/gcse-computer-science/numbers/`. Set 2 (18, approved the same day) covers logic
 gates, combining gates, trace tables, selection, loops and arithmetic, in `logic-and-programs/`.
-Order of work: calculation questions first
+Set 3 (24, approved the same day) covers searching, sorting, text, arrays and functions, in `algorithms-and-data/`. Order of work: calculation questions first
 (binary, hexadecimal, file sizes, logic, tracing), then knowledge questions resting on
 owner-approved facts. Record: [`sourcing/gcse-cs-ocr-j277.md`](sourcing/gcse-cs-ocr-j277.md).
 

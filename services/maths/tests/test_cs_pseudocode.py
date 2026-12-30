@@ -149,6 +149,20 @@ print(names[3])'''
     assert out('Array board[8,8]\nboard[0,0]="rook"\nprint(board[0,0])') == ["rook"]
 
 
+def test_an_array_can_be_declared_with_its_values():  # J277 section 3c: array colours = [...]
+    program = 'array names = ["Ahmad", "Ben", "Dana"]\nnames[1] = "Eve"\nprint(names[0])\nprint(names[1])'
+    assert out(program) == ["Ahmad", "Eve"]
+    assert out("n = 2\narray a = [n, n * 3]\nprint(a[1])") == ["6"]
+    with pytest.raises(PseudocodeError, match="line 2: index 2 is outside the array"):
+        run("array a = [4, 5]\nprint(a[2])")
+    with pytest.raises(PseudocodeError, match="line 1"):
+        run("array a = [4, 5")
+    with pytest.raises(PseudocodeError, match="line 1"):
+        run("array a = [4] 5")
+    with pytest.raises(PseudocodeError, match="line 1"):
+        run("array a = []")
+
+
 def test_array_index_out_of_range_is_an_error():
     with pytest.raises(PseudocodeError, match="line 2"):
         run("array a[3]\na[3]=1")
