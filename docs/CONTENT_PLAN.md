@@ -286,8 +286,8 @@ waves, reworked from pull request 1131.
 `content/standard-results/gcse-chemistry.json` declares 22 draft chemistry results: nine formula
 and unit definitions, the DfE's 24 dm³ molar gas volume, and twelve relative atomic masses
 "taken as" rounded values citing CIAAW by page only (`sourcing/gcse-sciences-aqa.md`).
-`content/items/gcse-chemistry/templated/` holds the first 92 draft chemistry items (percentage
-yield, concentration in g/dm³ and mol/dm³, moles from mass, gas volume, relative formula mass
+`content/items/gcse-chemistry/templated/` holds the first 122 draft chemistry items (percentage
+yield, concentration in g/dm³ (with the volume in dm³ or cm³) and mol/dm³, moles from mass, gas volume, relative formula mass
 from the owner-approved formula rows, and atom economy from the owner-approved equations).
 
 `content/items/gcse-physics/waves/` holds 13 more draft physics understanding questions, on waves in matter,

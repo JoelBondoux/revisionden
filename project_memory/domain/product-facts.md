@@ -428,6 +428,22 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `atom-economy-one-product`); two give whole numbers (4 items); three do not end as decimals,
   so the question asks for 1 decimal place (5 items, `decimal_places: 1`, rounded half up
   exactly, none on a rounding boundary). A template can set its own `count` of items.
+- GCSE Chemistry concentration with the volume in cm³ (S8, sixth batch, 2026-12-16): leaf
+  `gcse-chemistry-7-3-5` (Higher), 2 templates, 10 draft items, look-alike family
+  `concentration-volume-in-cm3`, from `services/maths/app/templates/gcse_chemistry_volumes.py`.
+  Find the concentration in g/dm³ or the mass of solute, converting cm³ to dm³ first
+  (difficulty 3, two marks). Relies on `gcse-chemistry-result-concentration-mass` and
+  `gcse-chemistry-result-dm3-cm3` (its first use). Concentration 2 to 80 g/dm³ (even), volume
+  100 to 500 cm³ in fifties, mass more than 1 g and at most 40 g with at most one decimal
+  place (lead, 2026-12-16: whole or one decimal place where possible, never more than two);
+  nothing rounded. A third template asks for the volume in cm³ (5 draft items, difficulty 3,
+  two marks; the unit wanted is in the ending only), so the family is 3 templates and 15
+  items. The same family in mol/dm³ (leaf 7.5.1, Higher, separate sciences only; family
+  `molar-concentration-volume-in-cm3`): 3 templates, 15 draft items, difficulty 3, two marks;
+  amounts of solute may have two decimal places, concentrations one, volumes are whole
+  numbers of cm³ (lead's ruling, 2026-12-16). In this family no item of a template shares
+  one given number with another while the other is a whole multiple (lead, 2026-12-16). Chemistry has 122
+  calculation items. The owner approved all 30 on 2026-12-29 (a `human-approval` check on each); they stay draft until the rest of the verification pipeline runs.
 - GCSE Chemistry fact rows (S8, 2026-12-10): `content/fact-tables/gcse-chemistry.json` holds 56
   draft rows behind the hand-written questions (31 to 143, approved by the owner, model and quote checks still to run) and 29 rows on the curriculum route, signed off by the owner on 2026-12-10 and verified (21 formulas under DfE-C3.1.1 and 8 balanced equations
   under DfE-C3.1.3). All 29 passed the two-model check the lead ran on 2026-12-10 (spend in
@@ -757,6 +773,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     `gcse-biology-5-1-1` and `-5-1-2` (three each) and `-5-1-3` (four), all in Combined Science too,
     approved by the owner on 2026-12-29, a `human-approval` check on each; they stay draft until the rest of
     the verification pipeline runs.
+  - Set 10, the brain and hormones: 15 draft items in `content/items/gcse-biology/brain-hormones/` on
+    leaves `gcse-biology-4-1-5`, `-4-1-6`, `-4-1-7`, `-4-2-1` and `-4-2-2`, three each, approved by the
+    owner on 2026-12-29, a `human-approval` check on each; they stay draft until the rest of the
+    verification pipeline runs. The three brain leaves are separate Biology only; `-4-1-6`, `-4-1-7`
+    and `-4-2-2` are Higher only.
   - Calculations set: 12 draft items in `content/items/gcse-biology/calculations/` on leaves
     `gcse-biology-1-4-5`, `-2-5-1`, `-2-5-5` and `-5-2-5` (Higher only), three each, approved by the
     owner on 2026-12-29, a `human-approval` check on each; they stay draft until the rest of the
