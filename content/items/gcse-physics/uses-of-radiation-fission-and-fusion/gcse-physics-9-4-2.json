@@ -1,0 +1,243 @@
+[
+  {
+    "id": "gcse-physics-9-4-2-0101",
+    "topic": "gcse-physics-9-4-2",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-9-4-2-lp-nuclear-fusion",
+    "expected_seconds": 45,
+    "prompt": "In the Sun, light nuclei join to form heavier nuclei. What is this process called?",
+    "answer": {
+      "accepted": [
+        "fusion",
+        "it is fusion",
+        "it's fusion",
+        "it’s fusion",
+        "nuclear fusion",
+        "it is nuclear fusion",
+        "it's nuclear fusion",
+        "it’s nuclear fusion",
+        "nuclear-fusion",
+        "the fusion",
+        "it is called fusion",
+        "it is called nuclear fusion",
+        "called fusion",
+        "called nuclear fusion",
+        "fusion reaction",
+        "a fusion reaction",
+        "a nuclear fusion reaction",
+        "nuclear fusion reaction"
+      ]
+    },
+    "marks": 1,
+    "hint": "Take care, because a very similar word is used for a nucleus splitting.",
+    "explanation": "The joining of two light nuclei to form a heavier nucleus is called nuclear fusion.",
+    "relies_on": ["gcse-physics-result-nuclear-fusion"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.4.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "describe the process of nuclear fusion and recall that in this process some of the mass may be converted into the energy of radiation.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:04:07Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-4-2-0102",
+    "topic": "gcse-physics-9-4-2",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-9-4-2-lp-nuclear-fusion",
+    "expected_seconds": 60,
+    "prompt": "Two light nuclei join in nuclear fusion. Is the total mass afterwards more than, less than or the same as the total mass before?",
+    "answer": {
+      "accepted": [
+        "less",
+        "it is less",
+        "it's less",
+        "it’s less",
+        "smaller",
+        "it is smaller",
+        "it's smaller",
+        "it’s smaller",
+        "lower",
+        "it is lower",
+        "it's lower",
+        "it’s lower",
+        "less than",
+        "slightly less",
+        "it is slightly less",
+        "slightly smaller",
+        "less mass",
+        "the total mass is less",
+        "a little less",
+        "it is less than before",
+        "less than before",
+        "slightly lower",
+        "decreases",
+        "it decreases",
+        "it has decreased"
+      ]
+    },
+    "marks": 1,
+    "hint": "Energy is released. Where has it come from?",
+    "explanation": "Some of the mass is converted into the energy of radiation, so the total mass afterwards is slightly less than before.",
+    "relies_on": ["gcse-physics-result-nuclear-fusion"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.4.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "describe the process of nuclear fusion and recall that in this process some of the mass may be converted into the energy of radiation.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:04:07Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-4-2-0103",
+    "topic": "gcse-physics-9-4-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-9-4-2-lp-nuclear-fusion",
+    "expected_seconds": 75,
+    "prompt": "In nuclear fusion, some of the mass of the nuclei seems to disappear. What has happened to it?",
+    "options": [
+      "It has been turned into extra protons.",
+      "It has been converted into the energy of radiation.",
+      "It has been changed into a gas that escapes.",
+      "It has been spread out evenly over many other nuclei."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "Fusion is the reason that the Sun shines.",
+    "explanation": "In nuclear fusion, some of the mass is converted into the energy of radiation.",
+    "relies_on": ["gcse-physics-result-nuclear-fusion"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.4.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "describe the process of nuclear fusion and recall that in this process some of the mass may be converted into the energy of radiation.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:04:07Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-4-2-0104",
+    "topic": "gcse-physics-9-4-2",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-9-4-2-lp-nuclear-fusion",
+    "expected_seconds": 60,
+    "prompt": "Which of these is an example of nuclear fusion?",
+    "options": [
+      "A uranium nucleus absorbs a neutron and splits.",
+      "A radium nucleus emits an alpha particle.",
+      "Hydrogen nuclei join to form a helium nucleus.",
+      "A hydrogen atom loses its only electron."
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "Look for light nuclei that become a heavier nucleus.",
+    "explanation": "In fusion, light nuclei join to form a heavier nucleus. This happens in the Sun, where hydrogen nuclei join to form helium nuclei.",
+    "relies_on": ["gcse-physics-result-nuclear-fusion"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.4.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "describe the process of nuclear fusion and recall that in this process some of the mass may be converted into the energy of radiation.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:04:07Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  }
+]

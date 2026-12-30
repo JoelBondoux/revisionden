@@ -3345,6 +3345,146 @@
       }
     },
     {
+      "id": "gcse-physics-result-half-life-and-hazard",
+      "statement": "For the same number of unstable nuclei, a material with a short half-life has a higher activity than one with a long half-life. It is very hazardous at first, but its activity falls quickly. A material with a long half-life has a lower activity, but it stays radioactive for a very long time, so people and the environment must be protected from it for longer. The hazard also depends on the type of radiation and on whether the material is inside or outside the body.",
+      "ask": "How does the half-life of a radioactive material affect its hazard?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Atomic structure (page 44)",
+          "quote": "explain why the hazards associated with radioactive material differ according to the half-life involved",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T01:03:09Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks for this explanation (page 44) but does not give it. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-radiation-in-medicine",
+      "statement": "To explore organs inside the body, a small amount of a radioactive substance, called a tracer, is put into the body. A detector outside the body picks up the gamma rays that come out. Gamma rays are used because most of them can pass out through the body. The tracer should have a half-life long enough for the scan to be done, but short enough for its activity to fall soon afterwards. To destroy unwanted tissue, such as a tumour, a high dose of radiation is directed at it to kill its cells. The dose to the healthy tissue around it is kept as low as possible.",
+      "ask": "How are nuclear radiations used in medicine?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Atomic structure (page 44)",
+          "quote": "describe the different uses of nuclear radiations for exploration of internal organs, and for control or destruction of unwanted tissue.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T01:03:09Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names these uses (page 44) but does not describe them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-nuclear-fission",
+      "statement": "Nuclear fission is the splitting of a large, unstable nucleus, such as uranium-235. The nucleus usually absorbs a neutron before it splits. It splits into two smaller nuclei and emits two or three neutrons and gamma rays. Energy is released, and most of it is transferred to the kinetic energy of the smaller nuclei and the neutrons. The neutrons can be absorbed by other uranium-235 nuclei, which then split and emit more neutrons. This is a chain reaction.",
+      "ask": "What happens in nuclear fission and in a chain reaction?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Atomic structure (page 44)",
+          "quote": "recall that some nuclei are unstable and may split, and relate such effects to radiation which might emerge, to transfer of energy to other particles and to the possibility of chain reactions",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T01:03:09Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content describes the splitting of nuclei and chain reactions (page 44) but does not explain them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-nuclear-fusion",
+      "statement": "Nuclear fusion is the joining of two light nuclei to form a heavier nucleus. For example, hydrogen nuclei join to form helium nuclei in the Sun. The total mass after the fusion is slightly less than the total mass before it, because some of the mass is converted into the energy of radiation.",
+      "ask": "What happens in nuclear fusion?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Atomic structure (page 44)",
+          "quote": "describe the process of nuclear fusion and recall that in this process some of the mass may be converted into the energy of radiation.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T01:03:09Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks students to describe fusion (page 44) but does not describe it. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          }
+        ]
+      }
+    },
+    {
       "id": "gcse-physics-result-deceleration",
       "statement": "When an object slows down, its acceleration in the direction it is moving is negative. Its deceleration is the size of that acceleration, written as a positive number: an acceleration of −4 m/s² is a deceleration of 4 m/s².",
       "ask": "What is meant by the deceleration of an object?",

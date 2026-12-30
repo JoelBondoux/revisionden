@@ -1,0 +1,166 @@
+[
+  {
+    "id": "gcse-physics-9-3-1-0101",
+    "topic": "gcse-physics-9-3-1",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-9-3-1-lp-half-life-and-hazard",
+    "expected_seconds": 90,
+    "prompt": "Two samples contain the same number of unstable nuclei. The half-life is 2 hours in sample P and 2000 years in sample Q. How do their activities compare at the start?",
+    "options": [
+      "Sample P has the higher activity.",
+      "Sample Q has the higher activity.",
+      "The two samples have the same activity.",
+      "Both samples have an activity of zero."
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "In which sample do half of the nuclei decay sooner?",
+    "explanation": "Half of the nuclei in sample P decay in only 2 hours, so many more of them decay each second. Sample P has the higher activity at the start.",
+    "relies_on": ["gcse-physics-result-half-life-and-hazard"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.3.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "explain why the hazards associated with radioactive material differ according to the half-life involved",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:04:07Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-3-1-0102",
+    "topic": "gcse-physics-9-3-1",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-9-3-1-lp-half-life-and-hazard",
+    "expected_seconds": 75,
+    "prompt": "Materials X and Y emit the same type of radiation and have the same activity today. The half-life of X is 8 days and the half-life of Y is 30 years. Which material will be more hazardous in one year?",
+    "answer": {
+      "accepted": [
+        "Y",
+        "it is Y",
+        "it's Y",
+        "it’s Y",
+        "material Y",
+        "it is material Y",
+        "it's material Y",
+        "it’s material Y",
+        "the material Y",
+        "Y is",
+        "Y will be",
+        "material Y is",
+        "material Y will be"
+      ]
+    },
+    "marks": 1,
+    "hint": "Which activity will hardly change in one year?",
+    "explanation": "One year is many half-lives of X, so its activity will have fallen almost to zero. The activity of Y will have fallen only a little, so Y will be more hazardous.",
+    "relies_on": ["gcse-physics-result-half-life-and-hazard"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.3.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "explain why the hazards associated with radioactive material differ according to the half-life involved",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:04:07Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-3-1-0103",
+    "topic": "gcse-physics-9-3-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-9-3-1-lp-half-life-and-hazard",
+    "expected_seconds": 75,
+    "prompt": "Some nuclear waste has a very long half-life. Why must it be stored safely for thousands of years?",
+    "options": [
+      "Its half-life gets longer as the waste gets older.",
+      "It gives out no radiation until it is very old.",
+      "It becomes more radioactive each year it is stored.",
+      "Its activity falls very slowly as time passes."
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "How quickly does a material with a long half-life decay?",
+    "explanation": "A long half-life means that the activity falls very slowly. The waste stays hazardous for a very long time, so people must be protected from it.",
+    "relies_on": ["gcse-physics-result-half-life-and-hazard"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.3.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "explain why the hazards associated with radioactive material differ according to the half-life involved",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:04:07Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  }
+]
