@@ -2910,6 +2910,8 @@ Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md
   third larger. (PL12)
 - **Waiting and errors:** the one Pip on the page holds a pose while it loads, breaks or has no
   connection. Parent pages keep the plain words. (PL13)
+- **Map journey:** a place stands beside every third stop, an outline until that stop is mastered.
+  An untried topic shows an unlit lantern instead of 0%. The challenge says "opens at 80%". (PL14)
 
 ## Rewards progression
 
