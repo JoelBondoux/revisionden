@@ -43,7 +43,7 @@ by whole-number comparison that the answer is within half a step and never exact
 """
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from fractions import Fraction
 
 from app.templates.core import IntParam, Template
@@ -445,10 +445,39 @@ def _rfm_template(slug: str, difficulty: int, rows: tuple) -> Template:
     )
 
 
+# Finding the mass of solute is for both tiers (owner, 2026-12-30). The DfE's concentration line
+# is Higher, so these templates sit on its line about changing the subject of an equation.
+_BOTH_TIERS_TOPIC = "gcse-chemistry-7-7-3"
+
+
+def for_both_tiers(template: Template) -> Template:
+    """The same template on the topic both tiers share, its numbers still drawn as before."""
+    leaf = _leaf(_BOTH_TIERS_TOPIC)
+
+    def moved(name: str) -> str:
+        return _BOTH_TIERS_TOPIC + name.removeprefix(template.topic)
+
+    return replace(
+        template,
+        id=moved(template.id),
+        topic=_BOTH_TIERS_TOPIC,
+        learning_point=moved(template.learning_point),
+        source_ref=f"DfE GCSE chemistry subject content {leaf['spec_ref'][0]}",
+        citations=({**leaf["citations"][0], "supports": ["question"]},),
+        drawn_as=template.id,
+    )
+
+
+def _relation(rel: Relation, unknown: str, also: tuple) -> Template:
+    template = _relation_template(rel, unknown, _source(rel, also))
+    shared = rel.slug == "concentration-mass" and unknown == "y"
+    return for_both_tiers(template) if shared else template
+
+
 RFM_ROWS = {slug: _rows(numbers) for slug, _, numbers in _RFM_SETS}
 
 TEMPLATES = [_template(ask) for ask in _ASKS]
-TEMPLATES += [_relation_template(rel, unknown, _source(rel, also))
+TEMPLATES += [_relation(rel, unknown, also)
               for rel, unknowns, also in _RELATIONS for unknown in unknowns]
 TEMPLATES += [_rfm_template(slug, difficulty, RFM_ROWS[slug]) for slug, difficulty, _ in _RFM_SETS]
 
