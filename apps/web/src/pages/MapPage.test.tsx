@@ -180,7 +180,7 @@ describe('Topic map screen', () => {
     renderRoute('/map');
     expect(await screen.findByRole('link', { name: /1 thing to check/ })).toHaveAttribute(
       'href',
-      '/settings#my-subjects',
+      '/settings/more#my-subjects',
     );
   });
 });
@@ -312,7 +312,7 @@ describe('Topic map for subjects with no questions yet (RD-MBXKTC)', () => {
     expect(within(picker).getByRole('button', { name: 'Maths' })).not.toHaveTextContent('Interest');
     expect(within(picker).getByRole('link', { name: 'Add one in My subjects' })).toHaveAttribute(
       'href',
-      '/settings#my-subjects',
+      '/settings/more#my-subjects',
     );
     expect(picker).toHaveTextContent('Curious about another subject? Try one just for fun.');
   });
@@ -418,7 +418,7 @@ describe('a student with no subjects yet', () => {
     expect(await screen.findByRole('heading', { name: 'Pick your first subject' })).toBeVisible();
     expect(screen.getByRole('link', { name: 'Choose a subject' })).toHaveAttribute(
       'href',
-      '/settings#my-subjects',
+      '/settings/more#my-subjects',
     );
     expect(screen.getByRole('link', { name: 'Ask a parent' })).toHaveAttribute(
       'href',

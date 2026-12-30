@@ -182,7 +182,7 @@ describe('the big moments', () => {
   });
 
   it('says a topic was mastered', () => {
-    show({ moments: { ...NO_MOMENTS, topic, mastered: ['Ordering numbers'] } });
+    show({ moments: { ...NO_MOMENTS, topic, mastered: [topic] } });
     expect(within(big()).getByText('Topic mastered: Ordering numbers')).toBeInTheDocument();
   });
 
@@ -276,7 +276,17 @@ describe('collecting a lesson’s moments', () => {
     const more = momentsAfter(mixed, answer({ topic: topic('a', true) }));
     expect(more.topic).toBeNull();
     // Mastering one in a 5-a-day still counts.
-    expect(more.mastered).toEqual(['a']);
+    expect(more.mastered.map((m) => m.title)).toEqual(['a']);
+  });
+
+  it('says a topic is mastered only if it still is at the end, and only once', () => {
+    const up = momentsAfter(NO_MOMENTS, answer({ topic: topic('a', true) }));
+    const slipped = momentsAfter(up, answer({ topic: topic('a') }));
+    expect(slipped.mastered).toEqual([]);
+    const back = momentsAfter(slipped, answer({ topic: topic('a', true) }));
+    expect(momentsAfter(back, answer({ topic: topic('a', true) })).mastered).toHaveLength(1);
+    // Another topic's answer says nothing about this one.
+    expect(momentsAfter(back, answer({ topic: topic('b') })).mastered).toHaveLength(1);
   });
 
   it('picks out new looks, and copes with an older API that sends none of this', () => {
