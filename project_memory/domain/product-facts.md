@@ -2905,6 +2905,9 @@ Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md
 - **Lesson shape:** prizes are named when won and opened together at the end of the lesson, or on
   the next page after leaving early (replaces F4). The last question is marked "Final question". Pip
   has about 60 lines (`juice/pip/lines.ts`). (PL11)
+- **Big monitors:** from 1600 px Home shows the map beside the mission, and a lesson has Pip at the
+  left of the question and the avatar and combo at the right. From 2200 px everything is about a
+  third larger. (PL12)
 
 ## Rewards progression
 
