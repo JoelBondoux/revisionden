@@ -44,6 +44,23 @@ const base = {
 };
 
 describe('Anthropic provider', () => {
+  it('sends a picture before the words, and plain text when there is none', async () => {
+    const { calls, fetch } = fakeFetch(json(okFixture), json(okFixture));
+    const provider = createAnthropicProvider({ ...base, fetch });
+    await provider.complete({ ...request, image: { mediaType: 'image/jpeg', data: '/9j/AA==' } });
+    await provider.complete(request);
+    expect(calls[0]!.body.messages).toEqual([
+      {
+        role: 'user',
+        content: [
+          { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: '/9j/AA==' } },
+          { type: 'text', text: request.user },
+        ],
+      },
+    ]);
+    expect(calls[1]!.body.messages).toEqual([{ role: 'user', content: request.user }]);
+  });
+
   it('sends a structured-output request through the AI Gateway', async () => {
     const { calls, fetch } = fakeFetch(json(okFixture));
     const provider = createAnthropicProvider({ ...base, gatewayToken: 'gw-token', fetch });

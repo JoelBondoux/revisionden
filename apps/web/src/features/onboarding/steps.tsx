@@ -68,8 +68,8 @@ interface SchoolReportProps {
 }
 
 /**
- * School report step. Nothing is stored yet: reading reports (and sharing one school's report
- * set-up between siblings) arrives in Stage 5. No school name is ever asked for here.
+ * School report step. Reports are added from Parent home (features/school-report), once set-up is
+ * done. No school name is ever asked for here.
  */
 export function SchoolReportStep({ child, siblings, onNext }: SchoolReportProps) {
   const [uploadChosen, setUploadChosen] = useState(false);
@@ -78,13 +78,13 @@ export function SchoolReportStep({ child, siblings, onNext }: SchoolReportProps)
     <div className="stack">
       <h1>School report for {child.student.nickname}</h1>
       <p>
-        A school report helps set targets and effort scores. Photos are read, checked by you and
-        then deleted.
+        A school report helps set targets and effort scores. You cover the names, a photo is read,
+        and you check the grades. We don&apos;t keep the photo.
       </p>
       {uploadChosen ? (
         <>
           <p className="secondary-text">
-            Reading school reports is coming in a later update. We&apos;ll remind you then.
+            You can add it as soon as set-up is done: go to Parent home, then School report.
           </p>
           <Button block onClick={onNext}>
             Continue

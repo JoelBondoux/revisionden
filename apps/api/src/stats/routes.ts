@@ -12,6 +12,7 @@ import type { AppConfig } from '../env';
 import type { AppEnv } from '../context';
 import { requireFamilyStudent } from '../families';
 import type { Clock } from '../rate-limit';
+import { schoolReportAdapters } from '../school-reports/routes';
 import { aiAllowanceFor, monthStart, monthlySpendMicroUsd } from '../ai/gateway';
 import { NOT_SET_UP, type StatsAdapters } from './adapters';
 import { buildDashboard, buildStudentStats } from './build';
@@ -30,6 +31,7 @@ const adaptersOf = (deps: StatsDeps): StatsAdapters => ({
   ...NOT_SET_UP,
   ...rewardAdapters(deps),
   ...targetGradeAdapters(deps),
+  ...schoolReportAdapters(deps),
   targets: async (studentId) => (await targetGrades(deps.db, studentId)).subjects,
   ...deps.statsAdapters,
 });

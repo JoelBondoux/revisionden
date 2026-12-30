@@ -1,0 +1,123 @@
+.school-report__field {
+  display: grid;
+  gap: var(--space-1);
+  font-weight: var(--font-weight-extrabold);
+}
+
+.school-report__field input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: var(--tap-target);
+  font: inherit;
+}
+
+.school-report__field input:not([type='range']) {
+  padding: 0 var(--space-4);
+  border: 2px solid var(--color-control-edge);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.school-report__field input:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* The real file input sits invisibly over the button, so it keeps its keyboard and click behaviour. */
+.school-report__file {
+  text-align: center;
+  position: relative;
+}
+
+.school-report__file input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.school-report__file:focus-within {
+  box-shadow: var(--focus-ring);
+}
+
+.school-report__photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.school-report__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Only while blacking out: otherwise a finger on the photo still scrolls the page. */
+.school-report__photo--drawing {
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+
+.school-report__cover {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  background: #000;
+  pointer-events: none;
+}
+
+.school-report__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.school-report__tick {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap-target);
+  font-weight: var(--font-weight-bold);
+}
+
+.school-report__row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  align-items: end;
+  margin: 0;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.school-report__row legend {
+  font-weight: var(--font-weight-extrabold);
+}
+
+.school-report__row > :nth-child(2),
+.school-report__row > .btn {
+  grid-column: 1 / -1;
+}
+
+.school-report__row > .btn {
+  justify-self: start;
+}
+
+.school-report__saved {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.school-report__problem {
+  color: var(--color-danger);
+  font-weight: var(--font-weight-bold);
+}

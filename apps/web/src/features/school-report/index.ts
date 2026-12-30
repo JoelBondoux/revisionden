@@ -1,0 +1,1 @@
+export { SchoolReportPage } from './SchoolReportPage';

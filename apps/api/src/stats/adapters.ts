@@ -5,7 +5,7 @@
  * - rewards: parent-set rewards (workstream R5); map them with `toRewardPanel`
  * - level: level curve from the rewards progression (workstream R, docs/REWARDS.md)
  * - plan: the study plan (sessions kept, weekly planned minutes)
- * - effortScores: the latest school report's effort scores
+ * - effortScores: the latest school report's effort scores (workstream SR1, school-reports/)
  * - grades: predicted and target grades per subject (targets: workstream K8, target-grades.ts;
  *   predicted stays null until verified grade boundaries exist)
  */
