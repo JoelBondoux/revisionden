@@ -60,6 +60,13 @@ describe('wrangler config', () => {
     expect(config.vars.FRIENDS_ENABLED).toBeUndefined();
   });
 
+  it('has starter puzzles off everywhere until the owner decides the rule (AP18)', () => {
+    for (const name of ['dev', 'staging', 'production']) {
+      expect(config.env[name]!.vars.STARTER_PUZZLES, name).toBeUndefined();
+    }
+    expect(config.vars.STARTER_PUZZLES).toBeUndefined();
+  });
+
   // J20 (owner, 2026-12-01): the family now tests on dev, so the style tester (J12c) is off
   // everywhere it is deployed. It stays available for a local run through apps/api/.dev.vars.
   it('never offers the style tester on a deployed environment, dev included (J20)', () => {

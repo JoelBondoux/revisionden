@@ -30,6 +30,7 @@ import {
   helpedXp,
   RETRY_WEIGHT,
   showsInteractivePilot,
+  starter,
   isShaky,
   pickStartingTest,
   selectNextItems,
@@ -383,12 +384,12 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
       const lineTopic = config.serveDraftContent
         ? numberLine.lineTopicOf(query.topicId)
         : undefined;
+      const level = (await masteryByTopic(studentId)).get(query.topicId);
       const show =
-        (lineTopic !== undefined || loaded.some(isPilotStep)) &&
-        showsInteractivePilot({
-          mastery: (await masteryByTopic(studentId)).get(query.topicId),
-          topicCount: topicIds.length,
-        });
+        ((lineTopic !== undefined || loaded.some(isPilotStep)) &&
+          showsInteractivePilot({ mastery: level, topicCount: topicIds.length })) ||
+        // AP18: GCSE Maths's starters are its number-line puzzles, so a new pupil gets them too.
+        (config.starterPuzzles === true && lineTopic === 'n1' && level === undefined);
       // AP2 uses the source bank directly. A missing or held source disables the preview.
       if (show && lineTopic) {
         const steps = numberLine.lessons[lineTopic];
@@ -458,9 +459,25 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
           ]),
         );
       }
-      const rows = questions.slice(0, query.count);
+      // AP18: a one-topic lesson opens with its starter questions, answered with puzzles.
+      const starters = config.starterPuzzles === true && topicIds.length === 1;
+      const ordered = starters
+        ? starter.startersFirst(questions, (r) => r.item.contentId)
+        : questions;
+      const rows = ordered.slice(0, query.count);
       const list = rows.map((r) => toLearnItem(r.item, r.topicTitle));
-      return c.json(lessonResponse(await withWarmUps(studentId, rows[0]?.subjectId, list)));
+      const warm = await withWarmUps(studentId, rows[0]?.subjectId, list);
+      return c.json(
+        lessonResponse(
+          starters
+            ? warm.map((i) =>
+                !i.warmUp && starter.starterPuzzleOf(i.contentId)
+                  ? { ...i, puzzle: true as const }
+                  : i,
+              )
+            : warm,
+        ),
+      );
     }
     const list = await subjectLesson(studentId, query.subjectId!, query.count);
     return c.json(lessonResponse(await withWarmUps(studentId, query.subjectId, list)));

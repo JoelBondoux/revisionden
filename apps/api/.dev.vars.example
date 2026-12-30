@@ -8,6 +8,8 @@ MICROSOFT_CLIENT_SECRET=
 AI_GATEWAY_URL=https://gateway.ai.cloudflare.com/v1/ACCOUNT_ID/revisionden-dev
 # Development only: also serve draft (unverified) content. Ignored in staging and production.
 # SERVE_DRAFT_CONTENT=true
+# AP18: answer each subject's first questions with puzzles. Ignored in production.
+# STARTER_PUZZLES=true
 # Development only: the "Tester: try any style" box in Settings (J12c). Off on every deployed
 # environment, dev included (J20).
 # STYLE_TESTER=true
