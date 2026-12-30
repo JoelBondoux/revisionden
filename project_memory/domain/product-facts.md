@@ -2191,8 +2191,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `gcse-maths-h-g25-0201` failed.
   The two adversarial reviews of all 164 were given the same way on 2026-12-30: 159 passed both and five
   were "reviewer unstable" (one of two runs passed). P5 0103 keeps that result, so a person decides. G25
-  0110 and 0112, P9 0113 and A20 0107 were then reworded, with G25 0111 to match, so those five need a new
-  blind answer and two new reviews. N11 0006 and G25 0201 were reworded before their reviews: both pass
+  0110 and 0112, P9 0113 and A20 0107 were then reworded, with G25 0111 to match, and checked again: four
+  pass the blind answer and both reviews. A20 0107 passes the blind answer but is "reviewer unstable"
+  again (one review says its quoted source does not cover working out f(2)), so a person decides.
+  N11 0006 and G25 0201 were reworded before their reviews: both pass
   them, but G25 0201 fails its new blind answer (the reply said 2, its working said -2).
 - GCSE Maths Higher tests conditional probability in words, tables, Venn diagrams and trees only: the
   `P(A | B)` notation is A-Level (2026-12-30).

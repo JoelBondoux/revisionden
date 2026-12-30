@@ -641,6 +641,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:48:15Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:52:03Z",
+          "notes": "model answered \"-1\"; expected \"-1\". Asked by the owner in the Copilot app, from a file with no answers in it."
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:52:03Z",
+          "notes": "reviewer unstable — individual review: 1 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): unsupported_claim (question): The question requires evaluating a function at a specified input. The quoted source addresses finding approximate solutions to equations numerically using iteration, but does not explicitly state function evaluation or substitution into function notation. The Pearson specification is cited by location only and cannot provide quoted support for this claim.; accepted without a quote (explanation): The additional conclusion about a solution between 2 and 3 is mathematically correct, but it is not supported by the quoted source. The source discusses numerical iteration without stating the continuity and sign-change principle needed to justify the existence of a root in the interval. However, because this claim occurs only in the explanation, it does not require quoted-source support under the review rules.; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         }
       ]
     }
