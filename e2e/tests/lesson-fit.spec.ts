@@ -39,6 +39,14 @@ async function expectReachable(page: Page, control: Locator) {
     .toBe(true);
 }
 
+/** Read aloud needs an English voice, and the Linux machines that run these tests have none. */
+async function withVoice(page: Page) {
+  await page.addInitScript(() => {
+    const voice = { name: 'Demo voice', lang: 'en-GB', localService: true, default: true };
+    window.speechSynthesis.getVoices = () => [{ ...voice, voiceURI: 'demo' }];
+  });
+}
+
 async function lesson(page: Page, recall: boolean, prompt?: string) {
   await seedApp(page, 'pupil');
   const items = [1, 2, 3].map((n) => ({ ...question(n), ...(prompt && { prompt }) }));
@@ -107,6 +115,7 @@ for (const [width, heights] of [
   test(`marking an answer brings the feedback into view above Continue at ${width}px`, async ({
     page,
   }) => {
+    await withVoice(page);
     for (const height of heights) {
       await page.setViewportSize({ width, height });
       await lesson(page, false, 'A short made-up question?');
@@ -149,4 +158,21 @@ test('a flashcard’s ratings are above the bottom nav, not under it', async ({ 
   await page.getByRole('button', { name: 'Show answer' }).click();
   for (const name of [/^Again/, /^Hard/, /^Good/, /^Easy/])
     await expectReachable(page, page.getByRole('button', { name }));
+});
+
+test('Skip and Next fit a small phone at 200% text in a wide font', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await seedApp(page, 'pupil');
+  await page.goto('/learn/subject/gcse-maths/start');
+  // Fonts differ from device to device: a wide one is what made the pair too wide for the screen.
+  await page.addStyleTag({
+    content:
+      'html { font-size: 200% !important; } * { font-family: Verdana, "DejaVu Sans", sans-serif !important; letter-spacing: 0.02em; }',
+  });
+  await page.getByRole('button', { name: 'Start' }).click();
+  const next = page.getByRole('button', { name: 'Next', exact: true });
+  await expect(next).toBeVisible();
+  const box = (await next.boundingBox())!;
+  expect(box.x + box.width).toBeLessThanOrEqual(320);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
