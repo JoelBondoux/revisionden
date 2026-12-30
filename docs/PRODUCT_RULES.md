@@ -530,6 +530,11 @@ with a check constraint). It appears in the family data download. Existing enrol
 - **A full stop at the end** of a typed short or numeric answer is ignored (F59, `readings` in
   `packages/core/src/learning.ts`): `260 J.` is `260 J` and `It stays the same.` is right. Only one
   is ignored, so `3..` stays wrong, and a stored answer that ends in a full stop still needs it.
+- **A decimal typed without its leading zero** is read as if it had one (Joel, 2026-12-29;
+  `withLeadingZero` in `packages/core/src/answer-format.ts` and `answer-normalise.ts`): `.45` is
+  `0.45`, `-.45` is `-0.45`, and `y = .5x` is `y = 0.5x`. The unit, form and rounding rules then
+  apply as usual, so `.450` is still wrong for 0.45 to 2 decimal places. A dot after a digit or a
+  letter, or a second dot (`..45`), is left alone.
 - **Numeric answers** accept a UK thousands separator (`withoutThousands` in
   `packages/core/src/answer-format.ts`): a space (also a thin or non-breaking space) or a comma
   between groups of exactly three digits, the same one throughout, so `38 700` and `38,700` are
@@ -808,6 +813,26 @@ after the split has passed Check, so a right split looks and reads the same as a
 Check (N11 0005's given amount shows from the start, at every split); part values shrink to fit
 their part, so a three-digit value at 200% text stays whole on one line; and the value row keeps
 "Lower" and "Higher" whole, the slider dropping to its own line.
+AP17 adds a frequency tree for P9 (conditional probability), under the same one-topic weak-spot
+rule and only while drafts are served: 0101 (a club's chess players), 0116 (adults and children in
+a survey) and 0117 (French and Spanish students). The top box holds the whole group (the prompt's
+own number, or its two parts put together) and is given; the other six start at 0. The pupil taps
+a box and sets its number with Fewer, More or the slider, from 0 to the whole group, and each split
+shows its live sum ("9 + 18 = 27"). Nothing is judged before Check. Check then says, from the top
+down, the first split that does not come to its box ("Girls: 30. Chess and no chess: 9 + 18 =
+27."), or, when every split fits, the first box whose number is not the question's; what was filled
+in stays. The second step, "Who could be
+chosen?", asks the pupil to tap every box of people who could be chosen; the instruction stays on
+the card, and never names the group, because finding it is the skill. Any picks that cover exactly
+that group are right ("Children" is as right as both of the children's boxes), the whole group can
+be picked and is a miss, and a miss keeps the picks and shows the item's hint. Pip names what is
+picked, never whether it is right, before Check. A picked box has a thick border and a tick, not
+only a colour. The third step, "Write the probability" (owner, 29 December), has the pupil set the
+top and bottom numbers of the fraction, with the marked tree still in view. A miss says which
+number to look at again. The right fraction in any form that is not simplest (9/21, 6/14) stays on
+the card and the pupil then writes its simplest form; writing the simplest form straight away is
+right too. The star and the item's own explanation come only after the simplest form. In a narrow card or at large text sizes the two parts stack, each above its
+own two boxes.
 A puzzle's items are never marked questions while puzzles are served (drafts on): one shared list
 of every puzzle's sources (core `puzzleSources()`, built from the puzzle data, so a new puzzle
 cannot be missed), plus balance steps and area-model pilot steps, is left out of every path that

@@ -4,6 +4,7 @@
  * marked question, a warm-up or help after a miss, in any topic.
  */
 import * as numberLine from './number-line';
+import * as frequencyTree from './frequency-tree';
 import * as barModel from './bar-model';
 import * as linePlotter from './line-plotter';
 import * as outcomeGrid from './outcome-grid';
@@ -14,6 +15,7 @@ import { BALANCE_SOURCES } from './balance';
 export const puzzleSources = (): string[] => [
   ...new Set([
     ...numberLine.allSources(),
+    ...frequencyTree.allSources(),
     ...barModel.allSources(),
     ...linePlotter.allSources(),
     ...outcomeGrid.allSources(),

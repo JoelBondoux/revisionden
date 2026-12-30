@@ -1,0 +1,29 @@
+{
+  "id": "gcse-physics-1-2-3-0103-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 172\"><rect class=\"d-shape-2\" x=\"12\" y=\"12\" width=\"296\" height=\"134\"/><rect class=\"d-shape\" x=\"22\" y=\"24\" width=\"136\" height=\"110\"/><text class=\"d-label\" x=\"90\" y=\"67.6\" text-anchor=\"middle\">Board A</text><text class=\"d-small\" x=\"90\" y=\"95.9\" text-anchor=\"middle\">0.022 W/m °C</text><rect class=\"d-shape\" x=\"162\" y=\"24\" width=\"136\" height=\"110\"/><text class=\"d-label\" x=\"230\" y=\"67.6\" text-anchor=\"middle\">Board B</text><text class=\"d-small\" x=\"230\" y=\"95.9\" text-anchor=\"middle\">0.040 W/m °C</text><text class=\"d-small\" x=\"160\" y=\"164.9\" text-anchor=\"middle\">same thickness, same area</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics.mjs",
+  "data": {
+    "boards": [
+      ["A", "0.022"],
+      ["B", "0.040"]
+    ]
+  },
+  "alt": "Part of a wall with two insulation boards of the same size fitted side by side. Board A is labelled 0.022 W/m °C and board B is labelled 0.040 W/m °C.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Energy (page 34)",
+      "quote": "explain ways of reducing unwanted energy transfer e.g. through lubrication, thermal insulation",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}

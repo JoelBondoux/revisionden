@@ -9,6 +9,7 @@ import { topics as plotTopics } from './interactive/line-plotter';
 import { topics as gridTopics } from './interactive/outcome-grid';
 import { topics as barTopics } from './interactive/bar-model';
 import { topics as lineTopics } from './interactive/number-line';
+import { topics as treeTopics } from './interactive/frequency-tree';
 import { topics as cardTopics } from './interactive/move-cards';
 import { BALANCE_SOURCES } from './interactive/balance';
 import { AREA_MODEL_LIMITS } from './interactive/area-model';
@@ -108,6 +109,10 @@ export const LessonResponseSchema = z.object({
   /** Draft local prelude, outside the list of markable items. */
   numberLine: z
     .object({ topic: z.enum(lineTopics), hints: z.tuple([text, text, text]) })
+    .optional(),
+  /** Draft local frequency-tree prelude (AP17), outside the list of markable items. */
+  frequencyTree: z
+    .object({ topic: z.enum(treeTopics), hints: z.tuple([text, text, text]) })
     .optional(),
   items: z.array(LearnItemSchema),
   /** True when any item served is a draft: the app shows a "DRAFT CONTENT" banner. */

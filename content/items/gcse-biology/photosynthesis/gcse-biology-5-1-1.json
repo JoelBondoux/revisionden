@@ -166,6 +166,7 @@
     "learning_point": "gcse-biology-5-1-1-lp-process-of-photosynthesis",
     "expected_seconds": 60,
     "prompt": "A plant has leaves with green parts and white parts. After a day in bright light, a leaf is tested for starch. The green parts contain starch but the white parts do not. Which substance, missing from the white parts, absorbs light for photosynthesis?",
+    "diagram_ref": "gcse-biology-5-1-1-0103-diagram",
     "answer": {
       "accepted": [
         "chlorophyll",
