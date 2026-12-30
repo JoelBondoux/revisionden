@@ -1307,12 +1307,13 @@ or animation, the avatar's `react('nod' | 'hmm' | 'hop')`, placement and timing)
 Two read-only dashboards built from data the app already holds. No new personal data is collected.
 Mockups: screens 19 (student) and 20 (parent).
 
+On a phone the panel scrolls into view above the bottom bar when it opens and on each step
+(F7b), instantly under reduced motion.
+
 ### Student: My stats (`/progress`, from "My progress" on the Me page)
 
 - Opens with one thing that got better (PL10): the subject that rose most, or else more answers
   right. Never time, XP or number of questions, and nothing at all when nothing rose.
-  On a phone the panel scrolls into view above the bottom bar when it opens and on each step
-  (F7b), instantly under reduced motion.
 
 - Period toggle: **Week** (Monday to Sunday, UK time), **Term** (weeks of the current term),
   **Year** (school year, September to August).
@@ -1333,6 +1334,10 @@ Mockups: screens 19 (student) and 20 (parent).
 - Student switcher; one child at a time. Parents see only their own children.
 - Headline tiles for this week: active study time (with change on last week), plan sessions kept
   (done of planned), accuracy, streak.
+- **Something kind to say** (PL15): one line a parent could use, from what the page already shows:
+  the weak spot that has risen most in 4 weeks, or else the subject. About the learning only, never
+  time, XP, streaks or habits, never a drop, and no card when nothing has risen. The student's
+  Settings list says their parent gets it.
 - Study time for the last 8 weeks as one bar chart with the weekly plan as a dashed line.
 - Subjects table: mastery (average of topics), predicted grade and target (with "on target" or
   how far below), change in mastery over the last 4 weeks.

@@ -13,6 +13,7 @@ import { ParentRewardsCard } from './ParentRewardsCard';
 import { TargetGradesPanel } from './TargetGrades';
 import { WorthALookCard } from './WorthALook';
 import { ButtonLink } from '../../components';
+import { kindWord } from './kindWord';
 import { formatMinutes, longDate, signedNote } from './format';
 import { NotSetUp, Tile } from './Tile';
 import { useStatsApi, type Child } from './statsApi';
@@ -133,6 +134,7 @@ function DashboardView({
   nameShown: boolean;
   savedTargets: ReadonlyMap<string, string | null>;
 }) {
+  const kind = kindWord(data);
   const { tiles, studyTime, healthyHabits: habits, aiAllowance } = data;
   const subjectName = new Map(data.subjects.map((s) => [s.subjectId, s.name]));
   const when = new Intl.DateTimeFormat('en-GB', {
@@ -188,6 +190,18 @@ function DashboardView({
           note={`best ${tiles.streak.best}`}
         />
       </div>
+
+      {kind && (
+        <Card title="Something kind to say">
+          <p>{kind.fact}</p>
+          <p>
+            You could say: <b>{kind.say}</b>
+          </p>
+          <p className="secondary-text">
+            {data.student.nickname} can see in Settings that you get this.
+          </p>
+        </Card>
+      )}
 
       <Card title="Study time">
         <BarChart
