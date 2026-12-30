@@ -21,8 +21,8 @@ const texts = (svg) => [...svg.matchAll(/<text\b[^>]*>(.*?)<\/text>/g)].map((m) 
 const numbers = (s) => s.replace(/(\d) (?=\d{3}\b)/g, '$1').match(/\d+(\.\d+)?/g) ?? [];
 
 test('the first set has a physics diagram for each chosen question', () => {
-  assert.ok(built.length >= 5, `only ${built.length} diagrams`);
-  for (const d of built) assert.ok(d.id.startsWith('gcse-physics'), d.id);
+  const physics = built.filter((d) => d.id.startsWith('gcse-physics'));
+  assert.ok(physics.length >= 5, `only ${physics.length} physics diagrams`);
 });
 
 test('science diagrams are no taller than 200, so a phone never shrinks their labels', () => {
