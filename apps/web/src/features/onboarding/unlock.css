@@ -1,0 +1,56 @@
+/* E11: the passkey button that is working keeps its colours and gains a small spinner. */
+.unlock-working::before {
+  content: '';
+  flex: none;
+  width: 1em;
+  height: 1em;
+  border: 3px solid currentcolor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: unlock-spin 900ms linear infinite;
+}
+
+.unlock-working {
+  cursor: progress;
+}
+
+/* Always in the page so screen readers hear it change, but takes no space while empty. */
+.unlock-status:empty {
+  position: absolute;
+}
+
+@keyframes unlock-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unlock-working::before {
+    animation: none;
+  }
+}
+
+/* A refused passkey: one compact notice that stands out from the page behind it. */
+.unlock-problem {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 2px solid var(--color-border);
+  border-left: 6px solid var(--color-danger);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.unlock-problem :is(p, ul) {
+  margin: 0;
+}
+
+.unlock-problem ul {
+  padding-left: var(--space-6);
+}
+
+/* Read out or copied as one piece. */
+.unlock-code {
+  white-space: nowrap;
+}
