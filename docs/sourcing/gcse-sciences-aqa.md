@@ -411,20 +411,6 @@ DfE-P9.1.1 (3), 9.1.2 (3), 9.1.3 (4), 9.1.5 (4). They cover topics that had no u
   quote checker itself has **not** been run on these items or definitions: the session could not reach the
   DfE document. Run `pnpm content:quote-check` before any release.
 
-## Physics set: models of the atom
-
-**14 draft items, written by hand (2026-12-30)**, in `content/items/gcse-physics/models-of-the-atom/`:
-DfE-P9.1.1 (3), 9.1.2 (3), 9.1.3 (4), 9.1.5 (4). They cover topics that had no understanding questions.
-
-- **Three new definition results** (decision 0008), because the DfE names these ideas (page 43) but does not
-  state them: `gcse-physics-result-sizes-of-atoms`, `gcse-physics-result-atomic-models`,
-  `gcse-physics-result-representing-isotopes`. All are drafts until the owner approves the exact words.
-  Eleven of the 14 questions rest on them. The DfE line itself states the answers on 9.1.1. No question
-  needs a drawing.
-- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
-  quote checker itself has **not** been run on these items or definitions: the session could not reach the
-  DfE document. Run `pnpm content:quote-check` before any release.
-
 ## Physics set: radioactive decay
 
 **18 draft items, written by hand (2026-12-30)**, in `content/items/gcse-physics/radioactive-decay/`:
@@ -435,21 +421,6 @@ questions.
   does not state them: `gcse-physics-result-electrons-and-radiation`,
   `gcse-physics-result-nuclear-emissions`, `gcse-physics-result-balancing-decay-equations`,
   `gcse-physics-result-half-life-and-randomness`. The owner approved all 18 questions and the exact words of the four definitions on 2026-12-30; the definitions stay drafts until the quote check has been run.
-  All 18 questions rest on them. No question needs a drawing.
-- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
-  quote checker itself has **not** been run on these items or definitions: the session could not reach the
-  DfE document. Run `pnpm content:quote-check` before any release.
-
-## Physics set: radioactive decay
-
-**18 draft items, written by hand (2026-12-30)**, in `content/items/gcse-physics/radioactive-decay/`:
-DfE-P9.2.1 (3), 9.2.2 (4), 9.2.3 (3), 9.2.4 (4), 9.5.1 (4). They cover topics that had no understanding
-questions.
-
-- **Four new definition results** (decision 0008), because the DfE names these ideas (pages 43 and 44) but
-  does not state them: `gcse-physics-result-electrons-and-radiation`,
-  `gcse-physics-result-nuclear-emissions`, `gcse-physics-result-balancing-decay-equations`,
-  `gcse-physics-result-half-life-and-randomness`. All are drafts until the owner approves the exact words.
   All 18 questions rest on them. No question needs a drawing.
 - Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
   quote checker itself has **not** been run on these items or definitions: the session could not reach the
@@ -469,21 +440,6 @@ questions.
   quote checker itself has **not** been run on these items or definitions: the session could not reach the
   DfE document. Run `pnpm content:quote-check` before any release.
 
-## Physics set: uses of radiation, fission and fusion
-
-**14 draft items, written by hand (2026-12-30)**, in
-`content/items/gcse-physics/uses-of-radiation-fission-and-fusion/`: DfE-P9.3.1 (3), 9.3.2 (3), 9.4.1 (4),
-9.4.2 (4). They cover topics that had no understanding questions.
-
-- **Four new definition results** (decision 0008), because the DfE names these ideas (page 44) but does not
-  state them: `gcse-physics-result-half-life-and-hazard`, `gcse-physics-result-radiation-in-medicine`,
-  `gcse-physics-result-nuclear-fission`, `gcse-physics-result-nuclear-fusion`. All are drafts until the
-  owner approves the exact words. All 14 questions rest on them. All of it is separate Physics only. No
-  question needs a drawing.
-- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
-  quote checker itself has **not** been run on these items or definitions: the session could not reach the
-  DfE document. Run `pnpm content:quote-check` before any release.
-
 ## Physics set: waves at boundaries
 
 **13 draft items, written by hand (2026-12-30)**, in `content/items/gcse-physics/waves-at-boundaries/`:
@@ -494,22 +450,6 @@ questions.
 - **Four new definition results** (decision 0008), because the DfE names these ideas (page 38) but does not
   state them: `gcse-physics-result-waves-at-boundaries`, `gcse-physics-result-sound-and-hearing`,
   `gcse-physics-result-waves-for-detection`, `gcse-physics-result-sound-changing-medium`. The owner approved all 13 questions and the exact words of the four definitions on 2026-12-30; the definitions stay drafts until the quote check has been run. All 13 questions rest on them. All of it is separate Physics
-  only. No question needs a drawing.
-- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
-  quote checker itself has **not** been run on these items or definitions: the session could not reach the
-  DfE document. Run `pnpm content:quote-check` before any release.
-
-## Physics set: waves at boundaries
-
-**13 draft items, written by hand (2026-12-30)**, in `content/items/gcse-physics/waves-at-boundaries/`:
-DfE-P4.2.1 (3, separate Physics only), 4.2.2 (3, Higher and separate Physics only), 4.2.3 (4, Higher and
-separate Physics only), 4.3.2 (3, separate Physics only). They cover topics that had no understanding
-questions.
-
-- **Four new definition results** (decision 0008), because the DfE names these ideas (page 38) but does not
-  state them: `gcse-physics-result-waves-at-boundaries`, `gcse-physics-result-sound-and-hearing`,
-  `gcse-physics-result-waves-for-detection`, `gcse-physics-result-sound-changing-medium`. All are drafts
-  until the owner approves the exact words. All 13 questions rest on them. All of it is separate Physics
   only. No question needs a drawing.
 - Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
   quote checker itself has **not** been run on these items or definitions: the session could not reach the
@@ -531,38 +471,6 @@ topics that had no understanding questions.
   quote checker itself has **not** been run on these items or definitions: the session could not reach the
   DfE document. Run `pnpm content:quote-check` before any release.
 
-## Physics set: light and the spectrum
-
-**15 draft items, written by hand (2026-12-30)**, in `content/items/gcse-physics/light-and-the-spectrum/`:
-DfE-P5.1.1 (3), 5.2.1 (3, Higher only), 5.2.3 (3), 5.6.1 (3), 5.6.2 (3, separate Physics only). They cover
-topics that had no understanding questions.
-
-- **Four new definition results** (decision 0008), because the DfE names these ideas (pages 38 and 39) but
-  does not state them: `gcse-physics-result-light-as-a-wave`,
-  `gcse-physics-result-wavelength-and-materials`, `gcse-physics-result-radiation-from-atoms-and-nuclei`,
-  `gcse-physics-result-drawing-ray-diagrams`. All are drafts until the owner approves the exact words.
-  Thirteen of the 15 questions rest on them. The ray diagram questions describe each drawing in words, so no
-  question needs a drawing.
-- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
-  quote checker itself has **not** been run on these items or definitions: the session could not reach the
-  DfE document. Run `pnpm content:quote-check` before any release.
-
-## Physics set: light and the spectrum
-
-**15 draft items, written by hand (2026-12-30)**, in `content/items/gcse-physics/light-and-the-spectrum/`:
-DfE-P5.1.1 (3), 5.2.1 (3, Higher only), 5.2.3 (3), 5.6.1 (3), 5.6.2 (3, separate Physics only). They cover
-topics that had no understanding questions.
-
-- **Four new definition results** (decision 0008), because the DfE names these ideas (pages 38 and 39) but
-  does not state them: `gcse-physics-result-light-as-a-wave`,
-  `gcse-physics-result-wavelength-and-materials`, `gcse-physics-result-radiation-from-atoms-and-nuclei`,
-  `gcse-physics-result-drawing-ray-diagrams`. All are drafts until the owner approves the exact words.
-  Thirteen of the 15 questions rest on them. The ray diagram questions describe each drawing in words, so no
-  question needs a drawing.
-- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
-  quote checker itself has **not** been run on these items or definitions: the session could not reach the
-  DfE document. Run `pnpm content:quote-check` before any release.
-
 ## Physics set: levers, vectors and motion graphs
 
 **13 draft items, written by hand (2026-12-30)**, in
@@ -572,21 +480,6 @@ topics that had no understanding questions.
 - **Three new definition results** (decision 0008), because the DfE names these ideas (pages 36 and 37) but
   does not state them: `gcse-physics-result-levers-and-gears`, `gcse-physics-result-vector-diagrams`,
   `gcse-physics-result-reading-motion-graphs`. The owner approved all 13 questions and the exact words of the three definitions on 2026-12-30; the definitions stay drafts until the quote check has been run. All
-  13 questions rest on them. The graph and scale drawing questions describe each drawing in words, so no
-  question needs a drawing.
-- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
-  quote checker itself has **not** been run on these items or definitions: the session could not reach the
-  DfE document. Run `pnpm content:quote-check` before any release.
-
-## Physics set: levers, vectors and motion graphs
-
-**13 draft items, written by hand (2026-12-30)**, in
-`content/items/gcse-physics/levers-vectors-and-motion-graphs/`: DfE-P2.4.2 (4, separate Physics only), 2.5.1
-(4, Higher only), 3.4.2 (5). They cover topics that had no understanding questions.
-
-- **Three new definition results** (decision 0008), because the DfE names these ideas (pages 36 and 37) but
-  does not state them: `gcse-physics-result-levers-and-gears`, `gcse-physics-result-vector-diagrams`,
-  `gcse-physics-result-reading-motion-graphs`. All are drafts until the owner approves the exact words. All
   13 questions rest on them. The graph and scale drawing questions describe each drawing in words, so no
   question needs a drawing.
 - Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The

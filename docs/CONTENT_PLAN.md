@@ -301,17 +301,8 @@ compressing gases. They rest on three further draft definitions.
 `content/items/gcse-physics/models-of-the-atom/` holds 14 more draft physics understanding questions, on
 models of the atom. They rest on three further draft definitions.
 
-`content/items/gcse-physics/models-of-the-atom/` holds 14 more draft physics understanding questions, on
-models of the atom. They rest on three further draft definitions.
-
 `content/items/gcse-physics/radioactive-decay/` holds 18 more draft physics understanding questions, on
 radioactive decay. They rest on four further draft definitions.
-
-`content/items/gcse-physics/radioactive-decay/` holds 18 more draft physics understanding questions, on
-radioactive decay. They rest on four further draft definitions.
-
-`content/items/gcse-physics/uses-of-radiation-fission-and-fusion/` holds 14 more draft physics understanding
-questions, on uses of radiation, fission and fusion. They rest on four further draft definitions.
 
 `content/items/gcse-physics/uses-of-radiation-fission-and-fusion/` holds 14 more draft physics understanding
 questions, on uses of radiation, fission and fusion. They rest on four further draft definitions.
@@ -319,20 +310,8 @@ questions, on uses of radiation, fission and fusion. They rest on four further d
 `content/items/gcse-physics/waves-at-boundaries/` holds 13 more draft physics understanding questions, on
 waves at boundaries. They rest on four further draft definitions.
 
-`content/items/gcse-physics/waves-at-boundaries/` holds 13 more draft physics understanding questions, on
-waves at boundaries. They rest on four further draft definitions.
-
 `content/items/gcse-physics/light-and-the-spectrum/` holds 15 more draft physics understanding questions, on
 light and the spectrum. They rest on four further draft definitions.
-
-`content/items/gcse-physics/light-and-the-spectrum/` holds 15 more draft physics understanding questions, on
-light and the spectrum. They rest on four further draft definitions.
-
-`content/items/gcse-physics/light-and-the-spectrum/` holds 15 more draft physics understanding questions, on
-light and the spectrum. They rest on four further draft definitions.
-
-`content/items/gcse-physics/levers-vectors-and-motion-graphs/` holds 13 more draft physics understanding
-questions, on levers, vectors and motion graphs. They rest on three further draft definitions.
 
 `content/items/gcse-physics/levers-vectors-and-motion-graphs/` holds 13 more draft physics understanding
 questions, on levers, vectors and motion graphs. They rest on three further draft definitions.
