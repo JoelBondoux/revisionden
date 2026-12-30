@@ -139,6 +139,7 @@
     "learning_point": "gcse-chemistry-3-5-4-lp-competing-ions",
     "expected_seconds": 45,
     "prompt": "Copper is less reactive than hydrogen. Copper(II) sulfate solution is electrolysed using inert electrodes. What is formed at each electrode?",
+    "diagram_ref": "gcse-chemistry-3-5-4-0103-diagram",
     "options": [
       "Cathode: copper. Anode: oxygen.",
       "Cathode: hydrogen. Anode: oxygen.",

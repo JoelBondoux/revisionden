@@ -268,6 +268,10 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
   DfE-C7.4.1). Same checks pass on all 35. No substance is named: formulas and balanced
   equations are facts awaiting a source and the owner's approval, so relative formula mass from
   a formula and atom economy wait.
+- Tier change (2026-12-30): the 10 items that ask for the mass of solute in g/dm³ now cite
+  DfE-C7.7.3 (changing the subject of an equation, both tiers) instead of DfE-C7.3.5 (Higher). The
+  owner decided the tier: the owner checked the exam board's published page by hand on 2026-12-30 and reported that only the explaining point is marked Higher there. No board text is quoted or stored. The DfE quote was
+  checked again on all 10.
 - Third batch (2026-12-10): 15 more draft items from 3 templates (concentration in mol/dm³,
   DfE-C7.5.1). Same checks pass on all 15.
 - Fourth batch (2026-12-11): 15 draft items from 3 templates, relative formula mass
@@ -825,8 +829,8 @@ energy from its surroundings (5-1-1-0102; row 5-1-1-004); some glucose is conver
 starch for storage (5-1-1-0103; row 5-1-1-005); glucose is used to build biomass, including cellulose
 for cell walls (5-1-2-0101 and -0103; row 5-1-2-002).
 
-DfE-B5.1.4, factors limiting the rate together (Higher only), now has a fact row (5-1-4-001) but no
-questions yet.
+DfE-B5.1.4, factors limiting the rate together (Higher only), has its questions in
+set 11.
 
 ## Biology calculations set: areas, ratios, percentages and the inverse square law
 
@@ -856,6 +860,17 @@ lowest part of the brain stem (the hint of 4-1-5-0102), functional MRI scans can
 without opening the skull (4-1-6-0102), one case of brain damage cannot show that no other area is
 involved (4-1-6-0103), impulses cannot pass badly damaged axons in the spinal cord (4-1-7-0101), and the
 pituitary gland is called the "master gland" and is just below the brain (4-2-1-0103).
+
+## Biology set 11: homeostasis and limiting factors
+
+**6 draft items, written by hand (2026-12-30)**, in `content/items/gcse-biology/homeostasis-limiting/`:
+DfE-B4.4.1 (both tiers) and DfE-B5.1.4 (Higher only), three each, both in Combined Science too. The owner approved
+all six on 2026-12-30. Sourced as set 1. The blood glucose concentrations and the rates of
+photosynthesis are made up for the questions.
+
+Points not in a verified row: a very high fever may slow vital reactions because enzymes work less
+well (4-4-1-0102; the row says only that relatively constant conditions help enzymes and cells to
+work properly), and what the two parts of the word homeostasis mean (the hint of 4-4-1-0101).
 
 ## Chemistry set 1: atomic structure
 

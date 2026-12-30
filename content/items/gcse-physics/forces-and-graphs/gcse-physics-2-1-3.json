@@ -67,6 +67,7 @@
     "learning_point": "gcse-physics-2-1-3-lp-free-body-diagrams",
     "expected_seconds": 60,
     "prompt": "On the free body diagram of a falling ball, the arrow for weight is longer than the arrow for air resistance. In which direction is the resultant force on the ball?",
+    "diagram_ref": "gcse-physics-2-1-3-0102-diagram",
     "answer": {
       "accepted": [
         "downwards",
@@ -143,6 +144,7 @@
     "learning_point": "gcse-physics-2-1-3-lp-free-body-diagrams",
     "expected_seconds": 75,
     "prompt": "A boat has four forces acting on it. On its free body diagram, the two vertical arrows are equal in length and point in opposite directions. The two horizontal arrows are also equal in length and point in opposite directions. What is the size of the resultant force on the boat?",
+    "diagram_ref": "gcse-physics-2-1-3-0103-diagram",
     "answer": {
       "accepted": [
         "zero",
@@ -215,6 +217,7 @@
     "learning_point": "gcse-physics-2-1-3-lp-free-body-diagrams",
     "expected_seconds": 90,
     "prompt": "A car is moving forwards along a flat road. On its free body diagram, the arrow for the driving force is shorter than the arrow for the total resistive force. What does this show about the car?",
+    "diagram_ref": "gcse-physics-2-1-3-0104-diagram",
     "options": [
       "The resultant force is forwards, so it is speeding up.",
       "The resultant force is backwards, so it is slowing down.",

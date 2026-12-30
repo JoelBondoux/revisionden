@@ -7,6 +7,7 @@
     "learning_point": "gcse-physics-7-1-1-lp-magnets",
     "expected_seconds": 45,
     "prompt": "The north pole of a bar magnet is brought close to one end of a second bar magnet. The two ends repel each other. Which pole is at that end of the second magnet?",
+    "diagram_ref": "gcse-physics-7-1-1-0101-diagram",
     "answer": {
       "accepted": [
         "north",
@@ -196,6 +197,7 @@
     "learning_point": "gcse-physics-7-1-1-lp-magnets",
     "expected_seconds": 75,
     "prompt": "One end of an iron bar is held near the south pole of a permanent magnet. The iron bar becomes an induced magnet. Which pole forms at the end of the bar nearest to the permanent magnet?",
+    "diagram_ref": "gcse-physics-7-1-1-0104-diagram",
     "answer": {
       "accepted": [
         "north",

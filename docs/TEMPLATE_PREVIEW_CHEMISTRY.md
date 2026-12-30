@@ -128,7 +128,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-chemistry
 - **Marks (2):** M1 for 32.2 × 100 ÷ 35; A1 for 92
 - Seed 5, difficulty 3, `gcse-chemistry-8-7-1-t-yield-find-theoretical-yield-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
-## gcse-chemistry-7-3-5-concentration-mass-find-mass-of-solute (gcse-chemistry-7-3-5, 5 questions)
+## gcse-chemistry-7-7-3-concentration-mass-find-mass-of-solute (gcse-chemistry-7-7-3, 5 questions)
 
 ### 1. A solution has a concentration of 30 g/dm³. Calculate the mass of solute in 1.1 dm³ of the solution. Give your answer in grams (g).
 
@@ -136,7 +136,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-chemistry
 - **Explanation:** Concentration = mass of solute ÷ volume of solution, so mass of solute = concentration × volume of solution = 30 × 1.1 = 33 g.
 - **Hint:** Use the equation concentration = mass of solute ÷ volume of solution, then rearrange it to make mass of solute the subject.
 - **Marks (2):** M1 for 30 × 1.1; A1 for 33
-- Seed 1, difficulty 3, `gcse-chemistry-7-3-5-t-concentration-mass-find-mass-of-solute-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 1, difficulty 3, `gcse-chemistry-7-7-3-t-concentration-mass-find-mass-of-solute-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 2. A solution has a concentration of 74 g/dm³. Calculate the mass of solute in 2.2 dm³ of the solution. Give your answer in grams (g).
 
@@ -144,7 +144,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-chemistry
 - **Explanation:** Concentration = mass of solute ÷ volume of solution, so mass of solute = concentration × volume of solution = 74 × 2.2 = 162.8 g.
 - **Hint:** Use the equation concentration = mass of solute ÷ volume of solution, then rearrange it to make mass of solute the subject.
 - **Marks (2):** M1 for 74 × 2.2; A1 for 162.8
-- Seed 2, difficulty 3, `gcse-chemistry-7-3-5-t-concentration-mass-find-mass-of-solute-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 2, difficulty 3, `gcse-chemistry-7-7-3-t-concentration-mass-find-mass-of-solute-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 3. A solution has a concentration of 8 g/dm³. Calculate the mass of solute in 2.5 dm³ of the solution. Give your answer in grams (g).
 
@@ -152,7 +152,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-chemistry
 - **Explanation:** Concentration = mass of solute ÷ volume of solution, so mass of solute = concentration × volume of solution = 8 × 2.5 = 20 g.
 - **Hint:** Use the equation concentration = mass of solute ÷ volume of solution, then rearrange it to make mass of solute the subject.
 - **Marks (2):** M1 for 8 × 2.5; A1 for 20
-- Seed 3, difficulty 3, `gcse-chemistry-7-3-5-t-concentration-mass-find-mass-of-solute-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 3, difficulty 3, `gcse-chemistry-7-7-3-t-concentration-mass-find-mass-of-solute-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 4. A solution has a concentration of 71 g/dm³. Calculate the mass of solute in 0.7 dm³ of the solution. Give your answer in grams (g).
 
@@ -160,7 +160,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-chemistry
 - **Explanation:** Concentration = mass of solute ÷ volume of solution, so mass of solute = concentration × volume of solution = 71 × 0.7 = 49.7 g.
 - **Hint:** Use the equation concentration = mass of solute ÷ volume of solution, then rearrange it to make mass of solute the subject.
 - **Marks (2):** M1 for 71 × 0.7; A1 for 49.7
-- Seed 4, difficulty 3, `gcse-chemistry-7-3-5-t-concentration-mass-find-mass-of-solute-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 4, difficulty 3, `gcse-chemistry-7-7-3-t-concentration-mass-find-mass-of-solute-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 5. A solution has a concentration of 67 g/dm³. Calculate the mass of solute in 0.1 dm³ of the solution. Give your answer in grams (g).
 
@@ -168,7 +168,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-chemistry
 - **Explanation:** Concentration = mass of solute ÷ volume of solution, so mass of solute = concentration × volume of solution = 67 × 0.1 = 6.7 g.
 - **Hint:** Use the equation concentration = mass of solute ÷ volume of solution, then rearrange it to make mass of solute the subject.
 - **Marks (2):** M1 for 67 × 0.1; A1 for 6.7
-- Seed 5, difficulty 3, `gcse-chemistry-7-3-5-t-concentration-mass-find-mass-of-solute-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 5, difficulty 3, `gcse-chemistry-7-7-3-t-concentration-mass-find-mass-of-solute-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ## gcse-chemistry-7-3-5-concentration-mass-find-concentration (gcse-chemistry-7-3-5, 5 questions)
 
@@ -818,7 +818,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-chemistry
 - **Marks (2):** M1 for 9 ÷ 0.15; A1 for 60
 - Seed 5, difficulty 3, `gcse-chemistry-7-3-5-t-concentration-mass-cm3-find-concentration-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
-## gcse-chemistry-7-3-5-concentration-mass-cm3-find-mass-of-solute (gcse-chemistry-7-3-5, 5 questions)
+## gcse-chemistry-7-7-3-concentration-mass-cm3-find-mass-of-solute (gcse-chemistry-7-7-3, 5 questions)
 
 ### 1. A solution has a concentration of 56 g/dm³. Calculate the mass of solute in 150 cm³ of the solution. Give your answer in grams (g).
 
@@ -826,7 +826,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-chemistry
 - **Explanation:** 1 dm³ = 1000 cm³, so 150 cm³ = 150 ÷ 1000 = 0.15 dm³. Concentration = mass of solute ÷ volume of solution, so mass of solute = concentration × volume of solution = 56 × 0.15 = 8.4 g.
 - **Hint:** First change the volume to dm³ (1 dm³ = 1000 cm³). Then use concentration = mass of solute ÷ volume of solution, rearranged to make mass of solute the subject.
 - **Marks (2):** M1 for 56 × 0.15; A1 for 8.4
-- Seed 1, difficulty 3, `gcse-chemistry-7-3-5-t-concentration-mass-cm3-find-mass-of-solute-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
+- Seed 1, difficulty 3, `gcse-chemistry-7-7-3-t-concentration-mass-cm3-find-mass-of-solute-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
 ### 2. A solution has a concentration of 76 g/dm³. Calculate the mass of solute in 150 cm³ of the solution. Give your answer in grams (g).
 
@@ -834,7 +834,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-chemistry
 - **Explanation:** 1 dm³ = 1000 cm³, so 150 cm³ = 150 ÷ 1000 = 0.15 dm³. Concentration = mass of solute ÷ volume of solution, so mass of solute = concentration × volume of solution = 76 × 0.15 = 11.4 g.
 - **Hint:** First change the volume to dm³ (1 dm³ = 1000 cm³). Then use concentration = mass of solute ÷ volume of solution, rearranged to make mass of solute the subject.
 - **Marks (2):** M1 for 76 × 0.15; A1 for 11.4
-- Seed 2, difficulty 3, `gcse-chemistry-7-3-5-t-concentration-mass-cm3-find-mass-of-solute-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
+- Seed 2, difficulty 3, `gcse-chemistry-7-7-3-t-concentration-mass-cm3-find-mass-of-solute-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
 ### 3. A solution has a concentration of 8 g/dm³. Calculate the mass of solute in 300 cm³ of the solution. Give your answer in grams (g).
 
@@ -842,7 +842,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-chemistry
 - **Explanation:** 1 dm³ = 1000 cm³, so 300 cm³ = 300 ÷ 1000 = 0.3 dm³. Concentration = mass of solute ÷ volume of solution, so mass of solute = concentration × volume of solution = 8 × 0.3 = 2.4 g.
 - **Hint:** First change the volume to dm³ (1 dm³ = 1000 cm³). Then use concentration = mass of solute ÷ volume of solution, rearranged to make mass of solute the subject.
 - **Marks (2):** M1 for 8 × 0.3; A1 for 2.4
-- Seed 3, difficulty 3, `gcse-chemistry-7-3-5-t-concentration-mass-cm3-find-mass-of-solute-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
+- Seed 3, difficulty 3, `gcse-chemistry-7-7-3-t-concentration-mass-cm3-find-mass-of-solute-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
 ### 4. A solution has a concentration of 70 g/dm³. Calculate the mass of solute in 450 cm³ of the solution. Give your answer in grams (g).
 
@@ -850,7 +850,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-chemistry
 - **Explanation:** 1 dm³ = 1000 cm³, so 450 cm³ = 450 ÷ 1000 = 0.45 dm³. Concentration = mass of solute ÷ volume of solution, so mass of solute = concentration × volume of solution = 70 × 0.45 = 31.5 g.
 - **Hint:** First change the volume to dm³ (1 dm³ = 1000 cm³). Then use concentration = mass of solute ÷ volume of solution, rearranged to make mass of solute the subject.
 - **Marks (2):** M1 for 70 × 0.45; A1 for 31.5
-- Seed 4, difficulty 3, `gcse-chemistry-7-3-5-t-concentration-mass-cm3-find-mass-of-solute-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
+- Seed 4, difficulty 3, `gcse-chemistry-7-7-3-t-concentration-mass-cm3-find-mass-of-solute-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
 ### 5. A solution has a concentration of 8 g/dm³. Calculate the mass of solute in 400 cm³ of the solution. Give your answer in grams (g).
 
@@ -858,7 +858,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-chemistry
 - **Explanation:** 1 dm³ = 1000 cm³, so 400 cm³ = 400 ÷ 1000 = 0.4 dm³. Concentration = mass of solute ÷ volume of solution, so mass of solute = concentration × volume of solution = 8 × 0.4 = 3.2 g.
 - **Hint:** First change the volume to dm³ (1 dm³ = 1000 cm³). Then use concentration = mass of solute ÷ volume of solution, rearranged to make mass of solute the subject.
 - **Marks (2):** M1 for 8 × 0.4; A1 for 3.2
-- Seed 5, difficulty 3, `gcse-chemistry-7-3-5-t-concentration-mass-cm3-find-mass-of-solute-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
+- Seed 5, difficulty 3, `gcse-chemistry-7-7-3-t-concentration-mass-cm3-find-mass-of-solute-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
 ## gcse-chemistry-7-3-5-concentration-mass-cm3-find-volume-of-solution (gcse-chemistry-7-3-5, 5 questions)
 

@@ -131,6 +131,7 @@
     "learning_point": "gcse-physics-6-3-2-lp-mains-wires",
     "expected_seconds": 90,
     "prompt": "The switch for a lamp is in the live wire. The switch is open, so the lamp is off. Why is it still dangerous to touch the live wire between the mains supply and the switch?",
+    "diagram_ref": "gcse-physics-6-3-2-0103-diagram",
     "options": [
       "That part is still at about 230 V, so a current could pass through you.",
       "That part is at 0 V, but a current is still flowing in it to the lamp.",

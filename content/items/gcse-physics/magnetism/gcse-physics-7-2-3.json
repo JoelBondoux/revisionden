@@ -77,6 +77,7 @@
     "learning_point": "gcse-physics-7-2-3-lp-motor-effect",
     "expected_seconds": 120,
     "prompt": "Imagine a magnetic field that points from left to right across this page. A wire in the field carries a current directly away from you, into the page. In which direction is the force on the wire?",
+    "diagram_ref": "gcse-physics-7-2-3-0102-diagram",
     "options": [
       "Towards the top of the page",
       "Towards the bottom of the page",
@@ -197,6 +198,7 @@
     "learning_point": "gcse-physics-7-2-3-lp-motor-effect",
     "expected_seconds": 120,
     "prompt": "A magnet rests on a balance. A wire is clamped so that it passes through the magnetic field without touching the magnet. When a current is switched on, the reading on the balance increases. Is the force on the wire upwards or downwards?",
+    "diagram_ref": "gcse-physics-7-2-3-0104-diagram",
     "answer": {
       "accepted": [
         "upwards",

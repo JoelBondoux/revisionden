@@ -7,6 +7,7 @@
     "learning_point": "gcse-chemistry-3-2-1-lp-gas-tests",
     "expected_seconds": 30,
     "prompt": "A student bubbles a gas through limewater, and the limewater turns cloudy. What is the gas?",
+    "diagram_ref": "gcse-chemistry-3-2-1-0101-diagram",
     "answer": {
       "accepted": [
         "carbon dioxide",
@@ -208,6 +209,7 @@
     "learning_point": "gcse-chemistry-3-2-1-lp-gas-tests",
     "expected_seconds": 45,
     "prompt": "A student puts a glowing splint into a test tube of oxygen. What happens to the splint?",
+    "diagram_ref": "gcse-chemistry-3-2-1-0104-diagram",
     "options": ["It goes out.", "It makes a squeaky pop.", "It relights.", "It turns white."],
     "answer": {
       "option": 2

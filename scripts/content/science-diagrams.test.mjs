@@ -81,3 +81,97 @@ test('an orbit drawing has no compass, only the way the thing is moving', () => 
     assert.doesNotMatch(d.alt, /north|compass/i, d.id);
   }
 });
+
+// Owner, 2026-12-29: carry on with diagrams where there should be some. Physics and chemistry
+// questions where a textbook would draw the set-up; biology belongs to the lead session.
+const SECOND_BATCH = {
+  'gcse-physics': [
+    '1-1-2-0101',
+    '1-3-1-0101',
+    '1-3-1-0103',
+    '2-1-3-0102',
+    '2-1-3-0103',
+    '2-1-3-0104',
+    '2-3-3-0101',
+    '2-3-3-0105',
+    '3-1-4-0103',
+    '3-2-4-0101',
+    '3-4-3-0102',
+    '3-4-3-0103',
+    '4-1-1-0101',
+    '4-1-1-0102',
+    '4-1-3-0102',
+    '4-1-3-0103',
+    '5-1-3-0101',
+    '5-3-1-0101',
+    '5-3-1-0102',
+    '5-3-1-0104',
+    '5-3-1-0105',
+    '5-5-2-0101',
+    '6-2-1-0102',
+    '6-2-1-0103',
+    '6-2-1-0104',
+    '6-2-1-0105',
+    '6-3-1-0102',
+    '6-3-2-0103',
+    '7-1-1-0101',
+    '7-1-1-0104',
+    '7-2-3-0102',
+    '7-2-3-0104',
+    '7-3-2-0102',
+    '9-2-5-0102',
+    '10-1-2-0102',
+  ],
+  'gcse-chemistry': [
+    '1-1-3-0102',
+    '2-4-2-0101',
+    '3-2-1-0101',
+    '3-2-1-0104',
+    '3-4-1-0103',
+    '3-5-2-0101',
+    '3-5-2-0102',
+    '3-5-4-0103',
+    '5-1-5-0102',
+    '7-1-5-0101',
+    '7-1-5-0102',
+    '7-2-2-0101',
+  ],
+};
+
+test('each question chosen for the second batch has its diagram', () => {
+  const missing = Object.entries(SECOND_BATCH)
+    .flatMap(([subject, ids]) => ids.map((id) => `${subject}-${id}`))
+    .filter((id) => !items.get(id)?.diagram_ref);
+  assert.deepEqual(missing, []);
+});
+
+test('every science diagram says what it shows, in words short enough to be read aloud', () => {
+  for (const d of built) assert.ok(d.alt.length >= 40 && d.alt.length <= 400, d.id);
+});
+
+const svgOf = (tail) => built.find((d) => d.id === `gcse-physics-${tail}-diagram`).svg;
+
+test('the wave drawing marks its height between two dashed lines of the same length', () => {
+  const ends = [
+    ...svgOf('4-1-1-0101').matchAll(
+      /<line class="d-dash" x1="([\d.]+)" y1="[\d.]+" x2="([\d.]+)"/g,
+    ),
+  ];
+  assert.equal(ends.length, 2);
+  assert.deepEqual(ends[0].slice(1), ends[1].slice(1));
+});
+
+test('the unknown end of a magnet is left unshaded, so its colour suggests no pole', () => {
+  for (const tail of ['7-1-1-0101', '7-1-1-0104']) {
+    const ends = [
+      ...svgOf(tail).matchAll(/<rect class="([\w-]+)" x="[\d.]+" y="[\d.]+" width="40"/g),
+    ];
+    assert.deepEqual(ends.map((m) => m[1]).sort(), ['d-shape-2', 'd-white'], tail);
+  }
+});
+
+test('the car diagram labels its two forces level with each other, above the car', () => {
+  const heights = [...svgOf('2-1-3-0104').matchAll(/<text [^>]*y="([\d.]+)"[^>]*>[a-z]+ force</g)];
+  assert.equal(heights.length, 2);
+  assert.equal(heights[0][1], heights[1][1]);
+});

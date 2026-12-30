@@ -1,0 +1,37 @@
+{
+  "id": "gcse-physics-4-1-1-0102-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 180\"><polyline class=\"d-accent\" points=\"30,116 32,108.4 34,101.2 36,94.8 38,89.4 40,85.4 42,82.9 44,82 46,82.9 48,85.4 50,89.4 52,94.8 54,101.2 56,108.4 58,116 60,123.6 62,130.8 64,137.2 66,142.6 68,146.6 70,149.1 72,150 74,149.1 76,146.6 78,142.6 80,137.2 82,130.8 84,123.6 86,116 88,108.4 90,101.2 92,94.8 94,89.4 96,85.4 98,82.9 100,82 102,82.9 104,85.4 106,89.4 108,94.8 110,101.2 112,108.4 114,116 116,123.6 118,130.8 120,137.2 122,142.6 124,146.6 126,149.1 128,150 130,149.1 132,146.6 134,142.6 136,137.2 138,130.8 140,123.6 142,116 144,108.4 146,101.2 148,94.8 150,89.4 152,85.4 154,82.9 156,82 158,82.9 160,85.4 162,89.4 164,94.8 166,101.2 168,108.4 170,116 172,123.6 174,130.8 176,137.2 178,142.6 180,146.6 182,149.1 184,150 186,149.1 188,146.6 190,142.6 192,137.2 194,130.8 196,123.6 198,116 200,108.4 202,101.2 204,94.8 206,89.4 208,85.4 210,82.9 212,82 214,82.9 216,85.4 218,89.4 220,94.8 222,101.2 224,108.4 226,116 228,123.6 230,130.8 232,137.2 234,142.6 236,146.6 238,149.1 240,150 242,149.1 244,146.6 246,142.6 248,137.2 250,130.8 252,123.6 254,116 256,108.4 258,101.2 260,94.8 262,89.4 264,85.4 266,82.9 268,82 270,82.9 272,85.4 274,89.4 276,94.8 278,101.2 280,108.4 282,116\"/><line class=\"d-thin\" x1=\"44\" y1=\"71\" x2=\"44\" y2=\"46\"/><line class=\"d-thin\" x1=\"268\" y1=\"71\" x2=\"268\" y2=\"46\"/><line class=\"d-thin\" x1=\"44\" y1=\"50\" x2=\"268\" y2=\"50\"/><polygon class=\"d-solid\" points=\"44,50 51.4,53.1 51.4,46.9\"/><polygon class=\"d-solid\" points=\"268,50 260.6,46.9 260.6,53.1\"/><text class=\"d-label\" x=\"156\" y=\"46.6\" text-anchor=\"middle\">6.0 m</text><text class=\"d-small\" x=\"44\" y=\"174.9\" text-anchor=\"middle\">first</text><text class=\"d-small\" x=\"268\" y=\"174.9\" text-anchor=\"middle\">fifth</text><text class=\"d-small\" x=\"156\" y=\"174.9\" text-anchor=\"middle\">crests</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-more.mjs",
+  "data": {},
+  "alt": "A wave on a rope with five crests. The distance from the first crest to the fifth crest is marked 6.0 m.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Waves in matter (page 37)",
+      "quote": "describe wave motion in terms of amplitude, wavelength, frequency and period;",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T00:49:19Z",
+        "notes": "The product owner approved the drawing on 2026-12-30, after looking at pictures of the 47 new ones and asking for changes to four others. This covers the drawing, not its question's wording or its text for read aloud."
+      }
+    ]
+  }
+}
