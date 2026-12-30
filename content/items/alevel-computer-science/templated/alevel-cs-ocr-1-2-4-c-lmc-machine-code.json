@@ -6,7 +6,7 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-machine-code",
     "expected_seconds": 90,
-    "prompt": "When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 3? In this program BRP branches when the accumulator is zero or more.",
+    "prompt": "When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 3? In machine code ADD is 1xx, SUB is 2xx, STA is 3xx, LDA is 5xx, BRA is 6xx, BRZ is 7xx and BRP is 8xx, where xx is the mailbox number.",
     "look_alike": "cs-lmc-machine-code",
     "code": "        LDA start\nloop    OUT\n        SUB step\n        BRP loop\n        HLT\nstart   DAT 23\nstep    DAT 5",
     "code_language": "lmc",
@@ -34,25 +34,25 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-machine-code", "version": 1, "seed": 1 },
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-machine-code", "version": 2, "seed": 1 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-machine-code v1",
-          "at": "2026-12-11T05:10:37Z",
-          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-machine-code (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-machine-code v2",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-machine-code (version 2, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T05:10:37Z",
+          "at": "2026-12-30T11:30:38Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the mailbox holds that number once assembled, and the opcode and address the explanation states are right."
         }
       ]
@@ -65,7 +65,7 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-machine-code",
     "expected_seconds": 90,
-    "prompt": "When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 3? In this program BRP branches when the accumulator is zero or more.",
+    "prompt": "When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 3? In machine code ADD is 1xx, SUB is 2xx, STA is 3xx, LDA is 5xx, BRA is 6xx, BRZ is 7xx and BRP is 8xx, where xx is the mailbox number.",
     "look_alike": "cs-lmc-machine-code",
     "code": "        LDA start\nloop    OUT\n        SUB step\n        BRP loop\n        HLT\nstart   DAT 21\nstep    DAT 3",
     "code_language": "lmc",
@@ -93,25 +93,25 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-machine-code", "version": 1, "seed": 2 },
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-machine-code", "version": 2, "seed": 2 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-machine-code v1",
-          "at": "2026-12-11T05:10:37Z",
-          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-machine-code (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-machine-code v2",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-machine-code (version 2, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T05:10:37Z",
+          "at": "2026-12-30T11:30:38Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the mailbox holds that number once assembled, and the opcode and address the explanation states are right."
         }
       ]
@@ -124,7 +124,7 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-machine-code",
     "expected_seconds": 90,
-    "prompt": "When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 5? In this program BRP branches when the accumulator is zero or more.",
+    "prompt": "When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 5? In machine code ADD is 1xx, SUB is 2xx, STA is 3xx, LDA is 5xx, BRA is 6xx, BRZ is 7xx and BRP is 8xx, where xx is the mailbox number.",
     "look_alike": "cs-lmc-machine-code",
     "code": "        INP\n        STA first\n        INP\n        STA second\n        SUB first\n        BRP showb\n        LDA first\n        OUT\n        HLT\nshowb   LDA second\n        OUT\n        HLT\nfirst   DAT\nsecond  DAT",
     "code_language": "lmc",
@@ -152,25 +152,25 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-machine-code", "version": 1, "seed": 3 },
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-machine-code", "version": 2, "seed": 3 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-machine-code v1",
-          "at": "2026-12-11T05:10:37Z",
-          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-machine-code (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-machine-code v2",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-machine-code (version 2, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T05:10:37Z",
+          "at": "2026-12-30T11:30:38Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the mailbox holds that number once assembled, and the opcode and address the explanation states are right."
         }
       ]
@@ -183,7 +183,7 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-machine-code",
     "expected_seconds": 90,
-    "prompt": "When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 2? In this program BRP branches when the accumulator is zero or more.",
+    "prompt": "When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 2? In machine code ADD is 1xx, SUB is 2xx, STA is 3xx, LDA is 5xx, BRA is 6xx, BRZ is 7xx and BRP is 8xx, where xx is the mailbox number.",
     "look_alike": "cs-lmc-machine-code",
     "code": "        LDA start\nloop    OUT\n        SUB step\n        BRP loop\n        HLT\nstart   DAT 25\nstep    DAT 2",
     "code_language": "lmc",
@@ -211,25 +211,25 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-machine-code", "version": 1, "seed": 4 },
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-machine-code", "version": 2, "seed": 4 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-machine-code v1",
-          "at": "2026-12-11T05:10:37Z",
-          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-machine-code (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-machine-code v2",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-machine-code (version 2, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T05:10:37Z",
+          "at": "2026-12-30T11:30:38Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the mailbox holds that number once assembled, and the opcode and address the explanation states are right."
         }
       ]
@@ -242,7 +242,7 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-machine-code",
     "expected_seconds": 90,
-    "prompt": "When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 0? In this program BRP branches when the accumulator is zero or more.",
+    "prompt": "When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 0? In machine code ADD is 1xx, SUB is 2xx, STA is 3xx, LDA is 5xx, BRA is 6xx, BRZ is 7xx and BRP is 8xx, where xx is the mailbox number.",
     "look_alike": "cs-lmc-machine-code",
     "code": "        LDA start\nloop    OUT\n        SUB step\n        BRP loop\n        HLT\nstart   DAT 30\nstep    DAT 2",
     "code_language": "lmc",
@@ -270,25 +270,25 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-machine-code", "version": 1, "seed": 5 },
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-machine-code", "version": 2, "seed": 5 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-machine-code v1",
-          "at": "2026-12-11T05:10:37Z",
-          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-machine-code (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-machine-code v2",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-machine-code (version 2, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T05:10:37Z",
+          "at": "2026-12-30T11:30:38Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the mailbox holds that number once assembled, and the opcode and address the explanation states are right."
         }
       ]
@@ -301,7 +301,7 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-machine-code",
     "expected_seconds": 90,
-    "prompt": "When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 4?",
+    "prompt": "When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 4? In machine code ADD is 1xx, SUB is 2xx, STA is 3xx, LDA is 5xx, BRA is 6xx, BRZ is 7xx and BRP is 8xx, where xx is the mailbox number.",
     "look_alike": "cs-lmc-machine-code",
     "code": "        INP\n        STA first\n        INP\n        ADD first\n        SUB extra\n        OUT\n        HLT\nfirst   DAT\nextra   DAT 6",
     "code_language": "lmc",
@@ -329,25 +329,25 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-machine-code", "version": 1, "seed": 6 },
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-machine-code", "version": 2, "seed": 6 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-machine-code v1",
-          "at": "2026-12-11T05:10:37Z",
-          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-machine-code (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-machine-code v2",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-machine-code (version 2, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T05:10:37Z",
+          "at": "2026-12-30T11:30:38Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the mailbox holds that number once assembled, and the opcode and address the explanation states are right."
         }
       ]
@@ -360,7 +360,7 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-machine-code",
     "expected_seconds": 90,
-    "prompt": "When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 6? In this program BRP branches when the accumulator is zero or more.",
+    "prompt": "When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 6? In machine code ADD is 1xx, SUB is 2xx, STA is 3xx, LDA is 5xx, BRA is 6xx, BRZ is 7xx and BRP is 8xx, where xx is the mailbox number.",
     "look_alike": "cs-lmc-machine-code",
     "code": "        INP\n        STA first\n        INP\n        STA second\n        SUB first\n        BRP showb\n        LDA first\n        OUT\n        HLT\nshowb   LDA second\n        OUT\n        HLT\nfirst   DAT\nsecond  DAT",
     "code_language": "lmc",
@@ -388,25 +388,25 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-machine-code", "version": 1, "seed": 7 },
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-machine-code", "version": 2, "seed": 7 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-machine-code v1",
-          "at": "2026-12-11T05:10:37Z",
-          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-machine-code (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-machine-code v2",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-machine-code (version 2, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T05:10:37Z",
+          "at": "2026-12-30T11:30:38Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the mailbox holds that number once assembled, and the opcode and address the explanation states are right."
         }
       ]

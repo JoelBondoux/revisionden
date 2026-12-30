@@ -239,10 +239,10 @@
     "marks": 3,
     "mark_scheme": [
       "M1 for the scalar product and both magnitudes",
-      "M1 for the correct ratio with arccos or arcsin",
+      "M1 for the correct ratio with arccos",
       "A1 for 17.8"
     ],
-    "explanation": "The scalar product of (1, 2, 2) and (2, 3, 6) is 20. Their magnitudes are 3 and 7. cos θ = |20|/(3 × 7) = 0.9524, so θ = 17.75°, which is 17.8° to 1 decimal place.",
+    "explanation": "The scalar product of (1, 2, 2) and (2, 3, 6) is 20. Their magnitudes are 3 and 7. cos θ = |20|/(3 × 7) = 20/21, so θ = 17.75°, which is 17.8° to 1 decimal place.",
     "hint": "Use the scalar product of the two direction vectors. The modulus sign gives the acute angle.",
     "relies_on": [
       "alevel-further-maths-result-scalar-product-and-angle",
@@ -273,7 +273,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F3). The angle is 17.7528 degrees. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F3). The angle is 17.7528 degrees. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block. Changed on 2026-12-30 after a review of the question bank: mark scheme, explanation.",
           "at": "2026-12-11T04:00:00Z"
         },
         {
@@ -321,7 +321,7 @@
     "marks": 3,
     "mark_scheme": [
       "M1 for the scalar product and both magnitudes",
-      "M1 for the correct ratio with arccos or arcsin",
+      "M1 for the correct ratio with arccos",
       "A1 for 70.5"
     ],
     "explanation": "The scalar product of (1, 2, -2) and (3, 0, 4) is -5. Their magnitudes are 3 and 5. cos θ = |-5|/(3 × 5) = 0.3333, so θ = 70.53°, which is 70.5° to 1 decimal place.",
@@ -355,7 +355,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F3). The angle is 70.5288 degrees. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F3). The angle is 70.5288 degrees. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-11T04:00:00Z"
         },
         {
@@ -403,7 +403,7 @@
     "marks": 3,
     "mark_scheme": [
       "M1 for the scalar product and both magnitudes",
-      "M1 for the correct ratio with arccos or arcsin",
+      "M1 for the correct ratio with arccos",
       "A1 for 60.0"
     ],
     "explanation": "The scalar product of (1, 0, 1) and (0, 1, 1) is 1. Their magnitudes are √2 and √2. cos θ = |1|/(√2 × √2) = 0.5000, so θ = 60.00°, which is 60.0° to 1 decimal place.",
@@ -437,7 +437,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F3). The angle is 60.0000 degrees. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F3). The angle is 60.0000 degrees. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-11T04:00:00Z"
         },
         {
@@ -485,7 +485,7 @@
     "marks": 3,
     "mark_scheme": [
       "M1 for the scalar product and both magnitudes",
-      "M1 for the correct ratio with arccos or arcsin",
+      "M1 for the correct ratio with arccos",
       "A1 for 63.6"
     ],
     "explanation": "The scalar product of (2, -1, 2) and (1, 2, 2) is 4. Their magnitudes are 3 and 3. cos θ = |4|/(3 × 3) = 0.4444, so θ = 63.61°, which is 63.6° to 1 decimal place.",
@@ -519,7 +519,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F3). The angle is 63.6122 degrees. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F3). The angle is 63.6122 degrees. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-11T04:00:00Z"
         },
         {
@@ -567,7 +567,7 @@
     "marks": 3,
     "mark_scheme": [
       "M1 for the scalar product and both magnitudes",
-      "M1 for the correct ratio with arccos or arcsin",
+      "M1 for the correct ratio with arccos",
       "A1 for 60.0"
     ],
     "explanation": "The scalar product of (1, 1, 0) and (0, 1, 1) is 1. Their magnitudes are √2 and √2. cos θ = |1|/(√2 × √2) = 0.5000, so θ = 60.00°, which is 60.0° to 1 decimal place.",
@@ -601,7 +601,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F3). The angle is 60.0000 degrees. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F3). The angle is 60.0000 degrees. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-11T04:00:00Z"
         },
         {
@@ -649,7 +649,7 @@
     "marks": 3,
     "mark_scheme": [
       "M1 for the scalar product and both magnitudes",
-      "M1 for the correct ratio with arccos or arcsin",
+      "M1 for the correct ratio with arccos",
       "A1 for 70.5"
     ],
     "explanation": "The scalar product of (1, 1, 1) and (1, -1, 1) is 1. Their magnitudes are √3 and √3. cos θ = |1|/(√3 × √3) = 0.3333, so θ = 70.53°, which is 70.5° to 1 decimal place.",
@@ -683,7 +683,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F3). The angle is 70.5288 degrees. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F3). The angle is 70.5288 degrees. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-11T04:00:00Z"
         },
         {
@@ -731,7 +731,7 @@
     "marks": 3,
     "mark_scheme": [
       "M1 for the scalar product and both magnitudes",
-      "M1 for the correct ratio with arccos or arcsin",
+      "M1 for arcsin of the correct ratio, or 90° - arccos of it",
       "A1 for 62.7"
     ],
     "explanation": "The scalar product of (1, 2, 2) and (2, 1, 2) is 8. Their magnitudes are 3 and 3. The angle between the line and the normal to the plane has cosine |8|/(3 × 3). The angle between the line and the plane is 90° minus that angle, so its sine is the same number: θ = arcsin(0.8889) = 62.73°, which is 62.7° to 1 decimal place.",
@@ -765,7 +765,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F3). The angle is 62.7340 degrees. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F3). The angle is 62.7340 degrees. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-11T04:00:00Z"
         },
         {
@@ -813,7 +813,7 @@
     "marks": 3,
     "mark_scheme": [
       "M1 for the scalar product and both magnitudes",
-      "M1 for the correct ratio with arccos or arcsin",
+      "M1 for arcsin of the correct ratio, or 90° - arccos of it",
       "A1 for 45.0"
     ],
     "explanation": "The scalar product of (1, 0, 1) and (0, 0, 1) is 1. Their magnitudes are √2 and 1. The angle between the line and the normal to the plane has cosine |1|/(√2 × 1). The angle between the line and the plane is 90° minus that angle, so its sine is the same number: θ = arcsin(0.7071) = 45.00°, which is 45.0° to 1 decimal place.",
@@ -847,7 +847,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F3). The angle is 45.0000 degrees. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F3). The angle is 45.0000 degrees. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-11T04:00:00Z"
         },
         {
@@ -895,10 +895,10 @@
     "marks": 3,
     "mark_scheme": [
       "M1 for the scalar product and both magnitudes",
-      "M1 for the correct ratio with arccos or arcsin",
+      "M1 for arcsin of the correct ratio, or 90° - arccos of it",
       "A1 for 72.2"
     ],
-    "explanation": "The scalar product of (2, 3, 6) and (1, 2, 2) is 20. Their magnitudes are 7 and 3. The angle between the line and the normal to the plane has cosine |20|/(7 × 3). The angle between the line and the plane is 90° minus that angle, so its sine is the same number: θ = arcsin(0.9524) = 72.25°, which is 72.2° to 1 decimal place.",
+    "explanation": "The scalar product of (2, 3, 6) and (1, 2, 2) is 20. Their magnitudes are 7 and 3. The angle between the line and the normal to the plane has cosine |20|/(7 × 3). The angle between the line and the plane is 90° minus that angle, so its sine is the same number: θ = arcsin(20/21) = 72.247°, which is 72.2° to 1 decimal place.",
     "hint": "Use the scalar product of the direction of the line and the normal to the plane, then remember that the angle with the plane is 90° minus the angle with the normal. The modulus sign gives the acute angle.",
     "relies_on": [
       "alevel-further-maths-result-angle-between-a-line-and-a-plane",
@@ -929,7 +929,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F3). The angle is 72.2472 degrees. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F3). The angle is 72.2472 degrees. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block. Changed on 2026-12-30 after a review of the question bank: mark scheme, explanation.",
           "at": "2026-12-11T04:00:00Z"
         },
         {

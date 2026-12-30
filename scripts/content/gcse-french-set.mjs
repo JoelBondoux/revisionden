@@ -1,5 +1,6 @@
 // Shared checks for the GCSE French question sets, reworked from the drafts in pull request 1131, whose
 // multiple choice gave the answer away. Each set passes its topic, right answers and agreed wording.
+import { AWAITING_APPROVAL } from './awaiting-approval.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
@@ -41,7 +42,7 @@ export function testFrenchSet({ name, topic, skills, keys, approved }) {
       assert.equal(i.verification.status, 'draft', i.id);
       assert.equal(i.needs_human_approval, true, i.id);
       assert.ok(passed(i, 'quote-check'), i.id);
-      assert.equal(passed(i, 'human-approval'), approved, i.id);
+      assert.equal(passed(i, 'human-approval'), approved && !AWAITING_APPROVAL.has(i.id), i.id);
       assert.ok(i.hint && i.explanation, i.id);
     }
   });

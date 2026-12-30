@@ -71,7 +71,7 @@ const WRONG: Record<string, string[]> = {
   'gcse-biology-2-2-2-0103': ['oxygen', 'water vapour'],
   'gcse-biology-2-4-1-0102': ['water', 'mineral ions', 'starch', 'glucose', 'dissolved glucose'],
   'gcse-biology-2-4-1-0103': ['cellulose', 'sieve plates'],
-  'gcse-biology-2-4-2-0102': ['volume', 'mitochondria'],
+  'gcse-biology-2-4-2-0102': ['volume', 'mitochondria', 'area'],
   'gcse-biology-2-4-3-0101': ['transpiration', 'osmosis'],
   'gcse-biology-2-4-3-0102': ['stomata', 'root hair cells'],
   'gcse-biology-2-4-4-0101': ['13.5', '0.67', '1.5 cm³ per minute', '1.5 hours', '1.5 cm³'],

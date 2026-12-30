@@ -619,7 +619,7 @@ def _recurring_write(p: dict) -> dict:
         "answer": {"value": f"{simple.numerator}/{simple.denominator}",
                    "form": "simplest_fraction"},
         "verify": {"expression": f"{k}/99"},
-        "mark_scheme": [f"M1 for 99x = {k} or {k}/99", f"A1 for {simple}"],
+        "mark_scheme": [f"M1 for 99x = {k}" + (f" or {k}/99" if g > 1 else ""), f"A1 for {simple}"],
         "hint": "Let x be the decimal. Two digits recur, so work out 100x - x.",
         "explanation": (f"Let x = 0.{digits * 2}... Two digits recur, so multiply by 100: "
                         f"100x = {digits}.{digits * 2}... Subtract: 100x - x = {digits}.{digits * 2}... - "
@@ -652,7 +652,7 @@ def _recurring_recheck(p: dict, item: dict) -> list[str]:
 
 RECURRING_DECIMAL = Template(
     id="gcse-maths-h-n10-recurring-decimal",
-    version=3,  # v2: subtraction in full (review); v3: answer.form simplest_fraction (S2e)
+    version=4,  # v2: subtraction in full (review); v3: answer.form simplest_fraction (S2e); v4: M1 is not the answer
     topic="gcse-maths-h-n10",
     learning_point="gcse-maths-h-n10-lp-recurring",
     type="numeric",

@@ -314,39 +314,39 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-maths-hig
 - **Explanation:** Let x = 0.6969... Two digits recur, so multiply by 100: 100x = 69.6969... Subtract: 100x - x = 69.6969... - 0.6969..., so 99x = 69 and x = 69/99. Simplify by dividing by 3: 23/33.
 - **Hint:** Let x be the decimal. Two digits recur, so work out 100x - x.
 - **Marks (2):** M1 for 99x = 69 or 69/99; A1 for 23/33
-- Seed 1, difficulty 4, `gcse-maths-h-n10-t-recurring-decimal-01`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review pass, quote-check pass.
+- Seed 1, difficulty 4, `gcse-maths-h-n10-t-recurring-decimal-01`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 2. Write 0.292929... (the digits 29 recur) as a fraction in its simplest form.
 
 - **Answer:** 29/99
 - **Explanation:** Let x = 0.2929... Two digits recur, so multiply by 100: 100x = 29.2929... Subtract: 100x - x = 29.2929... - 0.2929..., so 99x = 29 and x = 29/99. 29/99 is already in its simplest form.
 - **Hint:** Let x be the decimal. Two digits recur, so work out 100x - x.
-- **Marks (2):** M1 for 99x = 29 or 29/99; A1 for 29/99
-- Seed 2, difficulty 4, `gcse-maths-h-n10-t-recurring-decimal-02`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review pass, quote-check pass.
+- **Marks (2):** M1 for 99x = 29; A1 for 29/99
+- Seed 2, difficulty 4, `gcse-maths-h-n10-t-recurring-decimal-02`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 3. Write 0.676767... (the digits 67 recur) as a fraction in its simplest form.
 
 - **Answer:** 67/99
 - **Explanation:** Let x = 0.6767... Two digits recur, so multiply by 100: 100x = 67.6767... Subtract: 100x - x = 67.6767... - 0.6767..., so 99x = 67 and x = 67/99. 67/99 is already in its simplest form.
 - **Hint:** Let x be the decimal. Two digits recur, so work out 100x - x.
-- **Marks (2):** M1 for 99x = 67 or 67/99; A1 for 67/99
-- Seed 3, difficulty 4, `gcse-maths-h-n10-t-recurring-decimal-03`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review pass, quote-check pass.
+- **Marks (2):** M1 for 99x = 67; A1 for 67/99
+- Seed 3, difficulty 4, `gcse-maths-h-n10-t-recurring-decimal-03`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 4. Write 0.262626... (the digits 26 recur) as a fraction in its simplest form.
 
 - **Answer:** 26/99
 - **Explanation:** Let x = 0.2626... Two digits recur, so multiply by 100: 100x = 26.2626... Subtract: 100x - x = 26.2626... - 0.2626..., so 99x = 26 and x = 26/99. 26/99 is already in its simplest form.
 - **Hint:** Let x be the decimal. Two digits recur, so work out 100x - x.
-- **Marks (2):** M1 for 99x = 26 or 26/99; A1 for 26/99
-- Seed 4, difficulty 4, `gcse-maths-h-n10-t-recurring-decimal-04`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review pass, quote-check pass.
+- **Marks (2):** M1 for 99x = 26; A1 for 26/99
+- Seed 4, difficulty 4, `gcse-maths-h-n10-t-recurring-decimal-04`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 5. Write 0.343434... (the digits 34 recur) as a fraction in its simplest form.
 
 - **Answer:** 34/99
 - **Explanation:** Let x = 0.3434... Two digits recur, so multiply by 100: 100x = 34.3434... Subtract: 100x - x = 34.3434... - 0.3434..., so 99x = 34 and x = 34/99. 34/99 is already in its simplest form.
 - **Hint:** Let x be the decimal. Two digits recur, so work out 100x - x.
-- **Marks (2):** M1 for 99x = 34 or 34/99; A1 for 34/99
-- Seed 5, difficulty 4, `gcse-maths-h-n10-t-recurring-decimal-05`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review pass, quote-check pass.
+- **Marks (2):** M1 for 99x = 34; A1 for 34/99
+- Seed 5, difficulty 4, `gcse-maths-h-n10-t-recurring-decimal-05`. Checks: grounded-writing pass, maths-engine pass.
 
 ## gcse-maths-h-n5-product-rule (gcse-maths-h-n5, 5 questions)
 

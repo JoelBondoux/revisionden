@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { schemeMarks, wordingOf, writtenSums } from './gcse-physics-wording.mjs';
+import { AWAITING_APPROVAL } from './awaiting-approval.mjs';
 import { loadContent } from './validate.mjs';
 
 const content = await loadContent(join(dirname(fileURLToPath(import.meta.url)), '../../content'));
@@ -20,8 +21,9 @@ test('the physics waves in matter set has thirteen draft questions, each with a 
   for (const i of setItems()) {
     counts[i.topic] = (counts[i.topic] ?? 0) + 1;
     assert.equal(i.verification.status, 'draft', i.id);
-    assert.ok(
+    assert.equal(
       i.verification.checks.some((c) => c.name === 'human-approval' && c.result === 'pass'),
+      !AWAITING_APPROVAL.has(i.id),
       `${i.id}: human-approval`,
     );
     if (i.type === 'numeric')
@@ -132,7 +134,7 @@ const KEYS = {
   'gcse-physics-4-1-1-0105': [1, 'The amplitude stays the same and the period decreases.'],
   'gcse-physics-4-1-2-0101': [
     1,
-    'It is longitudinal, because the coils move parallel to the wave.',
+    'It is longitudinal, because the coils move parallel to the direction of wave travel.',
   ],
   'gcse-physics-4-1-2-0102': [1, 'east and west'],
   'gcse-physics-4-1-2-0103': [1, 'compression'],
@@ -185,7 +187,7 @@ const WORDING = {
   'gcse-physics-4-1-1-0103': '12eb00b6e756',
   'gcse-physics-4-1-1-0104': '5ca3e94111bd',
   'gcse-physics-4-1-1-0105': 'f11bbaa504e9',
-  'gcse-physics-4-1-2-0101': '5a2f08380d05',
+  'gcse-physics-4-1-2-0101': '0aab7624e086',
   'gcse-physics-4-1-2-0102': 'c24e7ea2042d',
   'gcse-physics-4-1-2-0103': '4c13dcc10eb1',
   'gcse-physics-4-1-2-0104': '12ac3e717c1c',

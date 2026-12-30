@@ -197,13 +197,15 @@ def _write_truth_table(p):
     table = logic.truth_table(expr)
     column = "".join(str(out) for _, out in table)
     worked = "; ".join(f"{_bits(row)} gives {out}" for row, out in table)
+    then = ("each bracket, then the operation outside it" if "(" in expr
+            else "each ¬ first, then combine the results")
     return {
         "prompt": f"Complete the truth table for Q = {expr}. Work row by row with {letters} = "
                   f"{_rows(len(letters))} (top row first) and give the Q column as one string of "
                   "bits, top row first.",
         "answer": {"accepted": [column]},
-        "hint": "Take one row at a time: put in the values of the letters, work out each bracket, "
-                "then the operation outside it.",
+        "hint": "Take one row at a time: put in the values of the letters, work out "
+                f"{then}.",
         "explanation": f"Row by row ({letters}): {worked}. So the Q column is {column}.",
     }
 
@@ -1165,7 +1167,8 @@ def _write_full_adder(p):
         "answer": {"accepted": [str(value)]},
         "hint": "A full adder adds the three input bits together, as in a column of binary "
                 "addition.",
-        "explanation": f"{_plural(ones, 'input')} {'is' if ones == 1 else 'are'} 1, so the three "
+        "explanation": f"{_plural(ones, 'input') if ones else 'None of the inputs'} "
+                       f"{'is' if ones == 1 else 'are'} 1, so the three "
                        f"bits add up to {ones}, which is {format(ones, '02b')} in binary: carry "
                        f"out {total[1]}, sum {total[0]}. The {output} is {value}.",
     }
@@ -1339,10 +1342,15 @@ def _timeline_text(q0, values, pulses) -> str:
     at = [f"{v} at t = {e}" for v, e in zip(values, FLIP_EDGES)]
     bits = "".join(map(str, values))
     spans = [f"from t = {_time(x)} to t = {_time(y)}" for x, y in pulses]
-    pulse = (f"The pulse in D {spans[0]} starts and ends between two rising edges, so Q never "
+    first, last = FLIP_EDGES[0], FLIP_EDGES[-1]
+    where = ("before the first rising edge" if pulses[0][1] < first else
+             "after the last rising edge" if pulses[0][0] > last else "between two rising edges")
+    outside = any(y < first or x > last for x, y in pulses)
+    pulse = (f"The pulse in D {spans[0]} starts and ends {where}, so Q never "
              "shows it." if len(spans) == 1 else
-             f"The pulses in D {', '.join(spans[:-1])} and {spans[-1]} each start and end between "
-             "two rising edges, so Q never shows them.")
+             f"The pulses in D {', '.join(spans[:-1])} and {spans[-1]} "
+             + ("have no rising edge during them" if outside
+                else "each start and end between two rising edges") + ", so Q never shows them.")
     return (f"Q is {q0} before the first edge. D is {', '.join(at[:3])} and {at[3]}, so Q is {bits[0]}, {bits[1]}, {bits[2]} and "
             f"{bits[3]} just after the edges: {bits}. {pulse}")
 
@@ -1494,7 +1502,9 @@ ESTABLISHED = {
 }
 METHOD = {slug: _AST for slug in ESTABLISHED}
 # 3: exhaustive fewest-letters check (Karnaugh) and the De Morgan wording (lead, 2026-12-01)
-VERSION = {"karnaugh-map-three-letters": 4, "karnaugh-map-four-letters": 4, "de-morgan": 3}
+VERSION = {"karnaugh-map-three-letters": 4, "karnaugh-map-four-letters": 4, "de-morgan": 3,
+           # question bank review, 2026-12-30: clearer hint and explanations
+           "truth-table": 3, "full-adder": 3, "flip-flop-timeline": 3}
 METHOD["name-the-rule"] = f"{_AST}, and the shapes of the two expressions"
 METHOD["full-adder"] = "binary arithmetic"
 METHOD["define-a-problem-count"] = f"the sentence's own rule and {_AST}"

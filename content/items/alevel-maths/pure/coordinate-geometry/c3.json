@@ -506,8 +506,8 @@
     "prompt": "A curve has parametric equations x = t^2, y = t^4, where t can be any real number. Find a Cartesian equation of the curve in the form y = f(x). Give the equation only as your answer.",
     "answer": { "expression": "y = x^2" },
     "verify": { "method": "cartesian", "x": "t^2", "y": "t^4", "x_range": [["0", null]] },
-    "marks": 3,
-    "hint": "Eliminate t to find the equation. Then think about which values x can take: a square is never negative.",
+    "marks": 2,
+    "hint": "Write t^4 as a power of t^2, then replace t^2 with x.",
     "explanation": "Since t^4 = (t^2)^2, y = x^2. But x = t^2 is never negative, so the curve is only the part of y = x^2 with x ≥ 0.",
     "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C3",
     "checked_by": ["maths-engine", "author"],
@@ -535,7 +535,7 @@
           "tool_version": "S6 writer 2026-12-01",
           "result": "pass",
           "at": "2026-12-01T04:30:00Z",
-          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C3); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method cartesian); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C3); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method cartesian); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer. Changed on 2026-12-30 after a review of the question bank: marks, hint."
         },
         {
           "name": "quote-check",
@@ -566,8 +566,8 @@
     "prompt": "A curve has parametric equations x = cos t, y = cos 2t, where t can be any real number. Find a Cartesian equation of the curve in the form y = f(x). Give the equation only as your answer.",
     "answer": { "expression": "y = 2x^2 - 1" },
     "verify": { "method": "cartesian", "x": "cos(t)", "y": "cos(2t)", "x_range": [["-1", "1"]] },
-    "marks": 4,
-    "hint": "Eliminate t to find the equation. Then think about which values x can take: cos t and sin t stay between -1 and 1.",
+    "marks": 2,
+    "hint": "Use the double angle formula that writes cos 2t in terms of cos t only.",
     "explanation": "Using cos 2t = 2cos^2 t - 1 and x = cos t: y = 2x^2 - 1. Since cos t stays between -1 and 1, the curve is only the part of y = 2x^2 - 1 with -1 ≤ x ≤ 1.",
     "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C3",
     "checked_by": ["maths-engine", "author"],
@@ -602,7 +602,7 @@
           "tool_version": "S6 writer 2026-12-01",
           "result": "pass",
           "at": "2026-12-01T04:30:00Z",
-          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C3); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method cartesian); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C3); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method cartesian); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer. Changed on 2026-12-30 after a review of the question bank: marks, hint."
         },
         {
           "name": "quote-check",
@@ -633,8 +633,8 @@
     "prompt": "A curve has parametric equations x = t^2 + 1, y = 2t^2, where t can be any real number. Find a Cartesian equation of the curve in the form y = f(x). Give the equation only as your answer.",
     "answer": { "expression": "y = 2x - 2" },
     "verify": { "method": "cartesian", "x": "t^2 + 1", "y": "2t^2", "x_range": [["1", null]] },
-    "marks": 3,
-    "hint": "Eliminate t to find the equation. Then think about which values x can take: a square is never negative.",
+    "marks": 2,
+    "hint": "Rearrange the equation for x to make t^2 the subject, then put this into the equation for y.",
     "explanation": "From x = t^2 + 1, t^2 = x - 1. So y = 2(x - 1) = 2x - 2. Since t^2 is never negative, x = t^2 + 1 is never less than 1, so the curve is only the part of the line y = 2x - 2 with x ≥ 1.",
     "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C3",
     "checked_by": ["maths-engine", "author"],
@@ -662,7 +662,7 @@
           "tool_version": "S6 writer 2026-12-01",
           "result": "pass",
           "at": "2026-12-01T04:30:00Z",
-          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C3); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method cartesian); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C3); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method cartesian); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer. Changed on 2026-12-30 after a review of the question bank: marks, hint."
         },
         {
           "name": "quote-check",
@@ -693,8 +693,8 @@
     "prompt": "A curve has parametric equations x = sin t, y = cos^2 t, where t can be any real number. Find a Cartesian equation of the curve in the form y = f(x). Give the equation only as your answer.",
     "answer": { "expression": "y = 1 - x^2" },
     "verify": { "method": "cartesian", "x": "sin(t)", "y": "cos(t)^2", "x_range": [["-1", "1"]] },
-    "marks": 4,
-    "hint": "Eliminate t to find the equation. Then think about which values x can take: cos t and sin t stay between -1 and 1.",
+    "marks": 2,
+    "hint": "Use the identity that links cos^2 t and sin^2 t to write y in terms of sin t only.",
     "explanation": "Using cos^2 t = 1 - sin^2 t and x = sin t: y = 1 - x^2. Since sin t stays between -1 and 1, the curve is only the part of y = 1 - x^2 with -1 ≤ x ≤ 1.",
     "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C3",
     "checked_by": ["maths-engine", "author"],
@@ -729,7 +729,7 @@
           "tool_version": "S6 writer 2026-12-01",
           "result": "pass",
           "at": "2026-12-01T04:30:00Z",
-          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C3); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method cartesian); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C3); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method cartesian); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer. Changed on 2026-12-30 after a review of the question bank: marks, hint."
         },
         {
           "name": "quote-check",

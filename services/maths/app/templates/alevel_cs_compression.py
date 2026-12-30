@@ -327,7 +327,8 @@ def _write_rle_which_shorter(p):
     return {
         "prompt": f"Three texts are to be stored using run length encoding. {RLE_RULE} Each "
                   "character of a text, and each count and each character of its encoded form, "
-                  "is stored in one byte. Which text takes fewer bytes once encoded: "
+                  "is stored in one byte. Which text takes fewer bytes once encoded than "
+                  "it does before encoding: "
                   f"{texts[0]}, {texts[1]} or {texts[2]}?",
         "options": texts,
         "answer": {"option": answer},
@@ -336,7 +337,7 @@ def _write_rle_which_shorter(p):
 
 
 def _check_rle_which_shorter(p, item):
-    m = re.search(r"once encoded: ([A-E]+), ([A-E]+) or ([A-E]+)\?$", item["prompt"])
+    m = re.search(r"than it does before encoding: ([A-E]+), ([A-E]+) or ([A-E]+)\?$", item["prompt"])
     if not m:
         raise ValueError(f"the question does not read as expected: {item['prompt']!r}")
     texts = list(m.groups())
@@ -454,7 +455,7 @@ def _t(slug, write, recheck, params, rules, facts, difficulty=1, seconds=90, kin
     def written(p):
         return {**write(p), "facts": [dict(f) for f in facts]}
     return Template(
-        id=f"{TOPIC}-{slug}", version=1, topic=TOPIC, learning_point=f"{TOPIC}-lp-{slug}",
+        id=f"{TOPIC}-{slug}", version=2 if slug == "rle-which-shorter" else 1, topic=TOPIC, learning_point=f"{TOPIC}-lp-{slug}",
         type=kind, difficulty=difficulty, expected_seconds=seconds, marks=1,
         source_ref="OCR H446 specification 1.3.1(b)", citations=(sources.ocr_location(TOPIC),),
         params=tuple(params), rules=tuple(rules), write=written,

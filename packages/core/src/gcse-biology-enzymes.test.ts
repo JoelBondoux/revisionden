@@ -75,7 +75,7 @@ const WRONG: Record<string, string[]> = {
   'gcse-biology-1-2-6-0102': ['4', '2'],
   'gcse-biology-1-3-1-0102': ['dead', 'killed', 'not denatured'],
   'gcse-biology-1-3-1-0103': ['20', '60', '30', '40 s'],
-  'gcse-biology-1-3-3-0102': ['ethanol', 'carbon dioxide', 'acid'],
+  'gcse-biology-1-3-3-0102': ['ethanol', 'carbon dioxide', 'acid', 'lactic'],
 };
 const pairs = (table: Record<string, string[]>) =>
   Object.entries(table).flatMap(([id, typed]) => typed.map((t): [string, string] => [id, t]));

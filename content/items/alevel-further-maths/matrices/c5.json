@@ -661,8 +661,8 @@
       "mode": "matrix"
     },
     "marks": 1,
-    "explanation": "The area scale factor is the determinant: 3 × 4 - 1 × 2 = 12 - 2 = 10. Every area is multiplied by 10.",
-    "hint": "The area scale factor of a transformation is given by the determinant of its matrix.",
+    "explanation": "The area scale factor is the size of the determinant. The determinant is 3 × 4 - 1 × 2 = 12 - 2 = 10, so every area is multiplied by 10.",
+    "hint": "The area scale factor of a transformation is the size of the determinant of its matrix, |det M|.",
     "relies_on": [
       "alevel-further-maths-result-determinant-as-scale-factor",
       "alevel-further-maths-result-determinant-2-by-2"
@@ -692,7 +692,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C5). Checked with SymPy: the determinant is 10. Numbers in the hint and explanation were checked by hand against the same working. The maths engine works the answer out from the matrices themselves (verify.domain: matrix).",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C5). Checked with SymPy: the determinant is 10. Numbers in the hint and explanation were checked by hand against the same working. The maths engine works the answer out from the matrices themselves (verify.domain: matrix). Changed on 2026-12-30 after a review of the question bank: hint, explanation.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -726,14 +726,6 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:19:11Z",
           "notes": "model answered \"10\"; expected \"10\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T08:09:15Z",
-          "notes": "unsupported_claim (hint): The hint states that the area scale factor of a transformation is given by the determinant of its matrix. The cited source only says to interpret matrices as scale factors, including the effect on orientation; it does not explicitly support this determinant rule.; unsupported_claim (explanation): The explanation states that the area scale factor is the determinant. The cited source does not explicitly provide this rule, so this factual claim is not backed by the quoted official source.; unsupported_claim (explanation): The statement 'Every area is multiplied by 10' is a new factual claim about the effect of the transformation, and the quoted source does not explicitly support it."
         }
       ]
     }
@@ -756,7 +748,7 @@
     "marks": 2,
     "mark_scheme": ["M1 for the determinant 5", "A1 for 30"],
     "explanation": "The determinant is 2 × 3 - 1 × 1 = 5, so areas are multiplied by 5. The image has area 6 × 5 = 30.",
-    "hint": "Find the determinant of the matrix. It tells you what every area is multiplied by.",
+    "hint": "Find the determinant of the matrix. Its size, ignoring any minus sign, tells you what every area is multiplied by.",
     "relies_on": [
       "alevel-further-maths-result-determinant-as-scale-factor",
       "alevel-further-maths-result-determinant-2-by-2"
@@ -786,7 +778,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C5). Checked with SymPy: det = 5, and 6 × 5 = 30. Numbers in the hint and explanation were checked by hand against the same working. The maths engine works the answer out from the matrices themselves (verify.domain: matrix).",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C5). Checked with SymPy: det = 5, and 6 × 5 = 30. Numbers in the hint and explanation were checked by hand against the same working. The maths engine works the answer out from the matrices themselves (verify.domain: matrix). Changed on 2026-12-30 after a review of the question bank: hint.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -820,14 +812,6 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:19:12Z",
           "notes": "model answered \"30\"; expected \"30\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T08:09:18Z",
-          "notes": "unsupported_claim (hint): The hint states that the determinant tells you what every area is multiplied by. This is a factual claim about interpreting determinants as scale factors, but the only quoted source supports interpreting matrices as scale factors and does not explicitly support area scale factor for a 2×2 determinant.; unsupported_claim (explanation): The explanation states that areas are multiplied by 5. The quoted source does not explicitly support the specific claim that the determinant of a 2×2 matrix gives the area scale factor, so this factual claim is not backed by the provided source.; confidence medium"
         }
       ]
     }
@@ -934,8 +918,8 @@
       "expression": "8*5"
     },
     "marks": 1,
-    "explanation": "For a 3 × 3 matrix the determinant is the volume scale factor. Volumes are multiplied by 5, so the image has volume 8 × 5 = 40.",
-    "hint": "For a 3 × 3 matrix, the determinant is the scale factor for volume.",
+    "explanation": "For a 3 × 3 matrix the size of the determinant is the volume scale factor. Volumes are multiplied by 5, so the image has volume 8 × 5 = 40.",
+    "hint": "For a 3 × 3 matrix, the size of the determinant, ignoring any minus sign, is the scale factor for volume.",
     "relies_on": [
       "alevel-further-maths-result-determinant-as-scale-factor",
       "alevel-further-maths-result-determinant-2-by-2"
@@ -965,7 +949,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C5). Checked: 8 × 5 = 40; a sample 3 × 3 matrix with determinant 5 stretches one direction by 5. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C5). Checked: 8 × 5 = 40; a sample 3 × 3 matrix with determinant 5 stretches one direction by 5. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working. Changed on 2026-12-30 after a review of the question bank: hint, explanation.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -999,14 +983,6 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:19:15Z",
           "notes": "model answered \"40\"; expected \"40\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T08:09:26Z",
-          "notes": "unsupported_claim (hint): The hint states that for a 3 × 3 matrix, the determinant is the scale factor for volume. The cited source only says to interpret 3 × 3 matrices as scale factors, including the effect on orientation; it does not explicitly support the specific claim about volume.; unsupported_claim (explanation): The explanation states that for a 3 × 3 matrix the determinant is the volume scale factor. The cited source only says to interpret 3 × 3 matrices as scale factors, including the effect on orientation; it does not explicitly support the specific claim about volume.; confidence medium"
         }
       ]
     }

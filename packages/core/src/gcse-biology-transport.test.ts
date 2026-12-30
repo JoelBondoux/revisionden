@@ -55,7 +55,7 @@ const RIGHT: Record<string, string[]> = {
     'in the alveoli',
   ],
   'gcse-biology-2-3-1-0102': ['arteries', 'artery', 'Arteries', 'an artery', 'it is an artery'],
-  'gcse-biology-2-3-1-0103': ['valve', 'valves', 'Valve', 'they are valves', 'heart valves'],
+  'gcse-biology-2-3-1-0103': ['valve', 'valves', 'Valve', 'they are valves'],
   'gcse-biology-2-3-2-0102': [
     'clotting',
     'blood coagulation',
@@ -93,8 +93,8 @@ const WRONG: Record<string, string[]> = {
     '-3 cm⁻¹',
   ],
   'gcse-biology-2-2-1-0103': ['bronchi', 'villi', 'capillaries'],
-  'gcse-biology-2-3-1-0102': ['vein', 'capillary'],
-  'gcse-biology-2-3-1-0103': ['ventricles', 'walls'],
+  'gcse-biology-2-3-1-0102': ['vein', 'capillary', 'aorta'],
+  'gcse-biology-2-3-1-0103': ['ventricles', 'walls', 'heart valves'],
   'gcse-biology-2-3-2-0102': [
     'scab formation',
     'forming a scab',

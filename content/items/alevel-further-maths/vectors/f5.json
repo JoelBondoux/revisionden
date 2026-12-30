@@ -787,7 +787,7 @@
       "A1 for λ = 2",
       "A1 for the distance 3"
     ],
-    "explanation": "Let A be the point (1, 0, 0) on the line and let F be the foot of the perpendicular from P. AP = (4, 2, 5). F is the point where PF is perpendicular to the direction (1, 2, 2): λ = (AP · d)/(d · d) = 18/9 = 2, so F is (3, 4, 4). Then PF = (2, -2, 1), with magnitude √9 = 3.",
+    "explanation": "Let A be the point (1, 0, 0) on the line and let F be the foot of the perpendicular from P. AP = (4, 2, 5). F is the point where PF is perpendicular to the direction (1, 2, 2): λ = (AP · d)/(d · d) = 18/9 = 2, so F is (3, 4, 4). Then FP = (2, -2, 1), with magnitude √9 = 3.",
     "hint": "Take a general point on the line, write the vector from it to P, and make that vector perpendicular to the direction of the line.",
     "relies_on": ["alevel-further-maths-result-shortest-distances-with-lines"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F5 (Further vectors); prescribed core of A-Level Further Maths",
@@ -815,7 +815,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F5). The foot of the perpendicular is (3, 4, 4) and the distance is 3. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F5). The foot of the perpendicular is (3, 4, 4) and the distance is 3. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block. Changed on 2026-12-30 after a review of the question bank: explanation.",
           "at": "2026-12-11T04:00:00Z"
         },
         {
@@ -866,7 +866,7 @@
       "A1 for λ = 1",
       "A1 for the distance 6"
     ],
-    "explanation": "Let A be the point (0, 1, 1) on the line and let F be the foot of the perpendicular from P. AP = (4, 5, -2). F is the point where PF is perpendicular to the direction (2, 1, 2): λ = (AP · d)/(d · d) = 9/9 = 1, so F is (2, 2, 3). Then PF = (2, 4, -4), with magnitude √36 = 6.",
+    "explanation": "Let A be the point (0, 1, 1) on the line and let F be the foot of the perpendicular from P. AP = (4, 5, -2). F is the point where PF is perpendicular to the direction (2, 1, 2): λ = (AP · d)/(d · d) = 9/9 = 1, so F is (2, 2, 3). Then FP = (2, 4, -4), with magnitude √36 = 6.",
     "hint": "Take a general point on the line, write the vector from it to P, and make that vector perpendicular to the direction of the line.",
     "relies_on": ["alevel-further-maths-result-shortest-distances-with-lines"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F5 (Further vectors); prescribed core of A-Level Further Maths",
@@ -894,7 +894,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F5). The foot of the perpendicular is (2, 2, 3) and the distance is 6. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F5). The foot of the perpendicular is (2, 2, 3) and the distance is 6. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block. Changed on 2026-12-30 after a review of the question bank: explanation.",
           "at": "2026-12-11T04:00:00Z"
         },
         {
@@ -945,7 +945,7 @@
       "A1 for λ = 1",
       "A1 for the distance 5"
     ],
-    "explanation": "Let A be the point (1, 1, 1) on the line and let F be the foot of the perpendicular from P. AP = (5, 3, 4). F is the point where PF is perpendicular to the direction (0, 3, 4): λ = (AP · d)/(d · d) = 25/25 = 1, so F is (1, 4, 5). Then PF = (5, 0, 0), with magnitude √25 = 5.",
+    "explanation": "Let A be the point (1, 1, 1) on the line and let F be the foot of the perpendicular from P. AP = (5, 3, 4). F is the point where PF is perpendicular to the direction (0, 3, 4): λ = (AP · d)/(d · d) = 25/25 = 1, so F is (1, 4, 5). Then FP = (5, 0, 0), with magnitude √25 = 5.",
     "hint": "Take a general point on the line, write the vector from it to P, and make that vector perpendicular to the direction of the line.",
     "relies_on": ["alevel-further-maths-result-shortest-distances-with-lines"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement F5 (Further vectors); prescribed core of A-Level Further Maths",
@@ -973,7 +973,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F5). The foot of the perpendicular is (1, 4, 5) and the distance is 5. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE F5). The foot of the perpendicular is (1, 4, 5) and the distance is 5. The key was worked out with exact arithmetic when the item was written, and the maths engine works it out again from the verify block. Changed on 2026-12-30 after a review of the question bank: explanation.",
           "at": "2026-12-11T04:00:00Z"
         },
         {

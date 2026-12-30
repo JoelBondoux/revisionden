@@ -359,6 +359,7 @@
       "mode": "roots"
     },
     "marks": 2,
+    "mark_scheme": ["M1 for -d/a = -10/2", "A1 for -5"],
     "explanation": "Here a = 2 and d = 10, so αβγ = -d/a = -10/2 = -5.",
     "hint": "For ax³ + bx² + cx + d = 0, the product of the roots is -d/a. Check the sign and divide by a.",
     "relies_on": [
@@ -391,7 +392,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). The product of the roots of a cubic is -d/a, with a = 2. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). The product of the roots of a cubic is -d/a, with a = 2. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-01T10:30:00Z"
         },
         {
@@ -444,7 +445,7 @@
       "expression": "roots(x^4 - 3x^3 + 2x^2 + 5x - 8, x, alpha + beta + gamma + delta)",
       "mode": "roots"
     },
-    "marks": 2,
+    "marks": 1,
     "explanation": "Here a = 1 and b = -3, so α + β + γ + δ = -b/a = 3.",
     "hint": "For a quartic ax⁴ + bx³ + ... = 0, the sum of the roots is -b/a, as for a quadratic and a cubic.",
     "relies_on": [
@@ -477,7 +478,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). The sum of the roots of a quartic is -b/a. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). The sum of the roots of a quartic is -b/a. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written. Changed on 2026-12-30 after a review of the question bank: marks.",
           "at": "2026-12-01T10:30:00Z"
         },
         {
@@ -530,9 +531,9 @@
       "expression": "roots(x^4 - 3x^3 + 2x^2 + 5x - 8, x, alpha beta gamma delta)",
       "mode": "roots"
     },
-    "marks": 2,
+    "marks": 1,
     "explanation": "Here a = 1 and e = -8, so αβγδ = e/a = -8.",
-    "hint": "For a quartic ax⁴ + bx³ + cx² + dx + e = 0, the product of the roots is e/a. The sign is positive for an even degree.",
+    "hint": "For a quartic ax⁴ + bx³ + cx² + dx + e = 0, the product of the roots is e/a. For an even degree the formula has no minus sign, but e itself may be negative.",
     "relies_on": [
       "alevel-further-maths-result-roots-of-a-quadratic",
       "alevel-further-maths-result-roots-of-a-cubic",
@@ -563,7 +564,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). The product of the roots of a quartic is e/a. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). The product of the roots of a quartic is e/a. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written. Changed on 2026-12-30 after a review of the question bank: marks, hint.",
           "at": "2026-12-01T10:30:00Z"
         },
         {
@@ -617,6 +618,7 @@
       "mode": "roots"
     },
     "marks": 2,
+    "mark_scheme": ["M1 for (α + β)² - 2αβ with α + β = 5 and αβ = 3", "A1 for 19"],
     "explanation": "α + β = 5 and αβ = 3. So α² + β² = (α + β)² - 2αβ = 25 - 6 = 19.",
     "hint": "Write α² + β² using α + β and αβ: it is (α + β)² - 2αβ.",
     "relies_on": [
@@ -649,7 +651,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Uses α² + β² = (α + β)² - 2αβ. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Uses α² + β² = (α + β)² - 2αβ. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-01T10:30:00Z"
         },
         {
@@ -703,6 +705,7 @@
       "mode": "roots"
     },
     "marks": 2,
+    "mark_scheme": ["M1 for (α + β + γ)² - 2(αβ + βγ + γα) with 2 and 5", "A1 for -6"],
     "explanation": "α + β + γ = 2 and αβ + βγ + γα = 5. So α² + β² + γ² = 2² - 2 × 5 = -6. A negative answer shows that the roots are not all real.",
     "hint": "Use (α + β + γ)² = α² + β² + γ² + 2(αβ + βγ + γα).",
     "relies_on": [
@@ -735,7 +738,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Uses Σα² = (Σα)² - 2Σαβ. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Uses Σα² = (Σα)² - 2Σαβ. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-01T10:30:00Z"
         },
         {
@@ -789,6 +792,7 @@
       "mode": "roots"
     },
     "marks": 2,
+    "mark_scheme": ["M1 for (αβ + βγ + γα)/(αβγ) with 5 and 7", "A1 for 5/7"],
     "explanation": "1/α + 1/β + 1/γ = (βγ + γα + αβ)/(αβγ). Here αβ + βγ + γα = 5 and αβγ = 7, so the value is 5/7.",
     "hint": "Put the three fractions over the common denominator αβγ.",
     "relies_on": [
@@ -821,7 +825,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Uses Σ1/α = Σαβ/αβγ. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Uses Σ1/α = Σαβ/αβγ. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-01T10:30:00Z"
         },
         {
@@ -875,6 +879,10 @@
       "mode": "roots"
     },
     "marks": 2,
+    "mark_scheme": [
+      "M1 for αβγ + (αβ + βγ + γα) + (α + β + γ) + 1 with -2, -4 and -3",
+      "A1 for -8"
+    ],
     "explanation": "(α + 1)(β + 1)(γ + 1) = αβγ + (αβ + βγ + γα) + (α + β + γ) + 1. Here αβγ = -2, αβ + βγ + γα = -4 and α + β + γ = -3, so the value is -2 - 4 - 3 + 1 = -8.",
     "hint": "Multiply out the three brackets: you get αβγ, the sum of the products of pairs, the sum of the roots, and 1.",
     "relies_on": [
@@ -907,7 +915,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Expands the product into the three symmetric sums. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Expands the product into the three symmetric sums. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-01T10:30:00Z"
         },
         {
@@ -961,6 +969,7 @@
       "mode": "roots"
     },
     "marks": 2,
+    "mark_scheme": ["M1 for (α + β + γ)² - 2(αβ + βγ + γα) with -3 and -4", "A1 for 17"],
     "explanation": "α + β + γ = -3 and αβ + βγ + γα = -4. So α² + β² + γ² = (-3)² - 2 × (-4) = 9 + 8 = 17.",
     "hint": "Use (α + β + γ)² = α² + β² + γ² + 2(αβ + βγ + γα). Take care with the signs.",
     "relies_on": [
@@ -993,7 +1002,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Uses Σα² = (Σα)² - 2Σαβ with negative values. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Uses Σα² = (Σα)² - 2Σαβ with negative values. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-01T10:30:00Z"
         },
         {
@@ -1047,6 +1056,10 @@
       "mode": "roots"
     },
     "marks": 2,
+    "mark_scheme": [
+      "M1 for 3Σα² - Σα - 12 with Σα² = 7 and Σα = 3, or another correct method",
+      "A1 for 6"
+    ],
     "explanation": "Adding α³ = 3α² - α - 4 for the three roots gives Σα³ = 3Σα² - Σα - 12. Here Σα = 3 and Σα² = 3² - 2 × 1 = 7, so Σα³ = 21 - 3 - 12 = 6.",
     "hint": "Each root satisfies the equation, so α³ = 3α² - α - 4, and the same for β and γ. Add the three equations.",
     "relies_on": [
@@ -1079,7 +1092,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Uses the equation itself for each root, then the symmetric sums. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Uses the equation itself for each root, then the symmetric sums. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-01T10:30:00Z"
         },
         {
@@ -1133,6 +1146,10 @@
       "mode": "roots"
     },
     "marks": 2,
+    "mark_scheme": [
+      "M1 for the square of the sum of the roots minus twice the sum of the products of pairs, with 2 and -1",
+      "A1 for 6"
+    ],
     "explanation": "For ax⁴ + bx³ + cx² + ... the sum of the roots is -b/a = 2 and the sum of the products of pairs is c/a = -1. So the sum of the squares is 2² - 2 × (-1) = 6.",
     "hint": "The same identity works for four roots: the sum of the squares is (sum of the roots)² minus twice the sum of the products of pairs.",
     "relies_on": [
@@ -1165,7 +1182,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Uses Σα² = (Σα)² - 2Σαβ for a quartic. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Uses Σα² = (Σα)² - 2Σαβ for a quartic. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-01T10:30:00Z"
         },
         {
@@ -1219,6 +1236,7 @@
       "mode": "roots"
     },
     "marks": 2,
+    "mark_scheme": ["M1 for (α + β + γ)/(αβγ) with 3 and 4", "A1 for 3/4"],
     "explanation": "1/(αβ) + 1/(βγ) + 1/(γα) = (γ + α + β)/(αβγ). Here α + β + γ = 6/2 = 3 and αβγ = 8/2 = 4, so the value is 3/4.",
     "hint": "Put the three fractions over the common denominator αβγ. Remember to divide the coefficients by 2.",
     "relies_on": [
@@ -1251,7 +1269,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Uses Σ1/(αβ) = Σα/αβγ with a leading coefficient of 2. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Uses Σ1/(αβ) = Σα/αβγ with a leading coefficient of 2. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-01T10:30:00Z"
         },
         {
@@ -1306,6 +1324,7 @@
       "mode": "roots"
     },
     "marks": 2,
+    "mark_scheme": ["M1 for (α + β)² - 2αβ with α + β = -p and αβ = q", "A1 for p² - 2q"],
     "explanation": "α + β = -p and αβ = q, so α² + β² = (α + β)² - 2αβ = p² - 2q.",
     "hint": "α + β = -p and αβ = q. Use α² + β² = (α + β)² - 2αβ.",
     "relies_on": [
@@ -1338,7 +1357,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Sum of squares of the roots of a quadratic, in letters. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Sum of squares of the roots of a quadratic, in letters. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-01T10:30:00Z"
         },
         {
@@ -1385,6 +1404,7 @@
       "mode": "roots"
     },
     "marks": 2,
+    "mark_scheme": ["M1 for (α + β)/(αβ) with α + β = -p and αβ = q", "A1 for -p/q"],
     "explanation": "1/α + 1/β = (α + β)/(αβ). Here α + β = -p and αβ = q, so the value is -p/q.",
     "hint": "Put the two fractions over the common denominator αβ.",
     "relies_on": [
@@ -1417,7 +1437,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Sum of reciprocals of the roots of a quadratic, in letters. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Sum of reciprocals of the roots of a quadratic, in letters. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-01T10:30:00Z"
         },
         {
@@ -1472,6 +1492,7 @@
       "mode": "roots"
     },
     "marks": 2,
+    "mark_scheme": ["M1 for (α + β + γ)² - 2(αβ + βγ + γα) with -p and q", "A1 for p² - 2q"],
     "explanation": "α + β + γ = -p and αβ + βγ + γα = q, so α² + β² + γ² = (-p)² - 2q = p² - 2q. The answer does not involve r.",
     "hint": "α + β + γ = -p and αβ + βγ + γα = q. Use (α + β + γ)² = α² + β² + γ² + 2(αβ + βγ + γα).",
     "relies_on": [
@@ -1504,7 +1525,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Sum of squares of the roots of a cubic, in letters. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Sum of squares of the roots of a cubic, in letters. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-01T10:30:00Z"
         },
         {
@@ -1551,6 +1572,7 @@
       "mode": "roots"
     },
     "marks": 2,
+    "mark_scheme": ["M1 for (αβ + βγ + γα)/(αβγ) with q and -r", "A1 for -q/r"],
     "explanation": "1/α + 1/β + 1/γ = (αβ + βγ + γα)/(αβγ). Here αβ + βγ + γα = q and αβγ = -r, so the value is -q/r.",
     "hint": "Put the three fractions over the common denominator αβγ, then use the relations for a cubic.",
     "relies_on": [
@@ -1583,7 +1605,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Sum of reciprocals of the roots of a cubic, in letters. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Sum of reciprocals of the roots of a cubic, in letters. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-01T10:30:00Z"
         },
         {

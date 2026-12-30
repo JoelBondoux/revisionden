@@ -544,7 +544,7 @@
     "verify": { "method": "newton_raphson", "function": "x^2 - 7", "start": "3", "steps": 2 },
     "marks": 4,
     "hint": "f'(x) = 2x. Apply the Newton-Raphson formula once to get x_2, then again from x_2. Keep fractions or every calculator digit between steps.",
-    "explanation": "f'(x) = 2x. x_2 = 3 - (9 - 7)/6 = 8/3. Then f(8/3) = 64/9 - 7 = 1/9 and f'(8/3) = 16/3, so x_3 = 8/3 - (1/9)/(16/3) = 8/3 - 1/48 = 127/48 = 2.64583... to 4 decimal places.",
+    "explanation": "f'(x) = 2x. x_2 = 3 - (9 - 7)/6 = 8/3. Then f(8/3) = 64/9 - 7 = 1/9 and f'(8/3) = 16/3, so x_3 = 8/3 - (1/9)/(16/3) = 8/3 - 1/48 = 127/48 = 2.64583..., which is 2.6458 to 4 decimal places.",
     "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference I2",
     "checked_by": ["maths-engine", "author"],
     "facts": [
@@ -577,7 +577,7 @@
           "tool_version": "S6 writer 2026-12-15",
           "result": "pass",
           "at": "2026-12-15T11:00:00Z",
-          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference I2); no Pearson document was read. Answer worked out by the maths engine from the function or equation in the question (verify.method newton_raphson); this session supplied no working for the engine to trust. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference I2); no Pearson document was read. Answer worked out by the maths engine from the function or equation in the question (verify.method newton_raphson); this session supplied no working for the engine to trust. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer. Changed on 2026-12-30 after a review of the question bank: explanation."
         },
         {
           "name": "quote-check",
@@ -591,9 +591,9 @@
           "name": "human-approval",
           "result": "pass",
           "tool": "human:owner",
-          "tool_version": "sign-off 2026-12-15",
-          "at": "2026-12-15T17:48:13Z",
-          "notes": "The owner read all 37 numerical methods questions (I1 to I4), with their answers and explanations, including the reworded i1-0109 prompt and i2-0112 explanation the owner asked for, and approved them. Wording unchanged since the owner read it."
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:08:29Z",
+          "notes": "The owner read the before and after wording of every previously approved question that the question bank review changed, commented on four others, and approved this one as shown."
         }
       ]
     }
@@ -681,12 +681,12 @@
     "difficulty": 2,
     "learning_point": "alevel-maths-i2-lp-when-newton-raphson-fails",
     "expected_seconds": 70,
-    "prompt": "f(x) = x^3 - 12x + 4. The Newton-Raphson method cannot start from a value where f'(x) = 0. Find f'(2).",
-    "answer": { "value": "0", "subject": "f'(2)" },
-    "verify": { "method": "derivative", "function": "x^3 - 12x + 4", "at": "2" },
+    "prompt": "f(x) = x^3 - 12x + 4. The Newton-Raphson method cannot start from a value of x where f'(x) = 0. Find the positive value of x that the method cannot start from.",
+    "answer": { "value": "2" },
+    "verify": { "expression": "sqrt(12/3)" },
     "marks": 2,
-    "hint": "Differentiate f, then put in the value of x.",
-    "explanation": "f'(x) = 3x^2 - 12. When x = 2 this is 12 - 12, so the gradient there is zero and the method cannot start from x = 2.",
+    "hint": "Differentiate f, then solve f'(x) = 0.",
+    "explanation": "f'(x) = 3x^2 - 12. This is 0 when x^2 = 12/3 = 4, so x = 2 or x = -2. The positive value is x = 2. At x = 2, the derivative is zero, so the Newton-Raphson formula would involve division by zero and cannot be used.",
     "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference I2",
     "checked_by": ["maths-engine", "author"],
     "facts": [
@@ -719,7 +719,7 @@
           "tool_version": "S6 writer 2026-12-15",
           "result": "pass",
           "at": "2026-12-15T11:00:00Z",
-          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference I2); no Pearson document was read. Answer worked out by the maths engine from the function or equation in the question (verify.method derivative); this session supplied no working for the engine to trust. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference I2); no Pearson document was read. Answer worked out by the maths engine from the function or equation in the question (verify.method derivative); this session supplied no working for the engine to trust. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer. Changed on 2026-12-30 after a review of the question bank: question, answer, engine check, hint, explanation."
         },
         {
           "name": "quote-check",
@@ -733,9 +733,9 @@
           "name": "human-approval",
           "result": "pass",
           "tool": "human:owner",
-          "tool_version": "sign-off 2026-12-15",
-          "at": "2026-12-15T17:48:13Z",
-          "notes": "The owner read all 37 numerical methods questions (I1 to I4), with their answers and explanations, including the reworded i1-0109 prompt and i2-0112 explanation the owner asked for, and approved them. Wording unchanged since the owner read it."
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:49:25Z",
+          "notes": "The owner was shown the final wording, reworded at their request after the question bank review, and approved it."
         }
       ]
     }

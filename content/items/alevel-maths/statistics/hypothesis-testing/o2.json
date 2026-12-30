@@ -80,7 +80,7 @@
     "difficulty": 2,
     "learning_point": "alevel-maths-o2-lp-the-p-value-of-a-test",
     "expected_seconds": 230,
-    "prompt": "A footballer claims that she scores 80% of her penalties. Her coach believes that the true figure is lower. She takes 6 penalties, whose outcomes are independent, and scores 3. A 1-tail test at the 5% significance level tests H0: p = 0.8 against H1: p < 0.8, where p is the probability that she scores a penalty. Under H0 the number scored is X ~ B(6, 0.8). Find the p-value, P(X ≤ 3). Give your answer as a decimal.",
+    "prompt": "A footballer claims that she scores 80% of her penalties. Her coach believes that the true figure is lower. She takes 6 penalties, whose outcomes are independent, and scores 3. A 1-tail test at the 5% significance level tests H0: p = 0.8 against H1: p < 0.8, where p is the probability that she scores a penalty. Under H0 the number scored is X ~ B(6, 0.8). Find the p-value, P(X ≤ 3). Give your answer as an exact decimal.",
     "answer": { "value": "0.09888" },
     "verify": {
       "expression": "0.2^6 + 6*0.8*0.2^5 + (6*5)/(2*1)*0.8^2*0.2^4 + (6*5*4)/(3*2*1)*0.8^3*0.2^3"
@@ -128,7 +128,7 @@
           "tool_version": "S6 writer 2026-12-15",
           "result": "pass",
           "at": "2026-12-22T06:30:00Z",
-          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference O2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference O2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer. Changed on 2026-12-30 after a review of the question bank: question."
         },
         {
           "name": "quote-check",
@@ -142,9 +142,9 @@
           "name": "human-approval",
           "result": "pass",
           "tool": "human:owner",
-          "tool_version": "sign-off 2026-12-15",
-          "at": "2026-12-22T09:49:54Z",
-          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q7's working and Q9's prompt in the owner's approved wording."
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:08:29Z",
+          "notes": "The owner read the before and after wording of every previously approved question that the question bank review changed, commented on four others, and approved this one as shown."
         }
       ]
     }

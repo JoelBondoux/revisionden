@@ -32,6 +32,6 @@ testChemistrySet({
     'gcse-chemistry-9-3-1-0105': 'df18d92504d7',
     'gcse-chemistry-9-4-1-0101': '9475f0be9fce',
     'gcse-chemistry-9-4-1-0102': '8018f2a60f4f',
-    'gcse-chemistry-9-4-1-0103': 'f7ddcf9603ce',
+    'gcse-chemistry-9-4-1-0103': 'dd2d57e88283',
   },
 });

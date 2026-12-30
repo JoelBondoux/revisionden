@@ -426,11 +426,8 @@
     "difficulty": 4,
     "learning_point": "alevel-fm-core-g3-lp-area-of-one-loop",
     "expected_seconds": 240,
-    "prompt": "One loop of the curve with polar equation r = 2 cos 3θ is traced for -π/6 ≤ θ ≤ π/6. The area of this loop is kπ. Find the value of k.",
-    "answer": {
-      "value": "1/3",
-      "subject": "k"
-    },
+    "prompt": "One loop of the curve with polar equation r = 2 cos 3θ is traced for -π/6 ≤ θ ≤ π/6. The area of this loop is kπ. Find the value of k. Give your answer as a fraction.",
+    "answer": { "value": "1/3", "subject": "k", "form": "fraction" },
     "verify": {
       "method": "integral",
       "function": "(1/2)*(2*cos(3*t))^2/pi",
@@ -473,7 +470,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE G3). Half the integral of r squared between the limits is 1.0471975512. The key was checked numerically to 40 digits when the item was written, and the maths engine works it out again from the verify block.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE G3). Half the integral of r squared between the limits is 1.0471975512. The key was checked numerically to 40 digits when the item was written, and the maths engine works it out again from the verify block. Changed on 2026-12-30 after a review of the question bank: question, answer.",
           "at": "2026-12-11T04:30:00Z"
         },
         {
@@ -510,11 +507,8 @@
     "difficulty": 4,
     "learning_point": "alevel-fm-core-g3-lp-area-of-one-loop",
     "expected_seconds": 240,
-    "prompt": "One loop of the curve with polar equation r = 4 sin 3θ is traced for 0 ≤ θ ≤ π/3. The area of this loop is kπ. Find the value of k.",
-    "answer": {
-      "value": "4/3",
-      "subject": "k"
-    },
+    "prompt": "One loop of the curve with polar equation r = 4 sin 3θ is traced for 0 ≤ θ ≤ π/3. The area of this loop is kπ. Find the value of k. Give your answer as a fraction.",
+    "answer": { "value": "4/3", "subject": "k", "form": "fraction" },
     "verify": {
       "method": "integral",
       "function": "(1/2)*(4*sin(3*t))^2/pi",
@@ -557,7 +551,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE G3). Half the integral of r squared between the limits is 4.18879020479. The key was checked numerically to 40 digits when the item was written, and the maths engine works it out again from the verify block.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE G3). Half the integral of r squared between the limits is 4.18879020479. The key was checked numerically to 40 digits when the item was written, and the maths engine works it out again from the verify block. Changed on 2026-12-30 after a review of the question bank: question, answer.",
           "at": "2026-12-11T04:30:00Z"
         },
         {
@@ -594,11 +588,8 @@
     "difficulty": 3,
     "learning_point": "alevel-fm-core-g3-lp-area-of-a-sector",
     "expected_seconds": 240,
-    "prompt": "A curve has polar equation r = 2θ for 0 ≤ θ ≤ π. The area of the region bounded by the curve and the half-line θ = π is kπ³. Find the value of k.",
-    "answer": {
-      "value": "2/3",
-      "subject": "k"
-    },
+    "prompt": "A curve has polar equation r = 2θ for 0 ≤ θ ≤ π. The area of the region bounded by the curve and the half-line θ = π is kπ³. Find the value of k. Give your answer as a fraction.",
+    "answer": { "value": "2/3", "subject": "k", "form": "fraction" },
     "verify": {
       "method": "integral",
       "function": "(1/2)*(2*t)^2/pi^3",
@@ -641,7 +632,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE G3). Half the integral of r squared between the limits is 20.6708511202. The key was checked numerically to 40 digits when the item was written, and the maths engine works it out again from the verify block.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE G3). Half the integral of r squared between the limits is 20.6708511202. The key was checked numerically to 40 digits when the item was written, and the maths engine works it out again from the verify block. Changed on 2026-12-30 after a review of the question bank: question, answer.",
           "at": "2026-12-11T04:30:00Z"
         },
         {
@@ -762,7 +753,7 @@
     "difficulty": 4,
     "learning_point": "alevel-fm-core-g3-lp-area-of-a-sector",
     "expected_seconds": 240,
-    "prompt": "A curve has polar equation r = 2 + cos θ. Find the area of the region bounded by the curve, the initial line and the half-line θ = π/2. Give your answer to 3 significant figures.",
+    "prompt": "A curve has polar equation r = 2 + cos θ for 0 ≤ θ ≤ π/2. Find the area of the region bounded by the curve, the initial line and the half-line θ = π/2. Give your answer to 3 significant figures.",
     "answer": {
       "value": "5.53",
       "significant_figures": 3
@@ -809,7 +800,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE G3). Half the integral of r squared between the limits is 5.53429173529. The key was checked numerically to 40 digits when the item was written, and the maths engine works it out again from the verify block.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE G3). Half the integral of r squared between the limits is 5.53429173529. The key was checked numerically to 40 digits when the item was written, and the maths engine works it out again from the verify block. Changed on 2026-12-30 after a review of the question bank: question.",
           "at": "2026-12-11T04:30:00Z"
         },
         {

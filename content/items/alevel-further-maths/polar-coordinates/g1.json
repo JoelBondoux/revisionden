@@ -829,7 +829,7 @@
     },
     "marks": 1,
     "explanation": "The point is on the positive y-axis, so θ = π/2. So k = 1/2.",
-    "hint": "Use tan θ = y/x, and check which quadrant the point is in.",
+    "hint": "Sketch the point first. Which axis is it on, and what angle does that axis make with the positive x-axis?",
     "relies_on": ["alevel-further-maths-result-polar-and-cartesian-coordinates"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement G1 (Polar coordinates); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
@@ -856,7 +856,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE G1). θ = 1/2π. The key was checked numerically to 40 digits when the item was written, and the maths engine works it out again from the verify block.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE G1). θ = 1/2π. The key was checked numerically to 40 digits when the item was written, and the maths engine works it out again from the verify block. Changed on 2026-12-30 after a review of the question bank: hint.",
           "at": "2026-12-11T04:30:00Z"
         },
         {
