@@ -73,7 +73,7 @@ def _items(template):
 def test_the_fifteen_grams_items_are_byte_identical_after_the_template_was_generalised():
     """The owner is reviewing them: sharing the template must not change one character."""
     assert isinstance(VOLUMES, Volumes) and len(BY_MASS) == 3
-    wrong = [m for m in build.check(ITEMS, course=COURSE) if "-7-3-5-concentration-mass-cm3-" in m]
+    wrong = [m for m in build.check(ITEMS, course=COURSE) if "-concentration-mass-cm3-" in m]
     assert wrong == []
     total = 0
     for template in BY_MASS:

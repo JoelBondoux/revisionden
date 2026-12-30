@@ -146,6 +146,7 @@
     "learning_point": "gcse-chemistry-3-4-1-lp-reactivity-of-metals",
     "expected_seconds": 45,
     "prompt": "Equal-sized pieces of metals P, Q and R are added to the same dilute acid. P bubbles slowly, Q bubbles very quickly and R does not bubble. Which metal forms its positive ions most easily?",
+    "diagram_ref": "gcse-chemistry-3-4-1-0103-diagram",
     "answer": {
       "accepted": ["Q", "metal Q", "it is Q", "it is metal Q"]
     },

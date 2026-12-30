@@ -1,0 +1,37 @@
+{
+  "id": "gcse-physics-10-1-2-0102-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 196\"><circle class=\"d-dash\" cx=\"134\" cy=\"100\" r=\"50\"/><circle class=\"d-dash\" cx=\"134\" cy=\"100\" r=\"88\"/><circle class=\"d-shape-2\" cx=\"134\" cy=\"100\" r=\"20\"/><text class=\"d-small\" x=\"134\" y=\"137.9\" text-anchor=\"middle\">Earth</text><circle class=\"d-solid\" cx=\"184\" cy=\"100\" r=\"8\"/><circle class=\"d-solid\" cx=\"222\" cy=\"100\" r=\"8\"/><text class=\"d-label\" x=\"184\" y=\"83.6\" text-anchor=\"middle\">A</text><text class=\"d-label\" x=\"242\" y=\"105.6\" text-anchor=\"middle\">B</text><text class=\"d-small\" x=\"314\" y=\"192.9\" text-anchor=\"end\">not to scale</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-more.mjs",
+  "data": {},
+  "alt": "Two satellites, A and B, in circular orbits round the Earth, not to scale. A is on the smaller orbit and B is on the larger one.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Space physics (page 45)",
+      "quote": "explain for circular orbits how the force of gravity can lead to changing velocity of a planet but unchanged speed, and explain how, for a stable orbit, the radius must change if this speed changes (qualitative only)",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T00:49:19Z",
+        "notes": "The product owner approved the drawing on 2026-12-30, after looking at pictures of the 47 new ones and asking for changes to four others. This covers the drawing, not its question's wording or its text for read aloud."
+      }
+    ]
+  }
+}

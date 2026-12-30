@@ -1,0 +1,37 @@
+{
+  "id": "gcse-physics-3-1-4-0103-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 184\"><line class=\"d-line\" x1=\"12\" y1=\"172\" x2=\"308\" y2=\"172\"/><line class=\"d-thin\" x1=\"20\" y1=\"172\" x2=\"14\" y2=\"180\"/><line class=\"d-thin\" x1=\"34\" y1=\"172\" x2=\"28\" y2=\"180\"/><line class=\"d-thin\" x1=\"48\" y1=\"172\" x2=\"42\" y2=\"180\"/><line class=\"d-thin\" x1=\"62\" y1=\"172\" x2=\"56\" y2=\"180\"/><line class=\"d-thin\" x1=\"76\" y1=\"172\" x2=\"70\" y2=\"180\"/><line class=\"d-thin\" x1=\"90\" y1=\"172\" x2=\"84\" y2=\"180\"/><line class=\"d-thin\" x1=\"104\" y1=\"172\" x2=\"98\" y2=\"180\"/><line class=\"d-thin\" x1=\"118\" y1=\"172\" x2=\"112\" y2=\"180\"/><line class=\"d-thin\" x1=\"132\" y1=\"172\" x2=\"126\" y2=\"180\"/><line class=\"d-thin\" x1=\"146\" y1=\"172\" x2=\"140\" y2=\"180\"/><line class=\"d-thin\" x1=\"160\" y1=\"172\" x2=\"154\" y2=\"180\"/><line class=\"d-thin\" x1=\"174\" y1=\"172\" x2=\"168\" y2=\"180\"/><line class=\"d-thin\" x1=\"188\" y1=\"172\" x2=\"182\" y2=\"180\"/><line class=\"d-thin\" x1=\"202\" y1=\"172\" x2=\"196\" y2=\"180\"/><line class=\"d-thin\" x1=\"216\" y1=\"172\" x2=\"210\" y2=\"180\"/><line class=\"d-thin\" x1=\"230\" y1=\"172\" x2=\"224\" y2=\"180\"/><line class=\"d-thin\" x1=\"244\" y1=\"172\" x2=\"238\" y2=\"180\"/><line class=\"d-thin\" x1=\"258\" y1=\"172\" x2=\"252\" y2=\"180\"/><line class=\"d-thin\" x1=\"272\" y1=\"172\" x2=\"266\" y2=\"180\"/><line class=\"d-thin\" x1=\"286\" y1=\"172\" x2=\"280\" y2=\"180\"/><line class=\"d-thin\" x1=\"300\" y1=\"172\" x2=\"294\" y2=\"180\"/><line class=\"d-line\" x1=\"20\" y1=\"62\" x2=\"300\" y2=\"162\"/><line class=\"d-thin\" x1=\"20\" y1=\"62\" x2=\"20\" y2=\"172\"/><polygon class=\"d-shape-2\" points=\"46,43.7 87.5,58.5 81.4,75.4 40,60.6\"/><circle class=\"d-solid\" cx=\"47.4\" cy=\"66.5\" r=\"5\"/><circle class=\"d-solid\" cx=\"71.9\" cy=\"75.2\" r=\"5\"/><line class=\"d-accent\" x1=\"58.7\" y1=\"44\" x2=\"77.5\" y2=\"50.7\"/><line class=\"d-thin\" x1=\"69.4\" y1=\"43.6\" x2=\"66\" y2=\"30\"/><text class=\"d-small\" x=\"62\" y=\"22.9\" text-anchor=\"middle\">card 0.1 m</text><line class=\"d-thin\" x1=\"146\" y1=\"107\" x2=\"146\" y2=\"66\"/><rect class=\"d-solid\" x=\"137\" y=\"58\" width=\"18\" height=\"12\"/><line class=\"d-thin\" x1=\"250\" y1=\"144.1\" x2=\"250\" y2=\"100\"/><rect class=\"d-solid\" x=\"241\" y=\"92\" width=\"18\" height=\"12\"/><text class=\"d-small\" x=\"164\" y=\"26.9\" text-anchor=\"middle\">first gate</text><text class=\"d-small\" x=\"164\" y=\"44.9\" text-anchor=\"middle\">0.2 s</text><text class=\"d-small\" x=\"258\" y=\"62.9\" text-anchor=\"middle\">second gate</text><text class=\"d-small\" x=\"258\" y=\"80.9\" text-anchor=\"middle\">0.05 s</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-more.mjs",
+  "data": {},
+  "alt": "A trolley carrying a card 0.1 m long rolls down a ramp through two light gates. The card takes 0.2 s to pass the first gate and 0.05 s to pass the second.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Forces and motion (page 36)",
+      "quote": "make measurements of distances and times, calculate speeds, and make and use graphs of these to determine the speeds and accelerations involved.",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T00:49:19Z",
+        "notes": "The product owner approved the drawing on 2026-12-30, after looking at pictures of the 47 new ones and asking for changes to four others. This covers the drawing, not its question's wording or its text for read aloud."
+      }
+    ]
+  }
+}

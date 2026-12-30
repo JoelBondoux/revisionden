@@ -1,0 +1,37 @@
+{
+  "id": "gcse-chemistry-3-2-1-0101-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 198\"><path class=\"d-shape\" d=\"M178 92 V146 Q178 168 200 168 Q222 168 222 146 V92 Z\"/><path class=\"d-line\" d=\"M178 40 V146 Q178 168 200 168 Q222 168 222 146 V40\"/><path class=\"d-line\" d=\"M40 62 H190 V144\"/><path class=\"d-line\" d=\"M40 74 H178 Q178 74 178 80 V144\"/><circle class=\"d-line\" cx=\"184\" cy=\"156\" r=\"3.5\"/><circle class=\"d-line\" cx=\"193\" cy=\"136\" r=\"3.5\"/><circle class=\"d-line\" cx=\"209\" cy=\"124\" r=\"3.5\"/><circle class=\"d-line\" cx=\"200\" cy=\"108\" r=\"3.5\"/><polygon class=\"d-solid\" points=\"96,68 85.9,63.7 85.9,72.3\"/><text class=\"d-small\" x=\"78\" y=\"46.9\" text-anchor=\"middle\">gas in</text><text class=\"d-small\" x=\"200\" y=\"190.9\" text-anchor=\"middle\">limewater</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-chemistry.mjs",
+  "data": {},
+  "alt": "A delivery tube carries a gas into a test tube of limewater, where it bubbles through.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Chemistry: Chemical changes (page 24)",
+      "quote": "describe tests to identify selected gases including oxygen, hydrogen, carbon dioxide and chlorine.",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T00:49:19Z",
+        "notes": "The product owner approved the drawing on 2026-12-30, after looking at pictures of the 47 new ones and asking for changes to four others. This covers the drawing, not its question's wording or its text for read aloud."
+      }
+    ]
+  }
+}

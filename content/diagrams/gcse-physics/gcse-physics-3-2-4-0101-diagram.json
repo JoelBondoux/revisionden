@@ -1,0 +1,37 @@
+{
+  "id": "gcse-physics-3-2-4-0101-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 188\"><line class=\"d-line\" x1=\"90\" y1=\"20\" x2=\"230\" y2=\"20\"/><line class=\"d-thin\" x1=\"98\" y1=\"20\" x2=\"106\" y2=\"10\"/><line class=\"d-thin\" x1=\"112\" y1=\"20\" x2=\"120\" y2=\"10\"/><line class=\"d-thin\" x1=\"126\" y1=\"20\" x2=\"134\" y2=\"10\"/><line class=\"d-thin\" x1=\"140\" y1=\"20\" x2=\"148\" y2=\"10\"/><line class=\"d-thin\" x1=\"154\" y1=\"20\" x2=\"162\" y2=\"10\"/><line class=\"d-thin\" x1=\"168\" y1=\"20\" x2=\"176\" y2=\"10\"/><line class=\"d-thin\" x1=\"182\" y1=\"20\" x2=\"190\" y2=\"10\"/><line class=\"d-thin\" x1=\"196\" y1=\"20\" x2=\"204\" y2=\"10\"/><line class=\"d-thin\" x1=\"210\" y1=\"20\" x2=\"218\" y2=\"10\"/><line class=\"d-thin\" x1=\"224\" y1=\"20\" x2=\"232\" y2=\"10\"/><path class=\"d-line\" d=\"M160 20 V32 Q174 36 170 46 Q165 54 154 46\"/><ellipse class=\"d-line\" cx=\"160\" cy=\"56\" rx=\"5\" ry=\"10\"/><ellipse class=\"d-line\" cx=\"160\" cy=\"72\" rx=\"5\" ry=\"10\"/><ellipse class=\"d-line\" cx=\"160\" cy=\"88\" rx=\"5\" ry=\"10\"/><ellipse class=\"d-line\" cx=\"160\" cy=\"104\" rx=\"5\" ry=\"10\"/><path class=\"d-line\" d=\"M128 138 Q160 92 192 138\"/><polygon class=\"d-shape-2\" points=\"122,138 198,138 186,176 134,176\"/><circle class=\"d-shape\" cx=\"134\" cy=\"133\" r=\"8\"/><circle class=\"d-shape\" cx=\"148\" cy=\"133\" r=\"8\"/><circle class=\"d-shape\" cx=\"172\" cy=\"133\" r=\"8\"/><circle class=\"d-shape\" cx=\"186\" cy=\"133\" r=\"8\"/><text class=\"d-small\" x=\"182\" y=\"44.9\">hook</text><text class=\"d-small\" x=\"176\" y=\"84.9\">chain</text><text class=\"d-small\" x=\"206\" y=\"162.9\">basket</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-more.mjs",
+  "data": {},
+  "alt": "A basket of flowers hangs from a chain. The top of the chain is on a hook fixed to the ceiling.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Forces and motion (page 37)",
+      "quote": "recall Newton’s Third Law and apply it to examples of equilibrium situations",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T00:49:19Z",
+        "notes": "The product owner approved the drawing on 2026-12-30, after looking at pictures of the 47 new ones and asking for changes to four others. This covers the drawing, not its question's wording or its text for read aloud."
+      }
+    ]
+  }
+}

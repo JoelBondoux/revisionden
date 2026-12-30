@@ -27,7 +27,7 @@ from fractions import Fraction
 
 from app.templates import gcse_chemistry
 from app.templates.core import IntParam, Rule, Template, draw_params, generate
-from app.templates.gcse_chemistry import _leaf
+from app.templates.gcse_chemistry import _leaf, for_both_tiers
 from app.templates.gcse_physics import _show, _times
 
 # How a number with a given count of decimal places must be written: plain and exact, no
@@ -311,7 +311,9 @@ VOLUMES = Volumes(
     },
 )
 
-TEMPLATES = _family(VOLUMES)
+# In the order of ``ask``; finding the mass of solute is for both tiers (owner, 2026-12-30).
+TEMPLATES = [for_both_tiers(template) if unknown == "m" else template
+             for unknown, template in zip(VOLUMES.ask, _family(VOLUMES))]
 
 
 def _dm3_pairs(marker: str) -> frozenset:

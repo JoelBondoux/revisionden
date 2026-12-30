@@ -1,10 +1,10 @@
 [
   {
-    "id": "gcse-chemistry-7-3-5-t-concentration-mass-cm3-find-mass-of-solute-01",
-    "topic": "gcse-chemistry-7-3-5",
+    "id": "gcse-chemistry-7-7-3-t-concentration-mass-cm3-find-mass-of-solute-01",
+    "topic": "gcse-chemistry-7-7-3",
     "type": "numeric",
     "difficulty": 3,
-    "learning_point": "gcse-chemistry-7-3-5-lp-concentration-mass-cm3-convert",
+    "learning_point": "gcse-chemistry-7-7-3-lp-concentration-mass-cm3-convert",
     "expected_seconds": 120,
     "prompt": "A solution has a concentration of 56 g/dm³. Calculate the mass of solute in 150 cm³ of the solution. Give your answer in grams (g).",
     "look_alike": "concentration-volume-in-cm3",
@@ -17,7 +17,7 @@
     "exact": { "quantity": "mass" },
     "relies_on": ["gcse-chemistry-result-concentration-mass", "gcse-chemistry-result-dm3-cm3"],
     "tags": ["calculation", "convert"],
-    "source_ref": "DfE GCSE chemistry subject content DfE-C7.3.5",
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.7.3",
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
@@ -26,15 +26,15 @@
         "title": "Biology, Chemistry and Physics: GCSE subject content",
         "document_ref": "June 2015 (file updated May 2019)",
         "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
-        "location": "Chemistry: Chemical analysis (page 28)",
-        "quote": "explain how the mass of a solute and the volume of the solution is related to the concentration of the solution.",
+        "location": "Chemistry: Chemical analysis (page 29)",
+        "quote": "change the subject of a mathematical equation (3b and 3c)",
         "retrieved_at": "2026-12-08",
         "supports": ["question"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       }
     ],
     "template": {
-      "id": "gcse-chemistry-7-3-5-concentration-mass-cm3-find-mass-of-solute",
+      "id": "gcse-chemistry-7-7-3-concentration-mass-cm3-find-mass-of-solute",
       "version": 1,
       "seed": 1
     },
@@ -46,16 +46,16 @@
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "gcse-chemistry-7-3-5-concentration-mass-cm3-find-mass-of-solute v1",
-          "at": "2026-12-16T01:44:32Z",
-          "notes": "Generated from template gcse-chemistry-7-3-5-concentration-mass-cm3-find-mass-of-solute (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "gcse-chemistry-7-7-3-concentration-mass-cm3-find-mass-of-solute v1",
+          "at": "2026-12-30T01:08:58Z",
+          "notes": "Generated from template gcse-chemistry-7-7-3-concentration-mass-cm3-find-mass-of-solute (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-16T01:44:32Z",
+          "at": "2026-12-30T01:08:58Z",
           "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
         },
         {
@@ -63,7 +63,7 @@
           "result": "pass",
           "tool": "revisionden-exact-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-16T01:44:46Z",
+          "at": "2026-12-30T01:09:36Z",
           "notes": "g is a unit of mass"
         },
         {
@@ -71,8 +71,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-16T01:44:47Z",
-          "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          "at": "2026-12-30T01:09:36Z",
+          "notes": "citation 1: found on page 29 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         },
         {
           "name": "human-approval",
@@ -86,11 +86,11 @@
     }
   },
   {
-    "id": "gcse-chemistry-7-3-5-t-concentration-mass-cm3-find-mass-of-solute-02",
-    "topic": "gcse-chemistry-7-3-5",
+    "id": "gcse-chemistry-7-7-3-t-concentration-mass-cm3-find-mass-of-solute-02",
+    "topic": "gcse-chemistry-7-7-3",
     "type": "numeric",
     "difficulty": 3,
-    "learning_point": "gcse-chemistry-7-3-5-lp-concentration-mass-cm3-convert",
+    "learning_point": "gcse-chemistry-7-7-3-lp-concentration-mass-cm3-convert",
     "expected_seconds": 120,
     "prompt": "A solution has a concentration of 76 g/dm³. Calculate the mass of solute in 150 cm³ of the solution. Give your answer in grams (g).",
     "look_alike": "concentration-volume-in-cm3",
@@ -103,7 +103,7 @@
     "exact": { "quantity": "mass" },
     "relies_on": ["gcse-chemistry-result-concentration-mass", "gcse-chemistry-result-dm3-cm3"],
     "tags": ["calculation", "convert"],
-    "source_ref": "DfE GCSE chemistry subject content DfE-C7.3.5",
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.7.3",
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
@@ -112,15 +112,15 @@
         "title": "Biology, Chemistry and Physics: GCSE subject content",
         "document_ref": "June 2015 (file updated May 2019)",
         "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
-        "location": "Chemistry: Chemical analysis (page 28)",
-        "quote": "explain how the mass of a solute and the volume of the solution is related to the concentration of the solution.",
+        "location": "Chemistry: Chemical analysis (page 29)",
+        "quote": "change the subject of a mathematical equation (3b and 3c)",
         "retrieved_at": "2026-12-08",
         "supports": ["question"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       }
     ],
     "template": {
-      "id": "gcse-chemistry-7-3-5-concentration-mass-cm3-find-mass-of-solute",
+      "id": "gcse-chemistry-7-7-3-concentration-mass-cm3-find-mass-of-solute",
       "version": 1,
       "seed": 2
     },
@@ -132,16 +132,16 @@
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "gcse-chemistry-7-3-5-concentration-mass-cm3-find-mass-of-solute v1",
-          "at": "2026-12-16T01:44:32Z",
-          "notes": "Generated from template gcse-chemistry-7-3-5-concentration-mass-cm3-find-mass-of-solute (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "gcse-chemistry-7-7-3-concentration-mass-cm3-find-mass-of-solute v1",
+          "at": "2026-12-30T01:08:58Z",
+          "notes": "Generated from template gcse-chemistry-7-7-3-concentration-mass-cm3-find-mass-of-solute (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-16T01:44:32Z",
+          "at": "2026-12-30T01:08:58Z",
           "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
         },
         {
@@ -149,7 +149,7 @@
           "result": "pass",
           "tool": "revisionden-exact-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-16T01:44:47Z",
+          "at": "2026-12-30T01:09:37Z",
           "notes": "g is a unit of mass"
         },
         {
@@ -157,8 +157,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-16T01:44:48Z",
-          "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          "at": "2026-12-30T01:09:38Z",
+          "notes": "citation 1: found on page 29 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         },
         {
           "name": "human-approval",
@@ -172,11 +172,11 @@
     }
   },
   {
-    "id": "gcse-chemistry-7-3-5-t-concentration-mass-cm3-find-mass-of-solute-03",
-    "topic": "gcse-chemistry-7-3-5",
+    "id": "gcse-chemistry-7-7-3-t-concentration-mass-cm3-find-mass-of-solute-03",
+    "topic": "gcse-chemistry-7-7-3",
     "type": "numeric",
     "difficulty": 3,
-    "learning_point": "gcse-chemistry-7-3-5-lp-concentration-mass-cm3-convert",
+    "learning_point": "gcse-chemistry-7-7-3-lp-concentration-mass-cm3-convert",
     "expected_seconds": 120,
     "prompt": "A solution has a concentration of 8 g/dm³. Calculate the mass of solute in 300 cm³ of the solution. Give your answer in grams (g).",
     "look_alike": "concentration-volume-in-cm3",
@@ -189,7 +189,7 @@
     "exact": { "quantity": "mass" },
     "relies_on": ["gcse-chemistry-result-concentration-mass", "gcse-chemistry-result-dm3-cm3"],
     "tags": ["calculation", "convert"],
-    "source_ref": "DfE GCSE chemistry subject content DfE-C7.3.5",
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.7.3",
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
@@ -198,15 +198,15 @@
         "title": "Biology, Chemistry and Physics: GCSE subject content",
         "document_ref": "June 2015 (file updated May 2019)",
         "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
-        "location": "Chemistry: Chemical analysis (page 28)",
-        "quote": "explain how the mass of a solute and the volume of the solution is related to the concentration of the solution.",
+        "location": "Chemistry: Chemical analysis (page 29)",
+        "quote": "change the subject of a mathematical equation (3b and 3c)",
         "retrieved_at": "2026-12-08",
         "supports": ["question"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       }
     ],
     "template": {
-      "id": "gcse-chemistry-7-3-5-concentration-mass-cm3-find-mass-of-solute",
+      "id": "gcse-chemistry-7-7-3-concentration-mass-cm3-find-mass-of-solute",
       "version": 1,
       "seed": 3
     },
@@ -218,16 +218,16 @@
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "gcse-chemistry-7-3-5-concentration-mass-cm3-find-mass-of-solute v1",
-          "at": "2026-12-16T01:44:32Z",
-          "notes": "Generated from template gcse-chemistry-7-3-5-concentration-mass-cm3-find-mass-of-solute (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "gcse-chemistry-7-7-3-concentration-mass-cm3-find-mass-of-solute v1",
+          "at": "2026-12-30T01:08:58Z",
+          "notes": "Generated from template gcse-chemistry-7-7-3-concentration-mass-cm3-find-mass-of-solute (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-16T01:44:32Z",
+          "at": "2026-12-30T01:08:58Z",
           "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
         },
         {
@@ -235,7 +235,7 @@
           "result": "pass",
           "tool": "revisionden-exact-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-16T01:44:49Z",
+          "at": "2026-12-30T01:09:39Z",
           "notes": "g is a unit of mass"
         },
         {
@@ -243,8 +243,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-16T01:44:50Z",
-          "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          "at": "2026-12-30T01:09:39Z",
+          "notes": "citation 1: found on page 29 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         },
         {
           "name": "human-approval",
@@ -258,11 +258,11 @@
     }
   },
   {
-    "id": "gcse-chemistry-7-3-5-t-concentration-mass-cm3-find-mass-of-solute-04",
-    "topic": "gcse-chemistry-7-3-5",
+    "id": "gcse-chemistry-7-7-3-t-concentration-mass-cm3-find-mass-of-solute-04",
+    "topic": "gcse-chemistry-7-7-3",
     "type": "numeric",
     "difficulty": 3,
-    "learning_point": "gcse-chemistry-7-3-5-lp-concentration-mass-cm3-convert",
+    "learning_point": "gcse-chemistry-7-7-3-lp-concentration-mass-cm3-convert",
     "expected_seconds": 120,
     "prompt": "A solution has a concentration of 70 g/dm³. Calculate the mass of solute in 450 cm³ of the solution. Give your answer in grams (g).",
     "look_alike": "concentration-volume-in-cm3",
@@ -275,7 +275,7 @@
     "exact": { "quantity": "mass" },
     "relies_on": ["gcse-chemistry-result-concentration-mass", "gcse-chemistry-result-dm3-cm3"],
     "tags": ["calculation", "convert"],
-    "source_ref": "DfE GCSE chemistry subject content DfE-C7.3.5",
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.7.3",
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
@@ -284,15 +284,15 @@
         "title": "Biology, Chemistry and Physics: GCSE subject content",
         "document_ref": "June 2015 (file updated May 2019)",
         "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
-        "location": "Chemistry: Chemical analysis (page 28)",
-        "quote": "explain how the mass of a solute and the volume of the solution is related to the concentration of the solution.",
+        "location": "Chemistry: Chemical analysis (page 29)",
+        "quote": "change the subject of a mathematical equation (3b and 3c)",
         "retrieved_at": "2026-12-08",
         "supports": ["question"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       }
     ],
     "template": {
-      "id": "gcse-chemistry-7-3-5-concentration-mass-cm3-find-mass-of-solute",
+      "id": "gcse-chemistry-7-7-3-concentration-mass-cm3-find-mass-of-solute",
       "version": 1,
       "seed": 4
     },
@@ -304,16 +304,16 @@
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "gcse-chemistry-7-3-5-concentration-mass-cm3-find-mass-of-solute v1",
-          "at": "2026-12-16T01:44:32Z",
-          "notes": "Generated from template gcse-chemistry-7-3-5-concentration-mass-cm3-find-mass-of-solute (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "gcse-chemistry-7-7-3-concentration-mass-cm3-find-mass-of-solute v1",
+          "at": "2026-12-30T01:08:58Z",
+          "notes": "Generated from template gcse-chemistry-7-7-3-concentration-mass-cm3-find-mass-of-solute (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-16T01:44:32Z",
+          "at": "2026-12-30T01:08:58Z",
           "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
         },
         {
@@ -321,7 +321,7 @@
           "result": "pass",
           "tool": "revisionden-exact-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-16T01:44:50Z",
+          "at": "2026-12-30T01:09:40Z",
           "notes": "g is a unit of mass"
         },
         {
@@ -329,8 +329,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-16T01:44:51Z",
-          "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          "at": "2026-12-30T01:09:41Z",
+          "notes": "citation 1: found on page 29 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         },
         {
           "name": "human-approval",
@@ -344,11 +344,11 @@
     }
   },
   {
-    "id": "gcse-chemistry-7-3-5-t-concentration-mass-cm3-find-mass-of-solute-05",
-    "topic": "gcse-chemistry-7-3-5",
+    "id": "gcse-chemistry-7-7-3-t-concentration-mass-cm3-find-mass-of-solute-05",
+    "topic": "gcse-chemistry-7-7-3",
     "type": "numeric",
     "difficulty": 3,
-    "learning_point": "gcse-chemistry-7-3-5-lp-concentration-mass-cm3-convert",
+    "learning_point": "gcse-chemistry-7-7-3-lp-concentration-mass-cm3-convert",
     "expected_seconds": 120,
     "prompt": "A solution has a concentration of 8 g/dm³. Calculate the mass of solute in 400 cm³ of the solution. Give your answer in grams (g).",
     "look_alike": "concentration-volume-in-cm3",
@@ -361,7 +361,7 @@
     "exact": { "quantity": "mass" },
     "relies_on": ["gcse-chemistry-result-concentration-mass", "gcse-chemistry-result-dm3-cm3"],
     "tags": ["calculation", "convert"],
-    "source_ref": "DfE GCSE chemistry subject content DfE-C7.3.5",
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.7.3",
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
@@ -370,15 +370,15 @@
         "title": "Biology, Chemistry and Physics: GCSE subject content",
         "document_ref": "June 2015 (file updated May 2019)",
         "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
-        "location": "Chemistry: Chemical analysis (page 28)",
-        "quote": "explain how the mass of a solute and the volume of the solution is related to the concentration of the solution.",
+        "location": "Chemistry: Chemical analysis (page 29)",
+        "quote": "change the subject of a mathematical equation (3b and 3c)",
         "retrieved_at": "2026-12-08",
         "supports": ["question"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       }
     ],
     "template": {
-      "id": "gcse-chemistry-7-3-5-concentration-mass-cm3-find-mass-of-solute",
+      "id": "gcse-chemistry-7-7-3-concentration-mass-cm3-find-mass-of-solute",
       "version": 1,
       "seed": 5
     },
@@ -390,16 +390,16 @@
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "gcse-chemistry-7-3-5-concentration-mass-cm3-find-mass-of-solute v1",
-          "at": "2026-12-16T01:44:32Z",
-          "notes": "Generated from template gcse-chemistry-7-3-5-concentration-mass-cm3-find-mass-of-solute (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "gcse-chemistry-7-7-3-concentration-mass-cm3-find-mass-of-solute v1",
+          "at": "2026-12-30T01:08:58Z",
+          "notes": "Generated from template gcse-chemistry-7-7-3-concentration-mass-cm3-find-mass-of-solute (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-16T01:44:32Z",
+          "at": "2026-12-30T01:08:58Z",
           "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
         },
         {
@@ -407,7 +407,7 @@
           "result": "pass",
           "tool": "revisionden-exact-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-16T01:44:52Z",
+          "at": "2026-12-30T01:09:41Z",
           "notes": "g is a unit of mass"
         },
         {
@@ -415,8 +415,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-16T01:44:52Z",
-          "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          "at": "2026-12-30T01:09:42Z",
+          "notes": "citation 1: found on page 29 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         },
         {
           "name": "human-approval",

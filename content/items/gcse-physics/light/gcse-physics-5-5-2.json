@@ -7,6 +7,7 @@
     "learning_point": "gcse-physics-5-5-2-lp-radiation-balance",
     "expected_seconds": 120,
     "prompt": "Each second, a metal plate in sunlight absorbs 520 J of radiation and emits 380 J. Assume that both rates stay the same and that no energy is transferred in any other way. Calculate how much energy the plate gains in 60 s. Give your answer in joules (J).",
+    "diagram_ref": "gcse-physics-5-5-2-0101-diagram",
     "answer": {
       "value": "8400",
       "unit": "J"

@@ -1,0 +1,37 @@
+{
+  "id": "gcse-physics-6-2-1-0105-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 150\"><path class=\"d-line\" d=\"M154 30 H40 V100 H81\"/><path class=\"d-line\" d=\"M111 100 H182\"/><path class=\"d-line\" d=\"M238 100 H280 V30 H166\"/><line class=\"d-line\" x1=\"154\" y1=\"15\" x2=\"154\" y2=\"45\"/><rect class=\"d-solid\" x=\"163\" y=\"22\" width=\"5\" height=\"16\"/><circle class=\"d-shape\" cx=\"96\" cy=\"100\" r=\"15\"/><line class=\"d-line\" x1=\"85.5\" y1=\"89.5\" x2=\"106.5\" y2=\"110.5\"/><line class=\"d-line\" x1=\"85.5\" y1=\"110.5\" x2=\"106.5\" y2=\"89.5\"/><rect class=\"d-shape\" x=\"182\" y=\"90\" width=\"56\" height=\"20\"/><text class=\"d-small\" x=\"96\" y=\"138.9\" text-anchor=\"middle\">lamp</text><text class=\"d-small\" x=\"210\" y=\"138.9\" text-anchor=\"middle\">added resistor</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-more.mjs",
+  "data": {},
+  "alt": "A circuit diagram with a cell, a lamp and an added resistor, all in series in one loop.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Electricity (page 40)",
+      "quote": "describe the difference between series and parallel circuits, explain why, if two resistors are in series the net resistance is increased, whereas with two in parallel the net resistance is decreased (qualitative explanation only)",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T00:49:19Z",
+        "notes": "The product owner approved the drawing on 2026-12-30, after looking at pictures of the 47 new ones and asking for changes to four others. This covers the drawing, not its question's wording or its text for read aloud."
+      }
+    ]
+  }
+}
