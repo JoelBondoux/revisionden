@@ -1089,11 +1089,11 @@ Seven more templates, 35 draft items, in the same file and folder. They reuse th
 template (`gcse_physics._template`, y = a × b) with a chemistry source, so the arithmetic, the
 exact decimals and the independent recheck are the ones physics already uses.
 
-| Relation                                                    | DfE leaf   | Asked for                   | Relies on (all signed off 2026-12-08)                                        |
-| ----------------------------------------------------------- | ---------- | --------------------------- | ---------------------------------------------------------------------------- |
-| concentration = mass of solute ÷ volume of solution (g/dm³) | DfE-C7.3.5 | concentration, mass, volume | `gcse-chemistry-result-concentration-mass`                                   |
-| amount in moles = mass ÷ relative formula mass              | DfE-C7.3.2 | amount, mass                | `gcse-chemistry-result-moles-mass`                                           |
-| volume of gas = amount of gas × molar gas volume (24 dm³)   | DfE-C7.4.1 | volume, amount              | `gcse-chemistry-result-gas-volume`, `gcse-chemistry-result-molar-gas-volume` |
+| Relation                                                    | DfE leaf                      | Asked for                   | Relies on (all signed off 2026-12-08)                                        |
+| ----------------------------------------------------------- | ----------------------------- | --------------------------- | ---------------------------------------------------------------------------- |
+| concentration = mass of solute ÷ volume of solution (g/dm³) | DfE-C7.3.5 (mass: DfE-C7.7.3) | concentration, mass, volume | `gcse-chemistry-result-concentration-mass`                                   |
+| amount in moles = mass ÷ relative formula mass              | DfE-C7.3.2                    | amount, mass                | `gcse-chemistry-result-moles-mass`                                           |
+| volume of gas = amount of gas × molar gas volume (24 dm³)   | DfE-C7.4.1                    | volume, amount              | `gcse-chemistry-result-gas-volume`, `gcse-chemistry-result-molar-gas-volume` |
 
 - No substance is named and no formula is shown: a compound's name, formula or equation is a
   chemistry fact that needs its own source and the owner's approval (lead's ruling 2026-12-10).
