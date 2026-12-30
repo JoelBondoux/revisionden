@@ -2778,6 +2778,111 @@
       }
     },
     {
+      "id": "gcse-physics-result-density-and-states-of-matter",
+      "statement": "The density of a substance is its mass per unit volume. The particles (atoms or molecules) in a solid or a liquid are close together, but the particles in a gas are much further apart. So the same mass of a substance takes up a much larger volume as a gas, and its density is much lower. Most substances are slightly denser as a solid than as a liquid, because their particles are packed more closely in the solid. Water is an exception: ice is less dense than liquid water, so ice floats on water.",
+      "ask": "Why does the density of a substance depend on its state?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Particle model of matter (page 42)",
+          "quote": "define density and explain the differences in density between the different states of matter in terms of the arrangements of the atoms or molecules",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T00:16:06Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks for the differences in density between the states of matter to be explained by how the particles are arranged (page 42) but does not explain them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-changes-of-state",
+      "statement": "Melting is a change from solid to liquid, and freezing is a change from liquid to solid. Evaporating is a change from liquid to gas, and condensing is a change from gas to liquid. Sublimating is a change from solid straight to gas. In a change of state, the number of particles stays the same, so the mass is conserved. A change of state is a physical change: no new substance is made, and the material has its original properties again if the change is reversed. A chemical change makes new substances.",
+      "ask": "What happens to a substance when it changes state?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Particle model of matter (page 42)",
+          "quote": "describe how, when substances melt, freeze, evaporate, condense or sublimate, mass is conserved, but that these physical changes differ from chemical changes because the material recovers its original properties if the change is reversed.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T00:16:06Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content states that mass is conserved and that the material recovers its original properties (page 42), but does not say what each change of state is or why mass is conserved. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-heating-a-system",
+      "statement": "The internal energy of a system is the total kinetic energy and potential energy of all its particles. Heating a system increases its internal energy. If the temperature rises, the average kinetic energy of the particles increases. While a pure substance is melting or boiling, its temperature stays the same. The energy supplied then increases the potential energy of the particles, because it is used to overcome the forces between them.",
+      "ask": "What can heating do to a system?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Particle model of matter (page 42)",
+          "quote": "describe how heating a system will change the energy stored within the system and raise its temperature or produce changes of state",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T00:16:06Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content states that heating changes the energy stored in a system and raises its temperature or changes its state (page 42), but not what happens to the particles. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          }
+        ]
+      }
+    },
+    {
       "id": "gcse-physics-result-deceleration",
       "statement": "When an object slows down, its acceleration in the direction it is moving is negative. Its deceleration is the size of that acceleration, written as a positive number: an acceleration of −4 m/s² is a deceleration of 4 m/s².",
       "ask": "What is meant by the deceleration of an object?",

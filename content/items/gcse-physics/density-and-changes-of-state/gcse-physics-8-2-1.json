@@ -1,0 +1,236 @@
+[
+  {
+    "id": "gcse-physics-8-2-1-0101",
+    "topic": "gcse-physics-8-2-1",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-8-2-1-lp-heating",
+    "expected_seconds": 90,
+    "prompt": "A pure solid is heated steadily. Its temperature rises, stays the same for a few minutes, and then rises again. What is happening while the temperature stays the same?",
+    "options": [
+      "The heater has stopped transferring energy to the substance.",
+      "The substance is melting, so its state is changing.",
+      "The particles of the substance have stopped moving.",
+      "The substance has reached the highest temperature it can have."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "The energy is not raising the temperature. What else can heating do?",
+    "explanation": "The substance is still being heated, but it is melting. The energy supplied overcomes the forces between the particles, so the state changes and the temperature stays the same.",
+    "relies_on": ["gcse-physics-result-heating-a-system"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 42)",
+        "quote": "describe how heating a system will change the energy stored within the system and raise its temperature or produce changes of state",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:16:21Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-8-2-1-0102",
+    "topic": "gcse-physics-8-2-1",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-8-2-1-lp-heating",
+    "expected_seconds": 60,
+    "prompt": "A block of aluminium is heated and its temperature rises. The block does not melt. What happens to the average kinetic energy of its particles?",
+    "answer": {
+      "accepted": [
+        "increase",
+        "increases",
+        "it increases",
+        "it will increase",
+        "they increase",
+        "increased",
+        "it is increased",
+        "it gets larger",
+        "gets larger",
+        "it gets bigger",
+        "gets bigger",
+        "it becomes larger",
+        "becomes larger",
+        "it gets higher",
+        "gets higher",
+        "it goes up",
+        "goes up",
+        "it rises",
+        "rises",
+        "it is higher",
+        "it is larger",
+        "the average kinetic energy increases",
+        "it gets greater",
+        "it becomes greater",
+        "it is greater"
+      ]
+    },
+    "marks": 1,
+    "hint": "What does a higher temperature tell you about how the particles are moving?",
+    "explanation": "When the temperature of a substance rises, the average kinetic energy of its particles increases.",
+    "relies_on": ["gcse-physics-result-heating-a-system"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 42)",
+        "quote": "describe how heating a system will change the energy stored within the system and raise its temperature or produce changes of state",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:16:21Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-8-2-1-0103",
+    "topic": "gcse-physics-8-2-1",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-8-2-1-lp-heating",
+    "expected_seconds": 90,
+    "prompt": "Some pure copper is at its melting point. It is heated until all of it has just melted. What happens to the internal energy and the temperature of the copper as it melts?",
+    "options": [
+      "Its internal energy and its temperature both increase.",
+      "Its internal energy and its temperature both stay the same.",
+      "Its internal energy stays the same, but its temperature increases.",
+      "Its internal energy increases, but its temperature stays the same."
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "Energy is being transferred to the copper. Does the temperature change while a pure substance melts?",
+    "explanation": "Heating increases the internal energy of the copper. While it melts, the energy overcomes the forces between the particles, so the temperature stays the same.",
+    "relies_on": ["gcse-physics-result-heating-a-system"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 42)",
+        "quote": "describe how heating a system will change the energy stored within the system and raise its temperature or produce changes of state",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:16:21Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-8-2-1-0104",
+    "topic": "gcse-physics-8-2-1",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-8-2-1-lp-heating",
+    "expected_seconds": 45,
+    "prompt": "What name is given to the total kinetic energy and potential energy of all the particles in a system?",
+    "answer": {
+      "accepted": [
+        "internal energy",
+        "the internal energy",
+        "its internal energy",
+        "internal",
+        "it is internal energy",
+        "it is the internal energy",
+        "it's internal energy",
+        "it’s internal energy",
+        "internal energy of the system",
+        "the internal energy of the system",
+        "it is called internal energy"
+      ]
+    },
+    "marks": 1,
+    "hint": "It is the energy stored inside the system.",
+    "explanation": "The total kinetic energy and potential energy of all the particles in a system is its internal energy.",
+    "relies_on": ["gcse-physics-result-heating-a-system"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 42)",
+        "quote": "describe how heating a system will change the energy stored within the system and raise its temperature or produce changes of state",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:16:21Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  }
+]

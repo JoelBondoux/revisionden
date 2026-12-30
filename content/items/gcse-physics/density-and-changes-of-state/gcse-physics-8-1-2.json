@@ -1,0 +1,228 @@
+[
+  {
+    "id": "gcse-physics-8-1-2-0101",
+    "topic": "gcse-physics-8-1-2",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-8-1-2-lp-changes-of-state",
+    "expected_seconds": 45,
+    "prompt": "A sealed bag contains 0.25 kg of ice and nothing else. All of the ice melts, and nothing leaves the bag. What is the mass of the liquid water in the bag? Give your answer in kilograms (kg).",
+    "answer": {
+      "value": "0.25",
+      "unit": "kg"
+    },
+    "verify": {
+      "expression": "0.25"
+    },
+    "marks": 1,
+    "mark_scheme": ["B1 for 0.25"],
+    "hint": "Does the number of water molecules change when ice melts?",
+    "explanation": "Mass is conserved in a change of state, because the number of particles stays the same. The mass of the liquid water is 0.25 kg.",
+    "relies_on": ["gcse-physics-result-changes-of-state"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.1.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 42)",
+        "quote": "describe how, when substances melt, freeze, evaporate, condense or sublimate, mass is conserved, but that these physical changes differ from chemical changes because the material recovers its original properties if the change is reversed.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:16:21Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-30T00:16:21Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-8-1-2-0102",
+    "topic": "gcse-physics-8-1-2",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-8-1-2-lp-changes-of-state",
+    "expected_seconds": 60,
+    "prompt": "Solid carbon dioxide can change straight into a gas without becoming a liquid first. What is the scientific name for this change of state?",
+    "answer": {
+      "accepted": [
+        "sublimation",
+        "sublimating",
+        "sublimate",
+        "sublimates",
+        "sublime",
+        "sublimes",
+        "subliming",
+        "it is sublimation",
+        "it's sublimation",
+        "it’s sublimation",
+        "it sublimates",
+        "it sublimes",
+        "it is sublimating",
+        "it is subliming",
+        "it is called sublimation",
+        "the change is sublimation"
+      ]
+    },
+    "marks": 1,
+    "hint": "The word begins with \"sub\".",
+    "explanation": "A change from a solid straight to a gas is called sublimation.",
+    "relies_on": ["gcse-physics-result-changes-of-state"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.1.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 42)",
+        "quote": "describe how, when substances melt, freeze, evaporate, condense or sublimate, mass is conserved, but that these physical changes differ from chemical changes because the material recovers its original properties if the change is reversed.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:16:21Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-8-1-2-0103",
+    "topic": "gcse-physics-8-1-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-8-1-2-lp-changes-of-state",
+    "expected_seconds": 75,
+    "prompt": "Some candle wax melts and then turns solid again as it cools. What shows that melting the wax is a physical change and not a chemical change?",
+    "options": [
+      "The wax becomes hotter while it is being melted.",
+      "The wax changes into a new substance as it melts.",
+      "The wax has its original properties when it is solid again.",
+      "The wax has less mass when it is a liquid than when it is a solid."
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "What is the wax like after the change has been reversed?",
+    "explanation": "In a physical change, no new substance is made. When the wax turns solid again it has its original properties, so melting it was a physical change.",
+    "relies_on": ["gcse-physics-result-changes-of-state"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.1.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 42)",
+        "quote": "describe how, when substances melt, freeze, evaporate, condense or sublimate, mass is conserved, but that these physical changes differ from chemical changes because the material recovers its original properties if the change is reversed.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:16:21Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-8-1-2-0104",
+    "topic": "gcse-physics-8-1-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-8-1-2-lp-changes-of-state",
+    "expected_seconds": 75,
+    "prompt": "Some water vapour in the air touches a cold window and turns into drops of liquid water. What is this change of state called, and what happens to the mass of this water?",
+    "options": [
+      "Condensing, and the mass stays the same",
+      "Condensing, and the mass becomes larger",
+      "Evaporating, and the mass stays the same",
+      "Evaporating, and the mass becomes smaller"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "The change is from a gas to a liquid. Are any water molecules gained or lost?",
+    "explanation": "A change from a gas to a liquid is called condensing. The number of water molecules stays the same, so the mass stays the same.",
+    "relies_on": ["gcse-physics-result-changes-of-state"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.1.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 42)",
+        "quote": "describe how, when substances melt, freeze, evaporate, condense or sublimate, mass is conserved, but that these physical changes differ from chemical changes because the material recovers its original properties if the change is reversed.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:16:21Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  }
+]
