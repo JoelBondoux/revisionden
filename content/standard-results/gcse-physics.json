@@ -3775,6 +3775,14 @@
             "tool_version": "S8 writer 2026-12-30",
             "at": "2026-12-30T01:18:45Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content says that light is an electromagnetic wave (page 38) but does not say what this means. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:06Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }
@@ -3810,6 +3818,14 @@
             "tool_version": "S8 writer 2026-12-30",
             "at": "2026-12-30T01:18:45Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content says that these effects vary with wavelength (page 39) but does not give the explanation. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:06Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }
@@ -3845,6 +3861,14 @@
             "tool_version": "S8 writer 2026-12-30",
             "at": "2026-12-30T01:18:45Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content says that these changes generate and absorb radiation (page 39) but does not say which types. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:06Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }
@@ -3880,6 +3904,14 @@
             "tool_version": "S8 writer 2026-12-30",
             "at": "2026-12-30T01:18:45Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks students to construct these diagrams (page 39) but does not say how. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:06Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }

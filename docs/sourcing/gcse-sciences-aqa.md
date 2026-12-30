@@ -524,7 +524,7 @@ topics that had no understanding questions.
 - **Four new definition results** (decision 0008), because the DfE names these ideas (pages 38 and 39) but
   does not state them: `gcse-physics-result-light-as-a-wave`,
   `gcse-physics-result-wavelength-and-materials`, `gcse-physics-result-radiation-from-atoms-and-nuclei`,
-  `gcse-physics-result-drawing-ray-diagrams`. All are drafts until the owner approves the exact words.
+  `gcse-physics-result-drawing-ray-diagrams`. The owner approved all 15 questions and the exact words of the four definitions on 2026-12-30; the definitions stay drafts until the quote check has been run.
   Thirteen of the 15 questions rest on them. The ray diagram questions describe each drawing in words, so no
   question needs a drawing.
 - Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
