@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // pnpm content:fact-rows --rows <fact table file, e.g. content/fact-tables/gcse-biology.json>
-//   options: --rows <file> [--prices <file>] [--ledger <file>] [--limit <n>] [--only <id>] [--paid]
+//   options: --rows <file> [--prices <file>] [--ledger <file>] [--limit <n>] [--only <id>]
+//   [--provider openai|gemini] [--paid]
 // The two-model check for curriculum-cited fact rows (docs/design/biology-curriculum-cited-rows.md).
 // Without --paid it is a dry run: it counts the rows, estimates the cost and calls no model.
 // With --paid it calls OpenAI and Google and writes both checks onto each row. Every call has an
@@ -8,6 +9,8 @@
 // the real cost when the answer arrives, so a failed run never loses a charge. A row is started
 // only if the worst case of both its calls fits in what is left of the budget (US$5, the owner's
 // cap for biology; --budget can only lower it), so the cap is a hard stop.
+// --provider runs one of the two checks, for when the other provider is unavailable. The row
+// stays draft: it still needs both checks before it can be verified.
 // It calls real models and costs money: it never runs in CI.
 import { readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
@@ -86,6 +89,7 @@ export async function run(argv, deps = {}) {
         budget: { type: 'string' },
         limit: { type: 'string' },
         only: { type: 'string' },
+        provider: { type: 'string' },
         paid: { type: 'boolean' },
       },
     }));
@@ -97,6 +101,12 @@ export async function run(argv, deps = {}) {
     err('Give --rows <file> (a JSON file with a "rows" list).');
     return 2;
   }
+  const onlyOne = values.provider !== undefined;
+  if (onlyOne && !CHECKERS.includes(values.provider)) {
+    err(`--provider must be ${CHECKERS.join(' or ')}.`);
+    return 2;
+  }
+  const checkers = onlyOne ? [values.provider] : CHECKERS;
   const budget = values.budget === undefined ? APPROVED_CAP_USD : Number(values.budget);
   if (!isMoney(budget) || budget > APPROVED_CAP_USD) {
     err(`--budget must be a number from 0 to ${APPROVED_CAP_USD} (the cap the owner approved).`);
@@ -136,7 +146,7 @@ export async function run(argv, deps = {}) {
     err(`${ledgerPath} does not hold a usable spend record; fix it before spending more.`);
     return 2;
   }
-  const todo = rowsToCheck(file.rows, CHECKERS)
+  const todo = rowsToCheck(file.rows, checkers)
     .filter((r) => !values.only || r.id === values.only)
     .slice(0, limit);
 
@@ -153,7 +163,9 @@ export async function run(argv, deps = {}) {
       return 0;
     }
     try {
-      const tools = Object.keys(prices);
+      const tools = Object.keys(prices).filter(
+        (t) => !onlyOne || t.startsWith(`${values.provider}:`),
+      );
       const estimate = todo.reduce((sum, r) => sum + estimateRowCost(r, tools, prices), 0);
       out(`Estimated cost: ${usd(estimate, 4)} for ${tools.join(' and ')} (a guess).`);
       const most = Math.max(
@@ -178,7 +190,7 @@ export async function run(argv, deps = {}) {
   }
   let providers;
   try {
-    providers = CHECKERS.map((n) => providerFor(n));
+    providers = checkers.map((n) => providerFor(n));
   } catch (e) {
     err(e.message);
     return 2;
@@ -207,6 +219,7 @@ export async function run(argv, deps = {}) {
       prices,
       budget,
       spentBefore: before,
+      onlyOne,
       onCharge: async (all, spentTotal) => {
         charges = all;
         total = spentTotal;
@@ -239,6 +252,7 @@ export async function run(argv, deps = {}) {
   out(
     `Spent this run: ${usd(run.spent, 4)}. Spent in total: ${usd(run.spentTotal, 4)} of ${usd(budget)}.`,
   );
+  if (onlyOne) out('This run did 1 of the 2 checks each row needs, so every row stays draft.');
   if (run.stopped === 'budget') {
     out('Stopped: the budget would be passed by another row.');
     return 1;

@@ -1,0 +1,260 @@
+[
+  {
+    "id": "gcse-physics-6-3-1-0101",
+    "topic": "gcse-physics-6-3-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-6-3-1-lp-mains-supply",
+    "expected_seconds": 75,
+    "prompt": "Use the frequency of the UK mains supply to calculate the time taken for one complete cycle of the supply. Give your answer in seconds (s).",
+    "answer": {
+      "value": "0.02",
+      "unit": "s"
+    },
+    "verify": {
+      "expression": "1/50"
+    },
+    "marks": 3,
+    "mark_scheme": ["B1 for a frequency of 50 Hz", "M1 for 1 ÷ 50", "A1 for 0.02"],
+    "hint": "The frequency tells you how many complete cycles there are in one second.",
+    "explanation": "The UK mains supply has a frequency of 50 Hz, so there are 50 complete cycles each second. One cycle takes 1 ÷ 50 = 0.02 s.",
+    "relies_on": ["gcse-physics-result-direct-and-alternating"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.3.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "recall that the domestic supply in the UK is a.c., at 50Hz and about 230 volts, explain the difference between direct and alternating voltage",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T18:51:05Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The quoted DfE text gives the frequency of the UK supply. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T18:51:05Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T19:00:16Z",
+          "notes": "The product owner was given all 13 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-3-1-0102",
+    "topic": "gcse-physics-6-3-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-6-3-1-lp-mains-supply",
+    "expected_seconds": 75,
+    "prompt": "The potential difference of a power supply changes smoothly from +6 V to −6 V and back again, over and over. Which statement about the supply is correct?",
+    "diagram_ref": "gcse-physics-6-3-1-0102-diagram",
+    "options": [
+      "It is a direct supply, because it never goes above 6 V.",
+      "It is a direct supply, because it keeps repeating the same pattern.",
+      "It is an alternating supply, because it changes direction.",
+      "It is an alternating supply, because it is less than 230 V."
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "What does the change from a positive value to a negative value mean?",
+    "explanation": "The change from positive to negative means that the potential difference reverses direction. A supply that keeps reversing direction is alternating, whatever its size.",
+    "relies_on": ["gcse-physics-result-direct-and-alternating"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.3.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "recall that the domestic supply in the UK is a.c., at 50Hz and about 230 volts, explain the difference between direct and alternating voltage",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T18:51:05Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T19:00:16Z",
+          "notes": "The product owner was given all 13 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-3-1-0103",
+    "topic": "gcse-physics-6-3-1",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-6-3-1-lp-mains-supply",
+    "expected_seconds": 45,
+    "prompt": "In a torch, the battery makes a current that always flows in the same direction. Is this a direct current or an alternating current?",
+    "answer": {
+      "accepted": [
+        "direct",
+        "direct current",
+        "a direct current",
+        "dc",
+        "d.c.",
+        "d.c",
+        "dc current",
+        "it is direct",
+        "it is a direct current",
+        "it is direct current",
+        "it's direct",
+        "it's a direct current",
+        "it’s direct",
+        "it’s a direct current",
+        "it is dc",
+        "it is d.c."
+      ]
+    },
+    "marks": 1,
+    "hint": "Think about what the words “direct” and “alternating” mean in everyday life.",
+    "explanation": "The current always flows in the same direction, so it is a direct current (d.c.). An alternating current (a.c.) keeps reversing direction.",
+    "relies_on": ["gcse-physics-result-direct-and-alternating"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.3.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "recall that the domestic supply in the UK is a.c., at 50Hz and about 230 volts, explain the difference between direct and alternating voltage",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T18:51:05Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008). Changed on 2026-12-30 after a review of the question bank: hint."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:08:29Z",
+          "notes": "The owner read the before and after wording of every previously approved question that the question bank review changed, commented on four others, and approved this one as shown."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-3-1-0104",
+    "topic": "gcse-physics-6-3-1",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-6-3-1-lp-mains-supply",
+    "expected_seconds": 60,
+    "prompt": "Which description matches the mains electricity supply to homes in the UK?",
+    "options": [
+      "Direct, with a frequency of 50 Hz and about 230 V",
+      "Alternating, with a frequency of 230 Hz and about 50 V",
+      "Direct, with a frequency of 230 Hz and about 50 V",
+      "Alternating, with a frequency of 50 Hz and about 230 V"
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "Decide which of the two numbers is the frequency and which is the potential difference.",
+    "explanation": "The UK domestic supply is alternating (a.c.). Its frequency is 50 Hz and its potential difference is about 230 V.",
+    "source_ref": "DfE GCSE physics subject content DfE-P6.3.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "recall that the domestic supply in the UK is a.c., at 50Hz and about 230 volts, explain the difference between direct and alternating voltage",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T18:51:05Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The quoted DfE text states all three facts."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T19:00:16Z",
+          "notes": "The product owner was given all 13 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  }
+]

@@ -3,7 +3,7 @@ import { and, desc, eq, gt, inArray, max } from 'drizzle-orm';
 import { items, students, topics } from '@revisionden/db';
 import type { WhatsNewResponse } from '@revisionden/core';
 import type { AppEnv } from '../context';
-import { selectableItem } from '../learning/items';
+import { markableItem } from '../learning/items';
 import { pickableFor } from '../learning/tier-filter';
 import { studentCourse } from '../learning/course-view';
 import type { LearnDeps } from './learn';
@@ -17,7 +17,8 @@ const MAX_TOPICS = 10;
  */
 export function studentWhatsNewRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
   const app = new Hono<AppEnv>();
-  const servable = selectableItem(config.serveDraftContent, mathsEngine !== undefined);
+  // A topic whose only new questions belong to puzzles is not new to a pupil while drafts are on.
+  const servable = markableItem(config.serveDraftContent, mathsEngine !== undefined);
 
   app.get('/whats-new', async (c) => {
     const studentId = c.var.student.studentId;

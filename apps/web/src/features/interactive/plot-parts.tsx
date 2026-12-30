@@ -34,3 +34,12 @@ export function PlotHeader({
     </header>
   );
 }
+
+/**
+ * Display only: keeps "y = x", "x-axis" and "y-axis" from breaking across lines when a question
+ * wraps (no-break spaces and hyphens). The item's own text is unchanged.
+ */
+export const unbroken = (text: string) =>
+  text
+    .replace(/\b([xy]) = ([xy])\b/g, '$1\u00a0=\u00a0$2')
+    .replace(/\b([xy])-axis\b/g, '$1\u2011axis');

@@ -439,19 +439,31 @@ export function placeDoodles(seed: number = DOODLE_SEED, motifs: Motifs = MOTIFS
   const grid: Placement[][] = Array.from({ length: cells * cells }, () => []);
   const heroes: Placement[] = [];
   const cellOf = (v: number) => Math.min(cells - 1, Math.floor(v / cellSize));
+  // A placed doodle never moves, so its outline is worked out once for each side of the tile.
+  const outlines = new Map<Placement, Map<number, Point[]>>();
+  const placedOutline = (p: Placement, ox: number, oy: number): Point[] => {
+    let sides = outlines.get(p);
+    if (!sides) outlines.set(p, (sides = new Map()));
+    const side = ox * 3 + oy;
+    let found = sides.get(side);
+    if (!found) sides.set(side, (found = outline(p, ox, oy, motifs)));
+    return found;
+  };
   /** True when c's outline stays GAP clear of every placed doodle's (heroes also spread out). */
   const clear = (c: Placement, spread: number) => {
     const shape = outline(c, 0, 0, motifs);
+    const size = radius(c, motifs);
     const fits = (p: Placement) => {
       const ox = Math.round((c.x - p.x) / TILE_SIZE) * TILE_SIZE;
       const oy = Math.round((c.y - p.y) / TILE_SIZE) * TILE_SIZE;
       const centres = Math.hypot(c.x - p.x - ox, c.y - p.y - oy);
       const extra = p.tier === 'hero' && c.tier === 'hero' ? spread : 0;
-      if (centres < radius(p, motifs) + radius(c, motifs) + extra && extra > 0) return false;
-      if (centres >= radius(p, motifs) + radius(c, motifs) + GAP + STROKE) return true;
+      const sizes = radius(p, motifs) + size;
+      if (centres < sizes + extra && extra > 0) return false;
+      if (centres >= sizes + GAP + STROKE) return true;
       // Two tiny fillers: their round reach is close to their shape, and checking it is quick.
       if (p.tier === 'filler' && c.tier === 'filler') return false;
-      return clearance(shape, outline(p, ox, oy, motifs)) >= GAP + STROKE;
+      return clearance(shape, placedOutline(p, ox, oy)) >= GAP + STROKE;
     };
     if (!heroes.every(fits)) return false;
     const cx = cellOf(c.x);

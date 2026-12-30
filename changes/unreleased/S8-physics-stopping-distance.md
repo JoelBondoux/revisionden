@@ -1,4 +1,4 @@
 ### Added
 
-- GCSE Physics (S8): draft definitions of thinking, braking and stopping distance, for a later question
-  set.
+- GCSE Physics (S8): definitions of thinking, braking and stopping distance, in wording approved by the
+  owner.

@@ -273,7 +273,7 @@
     "difficulty": 3,
     "learning_point": "alevel-maths-b8-lp-composite-function-expressions",
     "expected_seconds": 100,
-    "prompt": "f(x) = 2x + 3 and g(x) = x^2. Find gf(x), where gf(x) means g(f(x)). Simplify your answer.",
+    "prompt": "f(x) = 2x + 3 and g(x) = x^2. Find gf(x), where gf(x) means g(f(x)). Expand and simplify your answer.",
     "answer": { "expression": "4x^2 + 12x + 9", "subject": "gf(x)" },
     "verify": {
       "method": "compose",
@@ -309,7 +309,7 @@
           "tool_version": "S6 writer 2026-12-01",
           "result": "pass",
           "at": "2026-12-01T04:30:00Z",
-          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B8); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method compose); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B8); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method compose); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer. Changed on 2026-12-30 after a review of the question bank: question."
         },
         {
           "name": "quote-check",
@@ -318,22 +318,6 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:44:24Z",
           "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
-        },
-        {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T04:44:50Z",
-          "notes": "model answered \"4x^2 + 12x + 9\"; expected \"4x^2 + 12x + 9\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T04:44:51Z",
-          "notes": "no problems found"
         },
         {
           "name": "schema",

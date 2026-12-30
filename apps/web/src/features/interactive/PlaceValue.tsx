@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { EndButton } from './EndButton';
+import { useOnePointer } from './drag';
 import { placeValue, type LessonResponse } from '@revisionden/core';
 import { PuzzleHeader } from './PuzzleHeader';
 
@@ -31,7 +33,7 @@ export function PlaceValuePuzzle({
   const [done, setDone] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const row = useRef<HTMLDivElement>(null);
-  const dragging = useRef(false);
+  const one = useOnePointer();
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
   }, []);
@@ -112,14 +114,12 @@ export function PlaceValuePuzzle({
             onPointerDown={(event) => {
               if (done) return;
               const column = columnAt(event);
-              if (column === undefined) return;
-              dragging.current = true;
+              if (column === undefined || !one.start(event)) return;
               grab.current = { shift, column };
-              event.currentTarget.setPointerCapture?.(event.pointerId);
             }}
-            onPointerMove={(event) => dragging.current && at(event)}
-            onPointerUp={() => (dragging.current = false)}
-            onPointerCancel={() => (dragging.current = false)}
+            onPointerMove={(event) => one.owns(event) && at(event)}
+            onPointerUp={one.end}
+            onPointerCancel={one.end}
           >
             {cells.map((c, i) => [
               <span key={i} data-testid="pv-cell" data-kind={kindOf(c)} className="pv-cell">
@@ -132,16 +132,12 @@ export function PlaceValuePuzzle({
         </div>
         {!done && (
           <div className="pv-controls">
-            <button type="button" onClick={() => slide(shift - 1)} disabled={shift === shifts[0]}>
+            <EndButton end={shift === shifts[0]} onPress={() => slide(shift - 1)}>
               {ui.left}
-            </button>
-            <button
-              type="button"
-              onClick={() => slide(shift + 1)}
-              disabled={shift === shifts[shifts.length - 1]}
-            >
+            </EndButton>
+            <EndButton end={shift === shifts[shifts.length - 1]} onPress={() => slide(shift + 1)}>
               {ui.right}
-            </button>
+            </EndButton>
           </div>
         )}
       </div>

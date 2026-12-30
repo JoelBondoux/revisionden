@@ -278,7 +278,7 @@
     "difficulty": 2,
     "learning_point": "alevel-maths-n1-lp-binomial-probabilities",
     "expected_seconds": 110,
-    "prompt": "X ~ B(5, 0.2) means that X is the number of successes in 5 independent trials, each with probability 0.2 of success. Given that X ~ B(5, 0.2), find P(X = 0). Give your answer as a decimal.",
+    "prompt": "X ~ B(5, 0.2) means that X is the number of successes in 5 independent trials, each with probability 0.2 of success. Given that X ~ B(5, 0.2), find P(X = 0). Give your answer as an exact decimal.",
     "answer": { "value": "0.32768" },
     "verify": { "expression": "(1 - 0.2)^5" },
     "marks": 2,
@@ -320,7 +320,7 @@
           "tool_version": "S6 writer 2026-12-15",
           "result": "pass",
           "at": "2026-12-22T05:40:00Z",
-          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer. Changed on 2026-12-30 after a review of the question bank: question."
         },
         {
           "name": "quote-check",
@@ -334,9 +334,9 @@
           "name": "human-approval",
           "result": "pass",
           "tool": "human:owner",
-          "tool_version": "sign-off 2026-12-15",
-          "at": "2026-12-22T06:01:17Z",
-          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with the workings of Q10 to Q12 in the owner's approved wording."
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:08:29Z",
+          "notes": "The owner read the before and after wording of every previously approved question that the question bank review changed, commented on four others, and approved this one as shown."
         }
       ]
     }
@@ -418,7 +418,7 @@
     "difficulty": 1,
     "learning_point": "alevel-maths-n1-lp-binomial-ranges",
     "expected_seconds": 180,
-    "prompt": "X ~ B(5, 0.1) means that X is the number of successes in 5 independent trials, each with probability 0.1 of success. Given that X ~ B(5, 0.1), find P(X ≤ 1). Give your answer as a decimal.",
+    "prompt": "X ~ B(5, 0.1) means that X is the number of successes in 5 independent trials, each with probability 0.1 of success. Given that X ~ B(5, 0.1), find P(X ≤ 1). Give your answer as an exact decimal.",
     "answer": { "value": "0.91854" },
     "verify": { "expression": "(1 - 0.1)^5 + 5*0.1*(1 - 0.1)^4" },
     "marks": 4,
@@ -464,7 +464,7 @@
           "tool_version": "S6 writer 2026-12-15",
           "result": "pass",
           "at": "2026-12-22T05:40:00Z",
-          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer. Changed on 2026-12-30 after a review of the question bank: question."
         },
         {
           "name": "quote-check",
@@ -478,9 +478,9 @@
           "name": "human-approval",
           "result": "pass",
           "tool": "human:owner",
-          "tool_version": "sign-off 2026-12-15",
-          "at": "2026-12-22T06:01:17Z",
-          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with the workings of Q10 to Q12 in the owner's approved wording."
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:08:29Z",
+          "notes": "The owner read the before and after wording of every previously approved question that the question bank review changed, commented on four others, and approved this one as shown."
         }
       ]
     }
@@ -492,7 +492,7 @@
     "difficulty": 2,
     "learning_point": "alevel-maths-n1-lp-binomial-ranges",
     "expected_seconds": 130,
-    "prompt": "X ~ B(4, 0.3) means that X is the number of successes in 4 independent trials, each with probability 0.3 of success. Given that X ~ B(4, 0.3), find P(X ≥ 1). Give your answer as a decimal.",
+    "prompt": "X ~ B(4, 0.3) means that X is the number of successes in 4 independent trials, each with probability 0.3 of success. Given that X ~ B(4, 0.3), find P(X ≥ 1). Give your answer as an exact decimal.",
     "answer": { "value": "0.7599" },
     "verify": { "expression": "1 - (1 - 0.3)^4" },
     "marks": 3,
@@ -534,7 +534,7 @@
           "tool_version": "S6 writer 2026-12-15",
           "result": "pass",
           "at": "2026-12-22T05:40:00Z",
-          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer. Changed on 2026-12-30 after a review of the question bank: question."
         },
         {
           "name": "quote-check",
@@ -548,9 +548,9 @@
           "name": "human-approval",
           "result": "pass",
           "tool": "human:owner",
-          "tool_version": "sign-off 2026-12-15",
-          "at": "2026-12-22T06:01:17Z",
-          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with the workings of Q10 to Q12 in the owner's approved wording."
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:08:29Z",
+          "notes": "The owner read the before and after wording of every previously approved question that the question bank review changed, commented on four others, and approved this one as shown."
         }
       ]
     }
@@ -636,7 +636,7 @@
     "difficulty": 1,
     "learning_point": "alevel-maths-n1-lp-the-binomial-as-a-model",
     "expected_seconds": 170,
-    "prompt": "A biased coin lands heads with probability 0.6 on each toss, and the tosses are independent. The coin is tossed 4 times. Find the probability that it lands heads exactly 3 times. Give your answer as a decimal.",
+    "prompt": "A biased coin lands heads with probability 0.6 on each toss, and the tosses are independent. The coin is tossed 4 times. Find the probability that it lands heads exactly 3 times. Give your answer as an exact decimal.",
     "answer": { "value": "0.3456" },
     "verify": { "expression": "4*0.6^3*(1 - 0.6)" },
     "marks": 4,
@@ -682,7 +682,7 @@
           "tool_version": "S6 writer 2026-12-15",
           "result": "pass",
           "at": "2026-12-22T05:40:00Z",
-          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer. Changed on 2026-12-30 after a review of the question bank: question."
         },
         {
           "name": "quote-check",
@@ -696,9 +696,9 @@
           "name": "human-approval",
           "result": "pass",
           "tool": "human:owner",
-          "tool_version": "sign-off 2026-12-15",
-          "at": "2026-12-22T06:01:17Z",
-          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with the workings of Q10 to Q12 in the owner's approved wording."
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:08:29Z",
+          "notes": "The owner read the before and after wording of every previously approved question that the question bank review changed, commented on four others, and approved this one as shown."
         }
       ]
     }
@@ -784,7 +784,7 @@
     "difficulty": 3,
     "learning_point": "alevel-maths-n1-lp-the-binomial-as-a-model",
     "expected_seconds": 150,
-    "prompt": "Each item made by a machine is defective with probability 0.05, independently of the other items. A sample of 3 items is taken. Find the probability that at least one of the 3 items is defective. Give your answer as a decimal.",
+    "prompt": "Each item made by a machine is defective with probability 0.05, independently of the other items. A sample of 3 items is taken. Find the probability that at least one of the 3 items is defective. Give your answer as an exact decimal.",
     "answer": { "value": "0.142625" },
     "verify": { "expression": "1 - (1 - 0.05)^3" },
     "marks": 3,
@@ -830,7 +830,7 @@
           "tool_version": "S6 writer 2026-12-15",
           "result": "pass",
           "at": "2026-12-22T05:40:00Z",
-          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer. Changed on 2026-12-30 after a review of the question bank: question."
         },
         {
           "name": "quote-check",
@@ -844,9 +844,9 @@
           "name": "human-approval",
           "result": "pass",
           "tool": "human:owner",
-          "tool_version": "sign-off 2026-12-15",
-          "at": "2026-12-22T06:01:17Z",
-          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with the workings of Q10 to Q12 in the owner's approved wording."
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:08:29Z",
+          "notes": "The owner read the before and after wording of every previously approved question that the question bank review changed, commented on four others, and approved this one as shown."
         }
       ]
     }

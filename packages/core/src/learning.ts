@@ -21,7 +21,9 @@ import {
   percentAsDecimal,
   inForm,
   standardForm,
+  threeFigures,
   withoutSubject,
+  withLeadingZero,
   withMinus,
   withoutThousands,
   withoutUnit,
@@ -81,6 +83,15 @@ export interface ShortAnswerKey {
   kind?: 'hex';
 }
 
+/**
+ * F59: the ways to read a typed answer: as typed, then without one full stop at the end ("260 J."
+ * is "260 J"). Dots before it ("3...") mean it does not end a sentence, so they are left alone.
+ */
+function readings(typed: string): string[] {
+  const sentence = /^(.*[^.\s])\s*\.\s*$/s.exec(typed);
+  return sentence ? [typed, sentence[1]!] : [typed];
+}
+
 /** Marks a typed short answer with the fairer rules in `answer-normalise.ts`. */
 export function markShortAnswer(key: ShortAnswerKey, answer: unknown): MarkResult {
   if (typeof answer !== 'string') return wrong;
@@ -90,7 +101,9 @@ export function markShortAnswer(key: ShortAnswerKey, answer: unknown): MarkResul
     units: key.units?.flatMap(unitSpellings),
     ...(key.kind === 'hex' ? { kind: 'hex' as const } : {}),
   };
-  return mark(key.accepted.some((a) => sameAnswer(a, answer, options)));
+  return mark(
+    readings(answer).some((typed) => key.accepted.some((a) => sameAnswer(a, typed, options))),
+  );
 }
 
 /** A plain decimal or a simple fraction such as `3/4`; anything else is not a number. */
@@ -121,6 +134,11 @@ export interface NumericKey extends Rounding {
   /** The form the question asks for (a fraction, simplest fraction, standard or index form). */
   form?: AnswerForm;
   /**
+   * The answer is a bearing in degrees, shown with three figures (owner ruling 2026-12-29). Typed
+   * without its leading zeros it is still right, with a note that shows them.
+   */
+  bearing?: boolean;
+  /**
    * F53 (owner ruling): other values also marked right, each with a short note shown with the
    * mark ("the deceleration" stored as 4: −4 is also right). Read like the main value.
    */
@@ -135,16 +153,24 @@ function isProportion(value: string): boolean {
 
 export function markNumeric(key: NumericKey, raw: unknown): MarkResult {
   if (typeof raw !== 'string' || raw.trim() === '') return wrong;
-  if (matchesValue(key, key.value, raw)) return right;
+  const typed = readings(raw);
+  if (typed.some((text) => matchesValue(key, key.value, text))) {
+    const figures = /\d+/.exec(raw)?.[0].length ?? 0;
+    if (!key.bearing || figures >= 3) return right;
+    const note = `Bearings are written with three figures, so write ${threeFigures(key.value)}°.`;
+    return { ...right, note };
+  }
   // F53 (owner ruling): another value the item also accepts, with full marks and its note.
-  const also = key.also_accept?.find((entry) => matchesValue(key, entry.value, raw));
+  const also = key.also_accept?.find((entry) =>
+    typed.some((text) => matchesValue(key, entry.value, text)),
+  );
   return also ? { ...right, note: also.note } : wrong;
 }
 
 /** Whether `raw` is `value`, read with the item's unit, form, rounding and tolerance. */
 function matchesValue(key: NumericKey, value: string, raw: string): boolean {
-  const typed = withoutThousands(
-    withoutUnit(withoutSubject(withMinus(raw), key.subject), key.unit),
+  const typed = withLeadingZero(
+    withoutThousands(withoutUnit(withoutSubject(withMinus(raw), key.subject), key.unit)),
   );
   // F51: a decimal answer from 0 to 1 with no unit may be typed as a percentage ("80%" for 0.8).
   const asDecimal = !key.unit && !key.form && isProportion(value) && percentAsDecimal(typed);
@@ -159,11 +185,12 @@ function matchesValue(key: NumericKey, value: string, raw: string): boolean {
   if (standardForm(value) && !shown?.proper) return false;
   const rounding = roundingOf(key);
   if (rounding) return meetsRounding(answer, value, rounding);
-  const expected = parseNumber(standardForm(value)?.plain ?? value);
+  const expected = parseNumber(standardForm(value)?.plain ?? withLeadingZero(value));
   if (expected === null) return squash(answer) === squash(value);
   const given = parseNumber(shown?.plain ?? answer);
   if (given === null) return false;
-  return Math.abs(given - expected) <= (key.tolerance ?? 1e-9);
+  // The tiny allowance keeps both ends of a tolerance right: 9.8 - 9.6 comes out just over 0.2.
+  return Math.abs(given - expected) <= (key.tolerance ?? 0) + 1e-9;
 }
 
 // ---------------------------------------------------------------------------------------------

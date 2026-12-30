@@ -1,0 +1,199 @@
+[
+  {
+    "id": "gcse-physics-6-4-2-0101",
+    "topic": "gcse-physics-6-4-2",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-6-4-2-lp-domestic-devices",
+    "expected_seconds": 45,
+    "prompt": "A battery-powered toy car drives across a level floor. From which energy store of the battery is energy transferred?",
+    "answer": {
+      "accepted": [
+        "chemical",
+        "chemical store",
+        "chemical energy",
+        "chemical energy store",
+        "the chemical store",
+        "the chemical energy store",
+        "its chemical store",
+        "its chemical energy store",
+        "it is chemical",
+        "it's chemical",
+        "it’s chemical",
+        "it is the chemical store",
+        "it is the chemical energy store",
+        "chemical potential",
+        "chemical potential energy"
+      ]
+    },
+    "marks": 1,
+    "hint": "What happens inside a battery to make a current flow?",
+    "explanation": "A battery stores energy in its chemical energy store. The energy is transferred electrically to the motor, which makes the car move.",
+    "relies_on": ["gcse-physics-result-domestic-devices"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.4.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "describe how, in different domestic devices, energy is transferred from batteries and the a.c. mains to the energy of motors or of heating devices",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T23:55:17Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:09:36Z",
+          "notes": "The product owner was given all 15 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-4-2-0102",
+    "topic": "gcse-physics-6-4-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-6-4-2-lp-domestic-devices",
+    "expected_seconds": 75,
+    "prompt": "In a mains hair dryer, a motor turns a fan and a heating element warms the air. To which energy stores is energy usefully transferred?",
+    "options": [
+      "The kinetic store of the fan and the thermal store of the air",
+      "The chemical store of the fan and the kinetic store of the element",
+      "The kinetic store of the element and the chemical store of the air",
+      "The chemical store of the motor and the elastic store of the fan"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "One part of the hair dryer makes something move. The other part makes something hotter.",
+    "explanation": "The motor makes the fan turn, so energy goes to the kinetic store of the fan. The element warms the air, so energy goes to the thermal store of the air.",
+    "relies_on": ["gcse-physics-result-domestic-devices"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.4.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "describe how, in different domestic devices, energy is transferred from batteries and the a.c. mains to the energy of motors or of heating devices",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T23:55:17Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:09:36Z",
+          "notes": "The product owner was given all 15 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-4-2-0103",
+    "topic": "gcse-physics-6-4-2",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-6-4-2-lp-domestic-devices",
+    "expected_seconds": 45,
+    "prompt": "Which one of these mains devices is designed to transfer energy mainly to a kinetic energy store: a toaster, an electric fan or an iron?",
+    "answer": {
+      "accepted": [
+        "fan",
+        "the fan",
+        "electric fan",
+        "an electric fan",
+        "the electric fan",
+        "a fan",
+        "it is the fan",
+        "it's the fan",
+        "it’s the fan",
+        "it is the electric fan",
+        "it's the electric fan",
+        "it’s the electric fan"
+      ]
+    },
+    "marks": 1,
+    "hint": "Which device is meant to make something move?",
+    "explanation": "A fan has a motor that turns its blades, so energy is transferred to the kinetic store of the blades. A toaster and an iron are heating devices.",
+    "relies_on": ["gcse-physics-result-domestic-devices"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.4.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "describe how, in different domestic devices, energy is transferred from batteries and the a.c. mains to the energy of motors or of heating devices",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T23:55:17Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:09:36Z",
+          "notes": "The product owner was given all 15 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  }
+]

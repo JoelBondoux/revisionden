@@ -6,7 +6,7 @@
     "difficulty": 1,
     "learning_point": "gcse-chemistry-8-7-4-lp-atom-economy-one-product",
     "expected_seconds": 90,
-    "prompt": "The balanced equation for ethene reacting with steam to make ethanol is C2H4 + H2O → C2H5OH. Relative atomic masses: C = 12, H = 1, O = 16. The desired product is C2H5OH. Calculate the atom economy of the reaction. Give your answer as a percentage (%).",
+    "prompt": "The balanced equation for ethene reacting with steam to make ethanol is C₂H₄ + H₂O → C₂H₅OH. Relative atomic masses: C = 12, H = 1, O = 16. The desired product is C₂H₅OH. Calculate the atom economy of the reaction. Give your answer as a percentage (%).",
     "look_alike": "atom-economy-one-product",
     "answer": { "value": "100", "unit": "%" },
     "verify": {
@@ -14,8 +14,8 @@
     },
     "marks": 2,
     "mark_scheme": ["M1 for 46 ÷ 46 × 100", "A1 for 100"],
-    "hint": "There is only one product, so every atom of the reactants ends up in it. Compare the desired product's total with the reactants' total: what share of the reactants' mass does it hold?",
-    "explanation": "The desired product C2H5OH counts for 46. The reactants count for 28 + 18 = 46. Atom economy = 46 ÷ 46 × 100 = 100%. With only one product, every atom of the reactants ends up in the desired product, so nothing is wasted.",
+    "hint": "Work out the total relative formula mass of the desired product and of all the reactants, as the balanced equation shows. Then write the product's total as a percentage of the reactants' total.",
+    "explanation": "The desired product C₂H₅OH counts for 46. The reactants count for 28 + 18 = 46. Atom economy = 46 ÷ 46 × 100 = 100%. With only one product, every atom of the reactants ends up in the desired product, so nothing is wasted.",
     "exact": { "quantity": "ratio", "chemical_equation": "C2H4 + H2O → C2H5OH" },
     "relies_on": [
       "gcse-chemistry-result-atom-economy",
@@ -42,50 +42,26 @@
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       }
     ],
-    "template": { "id": "gcse-chemistry-8-7-4-atom-economy-one-product", "version": 1, "seed": 1 },
+    "template": { "id": "gcse-chemistry-8-7-4-atom-economy-one-product", "version": 2, "seed": 1 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "gcse-chemistry-8-7-4-atom-economy-one-product v1",
-          "at": "2026-12-11T03:54:45Z",
-          "notes": "Generated from template gcse-chemistry-8-7-4-atom-economy-one-product (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "gcse-chemistry-8-7-4-atom-economy-one-product v2",
+          "at": "2026-12-30T11:32:16Z",
+          "notes": "Generated from template gcse-chemistry-8-7-4-atom-economy-one-product (version 2, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T03:54:45Z",
+          "at": "2026-12-30T11:32:16Z",
           "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
-        },
-        {
-          "name": "units",
-          "result": "pass",
-          "tool": "revisionden-exact-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-11T03:54:51Z",
-          "notes": "% is a unit of ratio"
-        },
-        {
-          "name": "chemical-equation",
-          "result": "pass",
-          "tool": "revisionden-exact-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-11T03:54:51Z",
-          "notes": "C2H4 + H2O → C2H5OH balances"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-11T03:54:52Z",
-          "notes": "citation 1: found on page 31 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
     }
@@ -97,13 +73,13 @@
     "difficulty": 1,
     "learning_point": "gcse-chemistry-8-7-4-lp-atom-economy-one-product",
     "expected_seconds": 90,
-    "prompt": "The balanced equation for magnesium burning in oxygen is 2Mg + O2 → 2MgO. Relative atomic masses: Mg = 24, O = 16. The desired product is MgO. Calculate the atom economy of the reaction. Give your answer as a percentage (%).",
+    "prompt": "The balanced equation for magnesium burning in oxygen is 2Mg + O₂ → 2MgO. Relative atomic masses: Mg = 24, O = 16. The desired product is MgO. Calculate the atom economy of the reaction. Give your answer as a percentage (%).",
     "look_alike": "atom-economy-one-product",
     "answer": { "value": "100", "unit": "%" },
     "verify": { "expression": "(2 * (1 * 24 + 1 * 16)) / (2 * (1 * 24) + 1 * (2 * 16)) * 100" },
     "marks": 2,
     "mark_scheme": ["M1 for 80 ÷ 80 × 100", "A1 for 100"],
-    "hint": "There is only one product, so every atom of the reactants ends up in it. Compare the desired product's total with the reactants' total: what share of the reactants' mass does it hold?",
+    "hint": "Work out the total relative formula mass of the desired product and of all the reactants, as the balanced equation shows. Then write the product's total as a percentage of the reactants' total.",
     "explanation": "The desired product MgO counts for 2 × 40 = 80. The reactants count for (2 × 24) + 32 = 80. Atom economy = 80 ÷ 80 × 100 = 100%. With only one product, every atom of the reactants ends up in the desired product, so nothing is wasted.",
     "exact": { "quantity": "ratio", "chemical_equation": "2Mg + O2 → 2MgO" },
     "relies_on": [
@@ -130,50 +106,26 @@
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       }
     ],
-    "template": { "id": "gcse-chemistry-8-7-4-atom-economy-one-product", "version": 1, "seed": 2 },
+    "template": { "id": "gcse-chemistry-8-7-4-atom-economy-one-product", "version": 2, "seed": 2 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "gcse-chemistry-8-7-4-atom-economy-one-product v1",
-          "at": "2026-12-11T03:54:45Z",
-          "notes": "Generated from template gcse-chemistry-8-7-4-atom-economy-one-product (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "gcse-chemistry-8-7-4-atom-economy-one-product v2",
+          "at": "2026-12-30T11:32:16Z",
+          "notes": "Generated from template gcse-chemistry-8-7-4-atom-economy-one-product (version 2, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T03:54:45Z",
+          "at": "2026-12-30T11:32:16Z",
           "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
-        },
-        {
-          "name": "units",
-          "result": "pass",
-          "tool": "revisionden-exact-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-11T03:54:53Z",
-          "notes": "% is a unit of ratio"
-        },
-        {
-          "name": "chemical-equation",
-          "result": "pass",
-          "tool": "revisionden-exact-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-11T03:54:53Z",
-          "notes": "2Mg + O2 → 2MgO balances"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-11T03:54:54Z",
-          "notes": "citation 1: found on page 31 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
     }
@@ -185,14 +137,14 @@
     "difficulty": 1,
     "learning_point": "gcse-chemistry-8-7-4-lp-atom-economy-one-product",
     "expected_seconds": 90,
-    "prompt": "The balanced equation for making ammonia from nitrogen and hydrogen (the Haber process) is N2 + 3H2 ⇌ 2NH3. Relative atomic masses: N = 14, H = 1. The desired product is NH3. Calculate the atom economy of the reaction. Give your answer as a percentage (%).",
+    "prompt": "The balanced equation for making ammonia from nitrogen and hydrogen (the Haber process) is N₂ + 3H₂ ⇌ 2NH₃. Relative atomic masses: N = 14, H = 1. The desired product is NH₃. Calculate the atom economy of the reaction. Give your answer as a percentage (%).",
     "look_alike": "atom-economy-one-product",
     "answer": { "value": "100", "unit": "%" },
     "verify": { "expression": "(2 * (1 * 14 + 3 * 1)) / (1 * (2 * 14) + 3 * (2 * 1)) * 100" },
     "marks": 2,
     "mark_scheme": ["M1 for 34 ÷ 34 × 100", "A1 for 100"],
-    "hint": "There is only one product, so every atom of the reactants ends up in it. Compare the desired product's total with the reactants' total: what share of the reactants' mass does it hold?",
-    "explanation": "The desired product NH3 counts for 2 × 17 = 34. The reactants count for 28 + (3 × 2) = 34. Atom economy = 34 ÷ 34 × 100 = 100%. With only one product, every atom of the reactants ends up in the desired product, so nothing is wasted.",
+    "hint": "Work out the total relative formula mass of the desired product and of all the reactants, as the balanced equation shows. Then write the product's total as a percentage of the reactants' total.",
+    "explanation": "The desired product NH₃ counts for 2 × 17 = 34. The reactants count for 28 + (3 × 2) = 34. Atom economy = 34 ÷ 34 × 100 = 100%. With only one product, every atom of the reactants ends up in the desired product, so nothing is wasted.",
     "exact": { "quantity": "ratio", "chemical_equation": "N2 + 3H2 ⇌ 2NH3" },
     "relies_on": [
       "gcse-chemistry-result-atom-economy",
@@ -218,50 +170,26 @@
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       }
     ],
-    "template": { "id": "gcse-chemistry-8-7-4-atom-economy-one-product", "version": 1, "seed": 3 },
+    "template": { "id": "gcse-chemistry-8-7-4-atom-economy-one-product", "version": 2, "seed": 3 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "gcse-chemistry-8-7-4-atom-economy-one-product v1",
-          "at": "2026-12-11T03:54:45Z",
-          "notes": "Generated from template gcse-chemistry-8-7-4-atom-economy-one-product (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "gcse-chemistry-8-7-4-atom-economy-one-product v2",
+          "at": "2026-12-30T11:32:16Z",
+          "notes": "Generated from template gcse-chemistry-8-7-4-atom-economy-one-product (version 2, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T03:54:45Z",
+          "at": "2026-12-30T11:32:16Z",
           "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
-        },
-        {
-          "name": "units",
-          "result": "pass",
-          "tool": "revisionden-exact-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-11T03:54:54Z",
-          "notes": "% is a unit of ratio"
-        },
-        {
-          "name": "chemical-equation",
-          "result": "pass",
-          "tool": "revisionden-exact-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-11T03:54:54Z",
-          "notes": "N2 + 3H2 ⇌ 2NH3 balances"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-11T03:54:55Z",
-          "notes": "citation 1: found on page 31 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
     }

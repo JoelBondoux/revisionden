@@ -1,0 +1,355 @@
+[
+  {
+    "id": "gcse-physics-2-1-3-0101",
+    "topic": "gcse-physics-2-1-3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-1-3-lp-free-body-diagrams",
+    "expected_seconds": 60,
+    "prompt": "A book is at rest on a table. Which forces should be shown on a free body diagram of the book?",
+    "options": [
+      "Only the forces that act on the book",
+      "Only the forces that the book exerts",
+      "All the forces on the book and the table",
+      "The weight of the book and no other force"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "A free body diagram shows one object on its own.",
+    "explanation": "A free body diagram of the book shows each force that acts on the book. It does not show the forces that the book exerts on other objects, or the forces on the table.",
+    "relies_on": ["gcse-physics-result-free-body-diagrams"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.1.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 35)",
+        "quote": "describe examples of the forces acting on an isolated solid object or system; describe, using free body diagrams, examples where several forces lead to a resultant force on an object and the special case of balanced forces when the resultant force is zero (qualitative only)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T20:22:24Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T23:03:03Z",
+          "notes": "The product owner was given all 10 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-1-3-0102",
+    "topic": "gcse-physics-2-1-3",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-1-3-lp-free-body-diagrams",
+    "expected_seconds": 60,
+    "prompt": "On the free body diagram of a falling ball, the arrow for weight is longer than the arrow for air resistance. In which direction is the resultant force on the ball?",
+    "diagram_ref": "gcse-physics-2-1-3-0102-diagram",
+    "answer": {
+      "accepted": [
+        "downwards",
+        "it is downwards",
+        "it's downwards",
+        "it’s downwards",
+        "downward",
+        "it is downward",
+        "it's downward",
+        "it’s downward",
+        "down",
+        "it is down",
+        "it's down",
+        "it’s down",
+        "towards the ground",
+        "towards the Earth",
+        "vertically downwards",
+        "vertically down",
+        "the resultant force is downwards",
+        "it acts downwards",
+        "acts downwards",
+        "a downwards force",
+        "downwards force"
+      ]
+    },
+    "marks": 1,
+    "hint": "Which way does the weight act, and which arrow is longer?",
+    "explanation": "The weight acts downwards and the air resistance acts upwards. The arrow for weight is longer, so the weight is larger. The resultant force is downwards.",
+    "relies_on": ["gcse-physics-result-free-body-diagrams"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.1.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 35)",
+        "quote": "describe examples of the forces acting on an isolated solid object or system; describe, using free body diagrams, examples where several forces lead to a resultant force on an object and the special case of balanced forces when the resultant force is zero (qualitative only)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T20:22:24Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T23:03:03Z",
+          "notes": "The product owner was given all 10 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-1-3-0103",
+    "topic": "gcse-physics-2-1-3",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-1-3-lp-free-body-diagrams",
+    "expected_seconds": 75,
+    "prompt": "A boat has four forces acting on it. On its free body diagram, the two vertical arrows are equal in length and point in opposite directions. The two horizontal arrows are also equal in length and point in opposite directions. What is the size of the resultant force on the boat?",
+    "diagram_ref": "gcse-physics-2-1-3-0103-diagram",
+    "answer": {
+      "accepted": [
+        "zero",
+        "0",
+        "0 N",
+        "0N",
+        "zero newtons",
+        "0 newtons",
+        "nothing",
+        "none",
+        "nil",
+        "it is zero",
+        "it's zero",
+        "it’s zero",
+        "it is 0",
+        "the resultant force is zero",
+        "there is no resultant force",
+        "no resultant force",
+        "there is none"
+      ]
+    },
+    "marks": 1,
+    "hint": "Look at the vertical pair of forces first, then the horizontal pair.",
+    "explanation": "The two vertical forces are equal in size and opposite in direction, so they balance. The two horizontal forces balance in the same way. The resultant force is zero.",
+    "relies_on": ["gcse-physics-result-free-body-diagrams"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.1.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 35)",
+        "quote": "describe examples of the forces acting on an isolated solid object or system; describe, using free body diagrams, examples where several forces lead to a resultant force on an object and the special case of balanced forces when the resultant force is zero (qualitative only)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T20:22:24Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T23:03:03Z",
+          "notes": "The product owner was given all 10 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-1-3-0104",
+    "topic": "gcse-physics-2-1-3",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-2-1-3-lp-free-body-diagrams",
+    "expected_seconds": 90,
+    "prompt": "A car is moving forwards along a flat road. On its free body diagram, the arrow for the driving force is shorter than the arrow for the total resistive force. What does this show about the car?",
+    "diagram_ref": "gcse-physics-2-1-3-0104-diagram",
+    "options": [
+      "The resultant force is forwards, so it is speeding up.",
+      "The resultant force is backwards, so it is slowing down.",
+      "The resultant force is zero, so its speed is constant.",
+      "The resultant force is backwards, so it must be moving backwards."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "Which of the two forces is larger, and which way does it act?",
+    "explanation": "The resistive force acts backwards and is larger than the driving force, so the resultant force is backwards. The car is moving forwards, so this force makes it slow down.",
+    "relies_on": [
+      "gcse-physics-result-free-body-diagrams",
+      "gcse-physics-result-force-mass-acceleration"
+    ],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.1.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 35)",
+        "quote": "describe examples of the forces acting on an isolated solid object or system; describe, using free body diagrams, examples where several forces lead to a resultant force on an object and the special case of balanced forces when the resultant force is zero (qualitative only)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "force = mass x acceleration",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T20:22:24Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T23:03:03Z",
+          "notes": "The product owner was given all 10 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-1-3-0105",
+    "topic": "gcse-physics-2-1-3",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-1-3-lp-free-body-diagrams",
+    "expected_seconds": 60,
+    "prompt": "How many force arrows should there be on a free body diagram of a lamp that hangs at rest from a single vertical cable? Ignore any effects of the air.",
+    "answer": {
+      "accepted": [
+        "two",
+        "2",
+        "two arrows",
+        "2 arrows",
+        "two forces",
+        "2 forces",
+        "there are two",
+        "there are 2",
+        "there should be two",
+        "there should be 2",
+        "it is two",
+        "it is 2"
+      ]
+    },
+    "marks": 1,
+    "hint": "Think about contact forces and non-contact forces. Which ones act on the lamp?",
+    "explanation": "Two forces act on the lamp. Its weight acts downwards, and the pull of the cable (the tension) acts upwards. Each one needs an arrow.",
+    "relies_on": ["gcse-physics-result-free-body-diagrams"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.1.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 35)",
+        "quote": "describe examples of the forces acting on an isolated solid object or system; describe, using free body diagrams, examples where several forces lead to a resultant force on an object and the special case of balanced forces when the resultant force is zero (qualitative only)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T20:22:24Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008). Changed on 2026-12-30 after a review of the question bank: hint."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:08:29Z",
+          "notes": "The owner read the before and after wording of every previously approved question that the question bank review changed, commented on four others, and approved this one as shown."
+        }
+      ]
+    }
+  }
+]

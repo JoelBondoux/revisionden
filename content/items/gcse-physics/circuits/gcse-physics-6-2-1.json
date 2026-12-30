@@ -1,0 +1,329 @@
+[
+  {
+    "id": "gcse-physics-6-2-1-0101",
+    "topic": "gcse-physics-6-2-1",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-6-2-1-lp-series-and-parallel",
+    "expected_seconds": 60,
+    "prompt": "Two lamps are connected to the same battery, and both are lit. One lamp is unscrewed from its holder, but the other lamp stays lit. Are the lamps connected in series or in parallel?",
+    "answer": {
+      "accepted": [
+        "parallel",
+        "in parallel",
+        "a parallel circuit",
+        "parallel circuit",
+        "it is parallel",
+        "they are in parallel",
+        "they are parallel",
+        "they're in parallel",
+        "they’re in parallel",
+        "connected in parallel",
+        "they are connected in parallel",
+        "the lamps are in parallel",
+        "it is a parallel circuit"
+      ]
+    },
+    "marks": 1,
+    "hint": "Is there still a complete loop for the current when one lamp is taken out?",
+    "explanation": "In a series circuit there is only one loop, so removing one lamp would break it and both lamps would go out. The other lamp stays lit because it is on its own branch, so the lamps are in parallel.",
+    "relies_on": ["gcse-physics-result-series-and-parallel"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "describe the difference between series and parallel circuits, explain why, if two resistors are in series the net resistance is increased, whereas with two in parallel the net resistance is decreased (qualitative explanation only)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T18:51:05Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T19:00:16Z",
+          "notes": "The product owner was given all 13 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-2-1-0102",
+    "topic": "gcse-physics-6-2-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-6-2-1-lp-series-and-parallel",
+    "expected_seconds": 75,
+    "prompt": "A 10 Ω resistor and a 40 Ω resistor are connected in parallel. Which of these could be their total resistance?",
+    "diagram_ref": "gcse-physics-6-2-1-0102-diagram",
+    "options": ["8 Ω", "25 Ω", "40 Ω", "50 Ω"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Compare the total resistance in parallel with the smaller of the two resistors.",
+    "explanation": "The total resistance of two resistors in parallel is less than the resistance of either one. It must be less than 10 Ω, so it could be 8 Ω. The value 50 Ω would be right if they were in series.",
+    "relies_on": ["gcse-physics-result-series-and-parallel"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "describe the difference between series and parallel circuits, explain why, if two resistors are in series the net resistance is increased, whereas with two in parallel the net resistance is decreased (qualitative explanation only)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T18:51:05Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T19:00:16Z",
+          "notes": "The product owner was given all 13 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-2-1-0103",
+    "topic": "gcse-physics-6-2-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-6-2-1-lp-series-and-parallel",
+    "expected_seconds": 90,
+    "prompt": "One resistor is connected to a battery. A second resistor is then connected in parallel with the first, and the potential difference of the battery stays the same. What happens to the current from the battery?",
+    "diagram_ref": "gcse-physics-6-2-1-0103-diagram",
+    "options": [
+      "It decreases, because the total resistance of the circuit is higher.",
+      "It increases, because there is an extra path for the current.",
+      "It stays the same, because the battery has not changed.",
+      "It decreases, because the current now has to be shared."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "What happens to the total resistance when there is another path for the current?",
+    "explanation": "The second resistor gives the current an extra path, so the total resistance decreases. With the same potential difference, a lower total resistance means a larger current from the battery.",
+    "relies_on": ["gcse-physics-result-series-and-parallel"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "describe the difference between series and parallel circuits, explain why, if two resistors are in series the net resistance is increased, whereas with two in parallel the net resistance is decreased (qualitative explanation only)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T18:51:05Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T19:00:16Z",
+          "notes": "The product owner was given all 13 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-2-1-0104",
+    "topic": "gcse-physics-6-2-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-6-2-1-lp-series-and-parallel",
+    "expected_seconds": 75,
+    "prompt": "The current from a battery is 0.90 A. It splits between two branches of a parallel circuit. The current in one branch is 0.35 A. Calculate the current in the other branch. Give your answer in amperes (A).",
+    "diagram_ref": "gcse-physics-6-2-1-0104-diagram",
+    "answer": {
+      "value": "0.55",
+      "unit": "A"
+    },
+    "verify": {
+      "expression": "0.9-0.35"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for 0.90 − 0.35", "A1 for 0.55"],
+    "hint": "The currents in the two branches add up to the current from the battery.",
+    "explanation": "The current splits between the branches, so the two branch currents add up to 0.90 A. The other branch has 0.90 − 0.35 = 0.55 A.",
+    "relies_on": ["gcse-physics-result-series-and-parallel"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.2.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "describe the difference between series and parallel circuits, explain why, if two resistors are in series the net resistance is increased, whereas with two in parallel the net resistance is decreased (qualitative explanation only)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T18:51:05Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T18:51:05Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T19:00:16Z",
+          "notes": "The product owner was given all 13 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-2-1-0105",
+    "topic": "gcse-physics-6-2-1",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-6-2-1-lp-series-and-parallel",
+    "expected_seconds": 75,
+    "prompt": "A lamp is connected to a battery. A resistor is then added in series with the lamp, and the potential difference of the battery stays the same. Does the lamp become brighter, become dimmer or stay the same?",
+    "diagram_ref": "gcse-physics-6-2-1-0105-diagram",
+    "answer": {
+      "accepted": [
+        "dimmer",
+        "it gets dimmer",
+        "gets dimmer",
+        "it becomes dimmer",
+        "becomes dimmer",
+        "become dimmer",
+        "it dims",
+        "dims",
+        "dim",
+        "less bright",
+        "it is dimmer",
+        "it is less bright",
+        "it gets less bright",
+        "it goes dimmer",
+        "goes dimmer",
+        "the lamp becomes dimmer",
+        "the lamp gets dimmer",
+        "the lamp dims"
+      ]
+    },
+    "marks": 1,
+    "hint": "Work out what happens to the total resistance, and then to the current.",
+    "explanation": "Adding a resistor in series increases the total resistance, so the current decreases. A smaller current passes through the lamp, so it becomes dimmer.",
+    "relies_on": ["gcse-physics-result-series-and-parallel"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "describe the difference between series and parallel circuits, explain why, if two resistors are in series the net resistance is increased, whereas with two in parallel the net resistance is decreased (qualitative explanation only)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T18:51:05Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T19:00:16Z",
+          "notes": "The product owner was given all 13 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  }
+]

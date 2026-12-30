@@ -1,0 +1,766 @@
+[
+  {
+    "id": "gcse-fr-adjectives-agreement-0101",
+    "topic": "gcse-fr-adjectives-agreement",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-adjectives-agreement-lp-position",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "“Un chat” means “a cat” and “noir” means “black”. How do you write “a black cat” in French?",
+    "answer": { "accepted": ["un chat noir"] },
+    "marks": 1,
+    "hint": "Most French adjectives do not go where the English one goes.",
+    "explanation": "Most French adjectives, including all colours, go after the noun: “un chat noir”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - ADJECTIVAL PHRASES (page 14–15; PDF page 14–15)",
+        "quote": "Position of adjectives in relation to the nouns they refer to: mostly after nouns; before nouns only for the defined set in the Vocabulary List.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 2, 2026-12-29",
+          "at": "2026-12-29T17:57:19Z",
+          "notes": "Reworked from draft gcse-fr-adjectives-agreement-01 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval. Changed on 2026-12-30 after a review of the question bank: answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:12Z",
+          "notes": "citation 1: found on page 15 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-adjectives-agreement-01 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:08:29Z",
+          "notes": "The owner read the before and after wording of every previously approved question that the question bank review changed, commented on four others, and approved this one as shown."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-adjectives-agreement-0102",
+    "topic": "gcse-fr-adjectives-agreement",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-adjectives-agreement-lp-position",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "“Une maison” means “a house” and “grand” means “big”. What is the usual way to write “a big house” in French?",
+    "options": ["une maison grande", "une grand maison", "une grande maison", "grande une maison"],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "“Grand” is one of a small group of common adjectives with their own place. “Maison” is feminine.",
+    "explanation": "A few common adjectives, such as “grand”, “petit” and “beau”, go before the noun. “Maison” is feminine, so it is “une grande maison”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - ADJECTIVAL PHRASES (page 14–15; PDF page 14–15)",
+        "quote": "Position of adjectives in relation to the nouns they refer to: mostly after nouns; before nouns only for the defined set in the Vocabulary List.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 2, 2026-12-29",
+          "at": "2026-12-29T17:57:19Z",
+          "notes": "Reworked from draft gcse-fr-adjectives-agreement-01 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:12Z",
+          "notes": "citation 1: found on page 15 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-adjectives-agreement-01 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T22:32:47Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, after the wording changes the owner asked for."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-adjectives-agreement-0103",
+    "topic": "gcse-fr-adjectives-agreement",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "gcse-fr-adjectives-agreement-lp-position",
+    "expected_seconds": 60,
+    "needs_human_approval": true,
+    "prompt": "Put these words in the right order to say “a small red car”: rouge / une / voiture / petite",
+    "answer": {
+      "accepted": ["une petite voiture rouge"]
+    },
+    "marks": 1,
+    "hint": "The two adjectives go on different sides of the noun.",
+    "explanation": "“Petite” goes before the noun and colours go after it: “une petite voiture rouge”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - ADJECTIVAL PHRASES (page 14–15; PDF page 14–15)",
+        "quote": "Position of adjectives in relation to the nouns they refer to: mostly after nouns; before nouns only for the defined set in the Vocabulary List.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 2, 2026-12-29",
+          "at": "2026-12-29T17:57:19Z",
+          "notes": "Reworked from draft gcse-fr-adjectives-agreement-01 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:12Z",
+          "notes": "citation 1: found on page 15 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-adjectives-agreement-01 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T22:32:47Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, after the wording changes the owner asked for."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-adjectives-agreement-0201",
+    "topic": "gcse-fr-adjectives-agreement",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-adjectives-agreement-lp-feminine-of-f",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "“Mon frère est actif” means “My brother is active”. Fill the gap to say the same about a sister: “Ma sœur est ___.”",
+    "answer": {
+      "accepted": ["active", "ma sœur est active", "ma soeur est active", "est active"]
+    },
+    "marks": 1,
+    "hint": "The last letter of “actif” changes, and then -e is added.",
+    "explanation": "Adjectives ending in -f change to -ve in the feminine: “actif” becomes “active”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - ADJECTIVAL PHRASES (page 15; PDF page 15)",
+        "quote": "-f ➜ - ve",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 2, 2026-12-29",
+          "at": "2026-12-29T17:57:19Z",
+          "notes": "Reworked from draft gcse-fr-adjectives-agreement-02 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:11Z",
+          "notes": "citation 1: found on page 15 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-adjectives-agreement-02 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T22:32:47Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, after the wording changes the owner asked for."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-adjectives-agreement-0202",
+    "topic": "gcse-fr-adjectives-agreement",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-adjectives-agreement-lp-feminine-of-f",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "“Sportif” means “sporty”. Which word completes “Elle est ___.” (She is sporty.)?",
+    "options": ["sportive", "sportife", "sportifs", "sportif"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "“Elle” needs the feminine form. Think how adjectives ending in -f change in the feminine.",
+    "explanation": "“Elle” is feminine, so -f becomes -ve: “Elle est sportive.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - ADJECTIVAL PHRASES (page 15; PDF page 15)",
+        "quote": "-f ➜ - ve",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 2, 2026-12-29",
+          "at": "2026-12-29T17:57:19Z",
+          "notes": "Reworked from draft gcse-fr-adjectives-agreement-02 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:11Z",
+          "notes": "citation 1: found on page 15 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-adjectives-agreement-02 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T22:32:47Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, after the wording changes the owner asked for."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-adjectives-agreement-0203",
+    "topic": "gcse-fr-adjectives-agreement",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-adjectives-agreement-lp-feminine-of-f",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "“Une fille créative” means “a creative girl”. Fill the gap to say “a creative boy”: “un garçon ___”.",
+    "answer": {
+      "accepted": [
+        "créatif",
+        "creatif",
+        "un garçon créatif",
+        "un garcon creatif",
+        "un garçon creatif",
+        "un garcon créatif"
+      ]
+    },
+    "marks": 1,
+    "hint": "Work backwards. Which masculine ending turns into -ve?",
+    "explanation": "In adjectives like this, the feminine ending -ve comes from the masculine ending -f, so “créative” goes back to “créatif”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - ADJECTIVAL PHRASES (page 15; PDF page 15)",
+        "quote": "-f ➜ - ve",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 2, 2026-12-29",
+          "at": "2026-12-29T17:57:19Z",
+          "notes": "Reworked from draft gcse-fr-adjectives-agreement-02 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:11Z",
+          "notes": "citation 1: found on page 15 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-adjectives-agreement-02 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T22:32:47Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, after the wording changes the owner asked for."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-adjectives-agreement-0301",
+    "topic": "gcse-fr-adjectives-agreement",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-adjectives-agreement-lp-masculine-plural-of-al",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "“Un sport national” means “a national sport”. Fill the gap to say “national sports”: “des sports ___”.",
+    "answer": {
+      "accepted": ["nationaux", "des sports nationaux", "sports nationaux"]
+    },
+    "marks": 1,
+    "hint": "Most adjectives ending in -al do not just add -s in the masculine plural.",
+    "explanation": "Most adjectives ending in -al change to -aux in the masculine plural. “Sport” is masculine, so it is “des sports nationaux”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - ADJECTIVAL PHRASES (page 15; PDF page 15)",
+        "quote": "-al ➜ -aux for masculine",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 2, 2026-12-29",
+          "at": "2026-12-29T17:57:19Z",
+          "notes": "Reworked from draft gcse-fr-adjectives-agreement-04 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:13Z",
+          "notes": "citation 1: found on page 15 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-adjectives-agreement-04 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T22:32:47Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, after the wording changes the owner asked for."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-adjectives-agreement-0302",
+    "topic": "gcse-fr-adjectives-agreement",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-adjectives-agreement-lp-masculine-plural-of-al",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "“Un problème social” means “a social problem”. Which word completes “des problèmes ___” (social problems)?",
+    "options": ["socials", "sociales", "socialx", "sociaux"],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "“Problème” is masculine. The whole ending -al changes.",
+    "explanation": "“Problème” is masculine, so -al changes to -aux in the plural: “des problèmes sociaux”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - ADJECTIVAL PHRASES (page 15; PDF page 15)",
+        "quote": "-al ➜ -aux for masculine",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 2, 2026-12-29",
+          "at": "2026-12-29T17:57:19Z",
+          "notes": "Reworked from draft gcse-fr-adjectives-agreement-04 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:13Z",
+          "notes": "citation 1: found on page 15 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-adjectives-agreement-04 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T22:32:47Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, after the wording changes the owner asked for."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-adjectives-agreement-0303",
+    "topic": "gcse-fr-adjectives-agreement",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "gcse-fr-adjectives-agreement-lp-masculine-plural-of-al",
+    "expected_seconds": 60,
+    "needs_human_approval": true,
+    "prompt": "“Une fête nationale” means “a national festival”. “Fête” is feminine. Fill the gap to say “national festivals”: “des fêtes ___”.",
+    "answer": {
+      "accepted": [
+        "nationales",
+        "des fêtes nationales",
+        "des fetes nationales",
+        "fêtes nationales",
+        "fetes nationales"
+      ]
+    },
+    "marks": 1,
+    "hint": "The special ending -aux is only for masculine nouns. Start from the feminine word in the question.",
+    "explanation": "Only the masculine plural changes -al to -aux. The feminine “nationale” just adds -s: “des fêtes nationales”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - ADJECTIVAL PHRASES (page 15; PDF page 15)",
+        "quote": "-al ➜ -aux for masculine",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 2, 2026-12-29",
+          "at": "2026-12-29T17:57:19Z",
+          "notes": "Reworked from draft gcse-fr-adjectives-agreement-04 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:13Z",
+          "notes": "citation 1: found on page 15 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-adjectives-agreement-04 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T22:32:47Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, after the wording changes the owner asked for."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-adjectives-agreement-0401",
+    "topic": "gcse-fr-adjectives-agreement",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-adjectives-agreement-lp-comparatives",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "“Un bon film” means “a good film”. Which word completes “un ___ film” (a better film)?",
+    "options": ["plus bon", "meilleur", "mieux", "pire"],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "“Better” has its own word here, just as English does not say “gooder”. It must describe a noun.",
+    "explanation": "“Bon” becomes “meilleur” for “better”. “Mieux” also means “better” but goes with verbs, and “pire” means “worse”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - ADJECTIVAL PHRASES (page 15; PDF page 15)",
+        "quote": "Use of regular (plus…que/de, moins…que/de, aussi…que) and irregular comparative structures, with the irregular adjectival forms (meilleur(e)(s) and pire(s)) listed in the Vocabulary List.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 2, 2026-12-29",
+          "at": "2026-12-29T17:57:19Z",
+          "notes": "Reworked from draft gcse-fr-adjectives-agreement-03 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:14Z",
+          "notes": "citation 1: found on page 15 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-adjectives-agreement-03 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T22:32:47Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, after the wording changes the owner asked for."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-adjectives-agreement-0402",
+    "topic": "gcse-fr-adjectives-agreement",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-adjectives-agreement-lp-comparatives",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "“Mon frère est plus grand que ma sœur” means “My brother is taller than my sister”. Change one word to say he is less tall: “Mon frère est ___ grand que ma sœur.”",
+    "answer": {
+      "accepted": [
+        "moins",
+        "moins grand",
+        "mon frère est moins grand que ma sœur",
+        "mon frere est moins grand que ma soeur"
+      ]
+    },
+    "marks": 1,
+    "hint": "You need the opposite of “plus”.",
+    "explanation": "Use “plus … que” for “more … than” and “moins … que” for “less … than”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - ADJECTIVAL PHRASES (page 15; PDF page 15)",
+        "quote": "Use of regular (plus…que/de, moins…que/de, aussi…que) and irregular comparative structures, with the irregular adjectival forms (meilleur(e)(s) and pire(s)) listed in the Vocabulary List.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 2, 2026-12-29",
+          "at": "2026-12-29T17:57:19Z",
+          "notes": "Reworked from draft gcse-fr-adjectives-agreement-03 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:14Z",
+          "notes": "citation 1: found on page 15 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-adjectives-agreement-03 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T22:32:47Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, after the wording changes the owner asked for."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-adjectives-agreement-0403",
+    "topic": "gcse-fr-adjectives-agreement",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "gcse-fr-adjectives-agreement-lp-comparatives",
+    "expected_seconds": 60,
+    "needs_human_approval": true,
+    "prompt": "“Note” (mark) is feminine. Fill the gap with one word: “Ma note est bonne, mais ta note est ___.” (My mark is good, but your mark is better.)",
+    "answer": {
+      "accepted": ["meilleure", "ta note est meilleure", "est meilleure"]
+    },
+    "marks": 1,
+    "hint": "Do not use “plus”. The word for “better” must match a feminine noun, as “bonne” does.",
+    "explanation": "“Bon” becomes “meilleur” for “better”. “Note” is feminine, so add -e: “meilleure”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - ADJECTIVAL PHRASES (page 15; PDF page 15)",
+        "quote": "Use of regular (plus…que/de, moins…que/de, aussi…que) and irregular comparative structures, with the irregular adjectival forms (meilleur(e)(s) and pire(s)) listed in the Vocabulary List.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 2, 2026-12-29",
+          "at": "2026-12-29T17:57:19Z",
+          "notes": "Reworked from draft gcse-fr-adjectives-agreement-03 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:14Z",
+          "notes": "citation 1: found on page 15 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-adjectives-agreement-03 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T22:32:47Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, after the wording changes the owner asked for."
+        }
+      ]
+    }
+  }
+]

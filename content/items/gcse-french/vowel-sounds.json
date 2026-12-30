@@ -1,0 +1,750 @@
+[
+  {
+    "id": "gcse-fr-vowels-nasals-0101",
+    "topic": "gcse-fr-vowels-nasals",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-vowels-nasals-lp-closed-o",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "The French word for “boat” ends with a long “o” sound, spelt with three letters. Fill the gap: “un bat___”.",
+    "answer": {
+      "accepted": ["eau", "bateau", "un bateau"]
+    },
+    "marks": 1,
+    "hint": "The French words for “cake” and “beautiful” end with the same three letters.",
+    "explanation": "“Eau” makes a closed “o” sound, like “au” and “ô”: “un bateau”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French sound-symbol correspondences (page 19; PDF page 19)",
+        "quote": "au/eau/closed o/ô",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 7, 2026-12-29",
+          "at": "2026-12-29T19:07:55Z",
+          "notes": "Reworked from draft gcse-fr-vowels-nasals-01 in pull request 1131. The quoted DfE line names the sound and its spellings; the example words, their pronunciation and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:14:21Z",
+          "notes": "citation 1: found on page 19 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-vowels-nasals-01 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:06:53Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-vowels-nasals-0102",
+    "topic": "gcse-fr-vowels-nasals",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-vowels-nasals-lp-closed-o",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Which word has the same vowel sound as “beau”?",
+    "options": ["chaud", "chou", "choix", "chien"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Two vowels together can make this “o” sound. The last letter of the right word is silent.",
+    "explanation": "“Au” and “eau” make the same closed “o” sound, so “chaud” (hot) has the same vowel sound as “beau” (beautiful).",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French sound-symbol correspondences (page 19; PDF page 19)",
+        "quote": "au/eau/closed o/ô",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 7, 2026-12-29",
+          "at": "2026-12-29T19:07:55Z",
+          "notes": "Reworked from draft gcse-fr-vowels-nasals-01 in pull request 1131. The quoted DfE line names the sound and its spellings; the example words, their pronunciation and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:14:21Z",
+          "notes": "citation 1: found on page 19 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-vowels-nasals-01 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:06:53Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-vowels-nasals-0103",
+    "topic": "gcse-fr-vowels-nasals",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-vowels-nasals-lp-closed-o",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "Three of these words have the “o” sound you hear in “beau”: “gauche”, “bientôt”, “nous”, “jaune”. Type the one that does not.",
+    "answer": {
+      "accepted": ["nous"]
+    },
+    "marks": 1,
+    "hint": "The spellings “au” and “ô” both make this “o” sound.",
+    "explanation": "“Au” and “ô” make a closed “o” sound. “Ou” makes a different sound, like “oo” in “food”, so “nous” is the odd one out.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French sound-symbol correspondences (page 19; PDF page 19)",
+        "quote": "au/eau/closed o/ô",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 7, 2026-12-29",
+          "at": "2026-12-29T19:07:55Z",
+          "notes": "Reworked from draft gcse-fr-vowels-nasals-01 in pull request 1131. The quoted DfE line names the sound and its spellings; the example words, their pronunciation and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:14:21Z",
+          "notes": "citation 1: found on page 19 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-vowels-nasals-01 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:06:53Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-vowels-nasals-0201",
+    "topic": "gcse-fr-vowels-nasals",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-vowels-nasals-lp-open-e",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "“J’___me le sport” means “I like sport”. The gap sounds like the “è” in “mère”. Fill it with two letters.",
+    "answer": {
+      "accepted": ["ai", "aime", "j’aime", "j'aime", "j’aime le sport", "j'aime le sport"]
+    },
+    "marks": 1,
+    "hint": "The letter “è” is not in the gap. Two vowels together can make the same sound as “è”.",
+    "explanation": "“Ai” often makes the same open sound as “è” and “ê”: “J’aime le sport.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French sound-symbol correspondences (page 20; PDF page 20)",
+        "quote": "è/ê/ai",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 7, 2026-12-29",
+          "at": "2026-12-29T19:07:55Z",
+          "notes": "Reworked from draft gcse-fr-vowels-nasals-02 in pull request 1131. The quoted DfE line names the sound and its spellings; the example words, their pronunciation and their meanings are the writer’s and need the owner’s approval. Changed on 2026-12-30 after a review of the question bank: answer, hint."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:14:20Z",
+          "notes": "citation 1: found on page 20 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-vowels-nasals-02 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:08:29Z",
+          "notes": "The owner read the before and after wording of every previously approved question that the question bank review changed, commented on four others, and approved this one as shown."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-vowels-nasals-0202",
+    "topic": "gcse-fr-vowels-nasals",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-vowels-nasals-lp-open-e",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Which word rhymes with “père”?",
+    "options": ["boire", "faire", "dire", "finir"],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "Look for another spelling of the “è” sound. It uses two vowels.",
+    "explanation": "“Ai” can make the same open sound as “è”, so “faire” (to do) rhymes with “père” (father).",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French sound-symbol correspondences (page 20; PDF page 20)",
+        "quote": "è/ê/ai",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 7, 2026-12-29",
+          "at": "2026-12-29T19:07:55Z",
+          "notes": "Reworked from draft gcse-fr-vowels-nasals-02 in pull request 1131. The quoted DfE line names the sound and its spellings; the example words, their pronunciation and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:14:20Z",
+          "notes": "citation 1: found on page 20 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-vowels-nasals-02 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:06:53Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-vowels-nasals-0203",
+    "topic": "gcse-fr-vowels-nasals",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-vowels-nasals-lp-open-e",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "Three of these words have the open “è” sound you hear in “mère”: “fête”, “thé”, “chaise”, “frère”. Type the one that does not.",
+    "answer": {
+      "accepted": ["thé", "the"]
+    },
+    "marks": 1,
+    "hint": "“È”, “ê” and “ai” all make this sound. An accent that leans in another direction makes a different one.",
+    "explanation": "“È”, “ê” and “ai” make the open sound in these words. “É” makes a closed sound, a little like “ay” in “day”, so “thé” (tea) is the odd one out.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French sound-symbol correspondences (page 20; PDF page 20)",
+        "quote": "è/ê/ai",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 7, 2026-12-29",
+          "at": "2026-12-29T19:07:55Z",
+          "notes": "Reworked from draft gcse-fr-vowels-nasals-02 in pull request 1131. The quoted DfE line names the sound and its spellings; the example words, their pronunciation and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:14:20Z",
+          "notes": "citation 1: found on page 20 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-vowels-nasals-02 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:06:53Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-vowels-nasals-0301",
+    "topic": "gcse-fr-vowels-nasals",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-vowels-nasals-lp-nasal-an",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "The French word for “bedroom” has the same nasal sound as “dans”. Fill the gap with two letters: “la ch___bre”.",
+    "answer": {
+      "accepted": ["am", "chambre", "la chambre"]
+    },
+    "marks": 1,
+    "hint": "Before a “b”, French does not write “n” for this sound. It uses a different letter.",
+    "explanation": "“An”, “am”, “en” and “em” can all make this nasal sound. Before “b” or “p”, French uses “m”: “la chambre”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French sound-symbol correspondences (page 19; PDF page 19)",
+        "quote": "en/an/em/am",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 7, 2026-12-29",
+          "at": "2026-12-29T19:07:55Z",
+          "notes": "Reworked from draft gcse-fr-vowels-nasals-03 in pull request 1131. The quoted DfE line names the sound and its spellings; the example words, their pronunciation and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:14:21Z",
+          "notes": "citation 1: found on page 19 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-vowels-nasals-03 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:06:53Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-vowels-nasals-0302",
+    "topic": "gcse-fr-vowels-nasals",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-vowels-nasals-lp-nasal-an",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Which word has the same nasal sound as “dans”?",
+    "options": ["vin", "bonjour", "temps", "matin"],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "This sound can be spelt “en”, “an”, “em” or “am”.",
+    "explanation": "“Em” makes the same nasal sound as “an” here, so “temps” (time or weather) matches “dans” (in). “In” and “on” make different nasal sounds.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French sound-symbol correspondences (page 19; PDF page 19)",
+        "quote": "en/an/em/am",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 7, 2026-12-29",
+          "at": "2026-12-29T19:07:55Z",
+          "notes": "Reworked from draft gcse-fr-vowels-nasals-03 in pull request 1131. The quoted DfE line names the sound and its spellings; the example words, their pronunciation and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:14:21Z",
+          "notes": "citation 1: found on page 19 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-vowels-nasals-03 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:06:53Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-vowels-nasals-0303",
+    "topic": "gcse-fr-vowels-nasals",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "gcse-fr-vowels-nasals-lp-nasal-an",
+    "expected_seconds": 60,
+    "needs_human_approval": true,
+    "prompt": "Three of these words have the nasal sound you hear in “dans”: “enfant”, “animal”, “cent”, “grand”. Type the one that does not.",
+    "answer": {
+      "accepted": ["animal"]
+    },
+    "marks": 1,
+    "hint": "If a vowel comes straight after the “n”, the sound is usually not nasal.",
+    "explanation": "In “animal”, a vowel follows the “n”, so you say the “n” clearly and the “a” is not nasal. The other three words have the nasal sound.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French sound-symbol correspondences (page 19; PDF page 19)",
+        "quote": "en/an/em/am",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 7, 2026-12-29",
+          "at": "2026-12-29T19:07:55Z",
+          "notes": "Reworked from draft gcse-fr-vowels-nasals-03 in pull request 1131. The quoted DfE line names the sound and its spellings; the example words, their pronunciation and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:14:21Z",
+          "notes": "citation 1: found on page 19 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-vowels-nasals-03 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:06:53Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-vowels-nasals-0401",
+    "topic": "gcse-fr-vowels-nasals",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-vowels-nasals-lp-silent-e",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "In which word is the last letter silent?",
+    "options": ["café", "marché", "été", "table"],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "An accent on the last letter tells you to say it.",
+    "explanation": "A final “e” with no accent is usually silent, as in “table”. A final “é” is always said.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French sound-symbol correspondences (page 19; PDF page 19)",
+        "quote": "silent final e",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 7, 2026-12-29",
+          "at": "2026-12-29T19:07:55Z",
+          "notes": "Reworked from draft gcse-fr-vowels-nasals-04 in pull request 1131. The quoted DfE line names the sound and its spellings; the example words, their pronunciation and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:14:22Z",
+          "notes": "citation 1: found on page 19 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-vowels-nasals-04 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:06:53Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-vowels-nasals-0402",
+    "topic": "gcse-fr-vowels-nasals",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-vowels-nasals-lp-silent-e",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "The last “t” in “petit” is silent. Which letter do you add to the end of the word so that you hear the “t”?",
+    "answer": {
+      "accepted": ["e", "petite"]
+    },
+    "marks": 1,
+    "hint": "Think of the form you use to describe a girl instead of a boy.",
+    "explanation": "In “petite”, you do not hear the final “e”, but you do hear the “t” before it.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French sound-symbol correspondences (page 19; PDF page 19)",
+        "quote": "silent final e",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 7, 2026-12-29",
+          "at": "2026-12-29T19:07:55Z",
+          "notes": "Reworked from draft gcse-fr-vowels-nasals-04 in pull request 1131. The quoted DfE line names the sound and its spellings; the example words, their pronunciation and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:14:22Z",
+          "notes": "citation 1: found on page 19 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-vowels-nasals-04 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:06:53Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-vowels-nasals-0403",
+    "topic": "gcse-fr-vowels-nasals",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-vowels-nasals-lp-silent-e",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "How many syllables do you usually hear when someone says “madame” in everyday French? Type a number.",
+    "answer": {
+      "accepted": ["2", "two", "deux"]
+    },
+    "marks": 1,
+    "hint": "Say the word without its last letter.",
+    "explanation": "The final “e” is usually silent, so you hear two syllables: “ma-dam”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French sound-symbol correspondences (page 19; PDF page 19)",
+        "quote": "silent final e",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 7, 2026-12-29",
+          "at": "2026-12-29T19:07:55Z",
+          "notes": "Reworked from draft gcse-fr-vowels-nasals-04 in pull request 1131. The quoted DfE line names the sound and its spellings; the example words, their pronunciation and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:14:22Z",
+          "notes": "citation 1: found on page 19 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-vowels-nasals-04 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:06:53Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
+        }
+      ]
+    }
+  }
+]

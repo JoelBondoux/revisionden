@@ -87,6 +87,8 @@ const config: UserConfig = {
   test: {
     environment: 'jsdom',
     globals: true,
+    // One test's spies must not carry their calls into the next (vitest 4 reuses a spy).
+    restoreMocks: true,
     setupFiles: ['./src/test-setup.ts'],
     coverage: {
       provider: 'v8',

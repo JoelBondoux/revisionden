@@ -1,0 +1,244 @@
+[
+  {
+    "id": "gcse-biology-5-1-2-0101",
+    "topic": "gcse-biology-5-1-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-5-1-2-lp-producers-of-biomass",
+    "expected_seconds": 60,
+    "prompt": "A rabbit eats grass, and a fox eats the rabbit. Which process first made the food that built the fox’s biomass?",
+    "options": [
+      "Photosynthesis in the grass",
+      "Digestion in the rabbit",
+      "Respiration in the grass",
+      "Respiration in the fox"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Go back to the start of the food chain. How did that organism get its food?",
+    "explanation": "The grass made glucose by photosynthesis and used it to build biomass. Some of that biomass passed to the rabbit and then to the fox.",
+    "relies_on_facts": [
+      "gcse-biology-fact-5-1-2-001",
+      "gcse-biology-fact-5-1-1-001",
+      "gcse-biology-fact-5-1-2-002"
+    ],
+    "source_ref": "DfE GCSE biology subject content DfE-B5.1.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Photosynthesis (page 15)",
+        "quote": "describe photosynthetic organisms as the main producers of food and therefore biomass for life on Earth",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-5-1-2-001": "2444b2ad733710f6357b20adb3a8c1ae60189509afecc34da48cfbc25d7f6e51",
+        "gcse-biology-fact-5-1-1-001": "d2b41751d27ba8a12ed5f64483fdf9f82f1b31f5b04059db0013af95ec254239",
+        "gcse-biology-fact-5-1-2-002": "07e5159061d726f6b350dfc30f4f0cd6d701fd94fc8397207f70ecbd0fffb985"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T01:29:29Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T01:29:34Z",
+          "notes": "citation 1: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T02:22:24Z",
+          "notes": "Owner approval in the lead session, 2026-12-29, of all ten questions shown in full, with the owner's exact new explanation for 5-1-1-0103 and two accepted answers removed from 5-1-2-0102. Both changes are applied."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-5-1-2-0102",
+    "topic": "gcse-biology-5-1-2",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-biology-5-1-2-lp-producers-of-biomass",
+    "expected_seconds": 45,
+    "prompt": "Two groups of organisms are the main producers of food for life on Earth. One group is plants. What is the other group, which includes seaweeds?",
+    "answer": {
+      "accepted": [
+        "algae",
+        "they are algae",
+        "they're algae",
+        "they’re algae",
+        "they are called algae",
+        "alga",
+        "they are alga",
+        "they're alga",
+        "they’re alga",
+        "they are called alga",
+        "the algae",
+        "an alga",
+        "algaes",
+        "algea",
+        "algi"
+      ]
+    },
+    "marks": 1,
+    "hint": "The name begins with a. Some members of this group can turn pond water green.",
+    "explanation": "Plants and algae are the main producers of food, and so of biomass, for life on Earth.",
+    "relies_on_facts": ["gcse-biology-fact-5-1-2-001"],
+    "source_ref": "DfE GCSE biology subject content DfE-B5.1.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Photosynthesis (page 15)",
+        "quote": "describe photosynthetic organisms as the main producers of food and therefore biomass for life on Earth",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-5-1-2-001": "2444b2ad733710f6357b20adb3a8c1ae60189509afecc34da48cfbc25d7f6e51"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T01:29:29Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T01:29:35Z",
+          "notes": "citation 1: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T02:22:24Z",
+          "notes": "Owner approval in the lead session, 2026-12-29, of all ten questions shown in full, with the owner's exact new explanation for 5-1-1-0103 and two accepted answers removed from 5-1-2-0102. Both changes are applied."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-5-1-2-0103",
+    "topic": "gcse-biology-5-1-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-5-1-2-lp-producers-of-biomass",
+    "expected_seconds": 90,
+    "prompt": "A field of wheat is 80 m long and 50 m wide. In one season, each square metre of the field produces 1.5 kg of biomass. How many kilograms of biomass does the whole field produce?",
+    "answer": {
+      "value": "6000",
+      "unit": "kg"
+    },
+    "verify": {
+      "expression": "80*50*1.5"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for 80 × 50 (or 4000)", "A1 for 6000"],
+    "hint": "First work out how many square metres there are in the field.",
+    "explanation": "The area of the field is 80 × 50 = 4000 m². The biomass is 4000 × 1.5 = 6000 kg. The wheat produces this biomass using the glucose made in photosynthesis.",
+    "relies_on_facts": [
+      "gcse-biology-fact-5-1-2-001",
+      "gcse-biology-fact-5-1-1-001",
+      "gcse-biology-fact-5-1-2-002"
+    ],
+    "source_ref": "DfE GCSE biology subject content DfE-B5.1.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Photosynthesis (page 15)",
+        "quote": "describe photosynthetic organisms as the main producers of food and therefore biomass for life on Earth",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-5-1-2-001": "2444b2ad733710f6357b20adb3a8c1ae60189509afecc34da48cfbc25d7f6e51",
+        "gcse-biology-fact-5-1-1-001": "d2b41751d27ba8a12ed5f64483fdf9f82f1b31f5b04059db0013af95ec254239",
+        "gcse-biology-fact-5-1-2-002": "07e5159061d726f6b350dfc30f4f0cd6d701fd94fc8397207f70ecbd0fffb985"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T01:29:29Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T01:29:29Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T01:29:36Z",
+          "notes": "citation 1: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T02:22:24Z",
+          "notes": "Owner approval in the lead session, 2026-12-29, of all ten questions shown in full, with the owner's exact new explanation for 5-1-1-0103 and two accepted answers removed from 5-1-2-0102. Both changes are applied."
+        }
+      ]
+    }
+  }
+]

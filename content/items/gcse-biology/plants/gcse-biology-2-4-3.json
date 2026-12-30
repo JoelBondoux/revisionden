@@ -1,0 +1,229 @@
+[
+  {
+    "id": "gcse-biology-2-4-3-0101",
+    "topic": "gcse-biology-2-4-3",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-2-4-3-lp-transpiration-and-translocation",
+    "expected_seconds": 45,
+    "prompt": "What is the movement of dissolved sugars through the phloem of a plant called?",
+    "answer": {
+      "accepted": [
+        "translocation",
+        "the translocation",
+        "it is translocation",
+        "it's translocation",
+        "it’s translocation",
+        "its translocation",
+        "by translocation",
+        "sugar translocation",
+        "translocation of sugars",
+        "translocation of sugar"
+      ]
+    },
+    "marks": 1,
+    "hint": "The word begins with trans, but it is not transpiration.",
+    "explanation": "Translocation is the movement of dissolved sugars through the phloem.",
+    "relies_on_facts": ["gcse-biology-fact-2-4-3-003"],
+    "source_ref": "DfE GCSE biology subject content DfE-B2.4.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Transport systems (page 11)",
+        "quote": "describe the processes of transpiration and translocation, including the structure and function of the stomata",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-2-4-3-003": "0257f3aa3ce855a93bb0f0c66970286b73ffbeb067cbafc816094fd0da932630"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T19:03:04Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T19:03:20Z",
+          "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T20:59:56Z",
+          "notes": "The product owner read all fifteen questions in full on 2026-12-27, asked for changes, and approved the final wording the same day."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-2-4-3-0102",
+    "topic": "gcse-biology-2-4-3",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-biology-2-4-3-lp-transpiration-and-translocation",
+    "expected_seconds": 45,
+    "prompt": "Each pore on the surface of a leaf has two cells around it that open and close it. What are these cells called?",
+    "diagram_ref": "gcse-biology-2-4-3-0102-diagram",
+    "answer": {
+      "accepted": [
+        "guard cells",
+        "they are guard cells",
+        "they're guard cells",
+        "they’re guard cells",
+        "they are called guard cells",
+        "guard cell",
+        "they are guard cell",
+        "they're guard cell",
+        "they’re guard cell",
+        "they are called guard cell",
+        "the guard cells",
+        "two guard cells",
+        "stomatal guard cells",
+        "stoma guard cells"
+      ]
+    },
+    "marks": 1,
+    "hint": "The pores are called stomata. The cells beside each one control what goes through, as if on duty at a gate.",
+    "explanation": "Each stoma is surrounded by two guard cells, which open and close it.",
+    "relies_on_facts": ["gcse-biology-fact-2-4-3-004", "gcse-biology-fact-2-4-3-005"],
+    "source_ref": "DfE GCSE biology subject content DfE-B2.4.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Transport systems (page 11)",
+        "quote": "describe the processes of transpiration and translocation, including the structure and function of the stomata",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-2-4-3-004": "7d0aa410567210f21212d26888332af43475ac680de4754dd2e4f3ed30228a6a",
+        "gcse-biology-fact-2-4-3-005": "cb798db62265835f4b6d19698300b5e00464899fde805b78e5cf5a7619573582"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T19:03:04Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T19:03:21Z",
+          "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T20:59:56Z",
+          "notes": "The product owner read all fifteen questions in full on 2026-12-27, asked for changes, and approved the final wording the same day."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-2-4-3-0103",
+    "topic": "gcse-biology-2-4-3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-2-4-3-lp-transpiration-and-translocation",
+    "expected_seconds": 45,
+    "prompt": "Which list shows the path of water in the transpiration stream?",
+    "options": [
+      "Leaves, then xylem, then roots",
+      "Roots, then xylem, then leaves",
+      "Leaves, then phloem, then roots",
+      "Roots, then phloem, then leaves"
+    ],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "hint": "Where does water enter a plant, and which tissue carries it?",
+    "explanation": "In the transpiration stream, water moves from the roots, through the xylem, to the leaves.",
+    "relies_on_facts": ["gcse-biology-fact-2-4-3-002"],
+    "source_ref": "DfE GCSE biology subject content DfE-B2.4.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Transport systems (page 11)",
+        "quote": "describe the processes of transpiration and translocation, including the structure and function of the stomata",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-2-4-3-002": "7ad288beed173257e6df2096104510e6685f28f0a3cbf34f1211ffe8b18001ff"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T19:03:04Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T19:03:22Z",
+          "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T20:59:56Z",
+          "notes": "The product owner read all fifteen questions in full on 2026-12-27, asked for changes, and approved the final wording the same day."
+        }
+      ]
+    }
+  }
+]

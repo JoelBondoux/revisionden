@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
+import { useHeldStatus } from './drag';
 import { balance, type LearnItem } from '@revisionden/core';
 import { createScene, type Scene } from './BalanceScene';
 import './balance.css';
@@ -42,14 +43,14 @@ const LEAN = (c: Counts) =>
 /** The marked queue only mounts after this local sequence has ended. */
 export function BalanceStep({ steps, onFinish }: { steps: Step[]; onFinish: () => void }) {
   const [index, setIndex] = useState(0);
-  const host = useRef<HTMLDivElement>(null);
+  const held = useHeldStatus<HTMLDivElement>(index);
   useEffect(() => {
-    host.current?.querySelector('h2')?.focus();
-  }, [index]);
+    held.ref.current?.querySelector('h2')?.focus();
+  }, [index, held.ref]);
   const next = () => setIndex((i) => i + 1);
   const source = steps[index - 1]?.source;
   return (
-    <div className="balance" ref={host}>
+    <div className="balance" ref={held.ref} onPointerDownCapture={held.onPointerDownCapture}>
       {index === 0 ? (
         <ScalePuzzle key="intro" mode="intro" next={next} />
       ) : index > steps.length ? (

@@ -484,7 +484,9 @@ human-approved, or it falls in a batch that passed the sampling rule below with 
 
 **Sampling rule for large batches.** A human reviews a random 10% of each batch (at least 30
 items). One confirmed error sends the whole batch back through steps 3 to 5 and a fresh sample.
-Items needing human approval (section 2) are always reviewed individually.
+Items needing human approval (section 2) are always reviewed individually. When an
+approved draft is changed, its `human-approval` check is removed and its id is listed in
+`scripts/content/awaiting-approval.mjs` until the owner approves the new wording.
 
 **Template batches** (decision 0010). A batch in which **every** item comes from a template whose
 preview the owner approved (a passing `template-approval` check naming the same template id and
@@ -553,7 +555,9 @@ reads those.
 
 - No AI-generated images for teaching content.
 - Diagrams are drawn by code (SVG) from verified data, so labels and values are exactly what was
-  checked, and each diagram has its own citations.
+  checked, and each diagram has its own citations. How they are made and the rules they keep:
+  `docs/DIAGRAMS.md`. The blind answer and the adversarial review do not see diagrams yet, so a
+  question must be answerable from its words alone.
 - Any photograph comes from a licensed source with its licence recorded.
 
 ## 5. Versions and audit trail

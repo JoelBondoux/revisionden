@@ -883,7 +883,7 @@
     "difficulty": 3,
     "learning_point": "gcse-maths-h-n6-lp-estimate-roots",
     "expected_seconds": 240,
-    "prompt": "A square field has an area of 0.9 hectares (1 hectare = 10 000 m²). Without a calculator, estimate the perimeter of the field. Give your answer correct to 2 significant figures.",
+    "prompt": "A square field has an area of 0.9 hectares (1 hectare = 10 000 m²). Without a calculator, estimate the perimeter of the field in metres. Give your answer correct to 2 significant figures.",
     "answer": { "value": "380", "significant_figures": 2, "unit": "m" },
     "verify": { "expression": "4*sqrt(9000)" },
     "marks": 3,
@@ -928,7 +928,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S4 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement N6; the question is original. Pitched with docs/DIFFICULTY.md at level 3: level 3 under the written guide: connects a unit conversion with estimating a square root, then uses it for the perimeter; the steps follow one idea with the method clear, so it does not reach 4 (blind rating agreed). Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement N6; the question is original. Pitched with docs/DIFFICULTY.md at level 3: level 3 under the written guide: connects a unit conversion with estimating a square root, then uses it for the perimeter; the steps follow one idea with the method clear, so it does not reach 4 (blind rating agreed). Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer. Changed on 2026-12-30 after a review of the question bank: question.",
           "at": "2026-12-01T12:00:00Z"
         },
         {
@@ -938,22 +938,6 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T10:49:26Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 5 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
-        },
-        {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T10:53:47Z",
-          "notes": "model answered \"380 m\"; expected \"380\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T10:53:48Z",
-          "notes": "no problems found"
         },
         {
           "name": "maths-engine",

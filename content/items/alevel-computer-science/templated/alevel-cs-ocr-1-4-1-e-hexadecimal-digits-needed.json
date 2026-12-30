@@ -10,7 +10,7 @@
     "look_alike": "cs-hex-digits-needed",
     "answer": { "accepted": ["4"] },
     "marks": 1,
-    "hint": "One hexadecimal digit reaches 15, two reach 255 and three reach 4095.",
+    "hint": "Keep dividing by 16 until you reach 0. Each division gives one hexadecimal digit.",
     "explanation": "3 hexadecimal digits reach only 4095 and 4 reach 65535, so 16666 needs 4 (411A in hexadecimal).",
     "facts": [
       {
@@ -108,27 +108,27 @@
     ],
     "template": {
       "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed",
-      "version": 1,
+      "version": 2,
       "seed": 1
     },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed v1",
-          "at": "2026-12-10T23:19:22Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed v2",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed (version 2, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T23:19:22Z",
+          "at": "2026-12-30T11:30:38Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         }
       ]
@@ -145,7 +145,7 @@
     "look_alike": "cs-hex-digits-needed",
     "answer": { "accepted": ["3"] },
     "marks": 1,
-    "hint": "One hexadecimal digit reaches 15, two reach 255 and three reach 4095.",
+    "hint": "Keep dividing by 16 until you reach 0. Each division gives one hexadecimal digit.",
     "explanation": "2 hexadecimal digits reach only 255 and 3 reach 4095, so 2784 needs 3 (AE0 in hexadecimal).",
     "facts": [
       {
@@ -243,27 +243,27 @@
     ],
     "template": {
       "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed",
-      "version": 1,
+      "version": 2,
       "seed": 2
     },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed v1",
-          "at": "2026-12-10T23:19:22Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed v2",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed (version 2, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T23:19:22Z",
+          "at": "2026-12-30T11:30:38Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         }
       ]
@@ -280,7 +280,7 @@
     "look_alike": "cs-hex-digits-needed",
     "answer": { "accepted": ["4"] },
     "marks": 1,
-    "hint": "One hexadecimal digit reaches 15, two reach 255 and three reach 4095.",
+    "hint": "Keep dividing by 16 until you reach 0. Each division gives one hexadecimal digit.",
     "explanation": "3 hexadecimal digits reach only 4095 and 4 reach 65535, so 19465 needs 4 (4C09 in hexadecimal).",
     "facts": [
       {
@@ -378,27 +378,27 @@
     ],
     "template": {
       "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed",
-      "version": 1,
+      "version": 2,
       "seed": 3
     },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed v1",
-          "at": "2026-12-10T23:19:22Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed v2",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed (version 2, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T23:19:22Z",
+          "at": "2026-12-30T11:30:38Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         }
       ]
@@ -415,7 +415,7 @@
     "look_alike": "cs-hex-digits-needed",
     "answer": { "accepted": ["4"] },
     "marks": 1,
-    "hint": "One hexadecimal digit reaches 15, two reach 255 and three reach 4095.",
+    "hint": "Keep dividing by 16 until you reach 0. Each division gives one hexadecimal digit.",
     "explanation": "3 hexadecimal digits reach only 4095 and 4 reach 65535, so 32911 needs 4 (808F in hexadecimal).",
     "facts": [
       {
@@ -502,27 +502,27 @@
     ],
     "template": {
       "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed",
-      "version": 1,
+      "version": 2,
       "seed": 4
     },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed v1",
-          "at": "2026-12-10T23:19:22Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed v2",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed (version 2, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T23:19:22Z",
+          "at": "2026-12-30T11:30:38Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         }
       ]
@@ -539,7 +539,7 @@
     "look_alike": "cs-hex-digits-needed",
     "answer": { "accepted": ["3"] },
     "marks": 1,
-    "hint": "One hexadecimal digit reaches 15, two reach 255 and three reach 4095.",
+    "hint": "Keep dividing by 16 until you reach 0. Each division gives one hexadecimal digit.",
     "explanation": "2 hexadecimal digits reach only 255 and 3 reach 4095, so 3675 needs 3 (E5B in hexadecimal).",
     "facts": [
       {
@@ -637,27 +637,27 @@
     ],
     "template": {
       "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed",
-      "version": 1,
+      "version": 2,
       "seed": 5
     },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed v1",
-          "at": "2026-12-10T23:19:22Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed v2",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed (version 2, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T23:19:22Z",
+          "at": "2026-12-30T11:30:38Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         }
       ]
@@ -674,7 +674,7 @@
     "look_alike": "cs-hex-digits-needed",
     "answer": { "accepted": ["4"] },
     "marks": 1,
-    "hint": "One hexadecimal digit reaches 15, two reach 255 and three reach 4095.",
+    "hint": "Keep dividing by 16 until you reach 0. Each division gives one hexadecimal digit.",
     "explanation": "3 hexadecimal digits reach only 4095 and 4 reach 65535, so 41280 needs 4 (A140 in hexadecimal).",
     "facts": [
       {
@@ -772,27 +772,27 @@
     ],
     "template": {
       "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed",
-      "version": 1,
+      "version": 2,
       "seed": 6
     },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed v1",
-          "at": "2026-12-10T23:19:22Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed v2",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed (version 2, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T23:19:22Z",
+          "at": "2026-12-30T11:30:38Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         }
       ]
@@ -809,7 +809,7 @@
     "look_alike": "cs-hex-digits-needed",
     "answer": { "accepted": ["4"] },
     "marks": 1,
-    "hint": "One hexadecimal digit reaches 15, two reach 255 and three reach 4095.",
+    "hint": "Keep dividing by 16 until you reach 0. Each division gives one hexadecimal digit.",
     "explanation": "3 hexadecimal digits reach only 4095 and 4 reach 65535, so 51575 needs 4 (C977 in hexadecimal).",
     "facts": [
       {
@@ -907,27 +907,27 @@
     ],
     "template": {
       "id": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed",
-      "version": 1,
+      "version": 2,
       "seed": 7
     },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed v1",
-          "at": "2026-12-10T23:19:22Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed v2",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-e-hexadecimal-digits-needed (version 2, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-10T23:19:22Z",
+          "at": "2026-12-30T11:30:38Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         }
       ]

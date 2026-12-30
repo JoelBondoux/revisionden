@@ -53,7 +53,10 @@ def test_each_template_cites_its_leaf_by_location_and_quotes_the_dfe_content(tem
         [ocr] = template.citations
         assert ocr["source_type"] == "location" and "quote" not in ocr
         return
-    ocr, dfe = template.citations
+    ocr, dfe, *extra = template.citations
+    # A declared fact's own source (lead 2026-12-16) may follow: OCR, location only, an appendix.
+    assert all(c["source_type"] == "location" and "quote" not in c and "ocr.org.uk" in c["url"]
+               and "Appendix" in c["location"] for c in extra), extra
     same = {k: v for k, v in leaf_citation.items() if k != "supports"}
     assert {k: v for k, v in ocr.items() if k != "supports"} == same
     assert ocr["source_type"] == "location" and "quote" not in ocr
@@ -215,7 +218,7 @@ RULE_TEMPLATES = {
     "lmc-missing-input",
     # 2.2.1 (a)
     "for-loop-total", "while-loop-count", "if-elseif-branch", "nested-loop-count", "do-until-loop",
-    "digit-sum", "array-maximum",
+    "digit-sum", "array-maximum", "loop-line-count", "branch-boundary",
     # 2.2.1 (b)
     "recursive-function", "recursive-countdown", "recursion-call-count", "recursion-missing-base",
     "recursion-never-stops", "recursion-waiting-calls", "recursion-unwind",
@@ -439,6 +442,10 @@ LOOK_ALIKE = {
     "cs-floating-point": {"floating-point-to-denary", "denary-to-floating-point",
                           "normalise-floating-point", "floating-point-addition",
                           "floating-point-subtraction"},
+
+    # 2.2.1 (a)
+    "cs-loop-line-count": {"loop-line-count"},
+    "cs-branch-boundary": {"branch-boundary"},
 
     # 2.2.1 (a), 2.2.1 (b), 2.2.1 (d)
     "cs-trace-print": {"for-loop-total", "while-loop-count", "nested-loop-count", "do-until-loop",
@@ -780,7 +787,7 @@ def test_a_reversed_form_has_its_own_family_and_a_wrong_answer_is_caught(slug):
 
 def test_the_missing_addend_makes_the_total_and_needs_a_borrow():
     for item in generate(_template("hexadecimal-missing-addend"), 7, NOW):
-        a, total = re.search(r"^([0-9A-F]{2}) plus which hexadecimal number makes ([0-9A-F]{2})\?",
+        a, total = re.search(r"^In hexadecimal, ([0-9A-F]{2}) plus which number makes ([0-9A-F]{2})\?",
                              item["prompt"]).groups()
         b = item["answer"]["accepted"][0]
         assert int(a, 16) + int(b, 16) == int(total, 16) and len(b) == 2
@@ -909,7 +916,7 @@ def test_bits_needed_counts_binary_digits():
     seen = set()
     for item in generate(_template("bits-needed"), 7, NOW):
         n = int(re.search(r"denary number (\d+)", item["prompt"]).group(1))
-        assert item["answer"]["accepted"] == [str(n.bit_length())]
+        assert item["answer"]["accepted"] == [str(n.bit_length()), f"{n.bit_length()} bits"]
         seen.add(n.bit_length())
     assert len(seen) >= 3
 
@@ -954,7 +961,7 @@ def _bits_value(bits):
 def test_each_new_floating_point_form_sits_on_1_4_1_h_with_its_own_family_and_record(slug):
     template = _fp_template(slug)
     assert template.topic == "alevel-cs-ocr-1-4-1-h" and template.look_alike == FP_FORMS[slug]
-    assert template.version == 1
+    assert template.version == (2 if slug == "fp-align-shift" else 1)
     for item in generate(template, 3, NOW):
         assert FP_FORMAT_WORDS in item["prompt"]
         [engine] = [c for c in item["verification"]["checks"] if c["name"] == "maths-engine"]
@@ -1375,7 +1382,7 @@ def test_bits_needed_counts_binary_digits():
     seen = set()
     for item in generate(_template("bits-needed"), 7, NOW):
         n = int(re.search(r"denary number (\d+)", item["prompt"]).group(1))
-        assert item["answer"]["accepted"] == [str(n.bit_length())]
+        assert item["answer"]["accepted"] == [str(n.bit_length()), f"{n.bit_length()} bits"]
         seen.add(n.bit_length())
     assert len(seen) >= 3
 
@@ -1420,7 +1427,7 @@ def _bits_value(bits):
 def test_each_new_floating_point_form_sits_on_1_4_1_h_with_its_own_family_and_record(slug):
     template = _fp_template(slug)
     assert template.topic == "alevel-cs-ocr-1-4-1-h" and template.look_alike == FP_FORMS[slug]
-    assert template.version == 1
+    assert template.version == (2 if slug == "fp-align-shift" else 1)
     for item in generate(template, 3, NOW):
         assert FP_FORMAT_WORDS in item["prompt"]
         [engine] = [c for c in item["verification"]["checks"] if c["name"] == "maths-engine"]
@@ -1846,3 +1853,21 @@ def test_the_right_same_value_option_is_not_given_away_by_its_exponent():
         right = exponents[item["answer"]["option"]]
         ranks.add(sorted(exponents).index(right))
     assert len(ranks) >= 2, ranks
+
+
+# Question bank review, 2026-12-30: small wording faults that must not come back.
+def test_generated_computing_questions_have_no_known_wording_faults():
+    for slug in ("denary-to-binary", "fp-align-shift", "shifts", "tree-traversal", "delete-count",
+                 "full-adder", "flip-flop-timeline", "truth-table"):
+        for item in generate(_template(slug), 7, NOW):
+            text = " ".join((item["prompt"], item["hint"], item["explanation"]))
+            assert not re.search(r"\b1 places\b|\ba arithmetic\b|\b[Aa] in-order\b|\b0 inputs\b", text)
+            assert not re.search(r"The rows where [^.]* is ", item["explanation"])
+            if slug == "denary-to-binary":
+                bits = item["answer"]["accepted"][0]
+                assert ("leading zeros" in item["explanation"]) == (bits[0] == "0")
+            if slug == "truth-table":
+                assert ("bracket" in item["hint"]) == ("(" in item["prompt"].split(". Work")[0])
+            for x, y in re.findall(r"pulse in D from t = ([\d.]+) to t = ([\d.]+) starts and ends "
+                                   r"between two rising edges", item["explanation"]):
+                assert 2 < float(x) and float(y) < 8

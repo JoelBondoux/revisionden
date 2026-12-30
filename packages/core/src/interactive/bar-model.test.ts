@@ -5,9 +5,10 @@ import n11 from '../../../../content/items/gcse-maths-higher/number/n11.json';
 import n12 from '../../../../content/items/gcse-maths-higher/number/n12.json';
 import r4 from '../../../../content/items/gcse-maths-higher/ratio/r4.json';
 import r9 from '../../../../content/items/gcse-maths-higher/ratio/r9.json';
+import p2 from '../../../../content/items/gcse-maths-higher/probability/p2.json';
 import * as percent from './percent-bar';
 
-const items = [...r5, ...n11, ...n12, ...r4, ...r9];
+const items = [...r5, ...n11, ...n12, ...r4, ...r9, ...p2];
 const plain = (s: string) => s.replaceAll('−', '-');
 const RELATION = /[<>≤≥=]/;
 /** Words that would state a mathematical fact in interface text. */
@@ -77,7 +78,9 @@ it('accepts any split into whole parts the question can use, and only those', ()
         expect(task.parts[task.ask] * k * right[0]!).toBe(bar.shareValue(task, task.ask));
       }
       expect(bar.judgeShare(task, task.ask)).toBe(true);
-      expect(bar.judgeShare(task, task.ask === 0 ? 1 : 0)).toBe(false);
+      // The other share is right too when it is worth the same (P2 0103's coin: 45 and 45).
+      const other = task.ask === 0 ? 1 : 0;
+      expect(bar.judgeShare(task, other)).toBe(task.parts[other] === task.parts[task.ask]);
     }
 });
 
@@ -106,9 +109,11 @@ it('works out what the bar shows, in the lesson’s notation', () => {
 });
 
 it('states no relation or number in interface text', () => {
-  for (const text of Object.values(bar.ui)) {
+  for (const [key, text] of Object.entries(bar.ui)) {
     expect(text).not.toMatch(RELATION);
     expect(text).not.toMatch(/\d/);
+    // P2's pick prompt repeats the items' own "how many times … would you expect".
+    if (key === 'p2Pick') continue;
     expect(text).not.toMatch(MATHS_WORDS);
   }
 });
@@ -287,4 +292,64 @@ it('serves the R9 percentage bars as a bar-model topic (AP8)', () => {
     expect(bar.isGroups(task)).toBe(false);
   }
   expect(bar.ui.r9).toBe(percent.ui.r9);
+});
+
+it('serves P2 expected outcomes as share bars, leaving ordinary questions (AP15)', () => {
+  expect(bar.lessons.p2.map((t) => t.source)).toEqual([
+    'gcse-maths-h-p2-0101',
+    'gcse-maths-h-p2-0103',
+    'gcse-maths-h-p2-0104',
+  ]);
+  expect(bar.barTopicOf('gcse-maths-h-p2')).toBe('p2');
+  for (const task of bar.lessons.p2) {
+    expect(bar.isShare(task)).toBe(true);
+    // Each asks how many times to expect something: the item's own word, nothing more.
+    expect(task.prompt).toMatch(/\bexpect\b/);
+  }
+  expect(bar.ui.p2).toMatch(/expect/i);
+  const shown = new Set(bar.shownSources('gcse-maths-h-p2'));
+  expect(p2.filter((i) => i.type !== 'flashcard' && !shown.has(i.id)).length).toBeGreaterThan(0);
+});
+
+it("accepts either share when both are worth the asked share's value (P2 0103)", () => {
+  const coin = bar.lessons.p2[1];
+  expect(bar.judgeShare(coin, 0)).toBe(true);
+  expect(bar.judgeShare(coin, 1)).toBe(true);
+  expect(bar.judgeShare(bar.lessons.p2[0], 1)).toBe(false);
+});
+
+it('treats a fair split whose parts are not whole as not a miss, as R9 does (P2 0103)', () => {
+  const coin = bar.lessons.p2[1];
+  expect([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => bar.splitVerdict(coin, n))).toEqual([
+    'unfair',
+    'ok',
+    'unfair',
+    'unusable',
+    'unfair',
+    'ok',
+    'unfair',
+    'unusable',
+    'unfair',
+    'ok',
+  ]);
+  expect(bar.ui.notWhole).toMatch(/Try another split/);
+  // It agrees with the yes-or-no check everywhere.
+  for (const topic of bar.topics)
+    for (const task of bar.lessons[topic].filter(bar.isShare))
+      for (let n = 1; n <= bar.MAX_PARTS; n++)
+        expect(bar.splitVerdict(task, n) === 'ok').toBe(bar.judgeSplit(task, n));
+});
+
+it('names P2 picks by the bar itself, following a finer split, and no other topic (AP15)', () => {
+  const [dice, coin] = bar.lessons.p2;
+  expect(bar.countLabel(dice, 0, 6)).toBe('1 part: 20');
+  expect(bar.countLabel(dice, 1, 6)).toBe('5 parts: 100');
+  expect(bar.countLabel(coin, 0, 6)).toBe('3 parts: 45');
+  expect(bar.countLabel(coin, 1, 6)).toBe('3 parts: 45');
+  for (const topic of bar.topics)
+    for (const task of bar.lessons[topic].filter(bar.isShare))
+      expect(task.trials ?? false).toBe(topic === 'p2');
+  // The items' own question words, so "times" is theirs here, not a sum.
+  expect(bar.ui.p2Pick).toBe('Tap how many times you would expect.');
+  for (const task of bar.lessons.p2) expect(task.prompt).toMatch(/how many .*would you expect/i);
 });

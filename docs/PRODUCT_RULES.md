@@ -90,9 +90,13 @@
   - Look-alikes (F42, owner bug report 2026-12-09): items on one learning point, which includes
     every seed of a template (for example seven Little Man Computer programs that differ only in
     their numbers), are look-alikes. Topic, unit and subject lessons, the starting test, the
-    5-a-day and recall give one of each kind before any repeat, and never two look-alikes back
-    to back while another kind is left. A repeat comes only when nothing else is, so no item is
-    dropped (`spreadLookAlikes`, `lookAlikeGroup` in `packages/core/src/look-alikes.ts`). The
+    5-a-day and recall order each list (`spreadLookAlikes`, `lookAlikeGroup` in
+    `packages/core/src/look-alikes.ts`) so that: every kind appears once before any kind repeats,
+    kinds just served after the others; within that, as few pairs of one kind side by side as
+    possible, first among the first ten (a lesson serves ten), then in the whole list, a pair
+    that is left coming as late as it can; and within that, the given order (easier first) as far
+    as it can be kept. No item is dropped. This is checked against the best possible order on random
+    lists of up to 13, for first-ten counts of every length. The
     3-in-a-row topic rule always wins over keeping kinds apart, and is never made worse than the
     order before. To keep two look-alike cards apart, a question can go between them; otherwise
     due cards still come first.
@@ -523,6 +527,14 @@ with a check constraint). It appears in the family data download. Existing enrol
   `answer.kind: "hex"` (F24, opt-in per item) compares a hexadecimal value: case, a `0x` prefix
   and leading zeros are ignored (`0x2F`, `2f` and `02F` all match `2F`); ordinary answers are
   unchanged. Different forms of a value (`√32` and `4√2`, `three` and `3`) still need listing.
+- **A full stop at the end** of a typed short or numeric answer is ignored (F59, `readings` in
+  `packages/core/src/learning.ts`): `260 J.` is `260 J` and `It stays the same.` is right. Only one
+  is ignored, so `3..` stays wrong, and a stored answer that ends in a full stop still needs it.
+- **A decimal typed without its leading zero** is read as if it had one (Joel, 2026-12-29;
+  `withLeadingZero` in `packages/core/src/answer-format.ts` and `answer-normalise.ts`): `.45` is
+  `0.45`, `-.45` is `-0.45`, and `y = .5x` is `y = 0.5x`. The unit, form and rounding rules then
+  apply as usual, so `.450` is still wrong for 0.45 to 2 decimal places. A dot after a digit or a
+  letter, or a second dot (`..45`), is left alone.
 - **Numeric answers** accept a UK thousands separator (`withoutThousands` in
   `packages/core/src/answer-format.ts`): a space (also a thin or non-breaking space) or a comma
   between groups of exactly three digits, the same one throughout, so `38 700` and `38,700` are
@@ -537,7 +549,14 @@ with a check constraint). It appears in the family data download. Existing enrol
   metre), m/s², kg/m³, g/cm³, litres per minute (l/min) and km per minute (km/min) in words;
   F46 adds the GCSE physics units: °C (degrees C, deg C, degrees Celsius), J/kg °C (J/kg°C,
   J/kg/°C, J kg^-1 °C^-1, J per kg per °C), J, kJ, kJ/kg, N, N/kg, N/m, N m (Nm), W, Pa, Hz, A,
-  V, C, Ω, kg m/s and (F49) T for teslas, each also in words (joules, newtons per kilogram, watts, amps, ohms…);
+  V, C, Ω, kg m/s and (F49) T for teslas and TWh (terawatt-hours or terawatt hours), each also in words
+  (joules, newtons per kilogram, watts, amps, ohms…); m/s may also be `m/sec` or metre(s) or
+  meter(s) per second, km/s may also be `km/sec`, `km per second` or kilometre(s) or kilometer(s)
+  per second, and a counted number of forces `2 force`, `2 contact forces` or
+  `2 vertical forces`; GCSE biology adds µm (μm, um, micrometres, microns), a magnification (unit
+  `times`: `×600`, `x600`, `600x`, `600 times`, or `25 times as big`, `bigger`, `as large`, `larger`,
+  `as great` or `greater`, `as likely`, `more likely`, `as high`, `higher`, `as much` or `more`, also after `x` or `×`), a count of
+  chromosomes, and a surface area to volume ratio (unit `cm²/cm³`: `3 cm²`, `3 cm⁻¹`, `3 : 1`) and cm³ per hour (`cm³/h`, `cm³/hour`), fatty acid molecules (`36 fatty acids`), hydrogen ions (`5 ions`, `5 H+`), kJ/mol (`kJ per mole`, `kJ mol⁻¹`), and ng/cm³ (`15 ng/cm³`, `15 ng`, `15 nanograms`); GCSE chemistry adds mol (mole, moles) and mol/dm³ (`mol per dm³`, `mol dm⁻³`, `moles per cubic decimetre`);
   one list, `unitSpellings`, serves numeric and short answers). Symbols stay case-sensitive
   (`j` is not J), and a bare `C` is coulombs, never °C. A different unit (`15 cm` when the
   unit is m) or a unit on an item without one stays wrong, with one exception (F51, lead
@@ -558,6 +577,10 @@ with a check constraint). It appears in the family data download. Existing enrol
   right in Learn and Test mode, and in Learn mode the note is shown under the feedback and read
   aloud; Test mode shows no feedback, so no note. For now the content validator allows only the
   exact negative of the stored value (not for 0), so it cannot be used to widen marking in general.
+- **Bearings (owner ruling 2026-12-29):** a numeric item whose answer is a bearing sets
+  `answer.bearing: true`. The question asks for three figures whenever the answer is under 100°, and
+  the answer is shown as 035°. A typed `35` is still right, with a short note in Learn mode:
+  "Bearings are written with three figures, so write 035°." The content validator holds all of this.
 - **Answer form**: when the question asks for the answer in a form, the numeric item sets
   `answer.form` (`inForm` and `indexForm` in `packages/core/src/answer-format.ts`; the maths
   engine uses the same names for worked maths, T2), and the answer must be in that form as well
@@ -637,8 +660,8 @@ the actual expansion for every choice, including unsuccessful ones. Hints and re
 stay local; each hint is the source item's own hint. The three examples are excluded from
 subsequent marked items and warm-ups in this lesson, and never come back as help after a miss
 (a similar, easier or confidence question) in any topic while drafts are served, because a
-confidence question can come from anywhere in the subject (`factorGrid.allSources`, `helpable` in
-`apps/api/src/routes/learn.ts`). In other cases the existing pilot rules below still apply.
+confidence question can come from anywhere in the subject (the shared puzzle filter below:
+`puzzleSources()` and `markableItem`). In other cases the existing pilot rules below still apply.
 
 AP1 uses the same one-topic weak-spot rule for Linear equations (A17). The draft `balance`
 steps adapt 0110, 0101 and 0103. The three puzzles and bag reveal run locally before the first
@@ -672,8 +695,8 @@ axes and the point reach 3:1 against the card in every look (decision 0012; chec
 `e2e/tests/line-plotter.spec.ts`, because the contrast sweep does not read SVG strokes). The lesson
 response carries `linePlotter` (the topic and the three items' own hints) beside the ordinary
 questions, which leave out the three sources, including as warm-ups and as help after a miss in
-any topic (a confidence question can come from anywhere in the subject; `helpable` and
-`linePlotter.allSources` in `apps/api/src/routes/learn.ts`). Without all three sources with hints and another
+any topic (a confidence question can come from anywhere in the subject; the shared puzzle
+filter, `puzzleSources()` and `markableItem`). Without all three sources with hints and another
 ordinary question, the normal lesson runs. Only ordinary answers count; nothing is stored per
 move. Puzzle text follows the lead's ruling of 22 Dec: the item's own prompt, hint and
 explanation, or interface text that tests prove states no maths.
@@ -721,6 +744,120 @@ number: 23.68"). Solved: "You moved the digits 3 places right: 2.368." then the 
 after "Another way:". Digits and placed zeros read 4.5:1 in every look. A18 is left out (its
 factorising items have no explanation and need the maths engine; its flashcards are already
 factorised), and so is N2 0008, whose sign step this puzzle does not show.
+
+AP13 adds an angle turner to the line-plotter family for G3 (0101 angles on a straight line, 0103
+vertically opposite angles, 0102 angles around a point), same rules
+(`packages/core/src/interactive/angle-turner.ts`). The item's diagram is drawn to scale from its
+numbers, and the pupil turns one arm to set x in whole degrees, by dragging its handle (by how far
+the pointer goes round from where it was picked up; a tap changes nothing), by Back and
+On buttons (a little or a lot) or by arrow and page keys. Nothing snaps, and nothing changes or
+sounds when the arm meets a line. x starts well away from the answer and stays between 1° and 359°,
+stopping cleanly at each end; only the exact whole number is right, and a near miss gets the
+normal "Try again" with the item's hint. The live line shows the pupil's x and, where the item adds
+angles, the total of what is on screen ("128° + 52° = 180°"), never a target and never "too big"
+or "too small". A screen reader has the drawing described in words throughout: which angles are
+given and where x is, never its size. Each given label's text box sits clear of its own arc and arms; x's label moves within its own
+angle to the nearest spot clear of every line, arm, arc, the handle and the given labels, with a
+clear gap from them (checked at every x in all three puzzles, sized for the dyslexia font). Labels
+are drawn above the pupil's arm, with an outline, so the arm never hides one. The drawing takes touch itself (touch-action none),
+so a vertical drag turns the arm rather than scrolling the page; only the finger that picked the
+handle up turns it, the turn adds up unclamped and only the result is kept between the ends, and the
+handle has a target at least 44 px across and answers only the main mouse button. Pip's box keeps
+its height while the handle is held, so the drawing never moves under a finger. Buttons at an
+end are aria-disabled, so focus stays on them. Solved: "Your arm makes x = 52°." then the item's explanation after "Another way:". G15
+(bearings) is left out: only two of its items fit a turner and pass every check. So are G3's
+parallel-line items, which need a second line.
+AP14 adds transformations to the line plotter's point puzzle, under the same one-topic weak-spot
+rule and only while drafts are served: G7 0101 (reflect (3, 5) in the x-axis), 0104 (rotate
+(5, 2) 90° clockwise about the origin) and 0108 (enlarge (2, 1) by scale factor −2, centre
+(0, 0)); G8 0101 (two reflections), 0103 (three translations) and 0105 (reflect in y = x, then a
+half turn). The point the question moves starts on a fixed Start mark, a diamond with its label,
+drawn under the pupil's round point so it never hides it or takes its touches; the centre (a ring
+with a cross, labelled) is drawn where the question turns or enlarges about the origin, and the
+mirror line where the question names y = x. Nothing that gives the answer away is drawn: no image,
+turn arrow or halfway point. Only the final position is judged. A point left at a middle position
+that the item's own explanation names (G8 0101 at (2, −3), 0105 at (1, 5)) is told "Your point is
+at (2, −3)." and the item's hint, never that it is nearly right or which step is missing; anywhere
+else that is wrong is the usual "Try again" with the hint. A screen reader hears what is drawn
+besides the point, from the task, in a description outside the live region ("Start at (5, 1).
+Centre at (0, 0). Dashed line y = x."). Exactly one mark is drawn, at the start. The question keeps
+"y = x", "x-axis" and "y-axis" on one line when it wraps (display only). Every grid puzzle's move
+buttons are EndButtons: at the grid's edge a button is marked ended and keeps focus. The "y = x"
+label and the axis names stay clear of the line, the grid's numbers and the edge in both fonts.
+A13, G11 and G24 are left out: only one item each has an answer inside the grid.
+AP16 adds an outcome grid (`packages/core/src/interactive/outcome-grid.ts`) for P7 (0101, 0105,
+0106), under the same one-topic weak-spot rule and only while drafts are served. The grid holds every
+outcome of the item's two dice, coin and dice, or two spinners; each shows its total, its product or
+both results, worked out from its row and column. The pupil taps outcomes to mark or unmark them. It
+is right when every outcome the item asks for is marked and no other (`judge`). Before Check, Pip only
+counts the marks, the same for right and wrong ones; after a miss the marks stay and Pip gives the
+item's own hint. Solved shows the item's explanation. A marked outcome has a thick border, an
+underline and a tick, never colour alone. The grid is one tab stop, moved with the arrow keys, Home
+and End. Outcomes are at least 44 × 44 px from 390 px wide; at 320 px they stay 44 px tall but are
+narrower. The lesson response carries `outcomeGrid`; nothing is stored per move.
+
+AP15 serves P2 (expected outcomes) on the bar model, under the same one-topic weak-spot rule and
+only while drafts are served: 0101 (a fair dice rolled 120 times, how many 6s), 0103 (a fair coin
+flipped 90 times, how many heads) and 0104 (3 red and 7 blue counters, 50 draws with replacement,
+how many reds). The bar is the item's number of trials, split into the item's equally likely
+parts (1 : 5, 1 : 1, 3 : 7); the pupil splits it, sets one part and picks the share the question
+expects. The title, "What to expect", says no more than the items' own "would you expect". The
+last step's buttons are facts about the bar, following the pupil's split ("1 part: 20", "5 parts:
+100"), with no first or second share key, and Pip says "Tap how many times you would expect." (the
+items' own words). Any split the question can use is right, as on every bar model; a fair split
+whose parts would not be whole (four parts of 90) is not a miss: Pip says "The amount does not fit
+these parts exactly. Try another split.", as R9 does. On every share bar (R5, N11, N12, P2): a
+share is right when it is worth what the asked share is, so either coin share is right, and the
+share the pupil tapped is the one marked; the bar shows which parts belong to which share only
+after the split has passed Check, so a right split looks and reads the same as a wrong one before
+Check (N11 0005's given amount shows from the start, at every split); part values shrink to fit
+their part, so a three-digit value at 200% text stays whole on one line; and the value row keeps
+"Lower" and "Higher" whole, the slider dropping to its own line.
+AP17 adds a frequency tree for P9 (conditional probability), under the same one-topic weak-spot
+rule and only while drafts are served: 0101 (a club's chess players), 0116 (adults and children in
+a survey) and 0117 (French and Spanish students). The top box holds the whole group (the prompt's
+own number, or its two parts put together) and is given; the other six start at 0. The pupil taps
+a box and sets its number with Fewer, More or the slider, from 0 to the whole group, and each split
+shows its live sum ("9 + 18 = 27"). Nothing is judged before Check. Check then says, from the top
+down, the first split that does not come to its box ("Girls: 30. Chess and no chess: 9 + 18 =
+27."), or, when every split fits, the first box whose number is not the question's; what was filled
+in stays. The second step, "Who could be
+chosen?", asks the pupil to tap every box of people who could be chosen; the instruction stays on
+the card, and never names the group, because finding it is the skill. Any picks that cover exactly
+that group are right ("Children" is as right as both of the children's boxes), the whole group can
+be picked and is a miss, and a miss keeps the picks and shows the item's hint. Pip names what is
+picked, never whether it is right, before Check. A picked box has a thick border and a tick, not
+only a colour. The third step, "Write the probability" (owner, 29 December), has the pupil set the
+top and bottom numbers of the fraction, with the marked tree still in view. A miss says which
+number to look at again. The right fraction in any form that is not simplest (9/21, 6/14) stays on
+the card and the pupil then writes its simplest form; writing the simplest form straight away is
+right too. The star and the item's own explanation come only after the simplest form. In a narrow card or at large text sizes the two parts stack, each above its
+own two boxes.
+A puzzle's items are never marked questions while puzzles are served (drafts on): one shared list
+of every puzzle's sources (core `puzzleSources()`, built from the puzzle data, so a new puzzle
+cannot be missed), plus balance steps and area-model pilot steps, is left out of every path that
+picks a marked question: topic, unit and subject lessons, the starting test, command words,
+warm-ups, help after a miss, recall, new 5-a-day sets and What's new. The map counts topics the
+same way, so a topic whose only questions are puzzle items is locked rather than opening an empty
+lesson. Flashcards are left alone on purpose: seeing a card again is what they are for, and taking
+one out could remove a card a pupil is already learning. A 5-a-day set already made, and an answer
+to a question already given, are unchanged. With drafts off nothing changes. A lesson left short
+serves what is left, and progress, the finish screen and XP count what was served.
+Every drag puzzle follows the same touch rules (the AP-touch follow-up, checked with real touch,
+not a mouse, at 360 × 740 and 320 × 640, at the bottom of the page and 60 px above it). The grid's
+points, the curve reader's marker, the place-value digits, the angle turner's arm and the balance's
+cubes and bags answer one pointer at a time: only the main mouse button, a touch or a pen picks
+something up, and a second finger never moves, drops or takes over what is held. While a press on
+a drawing (the grid, the curve reader, the angle turner, the place-value row, the balance scene) or
+on any slider in the grid, number-line, bar-model or balance puzzles lasts, Pip's box keeps the
+height it had when the press began and the browser does not scroll to follow a message that grows,
+so nothing moves under the finger; the box lets go when that press ends (a second finger's tap does not end it), on a resize or rotation,
+at the next puzzle and when the puzzle closes, so no gap is left. A step button at an end (fewest parts, the leftmost
+column and so on) is aria-disabled rather than disabled, so keyboard focus stays on it and pressing
+it does nothing; it is marked by a dashed border and softer (still 4.5:1) text, never by fading the
+whole button, so its focus ring keeps 3:1 in every look. The grid takes every touch itself; the
+curve reader and place-value row drag across only, so an up-and-down swipe there still scrolls the
+page, and the page always scrolls from outside a drawing.
 AP4 adds a reusable bar-model puzzle (`packages/core/src/interactive/bar-model.ts`), first for
 GCSE Maths Higher R5 (dividing in a ratio), under the same one-topic weak-spot rule and only
 while drafts are served, because its source items are drafts. Its three puzzles use R5 0111,
@@ -728,8 +865,8 @@ while drafts are served, because its source items are drafts. Its three puzzles 
 out what the parts come to), then tap the share the question asks for. The lesson response
 carries `barModel` (the topic and the three items' own hints) beside the ordinary questions,
 which leave out the three sources, including as warm-ups and as help after a miss in any topic
-(a confidence question can come from anywhere in the subject; `helpable` and
-`barModel.allSources` in `apps/api/src/routes/learn.ts`). Without all three sources with hints and another ordinary
+(a confidence question can come from anywhere in the subject; the shared puzzle filter,
+`puzzleSources()` and `markableItem`). Without all three sources with hints and another ordinary
 question, the normal lesson runs. Only ordinary answers count.
 
 Puzzle text states only maths a source item states (lead ruling, 22 Dec): the prompt is the
@@ -785,8 +922,8 @@ topic and three source hints alongside its ordinary questions. No new question r
 answer keys travel with that preview. The lesson leaves the three examples out of that
 session's marked queue, including warm-ups, and never return as help after a miss (a
 similar, easier or confidence question) in any topic while drafts are served, because a
-confidence question can come from anywhere in the subject (`numberLine.allSources`, `helpable`
-in `apps/api/src/routes/learn.ts`). If a source or
+confidence question can come from anywhere in the subject (the shared puzzle filter,
+`puzzleSources()` and `markableItem`). If a source or
 hint is unavailable, or there is no other question, it uses the normal lesson.
 
 | Topic | Source suffixes in order | What the pupil does                                        |
@@ -1012,6 +1149,10 @@ or animation, the avatar's `react('nod' | 'hmm' | 'hop')`, placement and timing)
   power is typed).
 - Typed-answer boxes and worked maths have a "Power" key that types ^ where the cursor is, and a
   "Shows as:" preview with the powers raised. ^ and ² typed straight in are still accepted.
+- The Power key shows only where it may be needed (owner, 2026-12-30): on every typed maths question,
+  so it never hints that the answer has a power, and in other subjects only when the question or its
+  unit has a power or asks for standard form. It never looks at the answer, so a question whose answer
+  needs a power must show or ask for one in its wording. The preview shows wherever a power is typed.
 - Computing subjects (subject or topic id containing "comput") show ^ as typed, with no Power
   key: there ^ is a real symbol (owner).
 - Implemented in `packages/core/src/powers.ts` and `apps/web/src/components/MathText.tsx`; the
@@ -1920,6 +2061,7 @@ From `docs/research/competitors-2026-11.md`. Workstream Q.
   "SQL query, 3 lines") and read line
   by line in words, with each line's indentation ("Line 3, indented: …"); symbols are read as
   words (`!=` "is not equal to", `←` "becomes") and brackets, quotes and colons are not read.
+  A question's diagram is read after its prompt, as "Diagram: " and its words (DG).
   What is shown and what is read come from one place each (`ShownProgram`, `programSpeech`), used
   for every item type in the lesson, the starting test (which now has Read aloud too, options in
   the order shown) and Cards; a test runs every type on every surface.
@@ -1970,6 +2112,10 @@ From `docs/research/competitors-2026-11.md`. Workstream Q.
     11 lines, so a 30-line program still leaves the answer and Check on one 390 × 844 screen. On
     Cards the program sits under the card (not on it, which turns on a tap) and stays after the
     turn.
+  - Diagrams in questions (DG, `docs/DIAGRAMS.md`): under the prompt, as wide as the card up to
+    400 px and at most 24% of the screen's height (never under 180 px), with the prompt a little
+    smaller, so a usual question with a diagram keeps its answer and Check on one 390 × 844 screen.
+    On Cards the diagram sits under the card, like a program.
   - Contained scrollers are allowed (lead ruling, 2026-11-26): a row of chips or badges that
     scrolls sideways, or a list inside a card that scrolls up and down. The page itself never
     scrolls sideways. Sideways rows use scroll snap and an edge fade that shows there is more,

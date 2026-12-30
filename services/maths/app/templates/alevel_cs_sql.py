@@ -277,7 +277,8 @@ def _write_delete(p):
                   "runs?",
         "code": query, "code_language": "sql", "answer": {"accepted": [str(len(left))]},
         "hint": "Find the rows the condition picks out; those are the ones removed.",
-        "explanation": f"The rows where Stock < {stock} {_is_are(gone)}, so {it} deleted and "
+        "explanation": f"The {'only row' if len(gone) == 1 else 'rows'} where Stock < {stock} "
+                       f"{_is_are(gone)}, so {it} deleted and "
                        f"{_rows_word(len(left))} {'is' if len(left) == 1 else 'are'} left."}
 
 
@@ -434,7 +435,7 @@ def _t(slug, write, recheck, params, rules, facts, difficulty=2, seconds=150):
     def written(p):
         return {**write(p), "facts": [dict(f) for f in facts]}
     return Template(
-        id=f"{TOPIC}-{slug}", version=1, topic=TOPIC, learning_point=f"{TOPIC}-lp-{slug}",
+        id=f"{TOPIC}-{slug}", version=2 if slug == "delete-count" else 1, topic=TOPIC, learning_point=f"{TOPIC}-lp-{slug}",
         type="short_answer", difficulty=difficulty, expected_seconds=seconds, marks=1,
         source_ref="OCR H446 specification 1.3.2(d)",
         citations=(sources.ocr_location(TOPIC), dict(sources.DATABASES)),

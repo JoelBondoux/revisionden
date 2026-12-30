@@ -9,49 +9,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 01000010
 - **Explanation:** 66 = 64 + 2. Put a 1 under each of those place values and a 0 under the others: 01000010. Keep the leading zeros so there are 8 bits.
 - **Hint:** Write the place values 128, 64, 32, 16, 8, 4, 2, 1 and take the biggest ones that fit.
-- Seed 1, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-denary-to-binary-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-denary-to-binary-01`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 2. Write the denary number 235 as an 8-bit unsigned binary number.
 
 - **Answer:** 11101011
-- **Explanation:** 235 = 128 + 64 + 32 + 8 + 2 + 1. Put a 1 under each of those place values and a 0 under the others: 11101011. Keep the leading zeros so there are 8 bits.
+- **Explanation:** 235 = 128 + 64 + 32 + 8 + 2 + 1. Put a 1 under each of those place values and a 0 under the others: 11101011.
 - **Hint:** Write the place values 128, 64, 32, 16, 8, 4, 2, 1 and take the biggest ones that fit.
-- Seed 2, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-denary-to-binary-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 2, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-denary-to-binary-02`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 3. Write the denary number 237 as an 8-bit unsigned binary number.
 
 - **Answer:** 11101101
-- **Explanation:** 237 = 128 + 64 + 32 + 8 + 4 + 1. Put a 1 under each of those place values and a 0 under the others: 11101101. Keep the leading zeros so there are 8 bits.
+- **Explanation:** 237 = 128 + 64 + 32 + 8 + 4 + 1. Put a 1 under each of those place values and a 0 under the others: 11101101.
 - **Hint:** Write the place values 128, 64, 32, 16, 8, 4, 2, 1 and take the biggest ones that fit.
-- Seed 3, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-denary-to-binary-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 3, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-denary-to-binary-03`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 4. Write the denary number 180 as an 8-bit unsigned binary number.
 
 - **Answer:** 10110100
-- **Explanation:** 180 = 128 + 32 + 16 + 4. Put a 1 under each of those place values and a 0 under the others: 10110100. Keep the leading zeros so there are 8 bits.
+- **Explanation:** 180 = 128 + 32 + 16 + 4. Put a 1 under each of those place values and a 0 under the others: 10110100.
 - **Hint:** Write the place values 128, 64, 32, 16, 8, 4, 2, 1 and take the biggest ones that fit.
-- Seed 4, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-denary-to-binary-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 4, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-denary-to-binary-04`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 5. Write the denary number 238 as an 8-bit unsigned binary number.
 
 - **Answer:** 11101110
-- **Explanation:** 238 = 128 + 64 + 32 + 8 + 4 + 2. Put a 1 under each of those place values and a 0 under the others: 11101110. Keep the leading zeros so there are 8 bits.
+- **Explanation:** 238 = 128 + 64 + 32 + 8 + 4 + 2. Put a 1 under each of those place values and a 0 under the others: 11101110.
 - **Hint:** Write the place values 128, 64, 32, 16, 8, 4, 2, 1 and take the biggest ones that fit.
-- Seed 5, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-denary-to-binary-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 5, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-denary-to-binary-05`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 6. Write the denary number 32 as an 8-bit unsigned binary number.
 
 - **Answer:** 00100000
-- **Explanation:** 32 = 32. Put a 1 under each of those place values and a 0 under the others: 00100000. Keep the leading zeros so there are 8 bits.
+- **Explanation:** 32 = 32. Put a 1 under that place value and a 0 under the others: 00100000. Keep the leading zeros so there are 8 bits.
 - **Hint:** Write the place values 128, 64, 32, 16, 8, 4, 2, 1 and take the biggest ones that fit.
-- Seed 6, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-denary-to-binary-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 6, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-denary-to-binary-06`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 7. Write the denary number 233 as an 8-bit unsigned binary number.
 
 - **Answer:** 11101001
-- **Explanation:** 233 = 128 + 64 + 32 + 8 + 1. Put a 1 under each of those place values and a 0 under the others: 11101001. Keep the leading zeros so there are 8 bits.
+- **Explanation:** 233 = 128 + 64 + 32 + 8 + 1. Put a 1 under each of those place values and a 0 under the others: 11101001.
 - **Hint:** Write the place values 128, 64, 32, 16, 8, 4, 2, 1 and take the biggest ones that fit.
-- Seed 7, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-denary-to-binary-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 7, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-denary-to-binary-07`. Checks: grounded-writing pass, maths-engine pass.
 
 ## alevel-cs-ocr-1-4-1-b-binary-to-denary (alevel-cs-ocr-1-4-1-b, 7 questions)
 
@@ -773,50 +773,50 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 
 - **Answer:** 01010011
 - **Explanation:** Negate 11001010: 00110110. Add 00011101 + 00110110 = 01010011, ignoring any carry out of the 8th bit. Check in denary: 29 - (-54) = 83.
-- **Hint:** To subtract, make the second number negative (flip the bits and add 1), then add. Ignore any carry out of the 8th bit.
-- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-complement-subtraction-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review fail.
+- **Hint:** Negate the number being subtracted (flip its bits and add 1), then add it to the other. Ignore any carry out of the 8th bit.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-complement-subtraction-01`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 2. Using 8-bit two's complement, subtract 00110111 from 11010111. Give the answer as 8 bits.
 
 - **Answer:** 10100000
 - **Explanation:** Negate 00110111: 11001001. Add 11010111 + 11001001 = 10100000, ignoring any carry out of the 8th bit. Check in denary: -41 - 55 = -96.
-- **Hint:** To subtract, make the second number negative (flip the bits and add 1), then add. Ignore any carry out of the 8th bit.
-- Seed 2, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-complement-subtraction-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- **Hint:** Negate the number being subtracted (flip its bits and add 1), then add it to the other. Ignore any carry out of the 8th bit.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-complement-subtraction-02`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 3. Using 8-bit two's complement, subtract 00101110 from 00001100. Give the answer as 8 bits.
 
 - **Answer:** 11011110
 - **Explanation:** Negate 00101110: 11010010. Add 00001100 + 11010010 = 11011110, ignoring any carry out of the 8th bit. Check in denary: 12 - 46 = -34.
-- **Hint:** To subtract, make the second number negative (flip the bits and add 1), then add. Ignore any carry out of the 8th bit.
-- Seed 3, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-complement-subtraction-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- **Hint:** Negate the number being subtracted (flip its bits and add 1), then add it to the other. Ignore any carry out of the 8th bit.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-complement-subtraction-03`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 4. Using 8-bit two's complement, subtract 11001010 from 11110001. Give the answer as 8 bits.
 
 - **Answer:** 00100111
 - **Explanation:** Negate 11001010: 00110110. Add 11110001 + 00110110 = 00100111, ignoring any carry out of the 8th bit. Check in denary: -15 - (-54) = 39.
-- **Hint:** To subtract, make the second number negative (flip the bits and add 1), then add. Ignore any carry out of the 8th bit.
-- Seed 4, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-complement-subtraction-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- **Hint:** Negate the number being subtracted (flip its bits and add 1), then add it to the other. Ignore any carry out of the 8th bit.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-complement-subtraction-04`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 5. Using 8-bit two's complement, subtract 11000111 from 00011110. Give the answer as 8 bits.
 
 - **Answer:** 01010111
 - **Explanation:** Negate 11000111: 00111001. Add 00011110 + 00111001 = 01010111, ignoring any carry out of the 8th bit. Check in denary: 30 - (-57) = 87.
-- **Hint:** To subtract, make the second number negative (flip the bits and add 1), then add. Ignore any carry out of the 8th bit.
-- Seed 5, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-complement-subtraction-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- **Hint:** Negate the number being subtracted (flip its bits and add 1), then add it to the other. Ignore any carry out of the 8th bit.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-complement-subtraction-05`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 6. Using 8-bit two's complement, subtract 11100010 from 00000100. Give the answer as 8 bits.
 
 - **Answer:** 00100010
 - **Explanation:** Negate 11100010: 00011110. Add 00000100 + 00011110 = 00100010, ignoring any carry out of the 8th bit. Check in denary: 4 - (-30) = 34.
-- **Hint:** To subtract, make the second number negative (flip the bits and add 1), then add. Ignore any carry out of the 8th bit.
-- Seed 6, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-complement-subtraction-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- **Hint:** Negate the number being subtracted (flip its bits and add 1), then add it to the other. Ignore any carry out of the 8th bit.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-complement-subtraction-06`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 7. Using 8-bit two's complement, subtract 00010010 from 00100110. Give the answer as 8 bits.
 
 - **Answer:** 00010100
 - **Explanation:** Negate 00010010: 11101110. Add 00100110 + 11101110 = 00010100, ignoring any carry out of the 8th bit. Check in denary: 38 - 18 = 20.
-- **Hint:** To subtract, make the second number negative (flip the bits and add 1), then add. Ignore any carry out of the 8th bit.
-- Seed 7, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-complement-subtraction-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- **Hint:** Negate the number being subtracted (flip its bits and add 1), then add it to the other. Ignore any carry out of the 8th bit.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-complement-subtraction-07`. Checks: grounded-writing pass, maths-engine pass.
 
 ## alevel-cs-ocr-1-4-1-e-denary-to-hexadecimal (alevel-cs-ocr-1-4-1-e, 7 questions)
 
@@ -922,49 +922,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 
 ## alevel-cs-ocr-1-4-1-e-hexadecimal-missing-addend (alevel-cs-ocr-1-4-1-e, 7 questions)
 
-### 1. 4B plus which hexadecimal number makes 67? Give the answer in hexadecimal.
+### 1. In hexadecimal, 4B plus which number makes 67? Give the answer in hexadecimal.
 
 - **Answer:** 1C
 - **Explanation:** 67 is 103 and 4B is 75 in denary; 103 - 75 = 28, which is 1C in hexadecimal.
 - **Hint:** Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.
 - Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-01`. Checks: grounded-writing pass, maths-engine pass.
 
-### 2. 37 plus which hexadecimal number makes A3? Give the answer in hexadecimal.
+### 2. In hexadecimal, 37 plus which number makes A3? Give the answer in hexadecimal.
 
 - **Answer:** 6C
 - **Explanation:** A3 is 163 and 37 is 55 in denary; 163 - 55 = 108, which is 6C in hexadecimal.
 - **Hint:** Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.
 - Seed 2, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-02`. Checks: grounded-writing pass, maths-engine pass.
 
-### 3. CA plus which hexadecimal number makes E4? Give the answer in hexadecimal.
+### 3. In hexadecimal, CA plus which number makes E4? Give the answer in hexadecimal.
 
 - **Answer:** 1A
 - **Explanation:** E4 is 228 and CA is 202 in denary; 228 - 202 = 26, which is 1A in hexadecimal.
 - **Hint:** Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.
 - Seed 3, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-03`. Checks: grounded-writing pass, maths-engine pass.
 
-### 4. 7C plus which hexadecimal number makes B0? Give the answer in hexadecimal.
+### 4. In hexadecimal, 7C plus which number makes B0? Give the answer in hexadecimal.
 
 - **Answer:** 34
 - **Explanation:** B0 is 176 and 7C is 124 in denary; 176 - 124 = 52, which is 34 in hexadecimal.
 - **Hint:** Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.
 - Seed 4, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-04`. Checks: grounded-writing pass, maths-engine pass.
 
-### 5. 59 plus which hexadecimal number makes C6? Give the answer in hexadecimal.
+### 5. In hexadecimal, 59 plus which number makes C6? Give the answer in hexadecimal.
 
 - **Answer:** 6D
 - **Explanation:** C6 is 198 and 59 is 89 in denary; 198 - 89 = 109, which is 6D in hexadecimal.
 - **Hint:** Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.
 - Seed 5, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-05`. Checks: grounded-writing pass, maths-engine pass.
 
-### 6. 9B plus which hexadecimal number makes DA? Give the answer in hexadecimal.
+### 6. In hexadecimal, 9B plus which number makes DA? Give the answer in hexadecimal.
 
 - **Answer:** 3F
 - **Explanation:** DA is 218 and 9B is 155 in denary; 218 - 155 = 63, which is 3F in hexadecimal.
 - **Hint:** Subtract: take the smaller number from the larger, borrowing sixteen from the next column when a digit is too small. Or work in denary and change back.
 - Seed 6, difficulty 3, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-missing-addend-06`. Checks: grounded-writing pass, maths-engine pass.
 
-### 7. 27 plus which hexadecimal number makes C1? Give the answer in hexadecimal.
+### 7. In hexadecimal, 27 plus which number makes C1? Give the answer in hexadecimal.
 
 - **Answer:** 9A
 - **Explanation:** C1 is 193 and 27 is 39 in denary; 193 - 39 = 154, which is 9A in hexadecimal.
@@ -1079,49 +1079,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 
 - **Answer:** 4
 - **Explanation:** 3 hexadecimal digits reach only 4095 and 4 reach 65535, so 16666 needs 4 (411A in hexadecimal).
-- **Hint:** One hexadecimal digit reaches 15, two reach 255 and three reach 4095.
+- **Hint:** Keep dividing by 16 until you reach 0. Each division gives one hexadecimal digit.
 - Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digits-needed-01`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 2. How many hexadecimal digits are needed to write the denary number 2784?
 
 - **Answer:** 3
 - **Explanation:** 2 hexadecimal digits reach only 255 and 3 reach 4095, so 2784 needs 3 (AE0 in hexadecimal).
-- **Hint:** One hexadecimal digit reaches 15, two reach 255 and three reach 4095.
+- **Hint:** Keep dividing by 16 until you reach 0. Each division gives one hexadecimal digit.
 - Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digits-needed-02`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 3. How many hexadecimal digits are needed to write the denary number 19465?
 
 - **Answer:** 4
 - **Explanation:** 3 hexadecimal digits reach only 4095 and 4 reach 65535, so 19465 needs 4 (4C09 in hexadecimal).
-- **Hint:** One hexadecimal digit reaches 15, two reach 255 and three reach 4095.
+- **Hint:** Keep dividing by 16 until you reach 0. Each division gives one hexadecimal digit.
 - Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digits-needed-03`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 4. How many hexadecimal digits are needed to write the denary number 32911?
 
 - **Answer:** 4
 - **Explanation:** 3 hexadecimal digits reach only 4095 and 4 reach 65535, so 32911 needs 4 (808F in hexadecimal).
-- **Hint:** One hexadecimal digit reaches 15, two reach 255 and three reach 4095.
+- **Hint:** Keep dividing by 16 until you reach 0. Each division gives one hexadecimal digit.
 - Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digits-needed-04`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 5. How many hexadecimal digits are needed to write the denary number 3675?
 
 - **Answer:** 3
 - **Explanation:** 2 hexadecimal digits reach only 255 and 3 reach 4095, so 3675 needs 3 (E5B in hexadecimal).
-- **Hint:** One hexadecimal digit reaches 15, two reach 255 and three reach 4095.
+- **Hint:** Keep dividing by 16 until you reach 0. Each division gives one hexadecimal digit.
 - Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digits-needed-05`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 6. How many hexadecimal digits are needed to write the denary number 41280?
 
 - **Answer:** 4
 - **Explanation:** 3 hexadecimal digits reach only 4095 and 4 reach 65535, so 41280 needs 4 (A140 in hexadecimal).
-- **Hint:** One hexadecimal digit reaches 15, two reach 255 and three reach 4095.
+- **Hint:** Keep dividing by 16 until you reach 0. Each division gives one hexadecimal digit.
 - Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digits-needed-06`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 7. How many hexadecimal digits are needed to write the denary number 51575?
 
 - **Answer:** 4
 - **Explanation:** 3 hexadecimal digits reach only 4095 and 4 reach 65535, so 51575 needs 4 (C977 in hexadecimal).
-- **Hint:** One hexadecimal digit reaches 15, two reach 255 and three reach 4095.
+- **Hint:** Keep dividing by 16 until you reach 0. Each division gives one hexadecimal digit.
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-hexadecimal-digits-needed-07`. Checks: grounded-writing pass, maths-engine pass.
 
 ## alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary (alevel-cs-ocr-1-4-1-f, 7 questions)
@@ -1579,7 +1579,7 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 ### 7. Before adding A and B, where A has mantissa 01000101 and exponent 0100, and B has mantissa 01101010 and exponent 0011, the exponents are made equal by moving one mantissa to the right. Which number's mantissa is moved, and by how many places? In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Give the letter, a space, then the number of places.
 
 - **Answer:** B 1
-- **Explanation:** A's exponent 0100 is 4 and B's exponent 0011 is 3. B's exponent is smaller by 1, so B's mantissa moves 1 places right: 01101010 becomes 001101010, while A's mantissa 01000101 stays as it is, and both numbers then have exponent 4.
+- **Explanation:** A's exponent 0100 is 4 and B's exponent 0011 is 3. B's exponent is smaller by 1, so B's mantissa moves 1 place right: 01101010 becomes 001101010, while A's mantissa 01000101 stays as it is, and both numbers then have exponent 4.
 - **Hint:** Work out both exponents; the number with the smaller exponent is the one that moves.
 - Seed 7, difficulty 3, `alevel-cs-ocr-1-4-1-h-t-fp-align-shift-07`. Checks: grounded-writing pass, maths-engine pass.
 
@@ -1998,49 +1998,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 00101110
 - **Explanation:** Moving 01011100 right by 1 place loses 1 bit off the right and fills the gap with 0s: 00101110.
 - **Hint:** Move every bit along; bits that fall off the end are lost. A logical shift fills the gap with 0s; an arithmetic shift right fills it with copies of the sign bit.
-- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shifts-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shifts-01`. Checks: grounded-writing pass, maths-engine pass.
 
-### 2. Apply a arithmetic shift right by 1 place to the 8-bit binary number 01100010.
+### 2. Apply an arithmetic shift right by 1 place to the 8-bit binary number 01100010.
 
 - **Answer:** 00110001
 - **Explanation:** Moving 01100010 right by 1 place loses 1 bit off the right and fills the gap with copies of the sign bit: 00110001.
 - **Hint:** Move every bit along; bits that fall off the end are lost. A logical shift fills the gap with 0s; an arithmetic shift right fills it with copies of the sign bit.
-- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shifts-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shifts-02`. Checks: grounded-writing pass, maths-engine pass.
 
-### 3. Apply a arithmetic shift right by 1 place to the 8-bit binary number 10010110.
+### 3. Apply an arithmetic shift right by 1 place to the 8-bit binary number 10010110.
 
 - **Answer:** 11001011
 - **Explanation:** Moving 10010110 right by 1 place loses 1 bit off the right and fills the gap with copies of the sign bit: 11001011.
 - **Hint:** Move every bit along; bits that fall off the end are lost. A logical shift fills the gap with 0s; an arithmetic shift right fills it with copies of the sign bit.
-- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shifts-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shifts-03`. Checks: grounded-writing pass, maths-engine pass.
 
-### 4. Apply a arithmetic shift right by 2 places to the 8-bit binary number 00001001.
+### 4. Apply an arithmetic shift right by 2 places to the 8-bit binary number 00001001.
 
 - **Answer:** 00000010
 - **Explanation:** Moving 00001001 right by 2 places loses 2 bits off the right and fills the gap with copies of the sign bit: 00000010.
 - **Hint:** Move every bit along; bits that fall off the end are lost. A logical shift fills the gap with 0s; an arithmetic shift right fills it with copies of the sign bit.
-- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shifts-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shifts-04`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 5. Apply a logical shift right by 3 places to the 8-bit binary number 10111010.
 
 - **Answer:** 00010111
 - **Explanation:** Moving 10111010 right by 3 places loses 3 bits off the right and fills the gap with 0s: 00010111.
 - **Hint:** Move every bit along; bits that fall off the end are lost. A logical shift fills the gap with 0s; an arithmetic shift right fills it with copies of the sign bit.
-- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shifts-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shifts-05`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 6. Apply a logical shift left by 3 places to the 8-bit binary number 00011000.
 
 - **Answer:** 11000000
 - **Explanation:** Moving 00011000 left by 3 places loses 3 bits off the left and fills the gap with 0s: 11000000.
 - **Hint:** Move every bit along; bits that fall off the end are lost. A logical shift fills the gap with 0s; an arithmetic shift right fills it with copies of the sign bit.
-- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shifts-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shifts-06`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 7. Apply a logical shift right by 1 place to the 8-bit binary number 10000111.
 
 - **Answer:** 01000011
 - **Explanation:** Moving 10000111 right by 1 place loses 1 bit off the right and fills the gap with 0s: 01000011.
 - **Hint:** Move every bit along; bits that fall off the end are lost. A logical shift fills the gap with 0s; an arithmetic shift right fills it with copies of the sign bit.
-- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shifts-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shifts-07`. Checks: grounded-writing pass, maths-engine pass.
 
 ## alevel-cs-ocr-1-4-1-i-masks (alevel-cs-ocr-1-4-1-i, 7 questions)
 
@@ -2916,49 +2916,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 00010100
 - **Explanation:** Row by row (ABC): 000 gives 0; 001 gives 0; 010 gives 0; 011 gives 1; 100 gives 0; 101 gives 1; 110 gives 0; 111 gives 0. So the Q column is 00010100.
 - **Hint:** Take one row at a time: put in the values of the letters, work out each bracket, then the operation outside it.
-- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-01`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 2. Complete the truth table for Q = (A ∨ B) ∧ C. Work row by row with ABC = 000, 001, 010, 011, 100, 101, 110, 111 (top row first) and give the Q column as one string of bits, top row first.
 
 - **Answer:** 00010101
 - **Explanation:** Row by row (ABC): 000 gives 0; 001 gives 0; 010 gives 0; 011 gives 1; 100 gives 0; 101 gives 1; 110 gives 0; 111 gives 1. So the Q column is 00010101.
 - **Hint:** Take one row at a time: put in the values of the letters, work out each bracket, then the operation outside it.
-- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-02`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 3. Complete the truth table for Q = ¬A ∨ ¬B. Work row by row with AB = 00, 01, 10, 11 (top row first) and give the Q column as one string of bits, top row first.
 
 - **Answer:** 1110
 - **Explanation:** Row by row (AB): 00 gives 1; 01 gives 1; 10 gives 1; 11 gives 0. So the Q column is 1110.
-- **Hint:** Take one row at a time: put in the values of the letters, work out each bracket, then the operation outside it.
-- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+- **Hint:** Take one row at a time: put in the values of the letters, work out each ¬ first, then combine the results.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-03`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 4. Complete the truth table for Q = (A ∧ ¬B) ∨ (¬B ∧ ¬C). Work row by row with ABC = 000, 001, 010, 011, 100, 101, 110, 111 (top row first) and give the Q column as one string of bits, top row first.
 
 - **Answer:** 10001100
 - **Explanation:** Row by row (ABC): 000 gives 1; 001 gives 0; 010 gives 0; 011 gives 0; 100 gives 1; 101 gives 1; 110 gives 0; 111 gives 0. So the Q column is 10001100.
 - **Hint:** Take one row at a time: put in the values of the letters, work out each bracket, then the operation outside it.
-- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review fail.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-04`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 5. Complete the truth table for Q = (¬A ⊕ B) ∨ C. Work row by row with ABC = 000, 001, 010, 011, 100, 101, 110, 111 (top row first) and give the Q column as one string of bits, top row first.
 
 - **Answer:** 11010111
 - **Explanation:** Row by row (ABC): 000 gives 1; 001 gives 1; 010 gives 0; 011 gives 1; 100 gives 0; 101 gives 1; 110 gives 1; 111 gives 1. So the Q column is 11010111.
 - **Hint:** Take one row at a time: put in the values of the letters, work out each bracket, then the operation outside it.
-- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-05`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 6. Complete the truth table for Q = (¬A ⊕ B) ∨ ¬C. Work row by row with ABC = 000, 001, 010, 011, 100, 101, 110, 111 (top row first) and give the Q column as one string of bits, top row first.
 
 - **Answer:** 11101011
 - **Explanation:** Row by row (ABC): 000 gives 1; 001 gives 1; 010 gives 1; 011 gives 0; 100 gives 1; 101 gives 0; 110 gives 1; 111 gives 1. So the Q column is 11101011.
 - **Hint:** Take one row at a time: put in the values of the letters, work out each bracket, then the operation outside it.
-- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-06`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 7. Complete the truth table for Q = (A ⊕ B) ∧ ¬C. Work row by row with ABC = 000, 001, 010, 011, 100, 101, 110, 111 (top row first) and give the Q column as one string of bits, top row first.
 
 - **Answer:** 00101000
 - **Explanation:** Row by row (ABC): 000 gives 0; 001 gives 0; 010 gives 1; 011 gives 0; 100 gives 1; 101 gives 0; 110 gives 0; 111 gives 0. So the Q column is 00101000.
 - **Hint:** Take one row at a time: put in the values of the letters, work out each bracket, then the operation outside it.
-- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-07`. Checks: grounded-writing pass, maths-engine pass.
 
 ## alevel-cs-ocr-1-4-3-d-gate-circuit-output (alevel-cs-ocr-1-4-3-d, 7 questions)
 
@@ -3069,49 +3069,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 0
 - **Explanation:** 1 input is 1, so the three bits add up to 1, which is 01 in binary: carry out 0, sum 1. The carry out is 0.
 - **Hint:** A full adder adds the three input bits together, as in a column of binary addition.
-- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-01`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 2. A full adder has inputs A = 0, B = 1 and carry in 1. What is the value of the sum?
 
 - **Answer:** 0
 - **Explanation:** 2 inputs are 1, so the three bits add up to 2, which is 10 in binary: carry out 1, sum 0. The sum is 0.
 - **Hint:** A full adder adds the three input bits together, as in a column of binary addition.
-- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-02`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 3. A full adder has inputs A = 1, B = 1 and carry in 0. What is the value of the sum?
 
 - **Answer:** 0
 - **Explanation:** 2 inputs are 1, so the three bits add up to 2, which is 10 in binary: carry out 1, sum 0. The sum is 0.
 - **Hint:** A full adder adds the three input bits together, as in a column of binary addition.
-- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-03`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 4. A full adder has inputs A = 0, B = 0 and carry in 1. What is the value of the sum?
 
 - **Answer:** 1
 - **Explanation:** 1 input is 1, so the three bits add up to 1, which is 01 in binary: carry out 0, sum 1. The sum is 1.
 - **Hint:** A full adder adds the three input bits together, as in a column of binary addition.
-- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review fail.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-04`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 5. A full adder has inputs A = 1, B = 0 and carry in 0. What is the value of the sum?
 
 - **Answer:** 1
 - **Explanation:** 1 input is 1, so the three bits add up to 1, which is 01 in binary: carry out 0, sum 1. The sum is 1.
 - **Hint:** A full adder adds the three input bits together, as in a column of binary addition.
-- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-05`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 6. A full adder has inputs A = 1, B = 0 and carry in 0. What is the value of the carry out?
 
 - **Answer:** 0
 - **Explanation:** 1 input is 1, so the three bits add up to 1, which is 01 in binary: carry out 0, sum 1. The carry out is 0.
 - **Hint:** A full adder adds the three input bits together, as in a column of binary addition.
-- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-07`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 7. A full adder has inputs A = 0, B = 0 and carry in 0. What is the value of the sum?
 
 - **Answer:** 0
-- **Explanation:** 0 inputs are 1, so the three bits add up to 0, which is 00 in binary: carry out 0, sum 0. The sum is 0.
+- **Explanation:** None of the inputs are 1, so the three bits add up to 0, which is 00 in binary: carry out 0, sum 0. The sum is 0.
 - **Hint:** A full adder adds the three input bits together, as in a column of binary addition.
-- Seed 9, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-09`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review fail.
+- Seed 9, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-09`. Checks: grounded-writing pass, maths-engine pass.
 
 ## alevel-cs-ocr-1-4-3-e-d-type-flip-flop (alevel-cs-ocr-1-4-3-e, 7 questions)
 
@@ -3241,7 +3241,7 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 ### 4. Q of a D type flip-flop is 1 before the first rising edge of the clock. The clock has rising edges at t = 2, 4, 6 and 8; at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. D is 0 at t = 0 and changes value only at t = 0.5, 1.5, 3.5 and 5.5. What is Q just after each of the four rising edges? Give the four values as bits, first edge first (for example 0101).
 
 - **Answer:** 0100
-- **Explanation:** Q is 1 before the first edge. D is 0 at t = 2, 1 at t = 4, 0 at t = 6 and 0 at t = 8, so Q is 0, 1, 0 and 0 just after the edges: 0100. The pulse in D from t = 0.5 to t = 1.5 starts and ends between two rising edges, so Q never shows it.
+- **Explanation:** Q is 1 before the first edge. D is 0 at t = 2, 1 at t = 4, 0 at t = 6 and 0 at t = 8, so Q is 0, 1, 0 and 0 just after the edges: 0100. The pulse in D from t = 0.5 to t = 1.5 starts and ends before the first rising edge, so Q never shows it.
 - **Hint:** Find the value of D at each rising edge; changes of D between edges do not matter on their own.
 - Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-flip-flop-timeline-04`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
@@ -3681,49 +3681,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 26, 21, 63, 50, 62, 75, 74
 - **Explanation:** The root is 26. Walking the tree pre-order gives 26, 21, 63, 50, 62, 75, 74.
 - **Hint:** Draw the tree first, one insertion at a time, then walk it.
-- Seed 1, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+- Seed 1, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-01`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 2. Numbers are added to an empty binary search tree, smaller values going to the left and larger values to the right, inserted in this order: 20, 58, 2, 9, 68, 94, 4. A post-order traversal visits a node's left subtree, then its right subtree, then the node. What does a post-order traversal of the tree output? Give the numbers separated by commas.
 
 - **Answer:** 4, 9, 2, 94, 68, 58, 20
 - **Explanation:** The root is 20. Walking the tree post-order gives 4, 9, 2, 94, 68, 58, 20.
 - **Hint:** Draw the tree first, one insertion at a time, then walk it.
-- Seed 2, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+- Seed 2, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-02`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 3. Numbers are added to an empty binary search tree, smaller values going to the left and larger values to the right, inserted in this order: 80, 33, 83, 91, 84, 35, 40. A pre-order traversal visits a node, then its left subtree, then its right subtree. What does a pre-order traversal of the tree output? Give the numbers separated by commas.
 
 - **Answer:** 80, 33, 35, 40, 83, 91, 84
 - **Explanation:** The root is 80. Walking the tree pre-order gives 80, 33, 35, 40, 83, 91, 84.
 - **Hint:** Draw the tree first, one insertion at a time, then walk it.
-- Seed 3, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+- Seed 3, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-03`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 4. Numbers are added to an empty binary search tree, smaller values going to the left and larger values to the right, inserted in this order: 55, 52, 82, 9, 86, 80, 11. A pre-order traversal visits a node, then its left subtree, then its right subtree. What does a pre-order traversal of the tree output? Give the numbers separated by commas.
 
 - **Answer:** 55, 52, 9, 11, 82, 80, 86
 - **Explanation:** The root is 55. Walking the tree pre-order gives 55, 52, 9, 11, 82, 80, 86.
 - **Hint:** Draw the tree first, one insertion at a time, then walk it.
-- Seed 4, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+- Seed 4, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-04`. Checks: grounded-writing pass, maths-engine pass.
 
-### 5. Numbers are added to an empty binary search tree, smaller values going to the left and larger values to the right, inserted in this order: 36, 62, 5, 64, 14, 99, 21. A in-order traversal visits a node's left subtree, then the node, then its right subtree. What does a in-order traversal of the tree output? Give the numbers separated by commas.
+### 5. Numbers are added to an empty binary search tree, smaller values going to the left and larger values to the right, inserted in this order: 36, 62, 5, 64, 14, 99, 21. An in-order traversal visits a node's left subtree, then the node, then its right subtree. What does an in-order traversal of the tree output? Give the numbers separated by commas.
 
 - **Answer:** 5, 14, 21, 36, 62, 64, 99
 - **Explanation:** The root is 36. Walking the tree in-order gives 5, 14, 21, 36, 62, 64, 99.
 - **Hint:** Draw the tree first, one insertion at a time, then walk it.
-- Seed 5, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+- Seed 5, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-05`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 6. Numbers are added to an empty binary search tree, smaller values going to the left and larger values to the right, inserted in this order: 72, 58, 59, 62, 11, 95, 47. A pre-order traversal visits a node, then its left subtree, then its right subtree. What does a pre-order traversal of the tree output? Give the numbers separated by commas.
 
 - **Answer:** 72, 58, 11, 47, 59, 62, 95
 - **Explanation:** The root is 72. Walking the tree pre-order gives 72, 58, 11, 47, 59, 62, 95.
 - **Hint:** Draw the tree first, one insertion at a time, then walk it.
-- Seed 6, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+- Seed 6, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-06`. Checks: grounded-writing pass, maths-engine pass.
 
-### 7. Numbers are added to an empty binary search tree, smaller values going to the left and larger values to the right, inserted in this order: 12, 66, 89, 10, 49, 90, 44. A in-order traversal visits a node's left subtree, then the node, then its right subtree. What does a in-order traversal of the tree output? Give the numbers separated by commas.
+### 7. Numbers are added to an empty binary search tree, smaller values going to the left and larger values to the right, inserted in this order: 12, 66, 89, 10, 49, 90, 44. An in-order traversal visits a node's left subtree, then the node, then its right subtree. What does an in-order traversal of the tree output? Give the numbers separated by commas.
 
 - **Answer:** 10, 12, 44, 49, 66, 89, 90
 - **Explanation:** The root is 12. Walking the tree in-order gives 10, 12, 44, 49, 66, 89, 90.
 - **Hint:** Draw the tree first, one insertion at a time, then walk it.
-- Seed 7, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+- Seed 7, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-07`. Checks: grounded-writing pass, maths-engine pass.
 
 ## alevel-cs-ocr-2-2-1-a-for-loop-total (alevel-cs-ocr-2-2-1-a, 7 questions)
 
@@ -4081,6 +4081,108 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Explanation:** biggest starts as nums[0] = 27. After the pass for each i from 1 to 3, biggest is 27, 38, 38, so the program prints 38.
 - **Hint:** Keep track of biggest as i goes through the positions after the first.
 - Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-array-maximum-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-2-1-a-loop-line-count (alevel-cs-ocr-2-2-1-a, 7 questions)
+
+### 1. How many times does the line `n = n * 3` run?
+
+- **Answer:** 5
+- **Explanation:** The line `n = n * 3` runs 5 times, and n takes the values 3, 9, 27, 81, 243.
+- **Hint:** Follow the loops pass by pass and add one each time the program reaches that line.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-loop-line-count-01`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 2. How many times does the line `total = total + i` run?
+
+- **Answer:** 4
+- **Explanation:** The line `total = total + i` runs 4 times, and total takes the values 3, 9, 18, 30.
+- **Hint:** Follow the loops pass by pass and add one each time the program reaches that line.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-loop-line-count-02`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 3. How many times does the line `count = count + 1` run?
+
+- **Answer:** 15
+- **Explanation:** The line `count = count + 1` runs 15 times, and count takes the values 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15.
+- **Hint:** Follow the loops pass by pass and add one each time the program reaches that line.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-loop-line-count-03`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 4. How many times does the line `x = x + 15` run?
+
+- **Answer:** 6
+- **Explanation:** The line `x = x + 15` runs 6 times, and x takes the values 25, 40, 55, 70, 85, 100.
+- **Hint:** Follow the loops pass by pass and add one each time the program reaches that line.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-loop-line-count-04`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 5. How many times does the line `n = n - 4` run?
+
+- **Answer:** 8
+- **Explanation:** The line `n = n - 4` runs 8 times, and n takes the values 26, 22, 18, 14, 10, 6, 2, -2.
+- **Hint:** Follow the loops pass by pass and add one each time the program reaches that line.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-loop-line-count-07`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 6. How many times does the line `total = total + j` run?
+
+- **Answer:** 10
+- **Explanation:** The line `total = total + j` runs 10 times, and total takes the values 1, 2, 4, 5, 7, 10, 11, 13, 16, 20.
+- **Hint:** Follow the loops pass by pass and add one each time the program reaches that line.
+- Seed 8, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-loop-line-count-08`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 7. How many times does the line `total = total + i` run?
+
+- **Answer:** 7
+- **Explanation:** The line `total = total + i` runs 7 times, and total takes the values 3, 7, 12, 18, 25, 33, 42.
+- **Hint:** Follow the loops pass by pass and add one each time the program reaches that line.
+- Seed 25, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-loop-line-count-25`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+## alevel-cs-ocr-2-2-1-a-branch-boundary (alevel-cs-ocr-2-2-1-a, 7 questions)
+
+### 1. This program reads a whole number into x. What is the smallest whole number that makes it print medium?
+
+- **Answer:** 25
+- **Explanation:** The program reaches the medium branch only when the first test is false and the second is true, which holds for the whole numbers from 25 to 40. So the smallest is 25.
+- **Hint:** Find where the first test stops being true and where the second test starts or stops being true; check the numbers right at each boundary.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-branch-boundary-01`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 2. This program reads a whole number into x. What is the smallest whole number that makes it print medium?
+
+- **Answer:** 26
+- **Explanation:** The program reaches the medium branch only when the first test is false and the second is true, which holds for the whole numbers from 26 to 40. So the smallest is 26.
+- **Hint:** Find where the first test stops being true and where the second test starts or stops being true; check the numbers right at each boundary.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-branch-boundary-02`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 3. This program reads a whole number into x. What is the largest whole number that makes it print medium?
+
+- **Answer:** 49
+- **Explanation:** The program reaches the medium branch only when the first test is false and the second is true, which holds for the whole numbers from 19 to 49. So the largest is 49.
+- **Hint:** Find where the first test stops being true and where the second test starts or stops being true; check the numbers right at each boundary.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-branch-boundary-04`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 4. This program reads a whole number into x. What is the largest whole number that makes it print medium?
+
+- **Answer:** 71
+- **Explanation:** The program reaches the medium branch only when the first test is false and the second is true, which holds for the whole numbers from 60 to 71. So the largest is 71.
+- **Hint:** Find where the first test stops being true and where the second test starts or stops being true; check the numbers right at each boundary.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-branch-boundary-05`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 5. This program reads a whole number into x. What is the smallest whole number that makes it print medium?
+
+- **Answer:** 10
+- **Explanation:** The program reaches the medium branch only when the first test is false and the second is true, which holds for the whole numbers from 10 to 29. So the smallest is 10.
+- **Hint:** Find where the first test stops being true and where the second test starts or stops being true; check the numbers right at each boundary.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-branch-boundary-06`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 6. This program reads a whole number into x. What is the largest whole number that makes it print medium?
+
+- **Answer:** 30
+- **Explanation:** The program reaches the medium branch only when the first test is false and the second is true, which holds for the whole numbers from 10 to 30. So the largest is 30.
+- **Hint:** Find where the first test stops being true and where the second test starts or stops being true; check the numbers right at each boundary.
+- Seed 9, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-branch-boundary-09`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 7. This program reads a whole number into x. What is the smallest whole number that makes it print medium?
+
+- **Answer:** 16
+- **Explanation:** The program reaches the medium branch only when the first test is false and the second is true, which holds for the whole numbers from 16 to 44. So the smallest is 16.
+- **Hint:** Find where the first test stops being true and where the second test starts or stops being true; check the numbers right at each boundary.
+- Seed 21, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-branch-boundary-21`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ## alevel-cs-ocr-2-2-1-b-recursive-function (alevel-cs-ocr-2-2-1-b, 7 questions)
 
@@ -5257,49 +5359,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 
 ## alevel-cs-ocr-1-2-4-c-lmc-machine-code (alevel-cs-ocr-1-2-4-c, 7 questions)
 
-### 1. When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 3? In this program BRP branches when the accumulator is zero or more.
+### 1. When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 3? In machine code ADD is 1xx, SUB is 2xx, STA is 3xx, LDA is 5xx, BRA is 6xx, BRZ is 7xx and BRP is 8xx, where xx is the mailbox number.
 
 - **Answer:** 801
 - **Explanation:** Mailbox 3 holds BRP loop; BRP is 800 and loop is mailbox 1, so it holds 800 + 1 = 801.
 - **Hint:** Count the lines from 0 to find each label's mailbox, then put the instruction's code in front of it.
 - Seed 1, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-machine-code-01`. Checks: grounded-writing pass, maths-engine pass.
 
-### 2. When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 3? In this program BRP branches when the accumulator is zero or more.
+### 2. When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 3? In machine code ADD is 1xx, SUB is 2xx, STA is 3xx, LDA is 5xx, BRA is 6xx, BRZ is 7xx and BRP is 8xx, where xx is the mailbox number.
 
 - **Answer:** 801
 - **Explanation:** Mailbox 3 holds BRP loop; BRP is 800 and loop is mailbox 1, so it holds 800 + 1 = 801.
 - **Hint:** Count the lines from 0 to find each label's mailbox, then put the instruction's code in front of it.
 - Seed 2, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-machine-code-02`. Checks: grounded-writing pass, maths-engine pass.
 
-### 3. When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 5? In this program BRP branches when the accumulator is zero or more.
+### 3. When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 5? In machine code ADD is 1xx, SUB is 2xx, STA is 3xx, LDA is 5xx, BRA is 6xx, BRZ is 7xx and BRP is 8xx, where xx is the mailbox number.
 
 - **Answer:** 809
 - **Explanation:** Mailbox 5 holds BRP showb; BRP is 800 and showb is mailbox 9, so it holds 800 + 9 = 809.
 - **Hint:** Count the lines from 0 to find each label's mailbox, then put the instruction's code in front of it.
 - Seed 3, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-machine-code-03`. Checks: grounded-writing pass, maths-engine pass.
 
-### 4. When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 2? In this program BRP branches when the accumulator is zero or more.
+### 4. When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 2? In machine code ADD is 1xx, SUB is 2xx, STA is 3xx, LDA is 5xx, BRA is 6xx, BRZ is 7xx and BRP is 8xx, where xx is the mailbox number.
 
 - **Answer:** 206
 - **Explanation:** Mailbox 2 holds SUB step; SUB is 200 and step is mailbox 6, so it holds 200 + 6 = 206.
 - **Hint:** Count the lines from 0 to find each label's mailbox, then put the instruction's code in front of it.
 - Seed 4, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-machine-code-04`. Checks: grounded-writing pass, maths-engine pass.
 
-### 5. When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 0? In this program BRP branches when the accumulator is zero or more.
+### 5. When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 0? In machine code ADD is 1xx, SUB is 2xx, STA is 3xx, LDA is 5xx, BRA is 6xx, BRZ is 7xx and BRP is 8xx, where xx is the mailbox number.
 
 - **Answer:** 505
 - **Explanation:** Mailbox 0 holds LDA start; LDA is 500 and start is mailbox 5, so it holds 500 + 5 = 505.
 - **Hint:** Count the lines from 0 to find each label's mailbox, then put the instruction's code in front of it.
 - Seed 5, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-machine-code-05`. Checks: grounded-writing pass, maths-engine pass.
 
-### 6. When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 4?
+### 6. When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 4? In machine code ADD is 1xx, SUB is 2xx, STA is 3xx, LDA is 5xx, BRA is 6xx, BRZ is 7xx and BRP is 8xx, where xx is the mailbox number.
 
 - **Answer:** 208
 - **Explanation:** Mailbox 4 holds SUB extra; SUB is 200 and extra is mailbox 8, so it holds 200 + 8 = 208.
 - **Hint:** Count the lines from 0 to find each label's mailbox, then put the instruction's code in front of it.
 - Seed 6, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-machine-code-06`. Checks: grounded-writing pass, maths-engine pass.
 
-### 7. When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 6? In this program BRP branches when the accumulator is zero or more.
+### 7. When this Little Man Computer program is assembled into mailboxes numbered from 0, what number goes into mailbox 6? In machine code ADD is 1xx, SUB is 2xx, STA is 3xx, LDA is 5xx, BRA is 6xx, BRZ is 7xx and BRP is 8xx, where xx is the mailbox number.
 
 - **Answer:** 512
 - **Explanation:** Mailbox 6 holds LDA first; LDA is 500 and first is mailbox 12, so it holds 500 + 12 = 512.
@@ -5308,49 +5410,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 
 ## alevel-cs-ocr-1-2-4-c-lmc-mailbox-after (alevel-cs-ocr-1-2-4-c, 7 questions)
 
-### 1. What does mailbox count hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.
+### 1. What does mailbox count hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more. A mailbox here can hold any whole number from -999 to 999.
 
 - **Answer:** 6
 - **Explanation:** Each pass takes 3 from n and adds 1 to count. n becomes 12, 9, 6, 3, 0, -3; after it reaches -3, below zero, BRP does not branch, so after 6 passes count holds 6.
 - **Hint:** Write down n and count after each pass of the loop.
 - Seed 1, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-mailbox-after-01`. Checks: grounded-writing pass, maths-engine pass.
 
-### 2. What does mailbox count hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.
+### 2. What does mailbox count hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more. A mailbox here can hold any whole number from -999 to 999.
 
 - **Answer:** 3
 - **Explanation:** Each pass takes 6 from n and adds 1 to count. n becomes 7, 1, -5; after it reaches -5, below zero, BRP does not branch, so after 3 passes count holds 3.
 - **Hint:** Write down n and count after each pass of the loop.
 - Seed 2, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-mailbox-after-02`. Checks: grounded-writing pass, maths-engine pass.
 
-### 3. What does mailbox n hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.
+### 3. What does mailbox n hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more. A mailbox here can hold any whole number from -999 to 999.
 
 - **Answer:** -2
 - **Explanation:** Each pass takes 6 from n and adds 1 to count. n becomes 10, 4, -2; after it reaches -2, below zero, BRP does not branch, so after 3 passes n holds -2.
 - **Hint:** Write down n and count after each pass of the loop.
 - Seed 3, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-mailbox-after-03`. Checks: grounded-writing pass, maths-engine pass.
 
-### 4. What does mailbox n hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.
+### 4. What does mailbox n hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more. A mailbox here can hold any whole number from -999 to 999.
 
 - **Answer:** -1
 - **Explanation:** Each pass takes 4 from n and adds 1 to count. n becomes 11, 7, 3, -1; after it reaches -1, below zero, BRP does not branch, so after 4 passes n holds -1.
 - **Hint:** Write down n and count after each pass of the loop.
 - Seed 4, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-mailbox-after-04`. Checks: grounded-writing pass, maths-engine pass.
 
-### 5. What does mailbox count hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.
+### 5. What does mailbox count hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more. A mailbox here can hold any whole number from -999 to 999.
 
 - **Answer:** 3
 - **Explanation:** Each pass takes 6 from n and adds 1 to count. n becomes 6, 0, -6; after it reaches -6, below zero, BRP does not branch, so after 3 passes count holds 3.
 - **Hint:** Write down n and count after each pass of the loop.
 - Seed 5, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-mailbox-after-05`. Checks: grounded-writing pass, maths-engine pass.
 
-### 6. What does mailbox count hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.
+### 6. What does mailbox count hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more. A mailbox here can hold any whole number from -999 to 999.
 
 - **Answer:** 4
 - **Explanation:** Each pass takes 3 from n and adds 1 to count. n becomes 6, 3, 0, -3; after it reaches -3, below zero, BRP does not branch, so after 4 passes count holds 4.
 - **Hint:** Write down n and count after each pass of the loop.
 - Seed 6, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-mailbox-after-06`. Checks: grounded-writing pass, maths-engine pass.
 
-### 7. What does mailbox n hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.
+### 7. What does mailbox n hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more. A mailbox here can hold any whole number from -999 to 999.
 
 - **Answer:** -3
 - **Explanation:** Each pass takes 5 from n and adds 1 to count. n becomes 7, 2, -3; after it reaches -3, below zero, BRP does not branch, so after 3 passes n holds -3.
@@ -5821,49 +5923,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 ### 1. How many times does the processor switch from one process to another, with round robin scheduling and a time quantum of 3 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes? Processes A, B, C and D all arrive at time 0, queued in that order, and need 3, 4, 4 and 9 units of processor time.
 
 - **Answer:** 6
-- **Explanation:** The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 9, D from 9 to 12, B from 12 to 13, C from 13 to 14 and D from 14 to 20: 7 turns, so the processor switches 6 times.
+- **Explanation:** The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 9, D from 9 to 12, B from 12 to 13, C from 13 to 14 and D from 14 to 20. D runs on past its time quantum because no other process is waiting, so there is no switch between 14 and 20. The processor changes process 6 times.
 - **Hint:** List the turns in order; a switch happens wherever one turn ends and a different process's turn begins.
 - Seed 1, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-rr-switches-01`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 2. How many times does the processor switch from one process to another, with round robin scheduling and a time quantum of 3 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes? Processes A, B, C and D all arrive at time 0, queued in that order, and need 7, 7, 1 and 3 units of processor time.
 
 - **Answer:** 7
-- **Explanation:** The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 7, D from 7 to 10, A from 10 to 13, B from 13 to 16, A from 16 to 17 and B from 17 to 18: 8 turns, so the processor switches 7 times.
+- **Explanation:** The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 7, D from 7 to 10, A from 10 to 13, B from 13 to 16, A from 16 to 17 and B from 17 to 18. The processor changes process 7 times.
 - **Hint:** List the turns in order; a switch happens wherever one turn ends and a different process's turn begins.
 - Seed 2, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-rr-switches-02`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 3. How many times does the processor switch from one process to another, with round robin scheduling and a time quantum of 4 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes? Processes A, B, C and D all arrive at time 0, queued in that order, and need 1, 4, 5 and 3 units of processor time.
 
 - **Answer:** 4
-- **Explanation:** The processor runs A from 0 to 1, B from 1 to 5, C from 5 to 9, D from 9 to 12 and C from 12 to 13: 5 turns, so the processor switches 4 times.
+- **Explanation:** The processor runs A from 0 to 1, B from 1 to 5, C from 5 to 9, D from 9 to 12 and C from 12 to 13. The processor changes process 4 times.
 - **Hint:** List the turns in order; a switch happens wherever one turn ends and a different process's turn begins.
 - Seed 3, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-rr-switches-03`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 4. How many times does the processor switch from one process to another, with round robin scheduling and a time quantum of 3 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes? Processes A, B, C and D all arrive at time 0, queued in that order, and need 6, 3, 8 and 6 units of processor time.
 
 - **Answer:** 7
-- **Explanation:** The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 9, D from 9 to 12, A from 12 to 15, C from 15 to 18, D from 18 to 21 and C from 21 to 23: 8 turns, so the processor switches 7 times.
+- **Explanation:** The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 9, D from 9 to 12, A from 12 to 15, C from 15 to 18, D from 18 to 21 and C from 21 to 23. The processor changes process 7 times.
 - **Hint:** List the turns in order; a switch happens wherever one turn ends and a different process's turn begins.
 - Seed 4, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-rr-switches-04`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 5. How many times does the processor switch from one process to another, with round robin scheduling and a time quantum of 3 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes? Processes A, B, C and D all arrive at time 0, queued in that order, and need 5, 3, 3 and 8 units of processor time.
 
 - **Answer:** 5
-- **Explanation:** The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 9, D from 9 to 12, A from 12 to 14 and D from 14 to 19: 6 turns, so the processor switches 5 times.
+- **Explanation:** The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 9, D from 9 to 12, A from 12 to 14 and D from 14 to 19. D runs on past its time quantum because no other process is waiting, so there is no switch between 14 and 19. The processor changes process 5 times.
 - **Hint:** List the turns in order; a switch happens wherever one turn ends and a different process's turn begins.
 - Seed 5, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-rr-switches-05`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 6. How many times does the processor switch from one process to another, with round robin scheduling and a time quantum of 4 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes? Processes A, B, C and D all arrive at time 0, queued in that order, and need 7, 3, 4 and 4 units of processor time.
 
 - **Answer:** 4
-- **Explanation:** The processor runs A from 0 to 4, B from 4 to 7, C from 7 to 11, D from 11 to 15 and A from 15 to 18: 5 turns, so the processor switches 4 times.
+- **Explanation:** The processor runs A from 0 to 4, B from 4 to 7, C from 7 to 11, D from 11 to 15 and A from 15 to 18. The processor changes process 4 times.
 - **Hint:** List the turns in order; a switch happens wherever one turn ends and a different process's turn begins.
 - Seed 6, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-rr-switches-06`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 7. How many times does the processor switch from one process to another, with round robin scheduling and a time quantum of 3 units, where a process that still needs time joins the back of the queue, a process gives up the processor as soon as it finishes, and there is no time to switch between processes? Processes A, B, C and D all arrive at time 0, queued in that order, and need 5, 7, 5 and 5 units of processor time.
 
 - **Answer:** 8
-- **Explanation:** The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 9, D from 9 to 12, A from 12 to 14, B from 14 to 17, C from 17 to 19, D from 19 to 21 and B from 21 to 22: 9 turns, so the processor switches 8 times.
+- **Explanation:** The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 9, D from 9 to 12, A from 12 to 14, B from 14 to 17, C from 17 to 19, D from 19 to 21 and B from 21 to 22. The processor changes process 8 times.
 - **Hint:** List the turns in order; a switch happens wherever one turn ends and a different process's turn begins.
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-rr-switches-07`. Checks: grounded-writing pass, maths-engine pass.
 
@@ -6141,21 +6243,21 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 ### 3. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Glue, stationery, 370, 60), (2, Ink, office, 230, 5), (3, Paint, craft, 410, 15), (4, Folder, stationery, 80, 20) and (5, Marker, office, 230, 50). Price is in pence. How many rows are left in Product after this statement runs?
 
 - **Answer:** 4
-- **Explanation:** The rows where Stock < 15 is Ink, so it is deleted and 4 rows are left.
+- **Explanation:** The only row where Stock < 15 is Ink, so it is deleted and 4 rows are left.
 - **Hint:** Find the rows the condition picks out; those are the ones removed.
 - Seed 3, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-delete-count-03`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 4. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Ink, craft, 120, 55), (2, Pencil, stationery, 190, 10), (3, Eraser, office, 310, 20), (4, Marker, office, 220, 30) and (5, Pen, craft, 180, 45). Price is in pence. How many rows are left in Product after this statement runs?
 
 - **Answer:** 4
-- **Explanation:** The rows where Stock < 20 is Pencil, so it is deleted and 4 rows are left.
+- **Explanation:** The only row where Stock < 20 is Pencil, so it is deleted and 4 rows are left.
 - **Hint:** Find the rows the condition picks out; those are the ones removed.
 - Seed 4, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-delete-count-04`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 5. Table Product has columns ProductID, Item, Category, Price and Stock, and rows (1, Card, stationery, 350, 50), (2, Folder, office, 250, 5), (3, Pencil, craft, 100, 30), (4, Stapler, office, 350, 45) and (5, Eraser, stationery, 290, 30). Price is in pence. How many rows are left in Product after this statement runs?
 
 - **Answer:** 4
-- **Explanation:** The rows where Stock < 25 is Folder, so it is deleted and 4 rows are left.
+- **Explanation:** The only row where Stock < 25 is Folder, so it is deleted and 4 rows are left.
 - **Hint:** Find the rows the condition picks out; those are the ones removed.
 - Seed 5, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-delete-count-05`. Checks: grounded-writing pass, maths-engine pass.
 
@@ -6583,49 +6685,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 
 ## alevel-cs-ocr-1-3-1-b-rle-which-shorter (alevel-cs-ocr-1-3-1-b, 7 questions)
 
-### 1. Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded: EABBB, ABBBC or CCCDDDEEEE?
+### 1. Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded than it does before encoding: EABBB, ABBBC or CCCDDDEEEE?
 
 - **Answer:** EABBB | ABBBC | **CCCDDDEEEE**
 - **Explanation:** Each text has 3 runs, so takes 6 bytes once encoded. As they are, EABBB takes 5 bytes, ABBBC takes 5 and CCCDDDEEEE takes 10, so the text is CCCDDDEEEE.
 - **Hint:** Count the runs in each text: each run takes two bytes once encoded.
 - Seed 1, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-which-shorter-01`. Checks: grounded-writing pass, maths-engine pass.
 
-### 2. Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded: AAAABBBCCCC, CCCDE or EEEAB?
+### 2. Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded than it does before encoding: AAAABBBCCCC, CCCDE or EEEAB?
 
 - **Answer:** **AAAABBBCCCC** | CCCDE | EEEAB
 - **Explanation:** Each text has 3 runs, so takes 6 bytes once encoded. As they are, AAAABBBCCCC takes 11 bytes, CCCDE takes 5 and EEEAB takes 5, so the text is AAAABBBCCCC.
 - **Hint:** Count the runs in each text: each run takes two bytes once encoded.
 - Seed 2, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-which-shorter-02`. Checks: grounded-writing pass, maths-engine pass.
 
-### 3. Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded: DEEA, AAAABBCC or EEEAB?
+### 3. Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded than it does before encoding: DEEA, AAAABBCC or EEEAB?
 
 - **Answer:** DEEA | **AAAABBCC** | EEEAB
 - **Explanation:** Each text has 3 runs, so takes 6 bytes once encoded. As they are, DEEA takes 4 bytes, AAAABBCC takes 8 and EEEAB takes 5, so the text is AAAABBCC.
 - **Hint:** Count the runs in each text: each run takes two bytes once encoded.
 - Seed 3, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-which-shorter-03`. Checks: grounded-writing pass, maths-engine pass.
 
-### 4. Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded: CCDEE, CCCCDDEEEE or DDEEA?
+### 4. Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded than it does before encoding: CCDEE, CCCCDDEEEE or DDEEA?
 
 - **Answer:** CCDEE | **CCCCDDEEEE** | DDEEA
 - **Explanation:** Each text has 3 runs, so takes 6 bytes once encoded. As they are, CCDEE takes 5 bytes, CCCCDDEEEE takes 10 and DDEEA takes 5, so the text is CCCCDDEEEE.
 - **Hint:** Count the runs in each text: each run takes two bytes once encoded.
 - Seed 4, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-which-shorter-04`. Checks: grounded-writing pass, maths-engine pass.
 
-### 5. Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded: EEABB, EAAABBBB or DDDEA?
+### 5. Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded than it does before encoding: EEABB, EAAABBBB or DDDEA?
 
 - **Answer:** EEABB | **EAAABBBB** | DDDEA
 - **Explanation:** Each text has 3 runs, so takes 6 bytes once encoded. As they are, EEABB takes 5 bytes, EAAABBBB takes 8 and DDDEA takes 5, so the text is EAAABBBB.
 - **Hint:** Count the runs in each text: each run takes two bytes once encoded.
 - Seed 5, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-which-shorter-05`. Checks: grounded-writing pass, maths-engine pass.
 
-### 6. Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded: CDEE, ABBBC or DDEEEAAA?
+### 6. Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded than it does before encoding: CDEE, ABBBC or DDEEEAAA?
 
 - **Answer:** CDEE | ABBBC | **DDEEEAAA**
 - **Explanation:** Each text has 3 runs, so takes 6 bytes once encoded. As they are, CDEE takes 4 bytes, ABBBC takes 5 and DDEEEAAA takes 8, so the text is DDEEEAAA.
 - **Hint:** Count the runs in each text: each run takes two bytes once encoded.
 - Seed 6, difficulty 2, `alevel-cs-ocr-1-3-1-b-t-rle-which-shorter-06`. Checks: grounded-writing pass, maths-engine pass.
 
-### 7. Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded: CCCDDDDEEE, ABCCC or EEABB?
+### 7. Three texts are to be stored using run length encoding. Run length encoding writes each run of one repeated character as the run's length followed by the character, so XXX becomes 3X. Each character of a text, and each count and each character of its encoded form, is stored in one byte. Which text takes fewer bytes once encoded than it does before encoding: CCCDDDDEEE, ABCCC or EEABB?
 
 - **Answer:** **CCCDDDDEEE** | ABCCC | EEABB
 - **Explanation:** Each text has 3 runs, so takes 6 bytes once encoded. As they are, CCCDDDDEEE takes 10 bytes, ABCCC takes 5 and EEABB takes 5, so the text is CCCDDDDEEE.

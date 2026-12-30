@@ -1,0 +1,252 @@
+[
+  {
+    "id": "gcse-physics-9-2-5-0101",
+    "topic": "gcse-physics-9-2-5",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-9-2-5-lp-penetration",
+    "expected_seconds": 60,
+    "prompt": "The radiation from a source passes through a sheet of paper but is stopped by 5 mm of aluminium. Which type of radiation is it: alpha, beta or gamma?",
+    "answer": {
+      "accepted": [
+        "beta",
+        "beta radiation",
+        "beta particles",
+        "beta particle",
+        "beta-particles",
+        "beta-particle",
+        "it is beta",
+        "it is beta radiation",
+        "it's beta",
+        "it’s beta",
+        "β",
+        "beta rays"
+      ]
+    },
+    "marks": 1,
+    "hint": "Which type is stopped by paper, and which passes through thin aluminium?",
+    "explanation": "Alpha particles would be stopped by the paper, and gamma rays would pass through the aluminium. Beta particles pass through paper and are stopped by a few millimetres of aluminium.",
+    "relies_on": ["gcse-physics-result-penetration-of-radiation"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.2.5",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "recall the differences in the penetration properties of alpha-particles, beta-particles and gamma-rays",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:26:03Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:14:57Z",
+          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-2-5-0102",
+    "topic": "gcse-physics-9-2-5",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-9-2-5-lp-penetration",
+    "expected_seconds": 45,
+    "prompt": "A detector is behind a sheet of aluminium that is 5 mm thick. A source on the other side emits alpha, beta and gamma radiation. Which type reaches the detector?",
+    "diagram_ref": "gcse-physics-9-2-5-0102-diagram",
+    "answer": {
+      "accepted": [
+        "gamma",
+        "gamma radiation",
+        "gamma rays",
+        "gamma ray",
+        "gamma-rays",
+        "gamma-ray",
+        "it is gamma",
+        "it is gamma radiation",
+        "it's gamma",
+        "it’s gamma",
+        "γ",
+        "gamma waves"
+      ]
+    },
+    "marks": 1,
+    "hint": "Which type of radiation is the most penetrating?",
+    "explanation": "The aluminium stops the alpha and beta particles. Gamma rays are the most penetrating and pass through thin aluminium, so they reach the detector.",
+    "relies_on": ["gcse-physics-result-penetration-of-radiation"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.2.5",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "recall the differences in the penetration properties of alpha-particles, beta-particles and gamma-rays",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:26:03Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:14:57Z",
+          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-2-5-0103",
+    "topic": "gcse-physics-9-2-5",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-9-2-5-lp-penetration",
+    "expected_seconds": 60,
+    "prompt": "A source that emits only alpha particles is on a bench. Why does a student standing 1 m away receive no alpha particles from it?",
+    "options": [
+      "Alpha particles can travel only through solid materials.",
+      "Alpha particles are stopped by a few centimetres of air.",
+      "Alpha particles pass through the student without stopping.",
+      "Alpha particles have no energy when they leave the source."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "What is between the source and the student?",
+    "explanation": "Alpha particles are the least penetrating type. A few centimetres of air stop them, so none can travel 1 m to the student.",
+    "relies_on": ["gcse-physics-result-penetration-of-radiation"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.2.5",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "recall the differences in the penetration properties of alpha-particles, beta-particles and gamma-rays",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:26:03Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:14:57Z",
+          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-2-5-0104",
+    "topic": "gcse-physics-9-2-5",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-9-2-5-lp-penetration",
+    "expected_seconds": 90,
+    "prompt": "The count rate from a source falls when paper is placed in front of it. It falls to almost zero when the paper is replaced with 5 mm of aluminium. Which types of radiation does the source emit?",
+    "options": ["Alpha and gamma", "Beta and gamma", "Alpha and beta", "Gamma only"],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "Decide what the paper stopped, and then what the aluminium stopped.",
+    "explanation": "The paper stopped some of the radiation, so the source emits alpha particles. Some radiation passed through the paper but was stopped by the aluminium, so it also emits beta particles. Gamma rays would have passed through the aluminium.",
+    "relies_on": ["gcse-physics-result-penetration-of-radiation"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.2.5",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "recall the differences in the penetration properties of alpha-particles, beta-particles and gamma-rays",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:26:03Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:14:57Z",
+          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  }
+]

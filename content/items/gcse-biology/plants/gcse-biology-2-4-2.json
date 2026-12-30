@@ -1,0 +1,243 @@
+[
+  {
+    "id": "gcse-biology-2-4-2-0101",
+    "topic": "gcse-biology-2-4-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-2-4-2-lp-root-hair-cells",
+    "expected_seconds": 60,
+    "prompt": "Root hair cells contain many mitochondria. How does this help them to take in mineral ions?",
+    "options": [
+      "The mitochondria release energy for active transport.",
+      "The mitochondria release energy for diffusion.",
+      "The mitochondria give the cell a larger surface area.",
+      "The mitochondria store mineral ions for the plant."
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "What happens in mitochondria, and which way of moving substances needs it?",
+    "explanation": "Aerobic respiration in the mitochondria releases the energy needed for active transport. Root hair cells take in mineral ions by active transport.",
+    "relies_on_facts": ["gcse-biology-fact-2-4-2-002", "gcse-biology-fact-2-4-2-004"],
+    "source_ref": "DfE GCSE biology subject content DfE-B2.4.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Transport systems (page 11)",
+        "quote": "explain how water and mineral ions are taken up by plants, relating the structure of the root hair cells to their function",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-2-4-2-002": "8a9b737491e0eadc6c30ed8f3a8c964c21272f04451b174b325ad713947bc913",
+        "gcse-biology-fact-2-4-2-004": "6fd99f98d89139c8dbe1854c7190bce90e8b06074d7eccc8ee4505348354f41e"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T19:03:04Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T19:03:17Z",
+          "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T20:59:56Z",
+          "notes": "The product owner read all fifteen questions in full on 2026-12-27, asked for changes, and approved the final wording the same day."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-2-4-2-0102",
+    "topic": "gcse-biology-2-4-2",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-2-4-2-lp-root-hair-cells",
+    "expected_seconds": 60,
+    "prompt": "A root hair cell has a long, thin extension that reaches into the soil. What does this shape increase, so that the cell can take in water faster?",
+    "diagram_ref": "gcse-biology-2-4-2-0102-diagram",
+    "answer": {
+      "accepted": [
+        "surface area",
+        "the surface area",
+        "it is surface area",
+        "it's surface area",
+        "it’s surface area",
+        "its surface area",
+        "area of its surface",
+        "the area of its surface",
+        "it is area of its surface",
+        "it's area of its surface",
+        "it’s area of its surface",
+        "its area of its surface",
+        "surface area to volume ratio",
+        "the surface area to volume ratio",
+        "it is surface area to volume ratio",
+        "it's surface area to volume ratio",
+        "it’s surface area to volume ratio",
+        "its surface area to volume ratio",
+        "surface area of the cell",
+        "the surface area of the cell",
+        "it is surface area of the cell",
+        "it's surface area of the cell",
+        "it’s surface area of the cell",
+        "its surface area of the cell",
+        "the surface area of the root hair cell",
+        "the surface area of the root",
+        "it increases the surface area",
+        "it increases surface area",
+        "it increases its surface area"
+      ]
+    },
+    "marks": 1,
+    "hint": "Think about how much of the cell touches the soil water.",
+    "explanation": "The long, thin extension gives the root hair cell a large surface area, so it can take in water faster by osmosis.",
+    "relies_on_facts": ["gcse-biology-fact-2-4-2-001", "gcse-biology-fact-2-4-2-003"],
+    "source_ref": "DfE GCSE biology subject content DfE-B2.4.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Transport systems (page 11)",
+        "quote": "explain how water and mineral ions are taken up by plants, relating the structure of the root hair cells to their function",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-2-4-2-001": "42fe2613953d8561a6bd0bb348b193aaa84dfdc4c75a349dbddeec0970db2ce3",
+        "gcse-biology-fact-2-4-2-003": "8bc1469d8a82da5ede3cc7f20880457fdf7245bc0e93e049270fc7340c19a09c"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T19:03:04Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them. Changed on 2026-12-30 after a review of the question bank: answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T19:03:18Z",
+          "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:08:29Z",
+          "notes": "The owner read the before and after wording of every previously approved question that the question bank review changed, commented on four others, and approved this one as shown."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-2-4-2-0103",
+    "topic": "gcse-biology-2-4-2",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-biology-2-4-2-lp-root-hair-cells",
+    "expected_seconds": 75,
+    "prompt": "A chemical stops respiration in the root hair cells of a plant. Which process in these cells stops because it needs energy from respiration?",
+    "options": [
+      "Osmosis of water",
+      "Diffusion of oxygen",
+      "Diffusion of carbon dioxide",
+      "Active transport of mineral ions"
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "Which of these processes moves a substance against its concentration gradient?",
+    "explanation": "Active transport needs energy from respiration, so it stops. Osmosis and diffusion do not need energy from respiration.",
+    "relies_on_facts": ["gcse-biology-fact-2-4-2-002", "gcse-biology-fact-2-1-1-006"],
+    "source_ref": "DfE GCSE biology subject content DfE-B2.4.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Transport systems (page 11)",
+        "quote": "explain how water and mineral ions are taken up by plants, relating the structure of the root hair cells to their function",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-2-4-2-002": "8a9b737491e0eadc6c30ed8f3a8c964c21272f04451b174b325ad713947bc913",
+        "gcse-biology-fact-2-1-1-006": "9d7958e4c2307027cd2f04a159c5f56c718485ba16b08dd08db0a7732312ffe4"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T19:03:04Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T19:03:19Z",
+          "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T20:59:56Z",
+          "notes": "The product owner read all fifteen questions in full on 2026-12-27, asked for changes, and approved the final wording the same day."
+        }
+      ]
+    }
+  }
+]

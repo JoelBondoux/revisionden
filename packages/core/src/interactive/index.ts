@@ -1,12 +1,16 @@
 export * as numberLine from './number-line';
+export * as frequencyTree from './frequency-tree';
 export * as balance from './balance';
 export * from './area-model';
 export * from './pilot-lesson';
 export * as moveCards from './move-cards';
 export * as linePlotter from './line-plotter';
+export * as outcomeGrid from './outcome-grid';
 export * as barModel from './bar-model';
 export * as factorGrid from './factor-grid';
 export * as percentBar from './percent-bar';
 export * as lineDraw from './line-draw';
 export * as curveReader from './curve-reader';
 export * as placeValue from './place-value';
+export * as angleTurner from './angle-turner';
+export * from './puzzle-sources';

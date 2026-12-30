@@ -1,0 +1,236 @@
+[
+  {
+    "id": "gcse-biology-1-2-2-0101",
+    "topic": "gcse-biology-1-2-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-1-2-2-lp-why-differentiation-matters",
+    "expected_seconds": 60,
+    "prompt": "A root hair cell has a long, thin extension. A muscle cell contains many mitochondria. What do these examples show about differentiated cells?",
+    "options": [
+      "They all have the same structure.",
+      "Their structures suit their functions.",
+      "They can turn into any other type of cell.",
+      "They no longer need any energy."
+    ],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "hint": "How does each feature help the cell to do its job?",
+    "explanation": "A differentiated cell has structures that suit it to its function. The root hair cell takes in water and mineral ions, and the muscle cell needs energy to contract.",
+    "relies_on_facts": ["gcse-biology-fact-1-2-2-002", "gcse-biology-fact-2-4-2-001"],
+    "source_ref": "DfE GCSE biology subject content DfE-B1.2.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10)",
+        "quote": "explain the importance of cell differentiation",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-1-2-2-002": "8e69b3e44d3e286d2d39249f1a966680a02581ad9f903b9ae4a0fbd063dd612f",
+        "gcse-biology-fact-2-4-2-001": "42fe2613953d8561a6bd0bb348b193aaa84dfdc4c75a349dbddeec0970db2ce3"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T21:48:11Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T21:48:14Z",
+          "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T22:58:15Z",
+          "notes": "The product owner read all fifteen questions in full on 2026-12-27, asked for changes, and approved the final wording the same day."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-1-2-2-0102",
+    "topic": "gcse-biology-1-2-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-1-2-2-lp-why-differentiation-matters",
+    "expected_seconds": 75,
+    "prompt": "How does cell differentiation in animals compare with cell differentiation in plants?",
+    "options": [
+      "Most plant cells do so early in life, but many animal cells can throughout life.",
+      "Most animal cells and most plant cells can only do so early in life.",
+      "Most animal cells do so early in life, but many plant cells can throughout life.",
+      "Most animal cells and most plant cells can do so throughout life."
+    ],
+    "answer": { "option": 2 },
+    "marks": 1,
+    "hint": "A piece cut from a plant can sometimes grow new roots. What does that suggest?",
+    "explanation": "Most animal cells differentiate early in life, but many plant cells can differentiate throughout life.",
+    "relies_on_facts": ["gcse-biology-fact-1-2-2-003"],
+    "source_ref": "DfE GCSE biology subject content DfE-B1.2.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10)",
+        "quote": "explain the importance of cell differentiation",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-1-2-2-003": "d5f910dffdaefbd7c4ebf112fb9a7c3933685a1c03dc7aff60b9a125e5d1e2cf"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T21:48:11Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T21:48:15Z",
+          "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T22:58:15Z",
+          "notes": "The product owner read all fifteen questions in full on 2026-12-27, asked for changes, and approved the final wording the same day."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-1-2-2-0103",
+    "topic": "gcse-biology-1-2-2",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-biology-1-2-2-lp-why-differentiation-matters",
+    "expected_seconds": 45,
+    "prompt": "A sperm cell has a tail that helps it to swim to an egg. What word describes a cell like this, which has features that suit it to one particular job?",
+    "answer": {
+      "accepted": [
+        "specialised",
+        "the specialised",
+        "it is specialised",
+        "it's specialised",
+        "it’s specialised",
+        "its specialised",
+        "specialized",
+        "the specialized",
+        "it is specialized",
+        "it's specialized",
+        "it’s specialized",
+        "its specialized",
+        "differentiated",
+        "the differentiated",
+        "it is differentiated",
+        "it's differentiated",
+        "it’s differentiated",
+        "its differentiated",
+        "a specialised cell",
+        "a specialized cell",
+        "a differentiated cell",
+        "specialised cell",
+        "specialized cell",
+        "differentiated cell",
+        "it is a specialised cell",
+        "it is a specialized cell",
+        "they are specialised",
+        "they are specialized"
+      ]
+    },
+    "marks": 1,
+    "hint": "The word begins with s. It is also used for a person who is an expert in one area.",
+    "explanation": "A cell becomes specialised for a particular function by differentiation. A sperm cell is specialised to reach and fertilise an egg.",
+    "relies_on_facts": ["gcse-biology-fact-1-2-2-001", "gcse-biology-fact-1-2-2-002"],
+    "source_ref": "DfE GCSE biology subject content DfE-B1.2.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10)",
+        "quote": "explain the importance of cell differentiation",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-1-2-2-001": "a8dab6e23e253c8b74211dc6e7d553d1d51df9fa4fb3f1f14261bb8029906410",
+        "gcse-biology-fact-1-2-2-002": "8e69b3e44d3e286d2d39249f1a966680a02581ad9f903b9ae4a0fbd063dd612f"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T21:48:11Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T21:48:17Z",
+          "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T22:58:15Z",
+          "notes": "The product owner read all fifteen questions in full on 2026-12-27, asked for changes, and approved the final wording the same day."
+        }
+      ]
+    }
+  }
+]

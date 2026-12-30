@@ -43,7 +43,7 @@ by whole-number comparison that the answer is within half a step and never exact
 """
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from fractions import Fraction
 
 from app.templates.core import IntParam, Template
@@ -286,6 +286,16 @@ class FormulaRow:
     formula: str
 
 
+_LOW = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
+_PLAIN = str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789")
+
+
+def lowered(text: str) -> str:
+    """Formulas as a student sees them: a count after a letter is a subscript (CH4 is CH₄). The
+    approved rows keep plain digits, so the recheck turns the question back before comparing."""
+    return re.sub(r"(?<=[A-Za-z])\d+", lambda m: m.group().translate(_LOW), text)
+
+
 def count_atoms(formula: str) -> dict:
     """Atoms of each element in a formula of plain symbols and counts (no brackets, no charge),
     in order of first appearance; a repeated element is added up. ValueError otherwise."""
@@ -379,7 +389,7 @@ def _rfm_template(slug: str, difficulty: int, rows: tuple) -> Template:
         answer = _show(total)
         given = ", ".join(f"{symbol} = {_show(mass)}" for symbol, _, _, mass in used)
         return {
-            "prompt": (f"{row.statement}{_GIVEN[len(used) > 1]}{given}."
+            "prompt": (f"{lowered(row.statement)}{_GIVEN[len(used) > 1]}{given}."
                        f"{_ASK.format(name=row.name)}"),
             "answer": {"value": answer},
             "verify": {"expression": " + ".join(f"{count} * {_fraction(mass)}"
@@ -387,7 +397,7 @@ def _rfm_template(slug: str, difficulty: int, rows: tuple) -> Template:
             "mark_scheme": [f"M1 for {sum_}", f"A1 for {answer}"],
             "hint": ("Count the atoms of each element in the formula, then add up their "
                      "relative atomic masses."),
-            "explanation": (f"Add the relative atomic masses of all the atoms in {row.formula}: "
+            "explanation": (f"Add the relative atomic masses of all the atoms in {lowered(row.formula)}: "
                             f"{sum_} = {answer}."),
             "relies_on": [_RFM_RESULT, *(result for _, _, result, _ in used)],
             "relies_on_facts": [row.id],
@@ -396,12 +406,15 @@ def _rfm_template(slug: str, difficulty: int, rows: tuple) -> Template:
     def recheck(p: dict, item: dict) -> list[str]:
         row = rows[p["row"] - 1]
         heading = _GIVEN[len(_scan(row.formula)) > 1]
-        statement, _, rest = item["prompt"].partition(heading)
+        prompt = item["prompt"].translate(_PLAIN)
+        if lowered(prompt) != item["prompt"]:
+            return ["a count in a formula is not a subscript"]
+        statement, _, rest = prompt.partition(heading)
         given, _, _ = rest.partition(". Calculate")
         if statement != row.statement or statement not in {r.statement for r in _rows(
                 tuple(int(r.id[-3:]) for r in rows))}:
             return ["the question does not state the approved row word for word"]
-        if not item["prompt"].endswith(_ASK.format(name=row.name)):
+        if not prompt.endswith(_ASK.format(name=row.name)):
             return ["the question is not in the expected words"]
         formula = statement.rsplit(" is ", 1)[1][:-1]
         shown = dict(pair.split(" = ") for pair in given.split(", "))
@@ -428,7 +441,7 @@ def _rfm_template(slug: str, difficulty: int, rows: tuple) -> Template:
 
     return Template(
         id=f"{_RFM_TOPIC}-rfm-{slug}",
-        version=1,
+        version=2,  # v2: subscripts in formulas (question bank review)
         topic=_RFM_TOPIC,
         learning_point=f"{_RFM_TOPIC}-lp-rfm-sum",
         type="numeric",
@@ -445,10 +458,39 @@ def _rfm_template(slug: str, difficulty: int, rows: tuple) -> Template:
     )
 
 
+# Finding the mass of solute is for both tiers (owner, 2026-12-30). The DfE's concentration line
+# is Higher, so these templates sit on its line about changing the subject of an equation.
+_BOTH_TIERS_TOPIC = "gcse-chemistry-7-7-3"
+
+
+def for_both_tiers(template: Template) -> Template:
+    """The same template on the topic both tiers share, its numbers still drawn as before."""
+    leaf = _leaf(_BOTH_TIERS_TOPIC)
+
+    def moved(name: str) -> str:
+        return _BOTH_TIERS_TOPIC + name.removeprefix(template.topic)
+
+    return replace(
+        template,
+        id=moved(template.id),
+        topic=_BOTH_TIERS_TOPIC,
+        learning_point=moved(template.learning_point),
+        source_ref=f"DfE GCSE chemistry subject content {leaf['spec_ref'][0]}",
+        citations=({**leaf["citations"][0], "supports": ["question"]},),
+        drawn_as=template.id,
+    )
+
+
+def _relation(rel: Relation, unknown: str, also: tuple) -> Template:
+    template = _relation_template(rel, unknown, _source(rel, also))
+    shared = rel.slug == "concentration-mass" and unknown == "y"
+    return for_both_tiers(template) if shared else template
+
+
 RFM_ROWS = {slug: _rows(numbers) for slug, _, numbers in _RFM_SETS}
 
 TEMPLATES = [_template(ask) for ask in _ASKS]
-TEMPLATES += [_relation_template(rel, unknown, _source(rel, also))
+TEMPLATES += [_relation(rel, unknown, also)
               for rel, unknowns, also in _RELATIONS for unknown in unknowns]
 TEMPLATES += [_rfm_template(slug, difficulty, RFM_ROWS[slug]) for slug, difficulty, _ in _RFM_SETS]
 
@@ -588,23 +630,22 @@ def _economy_template(slug: str, difficulty: int, rows: tuple, count: int, round
         reactants = counted(row.reactants)
         reactants = reactants if reactants == _show(bottom) else f"{reactants} = {_show(bottom)}"
         if one_product:
-            # The hint says why without the number (the validator refuses a hint that gives the
-            # answer away); the explanation finishes the thought.
-            hint = ("There is only one product, so every atom of the reactants ends up in it. "
-                    "Compare the desired product's total with the reactants' total: what share "
-                    "of the reactants' mass does it hold?")
+            # The answer is 100, and the validator refuses a hint with the answer in it.
+            hint = ("Work out the total relative formula mass of the desired product and of all "
+                    "the reactants, as the balanced equation shows. Then write the product's "
+                    "total as a percentage of the reactants' total.")
         else:
             hint = ("Work out the relative formula mass of the desired product and of every "
                     "reactant, count each as many times as the balanced equation shows, then "
                     "divide the product's total by the reactants' total and multiply by 100.")
         return {
-            "prompt": (f"{row.statement}{heading}{given}."
-                       f"{_DESIRED.format(formula=desired[1])}{ending}"),
+            "prompt": (f"{lowered(row.statement)}{heading}{given}."
+                       f"{_DESIRED.format(formula=lowered(desired[1]))}{ending}"),
             "answer": answer,
             "verify": {"expression": f"({engine((desired,))}) / ({engine(row.reactants)}) * 100"},
             "mark_scheme": [f"M1 for {sum_}", f"A1 for {answer['value']}"],
             "hint": hint,
-            "explanation": (f"The desired product {desired[1]} counts for {product}. The "
+            "explanation": (f"The desired product {lowered(desired[1])} counts for {product}. The "
                             f"reactants count for {reactants}. Atom economy = {sum_} = "
                             f"{answer['value']}%" + (_ONE_PLACE if rounded else "") + "."
                             + (" With only one product, every atom of the reactants ends up in "
@@ -618,7 +659,9 @@ def _economy_template(slug: str, difficulty: int, rows: tuple, count: int, round
 
     def recheck(p: dict, item: dict) -> list[str]:
         row, _ = questions[p["question"] - 1]
-        prompt = item["prompt"]
+        prompt = item["prompt"].translate(_PLAIN)
+        if lowered(prompt) != item["prompt"]:
+            return ["a count in a formula is not a subscript"]
         fresh_rows = _rows(tuple(int(r.id[-3:]) for r in rows), _EQUATION_ID, equation_row)
         if not prompt.startswith(row.statement + " Relative atomic mass") or row.statement not in {
                 r.statement for r in fresh_rows}:
@@ -669,7 +712,7 @@ def _economy_template(slug: str, difficulty: int, rows: tuple, count: int, round
 
     return Template(
         id=f"{_ECONOMY_TOPIC}-atom-economy-{slug}",
-        version=1,
+        version=2,  # v2: subscripts, and a hint that does not give 100% away
         topic=_ECONOMY_TOPIC,
         learning_point=f"{_ECONOMY_TOPIC}-lp-atom-economy-{slug}",
         type="numeric",

@@ -1,0 +1,260 @@
+[
+  {
+    "id": "gcse-physics-6-5-1-0101",
+    "topic": "gcse-physics-6-5-1",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-6-5-1-lp-static-charge",
+    "expected_seconds": 45,
+    "prompt": "An uncharged plastic rod gains electrons when it is rubbed with a cloth. Is the rod now positively charged or negatively charged?",
+    "answer": {
+      "accepted": [
+        "negative",
+        "negative charge",
+        "a negative charge",
+        "negatively charged",
+        "it is negative",
+        "it's negative",
+        "it’s negative",
+        "it is negatively charged",
+        "it's negatively charged",
+        "it’s negatively charged",
+        "the charge is negative",
+        "the rod is negative",
+        "the rod is negatively charged",
+        "-",
+        "−"
+      ]
+    },
+    "marks": 1,
+    "hint": "What type of charge does an electron have?",
+    "explanation": "Electrons have a negative charge. The rod has gained electrons, so it is negatively charged.",
+    "relies_on": ["gcse-physics-result-static-electricity"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.5.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 41)",
+        "quote": "describe the production of static electricity, and sparking, by rubbing surfaces, and evidence that charged objects exert forces of attraction or repulsion on one another when not in contact; explain how transfer of electrons between objects can explain the phenomena of static electricity",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T23:55:17Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:09:36Z",
+          "notes": "The product owner was given all 15 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-5-1-0102",
+    "topic": "gcse-physics-6-5-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-6-5-1-lp-static-charge",
+    "expected_seconds": 60,
+    "prompt": "A student rubs an uncharged glass rod with an uncharged silk cloth. The rod becomes positively charged. What has happened?",
+    "options": [
+      "Protons have moved from the cloth to the rod.",
+      "Electrons have moved from the cloth to the rod.",
+      "Rubbing has made new protons inside the rod.",
+      "Electrons have moved from the rod to the cloth."
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "Which particles can move from one object to the other? What type of charge do they have?",
+    "explanation": "Only electrons move from one object to the other. The rod has lost electrons, which are negative, so it is left with a positive charge.",
+    "relies_on": ["gcse-physics-result-static-electricity"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.5.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 41)",
+        "quote": "describe the production of static electricity, and sparking, by rubbing surfaces, and evidence that charged objects exert forces of attraction or repulsion on one another when not in contact; explain how transfer of electrons between objects can explain the phenomena of static electricity",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T23:55:17Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:09:36Z",
+          "notes": "The product owner was given all 15 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-5-1-0103",
+    "topic": "gcse-physics-6-5-1",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-6-5-1-lp-static-charge",
+    "expected_seconds": 45,
+    "prompt": "Two light balloons hang side by side on threads. Both balloons are negatively charged. Do they attract each other, repel each other or have no effect on each other?",
+    "answer": {
+      "accepted": [
+        "repel",
+        "they repel",
+        "repel each other",
+        "they repel each other",
+        "repels",
+        "they will repel",
+        "they will repel each other",
+        "they repel one another",
+        "repel one another",
+        "repulsion",
+        "they are repelled",
+        "it repels",
+        "repelling"
+      ]
+    },
+    "marks": 1,
+    "hint": "Do the balloons have the same type of charge or opposite types?",
+    "explanation": "Both balloons have the same type of charge, so they repel each other.",
+    "relies_on": ["gcse-physics-result-static-electricity"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.5.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 41)",
+        "quote": "describe the production of static electricity, and sparking, by rubbing surfaces, and evidence that charged objects exert forces of attraction or repulsion on one another when not in contact; explain how transfer of electrons between objects can explain the phenomena of static electricity",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T23:55:17Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:09:36Z",
+          "notes": "The product owner was given all 15 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-5-1-0104",
+    "topic": "gcse-physics-6-5-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-6-5-1-lp-static-charge",
+    "expected_seconds": 60,
+    "prompt": "After walking across a nylon carpet, a person reaches for a metal door handle. They feel a small shock just before their finger touches it. What causes the shock?",
+    "options": [
+      "Charge jumps through the air between the finger and the handle.",
+      "Protons leave the metal of the handle and pass into the finger.",
+      "The metal handle is connected to the mains electricity supply.",
+      "The handle has become a magnet and attracts the person's finger."
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "The finger has not touched the handle yet, so what must have crossed the gap?",
+    "explanation": "Rubbing against the carpet has left the person charged. Charge jumps through the air between the finger and the handle as a spark, and the person feels it as a shock.",
+    "relies_on": ["gcse-physics-result-static-electricity"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.5.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 41)",
+        "quote": "describe the production of static electricity, and sparking, by rubbing surfaces, and evidence that charged objects exert forces of attraction or repulsion on one another when not in contact; explain how transfer of electrons between objects can explain the phenomena of static electricity",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T23:55:17Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:09:36Z",
+          "notes": "The product owner was given all 15 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,262 @@
+[
+  {
+    "id": "gcse-biology-4-1-2-0101",
+    "topic": "gcse-biology-4-1-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-4-1-2-lp-reflex-arc",
+    "expected_seconds": 45,
+    "prompt": "Two neurones meet at a synapse, with a tiny gap between them. How does a signal usually cross the gap?",
+    "options": [
+      "The impulse jumps across as a spark.",
+      "A neurotransmitter diffuses across it.",
+      "The two neurones move until they touch.",
+      "A hormone in the blood carries it across."
+    ],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "hint": "The signal is electrical in each neurone, but it changes to a different kind of signal at the gap.",
+    "explanation": "At most synapses, a chemical called a neurotransmitter diffuses across the gap. It can trigger an electrical impulse in the next neurone.",
+    "relies_on_facts": ["gcse-biology-fact-4-1-2-003", "gcse-biology-fact-4-1-2-004"],
+    "source_ref": "DfE GCSE biology subject content DfE-B4.1.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Coordination and control (page 13)",
+        "quote": "explain how the structure of a reflex arc is related to its function",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-4-1-2-003": "b4d87d0624f73cdf5da0d818c4ad982a84a9009e11306daf45fe1460756958fb",
+        "gcse-biology-fact-4-1-2-004": "1ce4eb33fb3209226945afcfcc2472daf395671045e4297835b44fad9eb365da"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T01:03:54Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T01:04:09Z",
+          "notes": "citation 1: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T01:26:25Z",
+          "notes": "Owner approval in the lead session, 2026-12-29, of all twelve questions shown in full. No wording changed after the owner read them."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-4-1-2-0102",
+    "topic": "gcse-biology-4-1-2",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-biology-4-1-2-lp-reflex-arc",
+    "expected_seconds": 45,
+    "prompt": "A person touches a hot pan and their hand pulls away before they have time to think. How does this reflex action help the person?",
+    "options": [
+      "It is rapid, so the skin is damaged less.",
+      "It is slow, so the person can plan a movement.",
+      "It stops the skin from detecting heat again.",
+      "It makes the pan cool down more quickly."
+    ],
+    "answer": { "option": 0 },
+    "marks": 1,
+    "hint": "What could happen if the hand stayed on the pan for longer?",
+    "explanation": "Reflex actions are automatic and rapid. The hand is in contact with the hot pan for less time, so there is less damage to the skin.",
+    "relies_on_facts": ["gcse-biology-fact-4-1-2-001"],
+    "source_ref": "DfE GCSE biology subject content DfE-B4.1.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Coordination and control (page 13)",
+        "quote": "explain how the structure of a reflex arc is related to its function",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-4-1-2-001": "64daee10a05b71f9c94023006abf3af3672670cfa38dabe9fddc74a524cc77b8"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T01:03:54Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T01:04:10Z",
+          "notes": "citation 1: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T01:26:25Z",
+          "notes": "Owner approval in the lead session, 2026-12-29, of all twelve questions shown in full. No wording changed after the owner read them."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-4-1-2-0103",
+    "topic": "gcse-biology-4-1-2",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-4-1-2-lp-reflex-arc",
+    "expected_seconds": 45,
+    "prompt": "In many reflex arcs, one type of neurone links the sensory neurone to the motor neurone. What type of neurone is this?",
+    "diagram_ref": "gcse-biology-4-1-2-0103-diagram",
+    "answer": {
+      "accepted": [
+        "relay neurone",
+        "the relay neurone",
+        "it is relay neurone",
+        "it's relay neurone",
+        "it’s relay neurone",
+        "its relay neurone",
+        "relay neuron",
+        "the relay neuron",
+        "it is relay neuron",
+        "it's relay neuron",
+        "it’s relay neuron",
+        "its relay neuron",
+        "relay",
+        "the relay",
+        "it is relay",
+        "it's relay",
+        "it’s relay",
+        "its relay",
+        "interneurone",
+        "the interneurone",
+        "it is interneurone",
+        "it's interneurone",
+        "it’s interneurone",
+        "its interneurone",
+        "interneuron",
+        "the interneuron",
+        "it is interneuron",
+        "it's interneuron",
+        "it’s interneuron",
+        "its interneuron",
+        "relay nerve cell",
+        "the relay nerve cell",
+        "it is relay nerve cell",
+        "it's relay nerve cell",
+        "it’s relay nerve cell",
+        "its relay nerve cell",
+        "a relay neurone",
+        "a relay neuron",
+        "it is a relay neurone",
+        "it is a relay neuron",
+        "an interneurone",
+        "an interneuron",
+        "relay neurones",
+        "relay neurons",
+        "interneurones",
+        "interneurons",
+        "connector neurone",
+        "connector neuron",
+        "a connector neurone",
+        "a connector neuron",
+        "connector neurones",
+        "connector neurons",
+        "connector",
+        "a relay nerve cell"
+      ]
+    },
+    "marks": 1,
+    "hint": "Think of a race in which each runner passes a baton to the next runner.",
+    "explanation": "In many reflex arcs, impulses pass from a sensory neurone to a relay neurone and then to a motor neurone.",
+    "relies_on_facts": ["gcse-biology-fact-4-1-2-002"],
+    "source_ref": "DfE GCSE biology subject content DfE-B4.1.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Coordination and control (page 13)",
+        "quote": "explain how the structure of a reflex arc is related to its function",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-4-1-2-002": "491f4b224057e1e8d25b21940425ed6829a984614a8c5b2eb7fab44d02e928b9"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T01:03:54Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T01:04:11Z",
+          "notes": "citation 1: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T01:26:25Z",
+          "notes": "Owner approval in the lead session, 2026-12-29, of all twelve questions shown in full. No wording changed after the owner read them."
+        }
+      ]
+    }
+  }
+]

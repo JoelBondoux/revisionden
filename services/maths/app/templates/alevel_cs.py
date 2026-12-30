@@ -145,12 +145,14 @@ def _write_den_bin(p):
     n = p["n"]
     bits = bases.to_binary(n, 8)
     used = [str(v) for v, b in zip(_PLACES, bits) if b == "1"]
+    under = "that place value" if len(used) == 1 else "each of those place values"
+    zeros = " Keep the leading zeros so there are 8 bits." if bits[0] == "0" else ""
     return _short(
         f"Write the denary number {n} as an 8-bit unsigned binary number.",
         [bits, _nibbles(bits)],
         "Write the place values 128, 64, 32, 16, 8, 4, 2, 1 and take the biggest ones that fit.",
-        f"{n} = {' + '.join(used)}. Put a 1 under each of those place values and a 0 under the "
-        f"others: {bits}. Keep the leading zeros so there are 8 bits.")
+        f"{n} = {' + '.join(used)}. Put a 1 under {under} and a 0 under the "
+        f"others: {bits}.{zeros}")
 
 
 def _check_den_bin(p, item):
@@ -255,7 +257,7 @@ def _write_bits_needed(p):
     k = len(bits)
     return _short(
         f"How many bits are needed to write the denary number {n} in unsigned binary?",
-        [str(k)],
+        [str(k), _plural(k, "bit")],
         "Each extra bit doubles the place value, so it roughly doubles how far the bits reach.",
         f"{k - 1} bits reach only {'1' * (k - 1)}, which is {2 ** (k - 1) - 1}, so {n} needs "
         f"{k} bits: {bits}.")
@@ -555,7 +557,7 @@ def _write_sub(p):
     return _short(
         f"Using 8-bit two's complement, subtract {y} from {x}. Give the answer as 8 bits.",
         [diff.result, _nibbles(diff.result)],
-        "To subtract, make the second number negative (flip the bits and add 1), then add. "
+        "Negate the number being subtracted (flip its bits and add 1), then add it to the other. "
         "Ignore any carry out of the 8th bit.",
         f"Negate {y}: {neg}. Add {x} + {neg} = {diff.result}, ignoring any carry out of the "
         f"8th bit. Check in denary: {a} - {_signed(b)} = {a - b}.")
@@ -684,7 +686,7 @@ def _write_hex_missing(p):
     ha, hb, total = bases.to_hex(a), bases.to_hex(b), a + b
     ht = bases.to_hex(total)
     return _short(
-        f"{ha} plus which hexadecimal number makes {ht}? Give the answer in hexadecimal.",
+        f"In hexadecimal, {ha} plus which number makes {ht}? Give the answer in hexadecimal.",
         _hex_forms(hb),
         "Subtract: take the smaller number from the larger, borrowing sixteen from the next "
         "column when a digit is too small. Or work in denary and change back.",
@@ -703,8 +705,8 @@ def _hex_column_difference(big: str, small: str) -> str:
 
 
 def _check_hex_missing(p, item):
-    a, total = _match(r"([0-9A-F]{2}) plus which hexadecimal number makes ([0-9A-F]{2})\? Give "
-                      r"the answer in hexadecimal\.", item["prompt"]).groups()
+    a, total = _match(r"In hexadecimal, ([0-9A-F]{2}) plus which number makes ([0-9A-F]{2})\? "
+                      r"Give the answer in hexadecimal\.", item["prompt"]).groups()
     b = _hex_column_difference(total, a)
     errors = _answer_errors(item, b)
     said = _explained(item, r"^([0-9A-F]{2}) is (\d+) and ([0-9A-F]{2}) is (\d+) in denary; (\d+) "
@@ -819,7 +821,7 @@ def _write_hex_digits_needed(p):
     return _short(
         f"How many hexadecimal digits are needed to write the denary number {n}?",
         [str(k)],
-        "One hexadecimal digit reaches 15, two reach 255 and three reach 4095.",
+        "Keep dividing by 16 until you reach 0. Each division gives one hexadecimal digit.",
         f"{_plural(k - 1, 'hexadecimal digit')} {'reaches' if k == 2 else 'reach'} only "
         f"{16 ** (k - 1) - 1} and {k} reach "
         f"{16 ** k - 1}, so {n} needs {k} ({text} in hexadecimal).") | _facts(
@@ -1132,7 +1134,7 @@ def _align_working(a, b):
     letter, mine, d = ("A", a[0], y - x) if x < y else ("B", b[0], x - y)
     other, theirs = ("B", b[0]) if letter == "A" else ("A", a[0])
     return (f"A's exponent {a[1]} is {x} and B's exponent {b[1]} is {y}. {letter}'s exponent is "
-            f"smaller by {d}, so {letter}'s mantissa moves {d} places right: {mine} becomes "
+            f"smaller by {d}, so {letter}'s mantissa moves {_plural(d, 'place')} right: {mine} becomes "
             f"{_shift_right(mine, d)}, while {other}'s mantissa {theirs} stays as it is, and both "
             f"numbers then have exponent {max(x, y)}."), \
         f"{letter} {d}"
@@ -1419,7 +1421,7 @@ def _write_shift(p):
     result = bases.shift(bits, p["k"], direction=direction, kind=kind)
     fill = ("copies of the sign bit" if kind == "arithmetic" else "0s")
     return _short(
-        f"Apply a {kind} shift {direction} by {_plural(p['k'], 'place')} to the 8-bit binary "
+        f"Apply {'an' if kind == 'arithmetic' else 'a'} {kind} shift {direction} by {_plural(p['k'], 'place')} to the 8-bit binary "
         f"number {bits}.",
         [result, _nibbles(result)],
         "Move every bit along; bits that fall off the end are lost. A logical shift fills the gap "
@@ -1430,7 +1432,7 @@ def _write_shift(p):
 
 
 def _check_shift(p, item):
-    m = _match(r"Apply a (logical|arithmetic) shift (left|right) by (\d) places? to the 8-bit "
+    m = _match(r"Apply an? (logical|arithmetic) shift (left|right) by (\d) places? to the 8-bit "
                r"binary number ([01]{8})\.", item["prompt"])
     kind, direction, k, n = m.group(1), m.group(2), int(m.group(3)), int(m.group(4), 2)
     if direction == "left":
@@ -1891,12 +1893,18 @@ def _note(slug: str) -> str:
     return ENGINE_NOTE
 
 
+# v2 (question bank review, 2026-12-30): clearer wording, and "5 bits" is accepted for 5.
+VERSION = dict.fromkeys(
+    ("denary-to-binary", "bits-needed", "twos-complement-subtraction", "hexadecimal-missing-addend",
+     "hexadecimal-digits-needed", "fp-align-shift", "shifts"), 2)
+
+
 def _t(slug, letter, write, recheck, params, rules=(), difficulty=1, seconds=60, marks=1,
        facts=(), kind="short_answer"):
     topic = _topic(letter)
     write = _with_facts(write, facts)
     return Template(
-        id=f"{topic}-{slug}", version=2 if slug in FP_ESTABLISHED else 1, topic=topic,
+        id=f"{topic}-{slug}", version=VERSION.get(slug, 1) + (slug in FP_ESTABLISHED), topic=topic,
         learning_point=f"{topic}-lp-{slug}", type=kind, difficulty=difficulty, expected_seconds=seconds, marks=marks,
         source_ref=f"OCR H446 specification 1.4.1({letter})", citations=(sources.ocr_location(topic), dict(sources.NUMBER_REPRESENTATIONS)),
         params=tuple(params), rules=tuple(rules), write=write, recheck=recheck,

@@ -348,7 +348,7 @@
       "M1 for integrating correctly",
       "A1 for 0.640"
     ],
-    "explanation": "The integral is [ln(x - 1) - (1/2) ln(x² + 4)] from 2 to 4 = (ln 3 - (1/2) ln 20) - (0 - (1/2) ln 8) = 0.6405..., which is 0.640 to 3 significant figures.",
+    "explanation": "The integral is [ln(x - 1) - (1/2) ln(x² + 4)] from 2 to 4 = (ln 3 - (1/2) ln 20) - (0 - (1/2) ln 8) = 0.64046..., which is 0.640 to 3 significant figures.",
     "hint": "Split into partial fractions with Bx + C over the quadratic factor, integrate, then substitute the limits.",
     "relies_on": ["alevel-further-maths-result-integral-giving-arctan"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E4 (Further calculus); prescribed core of A-Level Further Maths",
@@ -376,7 +376,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E4). The integral is 0.640466922731. The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E4). The integral is 0.640466922731. The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block. Changed on 2026-12-30 after a review of the question bank: explanation.",
           "at": "2026-12-11T05:00:00Z"
         },
         {
@@ -514,7 +514,7 @@
       "M1 for integrating correctly",
       "A1 for 1.32"
     ],
-    "explanation": "The integral is [ln x + ln(x² + 4) + (1/2) arctan(x/2)] from 1 to 2 = (ln 2 + ln 8 + π/8) - (ln 5 + (1/2) arctan(1/2)) = 1.3239..., which is 1.32 to 3 significant figures.",
+    "explanation": "The integral is [ln x + ln(x² + 4) + (1/2) arctan(x/2)] from 1 to 2 = (ln 2 + ln 8 + π/8) - (ln 5 + (1/2) arctan(1/2)) = 1.3240..., which is 1.32 to 3 significant figures.",
     "hint": "Split into partial fractions with Bx + C over the quadratic factor, integrate, then substitute the limits.",
     "relies_on": ["alevel-further-maths-result-integral-giving-arctan"],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E4 (Further calculus); prescribed core of A-Level Further Maths",
@@ -542,7 +542,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E4). The integral is 1.324026087. The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E4). The integral is 1.324026087. The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block. Changed on 2026-12-30 after a review of the question bank: explanation.",
           "at": "2026-12-11T05:00:00Z"
         },
         {

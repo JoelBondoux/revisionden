@@ -73,6 +73,10 @@ Tags: #product #rules #limits #defaults
   `apps/api/src/routes/devices.ts` (`deviceForUnlock`).
 - Rate limits per address: 30 a minute on sign-in and device routes, 20 a minute on AI routes.
   Implemented in `apps/api`.
+- Largest request the API reads: 32 KB, or 128 KB for `POST /v1/review/batches` (reviewers only;
+  batches made from drafts are not affected). Larger is 413 `body_too_large`. This is what keeps
+  zod 3's memory flaw (GHSA-mrhx-c7xc-m3w5, fixed only in zod 4.6.6) out of reach, so do not raise
+  it without upgrading zod. Implemented in `apps/api/src/body-limit.ts`.
 
 ## Subjects
 
@@ -278,19 +282,24 @@ Tags: #product #rules #limits #defaults
 - Fact tables (S8, 2026-12-09; lead's ruling that S8 builds the schema and rules): fact rows live
   in `content/fact-tables/<subject>.json` (schema `content/schemas/fact-table.schema.json`, rules
   in `scripts/content/fact-tables.mjs`, run by `pnpm content:validate`). The first table is
-  `content/fact-tables/gcse-biology.json`: 171 rows (12 on the dfe route, 41 official,
-  118 curriculum; the 28 rows with an NHS citation in any role, 14 that rest on the NHS alone and
+  `content/fact-tables/gcse-biology.json`: 236 rows (12 on the dfe route, 58 official,
+  166 curriculum; the 28 rows with an NHS citation in any role, 14 that rest on the NHS alone and
   14 curriculum rows with a partial NHS quote, are `held: true` and can never be used until the solicitor
-  has looked at the NHS terms). The 118 curriculum rows carry both model checks, tied to the
-  row's wording. Every row has a quote-check record: 167 pass; the four rows citing a USGS page
+  has looked at the NHS terms). The 166 curriculum rows carry both model checks, tied to the
+  row's wording. Every row has a quote-check record: 232 pass; the four rows citing a USGS page
   (draft rows 100, 107, 108, 109) fail because that page refuses the tool's fetch (HTTP 403).
   The lead recorded the owner's approval on every row on 2026-12-09 (the owner read draft rows
   1 to 176 in three batches on 2026-12-08, with rows 16, 17, 24, 27, 30, 32, 33, 95, 110 and 138
   in the owner's own wording; each approval is tied to the row's present wording, which was
-  compared word for word with what the owner read). 139 rows are verified; 32 stay draft: the 28
+  compared word for word with what the owner read). Nine rows were added and two reworded (version 2) on
+  2026-12-28 from the owner's reviews of the question sets, with Gemini asked by hand in its app
+  (`gemini:app-by-hand`), and 26 more later that day on the nervous system, reflexes, the eye and
+  photosynthesis (draft rows 186 to 211). Another 28 followed on 2026-12-29: light in the eye,
+  photosynthesis, the brain, hormones and homeostasis (draft rows 212 to 239), and two
+  more that day (240 and 241, the inverse square law and percentiles). 204 rows are verified; 32 stay draft: the 28
   held NHS rows and the four USGS rows. Each
   row keeps its number from the draft list as `draft_row`. The model-check spend record
-  (US$0.8874 of the US$5 cap) is `docs/drafts/biology-fact-rows.spend.json`; a paid run of
+  (US$1.1532 of the US$5 cap) is `docs/drafts/biology-fact-rows.spend.json`; a paid run of
   `scripts/verify/fact-rows-cli.mjs` now refuses to start without `--ledger <file>`. A
   row has an id `<subject>-fact-...`, a `topic` that is a leaf of that subject's tree, a
   `statement`, a `tier` (a Foundation row is refused on a Higher-only leaf), a `source_route` and
@@ -308,7 +317,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   the row's quotes, addresses, locations and recorded file hashes, and a verified row's quote check must match the
   current ones. It may read, besides the item checker's hosts, only `FACT_TABLE_HOSTS`
   (nhs.uk, genome.gov, cancer.gov, training.seer.cancer.gov, medlineplus.gov, nhlbi.nih.gov,
-  niddk.nih.gov, usgs.gov), a list the item quote checker never uses. The validator refuses any row that cites an `nhs.uk` address in any role unless it is `held: true`
+  niddk.nih.gov, usgs.gov, science.gsfc.nasa.gov), a list the item quote checker never uses. The validator refuses any row that cites an `nhs.uk` address in any role unless it is `held: true`
   (S8, 2026-12-09, after 14 partly NHS-quoted rows were found not held). A `held` row cannot be verified and is never among the
   rows a generator may use (`usableFactRows`). A verified row is immutable: an edit needs a new
   version. No two rows share an id or a statement. No board is quoted; quotes are 50 words at
@@ -367,6 +376,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `moment` (N m; the same dimension as energy, so a unit that does not fit is still named an
   energy unit) and `spring_constant` (N/m). Unknown units and unknown quantities are still
   refused.
+- Question bank review (2026-12-30): an approved draft that is changed loses its `human-approval`
+  check and is listed in `scripts/content/awaiting-approval.mjs` until the owner approves it again.
+  Relative formula mass and atom economy templates show counts as subscripts (CH₄); the approved
+  fact rows keep plain digits.
 - Chemistry constants and formulas (S8, lead rulings 2026-12-08): the DfE document states no
   chemistry formulas, so each is a definition-route standard result for the owner's individual
   approval. `content/standard-results/gcse-chemistry.json` holds 22 results, all signed off by the owner on 2026-12-08 and verified: nine formula
@@ -419,8 +432,28 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `atom-economy-one-product`); two give whole numbers (4 items); three do not end as decimals,
   so the question asks for 1 decimal place (5 items, `decimal_places: 1`, rounded half up
   exactly, none on a rounding boundary). A template can set its own `count` of items.
-- GCSE Chemistry fact rows (S8, 2026-12-10): `content/fact-tables/gcse-chemistry.json` holds 29
-  rows on the curriculum route, signed off by the owner on 2026-12-10 and verified (21 formulas under DfE-C3.1.1 and 8 balanced equations
+- GCSE Chemistry concentration with the volume in cm³ (S8, sixth batch, 2026-12-16): leaf
+  `gcse-chemistry-7-3-5` (Higher), 2 templates, 10 draft items, look-alike family
+  `concentration-volume-in-cm3`, from `services/maths/app/templates/gcse_chemistry_volumes.py`.
+  Find the concentration in g/dm³ or the mass of solute, converting cm³ to dm³ first
+  (difficulty 3, two marks). Relies on `gcse-chemistry-result-concentration-mass` and
+  `gcse-chemistry-result-dm3-cm3` (its first use). Concentration 2 to 80 g/dm³ (even), volume
+  100 to 500 cm³ in fifties, mass more than 1 g and at most 40 g with at most one decimal
+  place (lead, 2026-12-16: whole or one decimal place where possible, never more than two);
+  nothing rounded. A third template asks for the volume in cm³ (5 draft items, difficulty 3,
+  two marks; the unit wanted is in the ending only), so the family is 3 templates and 15
+  items. The same family in mol/dm³ (leaf 7.5.1, Higher, separate sciences only; family
+  `molar-concentration-volume-in-cm3`): 3 templates, 15 draft items, difficulty 3, two marks;
+  amounts of solute may have two decimal places, concentrations one, volumes are whole
+  numbers of cm³ (lead's ruling, 2026-12-16). In this family no item of a template shares
+  one given number with another while the other is a whole multiple (lead, 2026-12-16). Chemistry has 122
+  calculation items. The owner approved all 30 on 2026-12-29 (a `human-approval` check on each); they stay draft until the rest of the verification pipeline runs.
+  Tier change (owner, 2026-12-30): **finding the mass of solute in g/dm³ is for both tiers.** Its 10
+  items (5 with the volume in dm³, 5 in cm³) moved from DfE-C7.3.5 (Higher) to DfE-C7.7.3, "Changing the
+  subject of an equation" (both tiers), with the same words, numbers and answers. Finding the
+  concentration or the volume, and everything in mol/dm³, stay Higher. Reason: the owner checked the exam board's published page by hand on 2026-12-30 and reported that only the explaining point is marked Higher there.
+- GCSE Chemistry fact rows (S8, 2026-12-10): `content/fact-tables/gcse-chemistry.json` holds 56
+  draft rows behind the hand-written questions (31 to 143, approved by the owner, model and quote checks still to run) and 29 rows on the curriculum route, signed off by the owner on 2026-12-10 and verified (21 formulas under DfE-C3.1.1 and 8 balanced equations
   under DfE-C3.1.3). All 29 passed the two-model check the lead ran on 2026-12-10 (spend in
   `docs/drafts/chemistry-fact-rows.spend.json`) and the quote check of their DfE line. A thirtieth
   row, on hydrochloric acid, failed one model and was dropped by the owner. The owner approved rows 1-21 and 23-30 as worded (2026-12-10, recorded by the lead as a
@@ -447,8 +480,30 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   gravitational potential energy, liquid column pressure); each was re-checked against its
   unchanged DfE quote and passed both runs. The owner signed off all 28 on 2026-12-08 (recorded
   by the lead as a `human-approval` check on each); all 28 are verified.
+- GCSE Physics Newton's laws (S8, 2026-12-23): the first and third laws are definition results
+  (decision 0008), `gcse-physics-result-newton-first-law` and `-newton-third-law`, in the words the
+  owner approved on 2026-12-23; the DfE document names the laws but does not state them. Every
+  question on DfE-P3.2.1 or P3.2.4 relies on them. That approval is recorded as a `human-approval`
+  check on each, so both are verified. Do not reword them without the owner.
+- GCSE Physics light, colour and radiation (S8, 2026-12-29): 17 draft items in
+  `content/items/gcse-physics/light/` on leaves `gcse-physics-5-3-1` (6), `-5-4-1` (4), `-5-5-1` (3) and
+  `-5-5-2` (4, Higher only), all separate-only, reworked from pull request 1131.
+  The owner approved all 17 and the four definition results they rest on, on 2026-12-29; the definitions stay
+  drafts until the quote check has been run:
+  `gcse-physics-result-reflection-and-refraction`, `gcse-physics-result-convex-and-concave-lenses`,
+  `gcse-physics-result-colour-of-objects` and `gcse-physics-result-radiation-and-temperature`. The quote
+  checker still has to be run on them.
+- GCSE Physics scalars and vectors (S8, 2026-12-23): `gcse-physics-result-scalars-and-vectors` is a
+  definition result (decision 0008) in the owner's exact words of 2026-12-23; the DfE document names
+  the distinction but does not define it. The owner's sign-off is recorded as a `human-approval`
+  check, so it is verified. Do not reword it without the owner.
+- GCSE Physics waves in matter (S8, 2026-12-29): 13 draft items in `content/items/gcse-physics/waves/` on
+  leaves `gcse-physics-4-1-1` (5), `-4-1-2` (4) and `-4-1-3` (4), all in Combined Science too, reworked from
+  pull request 1131. They rest on two more definition results, `gcse-physics-result-wave-quantities` and `gcse-physics-result-transverse-and-longitudinal`.
+  The owner approved all 13 and both definitions on 2026-12-29. The definitions stay drafts until the quote
+  checker has been run on them.
 - GCSE Physics stopping distance (S8, 2026-12-23): `gcse-physics-result-thinking-distance`,
-  `-braking-distance` and `-stopping-distance` are draft definition results (decision 0008) in the
+  `-braking-distance` and `-stopping-distance` are verified definition results (decision 0008) in the
   owner's exact words. Thinking distance covers the whole reaction time, from seeing the hazard. Do
   not reword them without the owner.
 - GCSE Physics deceleration (S8, 2026-12-15): `gcse-physics-result-deceleration` is a draft
@@ -460,6 +515,13 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   approved it as worded on 2026-12-15 (a `human-approval` check), so it is verified. The physics
   file is 29 results, all verified. Braking questions can now rely on it; marking of a negative
   deceleration follows the owner's ruling of 2026-12-15 (F53).
+- GCSE Physics circuits and mains (S8, 2026-12-29): 13 draft items in
+  `content/items/gcse-physics/circuits/` on leaves `gcse-physics-6-2-1` (5), `-6-3-1` (4) and `-6-3-2` (4),
+  all in Combined Science too, reworked from pull request 1131. The owner approved all 13 and the
+  three definition results behind them on 2026-12-29; the definitions stay drafts until the quote check has
+  been run: `gcse-physics-result-series-and-parallel`,
+  `gcse-physics-result-direct-and-alternating` and `gcse-physics-result-mains-wires`. The quote checker still
+  has to be run on them.
 - GCSE Physics braking questions (S8, 2026-12-15): a car that brakes to rest with uniform
   deceleration, from `services/maths/app/templates/gcse_physics_braking.py` on leaf
   `gcse-physics-3-4-4`, relying on `gcse-physics-result-uniform-acceleration` and
@@ -482,6 +544,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `answer.also_accept` lists its negative with that note; no question asks for a magnitude or
   size. `packages/core/src/s8-physics-marking.test.ts` pins it: 4 right with no note, −4
   right with the note, a negative distance wrong.
+- GCSE Physics magnetism (S8, 2026-12-29): 12 draft items in `content/items/gcse-physics/magnetism/` on
+  leaves `gcse-physics-7-1-1` (4), `-7-2-3` (4, Higher only) and `-7-3-2` (4, Higher only, separate-only),
+  reworked from pull request 1131. The owner approved all 12 and the three definition results behind them
+  on 2026-12-29; the definitions stay drafts until the quote check has been run: `gcse-physics-result-magnets`, `gcse-physics-result-motor-effect` and
+  `gcse-physics-result-transformers`. The quote checker still has to be run on them.
 - GCSE Physics slowing-down questions (S8, 2026-12-15): a car that slows from one velocity to
   another without stopping, from `services/maths/app/templates/gcse_physics_slowing.py` on
   leaf `gcse-physics-3-4-4`, relying on `gcse-physics-result-uniform-acceleration` and
@@ -493,6 +560,14 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   braking rules apply, and (lead, 2026-12-15) no question uses an (initial velocity,
   deceleration) pair that a braking item uses. The owner approved all 15 on 2026-12-16 (a `human-approval` check on each);
   they stay draft until the rest of the verification pipeline runs.
+- GCSE Physics pressure and particles (S8, 2026-12-29): 15 draft items in
+  `content/items/gcse-physics/pressure-and-particles/` on DfE-P2.3.2 (3, separate-only), 2.3.3 (5, Higher
+  and separate-only), 8.2.2 (4), 8.2.3 (3), reworked from pull request 1131. The owner approved all 15
+  and the four definition results behind them on 2026-12-29; the definitions stay drafts until the quote
+  check has been run:
+  `gcse-physics-result-atmospheric-pressure`, `gcse-physics-result-liquid-pressure-and-floating`,
+  `gcse-physics-result-heat-capacity-and-latent-heat`, `gcse-physics-result-gas-temperature-and-pressure`.
+  The quote checker still has to be run on them.
 - GCSE Physics speeding up, find the initial velocity (S8, 2026-12-16): a fourth way of asking
   in the family `speeding-up-three-ways` (the name is historical and kept so the fifteen
   approved items are untouched): 1 template, 5 draft items (the owner approved all 5 on
@@ -504,12 +579,24 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   slowing-down item. Two approved items of the family share their numbers (find-distance-03
   and find-final-velocity-03: 3 m/s, 7 m/s, 5 m/s², 4 m); they predate the rule and are left
   as approved.
+- GCSE Physics atoms and radioactivity (S8, 2026-12-29): 14 draft items in
+  `content/items/gcse-physics/atoms-and-radioactivity/` on DfE-P9.1.4 (4), 9.2.5 (4), 9.2.6 (3), 9.5.2 (3,
+  Higher only), reworked from pull request 1131. The owner approved all 14 and the three definition
+  results behind them on 2026-12-29; the definitions stay drafts until the quote check has been run:
+  `gcse-physics-result-penetration-of-radiation`,
+  `gcse-physics-result-contamination-and-irradiation`, `gcse-physics-result-half-life-and-activity`. The
+  quote checker still has to be run on them.
 - GCSE Physics weight questions (S8, seventh batch, 2026-12-15): weight = mass × gravitational
   field strength on leaf `gcse-physics-2-1-2`, asked three ways (3 templates, 15 draft items,
   look-alike family `weight-three-ways`), relying on `gcse-physics-result-gravity-force`. The
   question gives the field strength as a whole number of N/kg for "a planet's surface"; no real
   planet is named, because a planet's value would be a new fact needing its own source. The
   units checker knows `gravitational_field_strength` (N/kg, the same dimension as acceleration).
+- GCSE Physics space (S8, 2026-12-29): 13 draft items in `content/items/gcse-physics/space/` on DfE-P10.1.2
+  (4, Higher only), 10.1.3 (4), 10.2.1 (5), reworked from pull request 1131. The owner approved all 13
+  and the three definition results behind them on 2026-12-29; the definitions stay drafts until the quote check has been run:
+  `gcse-physics-result-circular-orbits`, `gcse-physics-result-life-of-a-stable-star`,
+  `gcse-physics-result-red-shift-and-the-big-bang`. The quote checker still has to be run on them.
 - GCSE Physics efficiency questions (S8, 2026-12-15): efficiency = output energy transfer ÷
   input energy transfer on leaf `gcse-physics-1-2-4`, asked three ways (3 templates, 15 draft
   items, family `efficiency-three-ways`), relying on `gcse-physics-result-efficiency`. The
@@ -542,6 +629,76 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   marks). Whole numbers only, nothing rounded, and no answer is 2 (every hint shows the 2 of
   the equation). Braking and finding the initial velocity were added later, as their own
   templates (see the entries above).
+- GCSE Physics forces and graphs (S8, 2026-12-29): 10 draft items in
+  `content/items/gcse-physics/forces-and-graphs/` on DfE-P2.1.3 (5, Higher only), 3.4.3 (5, Higher only),
+  reworked from pull request 1131.
+  The owner approved all 10 and the two definition results behind them on 2026-12-29; the definitions stay
+  drafts until the quote check has been run: `gcse-physics-result-free-body-diagrams`,
+  `gcse-physics-result-area-under-a-velocity-time-graph`. The quote checker still has to be run on them.
+- GCSE Physics static electricity and the grid (S8, 2026-12-29): 15 draft items in
+  `content/items/gcse-physics/static-and-the-grid/` on DfE-P6.4.2 (3), 6.4.3 (4), 6.5.1 (4, separate Physics only),
+  6.5.2 (4, separate Physics only). The owner approved all 15 and the four definition results behind them on
+  2026-12-30; the definitions stay drafts until the quote check has been run:
+  `gcse-physics-result-domestic-devices`, `gcse-physics-result-efficient-transmission`,
+  `gcse-physics-result-static-electricity`, `gcse-physics-result-electric-fields`. The quote checker still
+  has to be run on them.
+- GCSE Physics magnetic fields and motors (S8, 2026-12-30): 15 draft items in
+  `content/items/gcse-physics/magnetic-fields-and-motors/` on DfE-P7.1.2 (3), 7.1.3 (3), 7.2.1 (3), 7.2.2
+  (3), 7.2.5 (3, Higher only). The owner approved all 15 and the five definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run: `gcse-physics-result-magnetic-fields`,
+  `gcse-physics-result-compasses-and-the-earth`, `gcse-physics-result-field-around-a-wire`,
+  `gcse-physics-result-solenoids`, `gcse-physics-result-electric-motors`. The quote checker still has to be
+  run on them.
+- GCSE Physics induction and sound devices (S8, 2026-12-30): 11 draft items in
+  `content/items/gcse-physics/induction-and-sound-devices/` on DfE-P7.3.1 (7, Higher and separate Physics
+  only), 7.4.1 (4, Higher and separate Physics only). The owner approved all 11 and the three definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run: `gcse-physics-result-induced-potential-difference`,
+  `gcse-physics-result-alternators-and-dynamos`, `gcse-physics-result-microphones-and-loudspeakers`. The
+  quote checker still has to be run on them.
+- GCSE Physics density and changes of state (S8, 2026-12-30): 12 draft items in
+  `content/items/gcse-physics/density-and-changes-of-state/` on DfE-P8.1.1 (4), 8.1.2 (4), 8.2.1 (4). The owner approved all 12 and the three definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run:
+  `gcse-physics-result-density-and-states-of-matter`, `gcse-physics-result-changes-of-state`,
+  `gcse-physics-result-heating-a-system`. The quote checker still has to be run on them.
+- GCSE Physics compressing gases (S8, 2026-12-30): 9 draft items in
+  `content/items/gcse-physics/compressing-gases/` on DfE-P8.3.1 (3, separate Physics only), 8.3.2 (3,
+  separate Physics only), 8.3.3 (3, Higher and separate Physics only). The owner approved all 9 and the three definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run: `gcse-physics-result-compressing-gases`,
+  `gcse-physics-result-gas-volume-and-pressure`, `gcse-physics-result-doing-work-on-a-gas`. The quote
+  checker still has to be run on them.
+- GCSE Physics models of the atom (S8, 2026-12-30): 14 draft items in
+  `content/items/gcse-physics/models-of-the-atom/` on DfE-P9.1.1 (3), 9.1.2 (3), 9.1.3 (4), 9.1.5 (4). The owner approved all 14 and the three definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run:
+  `gcse-physics-result-sizes-of-atoms`, `gcse-physics-result-atomic-models`,
+  `gcse-physics-result-representing-isotopes`. The quote checker still has to be run on them.
+- GCSE Physics radioactive decay (S8, 2026-12-30): 18 draft items in
+  `content/items/gcse-physics/radioactive-decay/` on DfE-P9.2.1 (3), 9.2.2 (4), 9.2.3 (3), 9.5.1 (4), 9.2.4
+  (4). The owner approved all 18 and the four definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run:
+  `gcse-physics-result-electrons-and-radiation`, `gcse-physics-result-nuclear-emissions`,
+  `gcse-physics-result-balancing-decay-equations`, `gcse-physics-result-half-life-and-randomness`. The quote
+  checker still has to be run on them.
+- GCSE Physics uses of radiation, fission and fusion (S8, 2026-12-30): 14 draft items in
+  `content/items/gcse-physics/uses-of-radiation-fission-and-fusion/` on DfE-P9.3.1 (3), 9.3.2 (3), 9.4.1
+  (4), 9.4.2 (4). The owner approved all 14 and the four definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run: `gcse-physics-result-half-life-and-hazard`, `gcse-physics-result-radiation-in-medicine`,
+  `gcse-physics-result-nuclear-fission`, `gcse-physics-result-nuclear-fusion`. The quote checker still has
+  to be run on them.
+- GCSE Physics waves at boundaries (S8, 2026-12-30): 13 draft items in
+  `content/items/gcse-physics/waves-at-boundaries/` on DfE-P4.2.1 (3, separate Physics only), 4.2.2 (3,
+  Higher and separate Physics only), 4.2.3 (4, Higher and separate Physics only), 4.3.2 (3, separate Physics
+  only). The owner approved all 13 and the four definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run:
+  `gcse-physics-result-waves-at-boundaries`, `gcse-physics-result-sound-and-hearing`,
+  `gcse-physics-result-waves-for-detection`, `gcse-physics-result-sound-changing-medium`. The quote checker
+  still has to be run on them.
+- GCSE Physics light and the spectrum (S8, 2026-12-30): 15 draft items in
+  `content/items/gcse-physics/light-and-the-spectrum/` on DfE-P5.1.1 (3), 5.2.1 (3, Higher only), 5.2.3 (3),
+  5.6.1 (3), 5.6.2 (3, separate Physics only). The owner approved all 15 and the four definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run: `gcse-physics-result-light-as-a-wave`,
+  `gcse-physics-result-wavelength-and-materials`, `gcse-physics-result-radiation-from-atoms-and-nuclei`,
+  `gcse-physics-result-drawing-ray-diagrams`. The quote checker still has to be run on them.
+- GCSE Physics levers, vectors and motion graphs (S8, 2026-12-30): 13 draft items in
+  `content/items/gcse-physics/levers-vectors-and-motion-graphs/` on DfE-P2.4.2 (4, separate Physics only),
+  2.5.1 (4, Higher only), 3.4.2 (5). The owner approved all 13 and the three definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run: `gcse-physics-result-levers-and-gears`,
+  `gcse-physics-result-vector-diagrams`, `gcse-physics-result-reading-motion-graphs`. The quote checker
+  still has to be run on them.
+- GCSE Physics circuits and the solar system (S8, 2026-12-30): 12 draft items in
+  `content/items/gcse-physics/circuits-and-the-solar-system/` on DfE-P6.2.2 (4), 6.6.2 (4), 10.1.1 (4,
+  separate Physics only). The owner approved all 12 and the three definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run: `gcse-physics-result-series-circuits-and-components`,
+  `gcse-physics-result-graphs-of-components`, `gcse-physics-result-the-solar-system`. The quote checker
+  still has to be run on them.
 - GCSE Physics squared-term questions (S8, 2026-12-15): equations of the form y = 0.5 × a × b²
   come from `services/maths/app/templates/gcse_physics_squares.py`, three templates per relation
   (find y, difficulty 2; find a, 3; find b by an exact square root, 4, three marks), one
@@ -578,8 +735,171 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   - Set 1a, energy stores: 9 draft items in `content/items/gcse-physics/energy/`, three each on
     leaves `gcse-physics-1-1-2`, `-1-1-4` and `-1-1-5` (the owner approved all 9 on 2026-12-23, a
     `human-approval` check on each; they stay draft until the rest of the verification pipeline
-    runs). A purely multiple-choice question is worth 1 mark (owner, 2026-12-23). With these,
-    26 of the 123 physics leaves have questions.
+    runs). A purely multiple-choice question is worth 1 mark (owner, 2026-12-23).
+  - Set 1b, energy transfers: 15 draft items in the same folder on leaves `gcse-physics-1-2-1` (3),
+    `-1-2-2` (3), `-1-2-3` (6) and `-1-2-4` (3 Higher
+    questions; calculating efficiency itself is for both tiers). The owner approved all 15 on
+    2026-12-23, a `human-approval` check on each; they stay draft until the rest of the
+    verification pipeline runs.
+  - Set 2, energy resources and choosing equations: 13 draft items in
+    `content/items/gcse-physics/energy-resources/` on leaves `gcse-physics-1-2-5` (3), `-1-2-6` (4),
+    `-1-3-1` (3) and `-2-5-2` (3). The owner approved all 13 on 2026-12-23, a `human-approval`
+    check on each; they stay draft until the rest of the verification pipeline runs.
+  - Set 3, forces and Newton's laws: 15 draft items in `content/items/gcse-physics/forces/` on
+    leaves `gcse-physics-2-1-1`, `-2-1-4`, `-3-2-1`, `-3-2-3` (Higher) and `-3-2-4`, three each.
+    The owner approved all 15 on 2026-12-27, a `human-approval` check on each; they stay draft until
+    the rest of the verification pipeline runs. With these, 38 of the 123 physics leaves have
+    questions.
+  - Set 4a, scalars, vectors and circular orbits: 6 draft items in
+    `content/items/gcse-physics/motion/` on leaves `gcse-physics-3-1-1` (3) and `-3-1-3` (3, Higher).
+    The owner approved all 6 on 2026-12-27, a `human-approval` check on each; they stay draft until
+    the rest of the verification pipeline runs. With these, 40 of the 123 physics leaves have questions.
+    On 2026-12-29 the owner asked for compass directions to be taken out of the two orbit questions
+    (`-3-1-3-0102` and `-0103`): there is no north in space. 0102 now asks for up, down, left or
+    right on its diagram. The owner approved the new wording and diagrams the same day.
+  - Set 4b, describing motion: 12 draft items in `content/items/gcse-physics/motion/` on leaves
+    `gcse-physics-3-1-2` (6), `-3-1-4` (3) and `-3-4-1` (3). The owner approved all 12 on
+    2026-12-29, a `human-approval` check on each; they stay draft until the rest of the verification
+    pipeline runs. With these, 43 of the 123 physics leaves have questions. Typical values used: free fall about
+    9.8 m/s² (9.6 to 10 is marked right), walking about 1.3 m/s, cycling 4.5 to 6.7 m/s.
+  - Set 5a, road safety: 12 draft items in `content/items/gcse-physics/road/` on leaves
+    `gcse-physics-3-3-1` (3), `-3-3-2` (3) and `-3-3-3` (6, three on its Higher learning point).
+    The owner approved all 12 on 2026-12-29, a `human-approval` check on each; they stay draft until
+    the rest of the verification pipeline runs. With these and the sets reworked
+    from pull request 1131, 76 of the 123 physics leaves have questions. Wet roads: stopping distances at least double, a rule the
+    question itself states. Alcohol: slows reactions, nothing more is claimed.
+    Estimating a force is only on the Higher learning point, as the DfE marks it. "Thinking
+    distance" and "braking distance" are not used until their definitions are recorded as approved.
+  - Set 5b, road estimates: 12 draft items in `content/items/gcse-physics/road/` on leaves
+    `gcse-physics-3-4-5` to `-3-4-8`, three each, all separate-only.
+    The owner approved all 12 on 2026-12-30, a `human-approval` check on each; they stay draft until
+    the rest of the verification pipeline runs. With these and every other set so far, all 123 physics leaves have questions. Every value a question needs is given in
+    it, so nothing typical has to be recalled.
+- GCSE Chemistry questions written by hand (from 2026-12-29) rework the 55 chemistry drafts of pull
+  request 1131 in small sets, under the same rules as the biology sets. A fact the DfE line does not
+  state goes in as a draft row of the chemistry fact table for the owner to approve.
+  `scripts/content/gcse-chemistry-set.mjs` holds the checks every chemistry set runs.
+  - Set 1, atomic structure: 16 draft items in `content/items/gcse-chemistry/atomic-structure/` on
+    leaves `gcse-chemistry-1-1-1` (3), `-1-1-3` (4), `-1-1-4` (3) and `-1-1-5` (6), with fact rows 31 to 42. The owner approved both on 2026-12-29; they stay draft until the model and quote checks run.
+  - Set 2, the Periodic Table: 13 draft items in `content/items/gcse-chemistry/periodic-table/` on
+    leaves `gcse-chemistry-1-2-2` (4) and `-1-2-6` (9), with fact rows 43 to 53. The owner approved both on 2026-12-29; they stay draft until the model and quote checks run.
+  - Set 3, bonding: 18 draft items in `content/items/gcse-chemistry/bonding/` on leaves
+    `gcse-chemistry-2-2-1` (3), `-2-2-2` (6) and `-2-2-5` (9), with fact rows 54 to 70. The owner approved both on 2026-12-29; they stay draft until the model and quote checks run.
+  - Set 4, structures and states: 15 draft items in `content/items/gcse-chemistry/structures/` on
+    leaves `gcse-chemistry-2-1-1`, `-2-1-2` (Higher), `-2-3-1`, `-2-3-3` and `-2-4-2` (separate Chemistry
+    only), three each, with fact rows 71 to 86. The owner approved both on 2026-12-29; they stay draft until the model and quote checks run.
+  - Set 5, acids and gases: 19 draft items in `content/items/gcse-chemistry/acids-and-gases/` on
+    leaves `gcse-chemistry-3-2-1` (4), `-3-1-5`, `-3-3-2`, `-3-3-5`, `-3-3-7` (Higher) and `-3-4-1`
+    (3 each), with fact rows 87 to 94. The owner approved both on 2026-12-29; they stay draft until the model and quote checks run.
+  - Set 6, electrolysis and redox: 12 draft items in
+    `content/items/gcse-chemistry/electrolysis-and-redox/` on leaves `gcse-chemistry-3-5-2`,
+    `-3-5-4`, `-3-6-1` and `-3-6-2` (Higher), three each, with fact rows 95 to 99. The owner approved both on 2026-12-29; they stay draft until the model and quote checks run.
+  - Set 7, energy changes: 12 draft items in `content/items/gcse-chemistry/energy-changes/` on leaves
+    `gcse-chemistry-4-1-1`, `-4-1-3`, `-4-1-4` (Higher) and `-4-3-1` (separate Chemistry only), three
+    each, with fact rows 100 to 104. The owner approved both on 2026-12-29; they stay draft until the model and quote checks run.
+  - Set 8, rates and equilibrium: 12 draft items in
+    `content/items/gcse-chemistry/rates-and-equilibrium/` on leaves `gcse-chemistry-5-1-4`, `-5-1-5`,
+    `-5-1-8` and `-5-2-2`, three each, with fact rows 105 to 109. The owner approved both on 2026-12-29; they stay draft until the model and quote checks run.
+  - Set 9, organic chemistry: 12 draft items in `content/items/gcse-chemistry/organic-chemistry/`
+    on leaves `gcse-chemistry-4-2-1`, 3; `gcse-chemistry-6-1-1` (separate Chemistry only), 3;
+    `gcse-chemistry-6-3-1` (separate Chemistry only), 3; `gcse-chemistry-6-3-3` (Higher, separate
+    Chemistry only), 3, with fact rows 110 to 120. The owner approved both on 2026-12-29; they stay draft until the model and quote checks run.
+  - Set 10, chemical analysis: 15 draft items in `content/items/gcse-chemistry/chemical-analysis/`
+    on leaves `gcse-chemistry-7-1-3`, 3; `gcse-chemistry-7-1-4`, 3; `gcse-chemistry-7-1-5`, 3;
+    `gcse-chemistry-7-1-7`, 3; `gcse-chemistry-7-2-2`, 3, with fact rows 121 to 132. The owner approved both on 2026-12-29; they stay draft until the model and quote checks run.
+  - Set 11, the atmosphere and water: 11 draft items in
+    `content/items/gcse-chemistry/atmosphere-and-water/` on leaves `gcse-chemistry-9-2-1`, 3;
+    `gcse-chemistry-9-3-1`, 5; `gcse-chemistry-9-4-1`, 3, with fact rows 133 to 143. The owner approved both on 2026-12-29; they stay draft until the model and quote checks run.
+- GCSE Biology questions (lead, from 2026-12-27) are written by hand in small sets, some reworked from
+  drafts made with another AI tool (pull request 1131, which is not merged: the owner decided on
+  2026-12-27 to fix its science and French questions and leave out its other five subjects). They
+  rest on owner-approved rows of the biology fact table, named in `relies_on_facts` and pinned; the
+  DfE line is cited for the question only. A leaf that needs a held row waits. The physics rules
+  apply: at least 3 questions for each learning point, at most half multiple choice, 1 mark each for
+  those, and a mark scheme for any calculation worth more than 1 mark.
+  - Set 1, cells and cell division: 12 draft items in `content/items/gcse-biology/cells/` on leaves
+    `gcse-biology-1-1-1`, `-1-1-2`, `-1-2-1` and `-1-2-4`, three each. The owner
+    approved all 12 on 2026-12-27, a `human-approval` check on each; they stay draft until the rest
+    of the verification pipeline runs. All four leaves are in Combined Science too, so a Combined pupil gets the same items;
+    no copies are kept under `gcse-combined-science`.
+  - Set 2, cancer, meiosis, enzymes and respiration: 12 draft items in
+    `content/items/gcse-biology/enzymes/` on leaves `gcse-biology-1-2-3`, `-1-2-6`, `-1-3-1` and
+    `-1-3-3`, three each. The owner approved all 12 on 2026-12-27 with wording changes, a
+    `human-approval` check on each; they stay draft until the rest of the verification pipeline runs. All four leaves are in Combined Science too.
+  - Set 3, transport, exchange surfaces, the heart and blood: 12 draft items in
+    `content/items/gcse-biology/transport/` on leaves `gcse-biology-2-1-1`, `-2-2-1`, `-2-3-1` and
+    `-2-3-2`, three each. The owner approved all 12 on 2026-12-27 with changes, a `human-approval`
+    check on each; they stay draft until the rest of the verification pipeline runs. All four leaves are in Combined Science too.
+  - Set 4, plant transport, and substances moved into and out of organisms: 15 draft items in
+    `content/items/gcse-biology/plants/` on leaves `gcse-biology-2-2-2` and `-2-4-1` to `-2-4-4`, three
+    each. The owner approved all 15 on 2026-12-27 with changes, a `human-approval` check on each; they
+    stay draft until the rest of the verification pipeline runs. All five leaves are in Combined Science too. The four draft
+    transpiration rows (2-4-3-001, 2-4-4-003 to -005) are not used. Three points from the owner's review
+    (sucrose, wider stomata, humidity) still need verified rows: see `docs/sourcing/gcse-sciences-aqa.md`.
+  - Set 5, health, infection and the body's defences: 15 draft items in
+    `content/items/gcse-biology/infection/` on leaves `gcse-biology-3-1-1`, `-3-1-2`, `-3-2-1`, `-3-2-3`
+    and `-3-2-4`, three each. The owner approved all 15 on 2026-12-27 with changes, a `human-approval` check on each; they stay draft until the rest of the verification pipeline runs. All five leaves are in Combined Science
+    too. Vaccines, medicines and named human infections wait: those rows are held (NHS terms).
+  - Set 6, cell processes: 15 draft items in `content/items/gcse-biology/cell-processes/` on leaves
+    `gcse-biology-1-1-3` (separate Biology only), `-1-2-2`, `-1-2-5`, `-1-3-2` and `-1-3-4`, three each,
+    approved by the owner on 2026-12-27 with changes, a `human-approval` check on each; they stay draft until the rest of the verification pipeline runs. The last four leaves are in Combined Science too.
+  - Set 7, defences: 18 draft items in `content/items/gcse-biology/defences/` on leaves
+    `gcse-biology-3-1-3` (Combined Science too), `-3-2-7` and `-3-2-8` (separate Biology only), and
+    `-3-2-5`, `-3-2-6` and `-3-2-9` (separate Biology, Higher only), three each, approved by the owner on 2026-12-28 with changes, a `human-approval` check on each; they stay draft until the rest of the verification pipeline runs.
+  - Set 8, coordination: 12 draft items in `content/items/gcse-biology/coordination/` on leaves
+    `gcse-biology-4-1-1` and `-4-1-2` (Combined Science too), and `-4-1-3` and `-4-1-4` (separate Biology
+    only), three each, approved by the owner on 2026-12-29, a `human-approval` check on each; they stay
+    draft until the rest of the verification pipeline runs.
+  - Set 9, photosynthesis: 10 draft items in `content/items/gcse-biology/photosynthesis/` on leaves
+    `gcse-biology-5-1-1` and `-5-1-2` (three each) and `-5-1-3` (four), all in Combined Science too,
+    approved by the owner on 2026-12-29, a `human-approval` check on each; they stay draft until the rest of
+    the verification pipeline runs.
+  - Set 10, the brain and hormones: 15 draft items in `content/items/gcse-biology/brain-hormones/` on
+    leaves `gcse-biology-4-1-5`, `-4-1-6`, `-4-1-7`, `-4-2-1` and `-4-2-2`, three each, approved by the
+    owner on 2026-12-29, a `human-approval` check on each; they stay draft until the rest of the
+    verification pipeline runs. The three brain leaves are separate Biology only; `-4-1-6`, `-4-1-7`
+    and `-4-2-2` are Higher only.
+  - Set 11, homeostasis and limiting factors: 6 draft items in
+    `content/items/gcse-biology/homeostasis-limiting/` on leaves `gcse-biology-4-4-1` (both tiers) and
+    `-5-1-4` (Higher only), three each, both in Combined Science too, approved by the
+    owner on 2026-12-30, a `human-approval` check on each; they stay draft until the rest of the
+    verification pipeline runs.
+  - Calculations set: 12 draft items in `content/items/gcse-biology/calculations/` on leaves
+    `gcse-biology-1-4-5`, `-2-5-1`, `-2-5-5` and `-5-2-5` (Higher only), three each, approved by the
+    owner on 2026-12-29, a `human-approval` check on each; they stay draft until the rest of the
+    verification pipeline runs. Two fact rows were added for it on 2026-12-29 (240, the inverse square law, from
+    NASA; 241, percentiles, from the Treasury's Green Book). A set lists calculations that need no fact row in `noFact`.
+  - `scripts/content/gcse-biology-set.mjs` holds the checks every biology set runs; a set's own test
+    file gives its counts, right answers, sums and agreed wording, and whether it is approved.
+- GCSE Physics questions reworked from pull request 1131 (from 2026-12-29; the owner decided to fix its
+  science and French questions, and that pull request is not merged): small hand-written sets under the
+  same rules as the other physics understanding sets.
+  - Electromagnetic waves: 14 draft items in `content/items/gcse-physics/em-waves/` on leaves
+    `gcse-physics-5-1-2` (4), `-5-1-3` (4), `-5-2-2` (3, Higher) and `-5-2-4` (3), all in Combined
+    Science too. The owner approved all 14 on 2026-12-29. The quote checker still has to be run on them, and the
+    uses of each group still need a source.
+- GCSE French (S10, 2026-12-29): topic list `content/topic-trees/gcse-french-aqa.json` (4 units, 9
+  topics) built from the DfE subject content, with AQA as a label only. Set 1, nouns and articles: 12 draft
+  items in `content/items/gcse-french/nouns-articles.json`, reworked from 4 drafts in pull request 1131,
+  approved by the owner on 2026-12-29; they stay draft until the rest of the verification pipeline runs. A missing accent is accepted in typed answers; a wrong article or
+  ending is not. Record: `docs/sourcing/gcse-french.md`.
+  - Set 2, adjectives: 12 draft items in `content/items/gcse-french/adjectives.json`, approved by
+    the owner on 2026-12-29.
+  - Set 3, pronouns and negatives: 12 draft items in `content/items/gcse-french/pronouns.json`, approved by
+    the owner on 2026-12-29. “Y” and “en” are Higher only (provisional flag).
+  - Set 4, present and future: 12 draft items in `content/items/gcse-french/present-future.json`, approved
+    by the owner on 2026-12-29. “Venir de” is Higher only (provisional flag).
+  - Set 5, past tenses: 12 draft items in `content/items/gcse-french/past.json`, approved by the
+    owner on 2026-12-29. “Depuis” is Higher only (provisional flag).
+  - Set 6, conditional, commands and passive: 12 draft items in `content/items/gcse-french/conditional.json`,
+    and 3 on verbs that take “être” in `content/items/gcse-french/past-etre.json`, approved by the
+    owner on 2026-12-29. “Let’s”, the passive and “avant de” are Higher only (provisional flags).
+  - Set 7, vowel sounds: 12 draft items in `content/items/gcse-french/vowel-sounds.json`, approved by
+    the owner on 2026-12-29. French sound questions have no audio: they compare words or ask for a spelling.
+  - Set 8, consonant sounds, word families and cognates: 12 draft items in
+    `content/items/gcse-french/consonant-sounds.json` and 6 in `content/items/gcse-french/word-families.json`,
+    approved by the owner on 2026-12-29. “-ment” adverbs are tested for reading only, as the DfE document says.
+    `scripts/content/gcse-french-set.mjs` holds the checks every French set runs.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
   from `services/maths/app/templates/gcse_physics_products.py`, four templates per relation
   (find each quantity), whole numbers only, one look-alike family per relation. First relation:
@@ -687,9 +1007,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   share follows how weak its topics are. Weak spots (below 60% mastery) come first; never more
   than 3 items in a row from one topic. Implemented in `packages/core/src/next-item.ts`.
 - Look-alikes (F42): items sharing a learning point (every template's seeds share one) are
-  look-alikes. Every picker (topic/unit/subject lessons, starting test, 5-a-day, recall) gives one
-  of each kind before a repeat and never two back to back while another kind is left; repeats
-  only when nothing else is (`packages/core/src/look-alikes.ts`). The key is the learning point
+  look-alikes. Every picker (topic/unit/subject lessons, starting test, 5-a-day, recall) gives
+  every kind once before any repeat (kinds just served last), then as few pairs side by side as
+  that allows, first in the first ten and then overall, easier first where it can
+  (`packages/core/src/look-alikes.ts`, proven against brute force). Some pairs cannot be avoided:
+  N12 has 8 percentage-operator questions to 3 others, so its first ten hold 4 pairs. The key is the learning point
   because the template id is not stored in the database (content sync drops it).
 - Tier filter (F30): a Foundation pupil is never served a Higher-only item on any path that picks
   one (topic, unit and subject lessons, command words, starting test, 5-a-day, warm-ups, recall,
@@ -930,8 +1252,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `attempts.helped` (migration 0029).
 - Powers (F9, owner 2026-11-26): shown as superscripts everywhere students see maths
   (`packages/core/src/powers.ts`, web `MathText`), with spoken words for screen readers; stored
-  content keeps ^. A lone ^ stays ("Use ^ for powers"). Answer boxes have a Power key and a
-  "Shows as:" preview. Computing subjects (id containing "comput") keep ^ as typed (owner).
+  content keeps ^. A lone ^ stays ("Use ^ for powers"). Answer boxes have a "Shows as:"
+  preview, and a Power key where it may be needed (owner, 2026-12-30): on every typed maths question, so it
+  never hints that the answer has a power, and in other subjects only when the question or its unit has a
+  power or asks for standard form (`needsPowerKey`). Computing subjects (id containing "comput") keep ^ as typed (owner).
   A tap on any power switches every power on screen between x² and x^2 (F9b, owner), remembered
   on the device; it never chooses an answer or turns a card.
 - Mascot: Pip, an angular geometric fox (orange `#FF7A2F`). Brand violet `#6C47F5`; font Nunito,
@@ -1042,6 +1366,18 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   record (`docs/VERIFICATION.md`); verified content needs quotes and every pipeline check, and is
   immutable (edits create a new version). `pnpm content:validate --audit <id>` prints the audit trail.
 - Diagrams are SVG drawn by code from verified data; no AI-generated or raster teaching images.
+- Diagrams with questions (DG, 2026-12-29, `docs/DIAGRAMS.md`): a question's `diagram_ref` names a
+  file in `content/diagrams/`, written by `pnpm content:diagrams` from
+  `scripts/content/diagrams/sets/`. The drawing is a strict subset of SVG, 320 units wide and 80 to
+  320 high, with class names instead of colours (`packages/core/src/diagram.ts`); `alt` is at most
+  400 characters and is also read aloud. The app shows it under the prompt in every question and
+  under the card on Cards. Validation refuses one that shows or says the answer. The blind answer
+  and adversarial review do not see diagrams yet, so a question must be answerable without one, and
+  A-Level Maths L1 and L2 still wait. GCSE Maths Higher has 29 (2026-12-29): 24 in Geometry (G3, G10,
+  G15 to G20, G22, G23, G25), three in Algebra (A9, A15, A16) and two in Statistics (S3, S4), all
+  drafts. GCSE Biology has seven, also drafts: osmosis, root hair cell, guard cells, antimicrobial
+  discs, reflex arc, long sight and a variegated leaf. Leaf parts keep their real colours in every
+  look (`d-green`, `d-white`).
 - Every item carries `learning_point` (finer skill id; at least 3 live items per learning point,
   for similar-question retries); `scripts/content/learning-points.test.mjs` guards both across the
   whole bank (S4, lead ruling 2026-12-01). GCSE Maths Higher is complete as draft content: all 97
@@ -1192,6 +1528,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   group gives; the options are every NOT pattern of the same letters), each its own family
   (`cs-kmap-fewest-groups`, `cs-kmap-group-term`), 14 draft items that list `facts` (no new
   fact) and need individual human approval. The owner approved all 14 on 2026-12-15 (a `human-approval` check on each); they stay draft until the rest of the verification pipeline runs.
+- A-Level CS program forms (S5, 2026-12-16): 2.2.1 (a) has four families, adding
+  `loop-line-count` (how many times one line of a loop runs) and `branch-boundary` (the smallest
+  or largest whole number typed in that makes an if ... elseif ... else program print a word),
+  each its own family (`cs-loop-line-count`, `cs-branch-boundary`), 14 draft items that list
+  `facts` (one new: what `input` and `int` do) and need individual human approval. The owner approved all 14 on 2026-12-29 (a `human-approval` check on each); they stay draft until the rest of the verification pipeline runs.
 - A-Level CS flip-flop and adder forms (S5, 2026-12-15): 1.4.3 (e) has four families, adding
   `adder-chain-carries` (how many of four chained full adders give a carry out; answers 0 to 4
   spread evenly) and `flip-flop-timeline` (Q after each of four rising edges, with Q stated before
@@ -1962,6 +2303,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   typed with the number (`15 m`, `£9600`, `100p`, `28.3 cm²`, or with a plain digit for the power,
   `28.3 cm2`, F58); a different unit or power is wrong (S2,
   rule in PRODUCT_RULES "Learning loop").
+- Bearings (owner ruling 2026-12-29): a numeric item whose answer is a bearing sets
+  `answer.bearing: true` (GCSE Maths Higher G15 0101 to 0103). Under 100° the question asks for a
+  three-figure bearing, the answer is shown as 035°, and a typed 35 is right with a note in Learn
+  mode. The validator holds this (`bearingErrors`).
 - Numeric items whose question asks for an answer form set `answer.form`: `fraction` (no decimals,
   so 0.375 is wrong for 3/8), `simplest_fraction` (69/99 wrong for 23/33), `improper_fraction`
   (lowest terms, never a mixed number; no form takes a mixed number), `standard_form` or
@@ -1971,6 +2316,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - Numeric answers read standard form (`6.4 × 10^8`, `6.4x10⁸`, `6.4e8`) by value; a standard form
   answer key needs proper standard form back (1 ≤ a < 10), and the validator sends the engine the
   plain value (S2, rule in PRODUCT_RULES "Learning loop").
+- A decimal typed without its leading zero counts (Joel, 2026-12-29): `.45` is `0.45` in numeric
+  and short answers and in worked maths; rounding and form rules still apply.
+- One full stop at the end of a typed short or numeric answer is ignored when marking (F59,
+  `packages/core/src/learning.ts`).
 - Typed short answers (F6, `packages/core/src/answer-normalise.ts`; rules in PRODUCT_RULES
   "Learning loop"): spaces, case, minus signs, multiply and divide signs, superscripts, ≤/≥ and √
   are normalised, so content lists one written form. `answer.any_order: true` also accepts
@@ -1979,7 +2328,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   inequalities); outer set braces `{…}` are optional (F23); `answer.units` lists optional units,
   accepted in any spelling numeric answers accept (F25: `unitSpellings`, now with °/degrees,
   ml/mL/millilitres, mg, %, days, N/m², m/s², kg/m³, g/cm³, l/min, km/min; F46 adds the GCSE
-  physics units °C, J/kg °C, J, kJ, kJ/kg, N, N/kg, N/m, N m, W, Pa, Hz, A, V, C, Ω and kg m/s; F49 adds T (tesla, teslas; lower-case t is not accepted); F51: a numeric answer from 0 to 1 with no unit and no form may be typed as a percentage of equal value (`80%` for 0.8, judged as 0.80; plain `80` stays wrong; core `percentAsDecimal`); signed answers (lead ruling 2026-12-15): the wording carries the sign and marking is strict (a braking question asks for "the deceleration", stored positive; where direction matters the stored answer is negative and the size alone is wrong; no global either-sign rule); F53 (owner ruling 2026-12-15): a numeric item may set `answer.also_accept` (up to 3 entries of value and note; the validator allows only the exact negative of the stored value, not 0), and a typed answer matching one scores as right in Learn and Test mode, with the note shown and read aloud in Learn mode only (a braking item may accept −4 for a deceleration of 4 this way);
+  physics units °C, J/kg °C, J, kJ, kJ/kg, N, N/kg, N/m, N m, W, Pa, Hz, A, V, C, Ω and kg m/s; F49 adds T (tesla, teslas; lower-case t is not accepted); TWh is also terawatt-hours or terawatt hours; m/s is also m/sec and metre(s) or meter(s) per second; km/s is also km/sec, km per second and kilometre(s) or kilometer(s) per second; a count of `forces` may end in force, contact forces or vertical forces; µm is also μm, um, micrometre(s) and micron(s); a magnification (unit `times`) may be typed `×600`, `x600`, `600x` or `600 times`, and `times` may be followed by as big, bigger, as large, larger, as great or greater; `chromosomes` may end a count of them; `fatty acid molecules` may be typed as fatty acids or molecules; `hydrogen ions` may be typed as ions or H+; kJ/mol is also kJ per mole and kJ mol⁻¹; `ng/cm³` may be typed as ng or nanograms; mol is also mole(s), and mol/dm³ is also mol per dm³, mol dm⁻³ and moles per cubic decimetre; a surface area to volume ratio (unit `cm²/cm³`) may be typed as cm², cm⁻¹ or a ratio to 1 (`3 : 1`); cm³ per hour is also cm³/h and cm³/hour; F51: a numeric answer from 0 to 1 with no unit and no form may be typed as a percentage of equal value (`80%` for 0.8, judged as 0.80; plain `80` stays wrong; core `percentAsDecimal`); signed answers (lead ruling 2026-12-15): the wording carries the sign and marking is strict (a braking question asks for "the deceleration", stored positive; where direction matters the stored answer is negative and the size alone is wrong; no global either-sign rule); F53 (owner ruling 2026-12-15): a numeric item may set `answer.also_accept` (up to 3 entries of value and note; the validator allows only the exact negative of the stored value, not 0), and a typed answer matching one scores as right in Learn and Test mode, with the note shown and read aloud in Learn mode only (a braking item may accept −4 for a deceleration of 4 this way);
   symbols case-sensitive, bare C is coulombs, never °C). `answer.kind: "hex"`
   (F24, opt-in) ignores case, `0x` and leading zeros. A multiply sign before a sign is kept
   (`3n × -2` is not `3n - 2`). The maths engine accepts a solved value in other letters (`x = 2a`,
@@ -2627,8 +2976,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - AP5 adds a reusable line-plotter puzzle (a point on a −5 to 5 grid; drag, tap, buttons or
   arrow keys), first for GCSE Maths Higher A8 (coordinates), draft serving only (sources 0101,
   0106 and 0103 are drafts), same one-topic weak-spot rule. Text comes from the items or is
-  interface text that states no maths, enforced by tests. The sources never appear as marked
-  questions, warm-ups or help after a miss in any topic while drafts are served.
+  interface text that states no maths, enforced by tests. While drafts are served, no
+  puzzle's item (the sources of every puzzle, balance steps and area-model pilot steps) is picked
+  as a marked question anywhere: see "Puzzle items are never marked questions" below.
 - AP9 adds straight lines to the line plotter, draft serving only: A9 0104, 0109 and 0111 and
   A10 0101, 0103 and 0110. The pupil places one or two points and the line through them is drawn;
   any two different points on the item's line are right. A10 checks each point in the item's own
@@ -2639,6 +2989,51 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - AP12 adds a place-value slider for N2, draft serving only: 0013 (0.3 × 0.2), 0009 (3.7 × 0.64)
   and 0010 (0.23 × 4.5). The point is fixed after the ones and the product's digits slide right
   through seven columns. A18 and N2 0008 are not in it.
+- AP17 adds a frequency tree for P9 (conditional probability), draft serving only, from three
+  items (0101, 0116, 0117). The pupil fills six boxes under the given whole group (Fewer, More or a
+  slider; live sums), then taps every box of people who could be chosen (any picks covering
+  exactly that group are right), then writes the probability as a fraction and simplifies it. The
+  star and the item's explanation come only after the simplest form (owner, 29 December). Step 2
+  never names the group to tap, because finding it is the skill.
+- Puzzle items are never marked questions (AP-sources, after AP15): while drafts are served, one
+  shared list (core `puzzleSources()`, built from every puzzle's data) plus balance steps and
+  area-model pilot steps is left out of every path that picks a marked question: topic, unit and
+  subject lessons, the starting test, command words, warm-ups, help after a miss, recall, new
+  5-a-day sets and What's new; the map counts the same way, so a topic with only puzzle items is
+  locked. Exceptions: flashcards keep theirs (a pupil may already be learning the card); a 5-a-day
+  set already made keeps what it was given; an answer to a question already given is still
+  accepted. Drafts off (production) is unchanged. A lesson left short serves what is left, and
+  look-alikes are spread after the puzzle items are taken out. 23 puzzle sources are
+  flashcards: they stay in the deck but no longer appear in lessons or new 5-a-day sets while
+  drafts are on. With drafts on, these puzzle topics' lessons drop below 10 questions when their
+  puzzle is not shown (more questions wanted): with a maths engine, A5, A8, A10, N1, N11, N15,
+  N16, P2, P3, R4 (6 to 9 left); without one, also A21, A22, N2 and R5, and N11 drops to 5.
+  Separately and older: A17 and A4 are short without a maths engine (2 and 7 questions), because
+  most of their questions are typed working. All three questions on
+  `gcse-maths-h-g3-lp-angle-facts` (G3 0101, 0102, 0103) are puzzle sources, so a point already due
+  there gets no warm-up while drafts are on (a new question for it is on the content list).
+- AP15 serves P2 expected outcomes (0101, 0103, 0104) on the bar model, draft serving only: the
+  trials split into the item's equally likely parts, titled "What to expect"; its picks read "1
+  part: 20" and so on. On every share bar a share worth the asked share's value is right (either
+  coin share), the tapped share is the one marked, and which parts belong to which share shows only
+  after the split passes Check. A fair split with parts that are not whole is not a miss.
+- AP16 adds outcome grids for P7 (0101, 0105, 0106), draft serving only, same one-topic weak-spot
+  rule: the pupil marks every outcome the question asks for. Pip only counts marks before Check.
+- AP14 adds transformations for G7 (0101, 0104, 0108) and G8 (0101, 0103, 0105) to the line
+  plotter's point puzzle, draft serving only: the pupil moves the point from a labelled Start mark
+  to its image; the centre and a named mirror line (y = x) are drawn. Only the final position is
+  judged; a middle position the item's explanation names is told only where it is.
+- AP13 adds an angle turner for G3, draft serving only: 0101 (on a straight line), 0103
+  (vertically opposite) and 0102 (around a point), drawn to scale; the pupil turns an arm in whole
+  degrees with no snapping. G15 and G3's parallel-line items are not in it.
+- Every drag puzzle (grid points, curve reader, place value, angle turner, balance scales) takes
+  one pointer at a time: the main mouse button, a touch or a pen, and a second finger is ignored.
+  While a press on a drawing or on any slider in the grid, number-line, bar-model or balance
+  puzzles lasts, Pip's box keeps its height and the page does not scroll to follow it; it lets go
+  when that press ends (not when a second finger lifts), on a resize, at the next puzzle and when
+  the puzzle closes. Step buttons at an end stay focusable
+  (aria-disabled), marked by a dashed border, not faded. Checked with real touch at 360 × 740 and
+  320 × 640 (AP-touch, after AP13).
 - AP7 reuses the bar model for N11 (0007, 0001: what fraction a share is; 0005: a known share)
   and N12 (0008, 0001, 0007: a fraction of an amount), draft serving only. Every bar model accepts
   any split into whole parts the question can use (e.g. 2/8 for 1 : 3).

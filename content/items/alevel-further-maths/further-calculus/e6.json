@@ -17,9 +17,9 @@
     },
     "marks": 3,
     "mark_scheme": [
-      "M1 for a correct method",
-      "M1 for integrating each part correctly",
-      "A1 for the answer with a constant of integration"
+      "M1 for substituting x = 3 sin u, including dx, or for recognising the standard form",
+      "M1 for integrating 1 with respect to u, or for arcsin(x/3)",
+      "A1 for arcsin(x/3) + c"
     ],
     "explanation": "Substitute x = 3 sin u, so dx = 3 cos u du and √(9 - x²) = 3 cos u. The integral becomes the integral of 1 du = u + c = arcsin(x/3) + c.",
     "hint": "A sine substitution suits a² - x²; a tangent substitution suits a² + x².",
@@ -52,7 +52,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E6). Differentiating the key gives the integrand (checked numerically at two points). The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E6). Differentiating the key gives the integrand (checked numerically at two points). The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-11T05:00:00Z"
         },
         {
@@ -100,9 +100,9 @@
     },
     "marks": 3,
     "mark_scheme": [
-      "M1 for a correct method",
-      "M1 for integrating each part correctly",
-      "A1 for the answer with a constant of integration"
+      "M1 for substituting x = 2 tan u, including dx, or for recognising the standard form",
+      "M1 for integrating 1/2 with respect to u, or for a multiple of arctan(x/2)",
+      "A1 for (1/2) arctan(x/2) + c"
     ],
     "explanation": "Substitute x = 2 tan u, so dx = 2 sec² u du and 4 + x² = 4 sec² u. The integral becomes the integral of 1/2 du = u/2 + c = (1/2) arctan(x/2) + c.",
     "hint": "A sine substitution suits a² - x²; a tangent substitution suits a² + x².",
@@ -135,7 +135,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E6). Differentiating the key gives the integrand (checked numerically at two points). The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E6). Differentiating the key gives the integrand (checked numerically at two points). The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-11T05:00:00Z"
         },
         {
@@ -183,9 +183,9 @@
     },
     "marks": 3,
     "mark_scheme": [
-      "M1 for a correct method",
-      "M1 for integrating each part correctly",
-      "A1 for the answer with a constant of integration"
+      "M1 for substituting x = 5 sin u, including dx, or for recognising the standard form",
+      "M1 for integrating 1 with respect to u, or for arcsin(x/5)",
+      "A1 for arcsin(x/5) + c"
     ],
     "explanation": "Substitute x = 5 sin u, so dx = 5 cos u du and √(25 - x²) = 5 cos u. The integral becomes the integral of 1 du = u + c = arcsin(x/5) + c.",
     "hint": "A sine substitution suits a² - x²; a tangent substitution suits a² + x².",
@@ -218,7 +218,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E6). Differentiating the key gives the integrand (checked numerically at two points). The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E6). Differentiating the key gives the integrand (checked numerically at two points). The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-11T05:00:00Z"
         },
         {
@@ -266,9 +266,9 @@
     },
     "marks": 3,
     "mark_scheme": [
-      "M1 for a correct method",
-      "M1 for integrating each part correctly",
-      "A1 for the answer with a constant of integration"
+      "M1 for substituting 3x = tan u, including dx, or for recognising the standard form",
+      "M1 for integrating 1/3 with respect to u, or for a multiple of arctan 3x",
+      "A1 for (1/3) arctan 3x + c"
     ],
     "explanation": "Substitute 3x = tan u, so dx = (1/3) sec² u du and 1 + 9x² = sec² u. The integral becomes the integral of 1/3 du = u/3 + c = (1/3) arctan 3x + c.",
     "hint": "A sine substitution suits a² - x²; a tangent substitution suits a² + x².",
@@ -301,7 +301,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E6). Differentiating the key gives the integrand (checked numerically at two points). The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E6). Differentiating the key gives the integrand (checked numerically at two points). The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-11T05:00:00Z"
         },
         {
@@ -349,9 +349,9 @@
     },
     "marks": 3,
     "mark_scheme": [
-      "M1 for a correct method",
-      "M1 for integrating each part correctly",
-      "A1 for the answer with a constant of integration"
+      "M1 for substituting x = 2 sin u, including dx, to reach the integral of 4 cos² u",
+      "M1 for integrating to 2u + sin 2u",
+      "A1 for 2 arcsin(x/2) + (1/2) x√(4 - x²) + c"
     ],
     "explanation": "Substitute x = 2 sin u, so dx = 2 cos u du and √(4 - x²) = 2 cos u. The integral becomes the integral of 4 cos² u du = the integral of (2 + 2 cos 2u) du = 2u + sin 2u + c. Now sin 2u = 2 sin u cos u = 2 (x/2)(√(4 - x²)/2). The answer is 2 arcsin(x/2) + (1/2) x√(4 - x²) + c.",
     "hint": "Substitute x = 2 sin u so that the square root becomes 2 cos u, then use cos² u = (1 + cos 2u)/2.",
@@ -384,7 +384,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E6). Differentiating the key gives the integrand (checked numerically at two points). The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E6). Differentiating the key gives the integrand (checked numerically at two points). The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-11T05:00:00Z"
         },
         {
@@ -432,9 +432,9 @@
     },
     "marks": 3,
     "mark_scheme": [
-      "M1 for a correct method",
-      "M1 for integrating each part correctly",
-      "A1 for the answer with a constant of integration"
+      "M1 for completing the square: (x + 1)² + 4",
+      "M1 for substituting x + 1 = 2 tan u and integrating to u/2",
+      "A1 for (1/2) arctan((x + 1)/2) + c"
     ],
     "explanation": "Complete the square: x² + 2x + 5 = (x + 1)² + 4. Substitute x + 1 = 2 tan u, so dx = 2 sec² u du and the denominator is 4 sec² u. The integral becomes the integral of 1/2 du = u/2 + c = (1/2) arctan((x + 1)/2) + c.",
     "hint": "Complete the square first, then use a tangent substitution.",
@@ -467,7 +467,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E6). Differentiating the key gives the integrand (checked numerically at two points). The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E6). Differentiating the key gives the integrand (checked numerically at two points). The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-11T05:00:00Z"
         },
         {
@@ -515,9 +515,9 @@
     },
     "marks": 3,
     "mark_scheme": [
-      "M1 for a correct method",
-      "M1 for integrating each part correctly",
-      "A1 for the answer with a constant of integration"
+      "M1 for completing the square: 4 - (x - 1)²",
+      "M1 for substituting x - 1 = 2 sin u and integrating to u",
+      "A1 for arcsin((x - 1)/2) + c"
     ],
     "explanation": "Complete the square: 3 + 2x - x² = 4 - (x - 1)². Substitute x - 1 = 2 sin u, so dx = 2 cos u du and the square root is 2 cos u. The integral becomes the integral of 1 du = u + c = arcsin((x - 1)/2) + c.",
     "hint": "Complete the square first, then use a sine substitution.",
@@ -550,7 +550,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E6). Differentiating the key gives the integrand (checked numerically at two points). The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E6). Differentiating the key gives the integrand (checked numerically at two points). The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-11T05:00:00Z"
         },
         {
@@ -587,11 +587,8 @@
     "difficulty": 4,
     "learning_point": "alevel-fm-core-e6-lp-definite-integrals-as-multiples-of-pi",
     "expected_seconds": 180,
-    "prompt": "The integral of 1/(9 + x²) with respect to x, from x = 0 to x = 3, is kπ. Find the value of k.",
-    "answer": {
-      "value": "1/12",
-      "subject": "k"
-    },
+    "prompt": "The integral of 1/(9 + x²) with respect to x, from x = 0 to x = 3, is kπ. Find the value of k. Give your answer as a fraction.",
+    "answer": { "value": "1/12", "subject": "k", "form": "fraction" },
     "verify": {
       "method": "integral",
       "function": "(1/(9 + x^2))/pi",
@@ -601,8 +598,8 @@
     },
     "marks": 3,
     "mark_scheme": [
-      "M1 for a correct integral to evaluate",
-      "M1 for integrating correctly",
+      "M1 for (1/3) arctan(x/3), or a tangent substitution integrated correctly",
+      "M1 for substituting the limits 0 and 3, or the matching limits for u",
       "A1 for 1/12"
     ],
     "explanation": "The integral is [(1/3) arctan(x/3)] from 0 to 3 = (1/3)(π/4) = π/12. So k = 1/12.",
@@ -636,7 +633,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E6). The integral is 0.0833333333333. The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E6). The integral is 0.0833333333333. The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block. Changed on 2026-12-30 after a review of the question bank: question, answer, mark scheme.",
           "at": "2026-12-11T05:00:00Z"
         },
         {
@@ -673,11 +670,8 @@
     "difficulty": 4,
     "learning_point": "alevel-fm-core-e6-lp-definite-integrals-as-multiples-of-pi",
     "expected_seconds": 180,
-    "prompt": "The integral of 1/√(4 - x²) with respect to x, from x = 0 to x = 1, is kπ. Find the value of k.",
-    "answer": {
-      "value": "1/6",
-      "subject": "k"
-    },
+    "prompt": "The integral of 1/√(4 - x²) with respect to x, from x = 0 to x = 1, is kπ. Find the value of k. Give your answer as a fraction.",
+    "answer": { "value": "1/6", "subject": "k", "form": "fraction" },
     "verify": {
       "method": "integral",
       "function": "(1/sqrt(4 - x^2))/pi",
@@ -687,8 +681,8 @@
     },
     "marks": 3,
     "mark_scheme": [
-      "M1 for a correct integral to evaluate",
-      "M1 for integrating correctly",
+      "M1 for arcsin(x/2), or a sine substitution integrated correctly",
+      "M1 for substituting the limits 0 and 1, or the matching limits for u",
       "A1 for 1/6"
     ],
     "explanation": "The integral is [arcsin(x/2)] from 0 to 1 = arcsin(1/2) = π/6. So k = 1/6.",
@@ -722,7 +716,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E6). The integral is 0.166666666667. The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E6). The integral is 0.166666666667. The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block. Changed on 2026-12-30 after a review of the question bank: question, answer, mark scheme.",
           "at": "2026-12-11T05:00:00Z"
         },
         {
@@ -759,11 +753,8 @@
     "difficulty": 4,
     "learning_point": "alevel-fm-core-e6-lp-definite-integrals-as-multiples-of-pi",
     "expected_seconds": 180,
-    "prompt": "The integral of 1/(1 + x²) with respect to x, from x = 0 to x = √3, is kπ. Find the value of k.",
-    "answer": {
-      "value": "1/3",
-      "subject": "k"
-    },
+    "prompt": "The integral of 1/(1 + x²) with respect to x, from x = 0 to x = √3, is kπ. Find the value of k. Give your answer as a fraction.",
+    "answer": { "value": "1/3", "subject": "k", "form": "fraction" },
     "verify": {
       "method": "integral",
       "function": "(1/(1 + x^2))/pi",
@@ -773,8 +764,8 @@
     },
     "marks": 3,
     "mark_scheme": [
-      "M1 for a correct integral to evaluate",
-      "M1 for integrating correctly",
+      "M1 for arctan x, or a tangent substitution integrated correctly",
+      "M1 for substituting the limits 0 and √3, or the matching limits for u",
       "A1 for 1/3"
     ],
     "explanation": "The integral is [arctan x] from 0 to √3 = arctan √3 = π/3. So k = 1/3.",
@@ -808,7 +799,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E6). The integral is 0.333333333333. The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E6). The integral is 0.333333333333. The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block. Changed on 2026-12-30 after a review of the question bank: question, answer, mark scheme.",
           "at": "2026-12-11T05:00:00Z"
         },
         {
@@ -859,8 +850,8 @@
     },
     "marks": 3,
     "mark_scheme": [
-      "M1 for a correct integral to evaluate",
-      "M1 for integrating correctly",
+      "M1 for a sine substitution to reach the integral of 4 cos² u, or for a quarter of a circle of radius 2",
+      "M1 for integrating to 2u + sin 2u and using the limits 0 and π/2, or for the area π × 2² ÷ 4",
       "A1 for 1"
     ],
     "explanation": "With x = 2 sin u the integral becomes the integral of 4 cos² u du from 0 to π/2 = [2u + sin 2u] = π. (This is a quarter of a circle of radius 2.) So k = 1.",
@@ -894,7 +885,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E6). The integral is 1.0. The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE E6). The integral is 1.0. The key was checked numerically when the item was written, and the maths engine works it out again from the function in the verify block. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-11T05:00:00Z"
         },
         {

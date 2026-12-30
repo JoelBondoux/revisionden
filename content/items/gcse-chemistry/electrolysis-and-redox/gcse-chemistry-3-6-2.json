@@ -1,0 +1,200 @@
+[
+  {
+    "id": "gcse-chemistry-3-6-2-0101",
+    "topic": "gcse-chemistry-3-6-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-3-6-2-lp-electron-loss-and-gain",
+    "expected_seconds": 45,
+    "prompt": "Zinc reacts with copper(II) ions: Zn + Cu²⁺ → Zn²⁺ + Cu. What happens to the zinc atoms?",
+    "options": [
+      "They gain electrons and are oxidised.",
+      "They lose electrons and are oxidised.",
+      "They gain electrons and are reduced.",
+      "They lose electrons and are reduced."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "Each zinc atom becomes a 2+ ion. Electrons are negatively charged, so which way did they move?",
+    "explanation": "Each zinc atom loses 2 electrons to become a Zn²⁺ ion. Losing electrons is oxidation, so the zinc atoms are oxidised.",
+    "relies_on_facts": ["gcse-chemistry-fact-3-6-2-001", "gcse-chemistry-fact-1-1-5-004"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C3.6.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical changes (page 25)",
+        "quote": "explain reduction and oxidation in terms of gain or loss of electrons, identifying which species are oxidised and which are reduced.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-3-6-2-001": "4ba884ef58bd5401557fc05764b5b93b51f2fbc4993cba8ba47a3c377b4ad680",
+        "gcse-chemistry-fact-1-1-5-004": "a915fc7e003dbddd225d23e30977a219f0ec3ca424ce2362614b45a6a55c87d3"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T19:00:39Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T19:56:18Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry set 6 with its facts: all 12 questions, shown in full with answers, hints and explanations."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-3-6-2-0102",
+    "topic": "gcse-chemistry-3-6-2",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-3-6-2-lp-electron-loss-and-gain",
+    "expected_seconds": 45,
+    "prompt": "During electrolysis, this change happens at the anode: 2Br⁻ → Br₂ + 2e⁻. Are the bromide ions oxidised or reduced?",
+    "answer": {
+      "accepted": [
+        "oxidised",
+        "oxidized",
+        "they are oxidised",
+        "they are oxidized",
+        "oxidation",
+        "the bromide ions are oxidised",
+        "oxidised because they lose electrons",
+        "oxidise",
+        "oxidsed"
+      ]
+    },
+    "marks": 1,
+    "hint": "In the equation, e⁻ stands for an electron. Is it on the side with the bromide ions or on the other side?",
+    "explanation": "The electrons are on the right of the arrow, so the bromide ions lose electrons. Losing electrons is oxidation.",
+    "relies_on_facts": ["gcse-chemistry-fact-3-6-2-001"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C3.6.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical changes (page 25)",
+        "quote": "explain reduction and oxidation in terms of gain or loss of electrons, identifying which species are oxidised and which are reduced.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-3-6-2-001": "4ba884ef58bd5401557fc05764b5b93b51f2fbc4993cba8ba47a3c377b4ad680"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T19:00:39Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T19:56:18Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry set 6 with its facts: all 12 questions, shown in full with answers, hints and explanations."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-3-6-2-0103",
+    "topic": "gcse-chemistry-3-6-2",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-3-6-2-lp-electron-loss-and-gain",
+    "expected_seconds": 60,
+    "prompt": "Magnesium reacts with iron(II) ions: Mg + Fe²⁺ → Mg²⁺ + Fe. Which of the two reactants is reduced? Name it or give its formula.",
+    "answer": {
+      "accepted": [
+        "Fe2+",
+        "Fe²⁺",
+        "Fe+2",
+        "Fe 2+",
+        "iron(II) ion",
+        "iron(II) ions",
+        "iron (II) ions",
+        "the iron(II) ions"
+      ]
+    },
+    "marks": 1,
+    "hint": "Which reactant gains electrons? Its charge changes from positive to zero.",
+    "explanation": "Each Fe²⁺ ion gains 2 electrons to become an iron atom. Gaining electrons is reduction, so Fe²⁺ is reduced. The magnesium atoms lose electrons, so they are oxidised.",
+    "relies_on_facts": ["gcse-chemistry-fact-3-6-2-001", "gcse-chemistry-fact-1-1-5-004"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C3.6.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical changes (page 25)",
+        "quote": "explain reduction and oxidation in terms of gain or loss of electrons, identifying which species are oxidised and which are reduced.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-3-6-2-001": "4ba884ef58bd5401557fc05764b5b93b51f2fbc4993cba8ba47a3c377b4ad680",
+        "gcse-chemistry-fact-1-1-5-004": "a915fc7e003dbddd225d23e30977a219f0ec3ca424ce2362614b45a6a55c87d3"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T19:00:39Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them. Changed on 2026-12-30 after a review of the question bank: question and answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:49:25Z",
+          "notes": "The owner approved this question on 2026-12-29 and, on 2026-12-30, chose this ending for the prompt in their own words and asked for bare \"iron ions\" not to be accepted."
+        }
+      ]
+    }
+  }
+]

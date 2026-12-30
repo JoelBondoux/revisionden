@@ -14,6 +14,7 @@ import { useApiResource } from '../../api/useApiResource';
 import { Button, ButtonLink } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { MathText } from '../../components/MathText';
+import { ShownDiagram } from '../../components/DiagramFigure';
 import { ShownProgram } from '../../components/ProgramBlock';
 import { StepThrough } from '../../components/StepThrough';
 import { ArenaProgress } from '../juice';
@@ -387,7 +388,8 @@ function ReviewSession({
       {/* W29: a program-tracing card's program sits under the card, outside it and its wrap: a
           scrollable block on the card would catch its taps, and inside the wrap the Explain
           button (placed on the wrap's corner) would cover it (Codex on #517). It stays after
-          the turn, as the answer is about it. */}
+          the turn, as the answer is about it. A question's diagram goes there for the same reasons. */}
+      <ShownDiagram of={card} />
       <ShownProgram of={card} />
       <ReadAloudButton
         text={cardSpeechText(card, flipped, choiceOrder)}

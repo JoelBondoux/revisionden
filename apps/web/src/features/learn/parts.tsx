@@ -1,7 +1,14 @@
 import { useId, useRef, useState, type ReactNode, type RefObject } from 'react';
-import { hasPowers, showsPowers, type LearnItem, type Progress } from '@revisionden/core';
+import {
+  hasPowers,
+  needsPowerKey,
+  showsPowers,
+  type LearnItem,
+  type Progress,
+} from '@revisionden/core';
 import { Button } from '../../components/Button';
 import { MathText } from '../../components/MathText';
+import { ShownDiagram } from '../../components/DiagramFigure';
 import { ShownProgram } from '../../components/ProgramBlock';
 import { Pill } from '../../components/Pill';
 import { ProgressBar } from '../../components/ProgressBar';
@@ -92,6 +99,7 @@ function FlashcardCheck({
       <p className="question__prompt">
         <MathText text={item.front} subject={item.topicId} />
       </p>
+      <ShownDiagram of={item} />
       <ShownProgram of={item} />
       {revealed ? (
         <>
@@ -121,22 +129,25 @@ function FlashcardCheck({
 /**
  * F9: a "Power" key that types ^ where the cursor is (phone keypads often have no ^), and a
  * preview of the answer with its powers raised. ² typed straight in still works. Not in
- * computing, where ^ is a real symbol and is shown as typed.
+ * computing, where ^ is a real symbol and is shown as typed. The key is only where a power may
+ * be needed (`needsPowerKey`); the preview shows wherever one is typed.
  */
 function PowerTools({
   field,
   text,
-  subject,
+  item,
   disabled,
   onChange,
 }: {
   field: RefObject<HTMLInputElement | HTMLTextAreaElement | null>;
   text: string;
-  subject: string;
+  item: Extract<LearnItem, { type: 'short_answer' | 'numeric' | 'worked_maths' }>;
   disabled: boolean;
   onChange: (draft: Draft) => void;
 }) {
-  if (!showsPowers(subject)) return null;
+  const key = needsPowerKey({ ...item, unit: item.type === 'numeric' ? item.unit : null });
+  const preview = showsPowers(item.topicId) && hasPowers(text);
+  if (!key && !preview) return null;
   function typePower() {
     const box = field.current;
     const at = box?.selectionStart ?? text.length;
@@ -147,15 +158,17 @@ function PowerTools({
   }
   return (
     <div className="power-tools">
-      <Button variant="secondary" disabled={disabled} onClick={typePower}>
-        Power{' '}
-        <span aria-hidden="true">
-          x<sup>n</sup>
-        </span>
-      </Button>
-      {hasPowers(text) && (
+      {key && (
+        <Button variant="secondary" disabled={disabled} onClick={typePower}>
+          Power{' '}
+          <span aria-hidden="true">
+            x<sup>n</sup>
+          </span>
+        </Button>
+      )}
+      {preview && (
         <p className="secondary-text answer-preview" data-testid="answer-preview">
-          Shows as: <MathText text={text} subject={subject} />
+          Shows as: <MathText text={text} subject={item.topicId} />
         </p>
       )}
     </div>
@@ -180,6 +193,7 @@ function TextAnswer({
       <p className="question__prompt">
         <MathText text={item.prompt} subject={item.topicId} />
       </p>
+      <ShownDiagram of={item} />
       <ShownProgram of={item} />
       <div className="field">
         <label className="field__label" htmlFor={id}>
@@ -203,13 +217,7 @@ function TextAnswer({
           )}
         </span>
       </div>
-      <PowerTools
-        field={field}
-        text={text}
-        subject={item.topicId}
-        disabled={disabled}
-        onChange={onChange}
-      />
+      <PowerTools field={field} text={text} item={item} disabled={disabled} onChange={onChange} />
     </div>
   );
 }
@@ -236,6 +244,7 @@ function MultipleChoiceInput({
       <legend className="question__prompt">
         <MathText text={item.prompt} subject={item.topicId} />
       </legend>
+      <ShownDiagram of={item} />
       <ShownProgram of={item} />
       <div className="answer-grid">
         {order.map((index) => {
@@ -298,6 +307,7 @@ export function ItemInput({
           <p className="question__prompt">
             <MathText text={item.prompt} subject={item.topicId} />
           </p>
+          <ShownDiagram of={item} />
           <ShownProgram of={item} />
           <label className="field">
             <span className="field__label">
@@ -316,7 +326,7 @@ export function ItemInput({
             <PowerTools
               field={working}
               text={text}
-              subject={item.topicId}
+              item={item}
               disabled={disabled}
               onChange={onChange}
             />
@@ -334,6 +344,7 @@ export function ItemInput({
     case 'area_model':
       return (
         <>
+          <ShownDiagram of={item} />
           <ShownProgram of={item} />
           <AreaModelStep item={item} draft={text} disabled={disabled} onChange={onChange} />
         </>

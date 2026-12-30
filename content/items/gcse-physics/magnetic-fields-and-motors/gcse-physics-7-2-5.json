@@ -1,0 +1,222 @@
+[
+  {
+    "id": "gcse-physics-7-2-5-0101",
+    "topic": "gcse-physics-7-2-5",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-7-2-5-lp-electric-motors",
+    "expected_seconds": 90,
+    "prompt": "The coil of an electric motor carries a current in a magnetic field. The forces on two opposite sides of the coil make it turn. Why do these forces act in opposite directions?",
+    "options": [
+      "The magnetic field is only present on one side of the coil.",
+      "The current flows in opposite directions in the two sides.",
+      "One side of the coil is always heavier than the other side.",
+      "The current is much larger in one side than in the other."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "Follow the current around the coil. What is different about the two sides?",
+    "explanation": "The current goes along one side of the coil and comes back along the other. The two currents are in opposite directions in the same magnetic field, so the two forces are in opposite directions.",
+    "relies_on": ["gcse-physics-result-electric-motors"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.2.5",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 41)",
+        "quote": "explain how this force is used to cause rotation in electric motors.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:02:38Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:46:11Z",
+          "notes": "The product owner was given all 15 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-7-2-5-0102",
+    "topic": "gcse-physics-7-2-5",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-7-2-5-lp-electric-motors",
+    "expected_seconds": 60,
+    "prompt": "In a simple direct current motor, a split-ring commutator reverses something in the coil every half turn. What does it reverse?",
+    "answer": {
+      "accepted": [
+        "current",
+        "the current",
+        "electric current",
+        "the electric current",
+        "it is the current",
+        "it's the current",
+        "it’s the current",
+        "it reverses the current",
+        "reverses the current",
+        "the current in the coil",
+        "the direction of the current",
+        "direction of the current",
+        "direction of current",
+        "current direction",
+        "the current direction",
+        "it reverses the direction of the current",
+        "the direction of the current in the coil",
+        "it reverses the current in the coil"
+      ]
+    },
+    "marks": 1,
+    "hint": "What flows through the split ring into the coil?",
+    "explanation": "The split-ring commutator reverses the current in the coil every half turn. This keeps the coil turning in the same direction.",
+    "relies_on": ["gcse-physics-result-electric-motors"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.2.5",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 41)",
+        "quote": "explain how this force is used to cause rotation in electric motors.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:02:38Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:46:11Z",
+          "notes": "The product owner was given all 15 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-7-2-5-0103",
+    "topic": "gcse-physics-7-2-5",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-7-2-5-lp-electric-motors",
+    "expected_seconds": 60,
+    "prompt": "The coil of a small direct current motor with permanent magnets turns clockwise. A student swaps over the two connections to the battery. Does the coil now turn clockwise or anticlockwise?",
+    "answer": {
+      "accepted": [
+        "anticlockwise",
+        "it is anticlockwise",
+        "it's anticlockwise",
+        "it’s anticlockwise",
+        "anti-clockwise",
+        "it is anti-clockwise",
+        "it's anti-clockwise",
+        "it’s anti-clockwise",
+        "anti clockwise",
+        "it is anti clockwise",
+        "it's anti clockwise",
+        "it’s anti clockwise",
+        "counterclockwise",
+        "it is counterclockwise",
+        "it's counterclockwise",
+        "it’s counterclockwise",
+        "counter-clockwise",
+        "it is counter-clockwise",
+        "it's counter-clockwise",
+        "it’s counter-clockwise",
+        "counter clockwise",
+        "it is counter clockwise",
+        "it's counter clockwise",
+        "it’s counter clockwise",
+        "it turns anticlockwise",
+        "turns anticlockwise",
+        "it turns anti-clockwise",
+        "it turns anti clockwise",
+        "the coil turns anticlockwise",
+        "it now turns anticlockwise",
+        "in an anticlockwise direction",
+        "it rotates anticlockwise"
+      ]
+    },
+    "marks": 1,
+    "hint": "What happens to the current when the connections are swapped? What does that do to the forces?",
+    "explanation": "Swapping the connections reverses the current in the coil, so the forces on its sides reverse. The coil turns the other way, which is anticlockwise.",
+    "relies_on": ["gcse-physics-result-electric-motors"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.2.5",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 41)",
+        "quote": "explain how this force is used to cause rotation in electric motors.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:02:38Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:46:11Z",
+          "notes": "The product owner was given all 15 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  }
+]

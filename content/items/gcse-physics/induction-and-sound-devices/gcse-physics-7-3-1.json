@@ -1,0 +1,472 @@
+[
+  {
+    "id": "gcse-physics-7-3-1-0101",
+    "topic": "gcse-physics-7-3-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-7-3-1-lp-induced-potential-difference",
+    "expected_seconds": 75,
+    "prompt": "A bar magnet is at rest inside a coil of wire. The coil is connected to a sensitive voltmeter, which reads zero. Which action would make the voltmeter show a reading?",
+    "options": [
+      "Leaving the magnet at rest in the coil for longer",
+      "Pulling the magnet quickly out of the coil",
+      "Moving the magnet and the coil along together",
+      "Warming the coil gently with the magnet at rest"
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "What has to happen to the magnetic field through the coil?",
+    "explanation": "A potential difference is induced only when the magnetic field through the coil changes. Pulling the magnet out changes the field. In the other actions, the field through the coil stays the same.",
+    "relies_on": ["gcse-physics-result-induced-potential-difference"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.3.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 42)",
+        "quote": "recall that a change in the magnetic field around a conductor can give rise to an induced potential difference across its ends, which could drive a current, generating a magnetic field that would oppose the original change; hence explain how this effect is used in an alternator to generate a.c.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:06:16Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:48:50Z",
+          "notes": "The product owner was given all 11 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-7-3-1-0102",
+    "topic": "gcse-physics-7-3-1",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-7-3-1-lp-induced-potential-difference",
+    "expected_seconds": 60,
+    "prompt": "When the north pole of a magnet is pushed into a coil, the needle of a voltmeter connected to the coil moves to the right of zero. The north pole is then pulled back out in the opposite direction. Which way from zero does the needle move now?",
+    "answer": {
+      "accepted": [
+        "left",
+        "to the left",
+        "the left",
+        "it moves left",
+        "it moves to the left",
+        "moves to the left",
+        "moves left",
+        "it is left",
+        "leftwards",
+        "to the left side",
+        "left side"
+      ]
+    },
+    "marks": 1,
+    "hint": "What happens to the induced potential difference when the change is reversed?",
+    "explanation": "Pulling the magnet out reverses the change in the magnetic field, so the induced potential difference is reversed. The needle moves to the left.",
+    "relies_on": ["gcse-physics-result-induced-potential-difference"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.3.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 42)",
+        "quote": "recall that a change in the magnetic field around a conductor can give rise to an induced potential difference across its ends, which could drive a current, generating a magnetic field that would oppose the original change; hence explain how this effect is used in an alternator to generate a.c.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:06:16Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:48:50Z",
+          "notes": "The product owner was given all 11 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-7-3-1-0103",
+    "topic": "gcse-physics-7-3-1",
+    "type": "multiple_choice",
+    "difficulty": 4,
+    "learning_point": "gcse-physics-7-3-1-lp-induced-potential-difference",
+    "expected_seconds": 120,
+    "prompt": "The north pole of a magnet is pushed towards one end of a coil that is part of a complete circuit. The induced current makes the coil act as a magnet. Which pole forms at the end of the coil nearest the magnet?",
+    "options": [
+      "A north pole, which repels the magnet",
+      "A north pole, which attracts the magnet",
+      "A south pole, which attracts the magnet",
+      "A south pole, which repels the magnet"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "The magnetic field of the induced current opposes the change that caused it. The change is the magnet moving closer.",
+    "explanation": "The field of the induced current opposes the change, so the coil pushes the approaching magnet away. Like poles repel, so a north pole forms at the near end.",
+    "relies_on": [
+      "gcse-physics-result-induced-potential-difference",
+      "gcse-physics-result-magnets"
+    ],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.3.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 42)",
+        "quote": "recall that a change in the magnetic field around a conductor can give rise to an induced potential difference across its ends, which could drive a current, generating a magnetic field that would oppose the original change; hence explain how this effect is used in an alternator to generate a.c.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:06:16Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:48:50Z",
+          "notes": "The product owner was given all 11 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-7-3-1-0104",
+    "topic": "gcse-physics-7-3-1",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-7-3-1-lp-alternators",
+    "expected_seconds": 45,
+    "prompt": "Does an alternator generate an alternating current or a direct current?",
+    "answer": {
+      "accepted": [
+        "alternating",
+        "alternating current",
+        "an alternating current",
+        "a.c.",
+        "ac",
+        "a.c",
+        "AC",
+        "a.c. current",
+        "ac current",
+        "it is alternating",
+        "it's alternating",
+        "it’s alternating",
+        "it is an alternating current",
+        "it is ac",
+        "it is a.c.",
+        "it generates alternating current",
+        "it generates an alternating current",
+        "it generates ac",
+        "it generates a.c."
+      ]
+    },
+    "marks": 1,
+    "hint": "Look closely at the word \"alternator\".",
+    "explanation": "An alternator generates an alternating current, because the potential difference induced across its coil keeps reversing.",
+    "relies_on": ["gcse-physics-result-alternators-and-dynamos"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.3.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 42)",
+        "quote": "recall that a change in the magnetic field around a conductor can give rise to an induced potential difference across its ends, which could drive a current, generating a magnetic field that would oppose the original change; hence explain how this effect is used in an alternator to generate a.c.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:06:16Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:48:50Z",
+          "notes": "The product owner was given all 11 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-7-3-1-0105",
+    "topic": "gcse-physics-7-3-1",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-7-3-1-lp-alternators",
+    "expected_seconds": 90,
+    "prompt": "The coil of an alternator turns at a steady rate in a magnetic field. Why does the induced potential difference keep reversing?",
+    "options": [
+      "The coil stops and changes its direction after every half turn.",
+      "The magnet swaps its north and south poles after every half turn.",
+      "The coil gets hotter as it turns, so its resistance keeps changing.",
+      "Each side of the coil crosses the field one way, then the other."
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "Follow one side of the coil through a complete turn.",
+    "explanation": "During a turn, each side of the coil moves across the field in one direction and then, half a turn later, in the opposite direction. So the induced potential difference reverses every half turn.",
+    "relies_on": ["gcse-physics-result-alternators-and-dynamos"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.3.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 42)",
+        "quote": "recall that a change in the magnetic field around a conductor can give rise to an induced potential difference across its ends, which could drive a current, generating a magnetic field that would oppose the original change; hence explain how this effect is used in an alternator to generate a.c.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:06:16Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:48:50Z",
+          "notes": "The product owner was given all 11 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-7-3-1-0106",
+    "topic": "gcse-physics-7-3-1",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-7-3-1-lp-alternators",
+    "expected_seconds": 60,
+    "prompt": "An engineer turns the coil of an alternator faster. Nothing else is changed. Does the maximum induced potential difference increase, decrease or stay the same?",
+    "answer": {
+      "accepted": [
+        "increase",
+        "increases",
+        "it increases",
+        "it will increase",
+        "increased",
+        "it is increased",
+        "it gets larger",
+        "gets larger",
+        "larger",
+        "it gets bigger",
+        "gets bigger",
+        "bigger",
+        "it becomes larger",
+        "becomes larger",
+        "it is larger",
+        "it goes up",
+        "goes up",
+        "it gets higher",
+        "higher",
+        "it rises",
+        "rises",
+        "the maximum potential difference increases"
+      ]
+    },
+    "marks": 1,
+    "hint": "What does a faster change in the magnetic field do to the induced potential difference?",
+    "explanation": "Turning the coil faster makes the magnetic field through it change faster, so the maximum induced potential difference increases.",
+    "relies_on": ["gcse-physics-result-alternators-and-dynamos"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.3.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 42)",
+        "quote": "recall that a change in the magnetic field around a conductor can give rise to an induced potential difference across its ends, which could drive a current, generating a magnetic field that would oppose the original change; hence explain how this effect is used in an alternator to generate a.c.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:06:16Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:48:50Z",
+          "notes": "The product owner was given all 11 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-7-3-1-0107",
+    "topic": "gcse-physics-7-3-1",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-7-3-1-lp-alternators",
+    "expected_seconds": 60,
+    "prompt": "A dynamo has a split-ring commutator, which swaps over its connections to the circuit every half turn. Is the current that it supplies to the circuit alternating or direct?",
+    "answer": {
+      "accepted": [
+        "direct",
+        "direct current",
+        "a direct current",
+        "d.c.",
+        "dc",
+        "d.c",
+        "DC",
+        "dc current",
+        "d.c. current",
+        "it is direct",
+        "it's direct",
+        "it’s direct",
+        "it is a direct current",
+        "it is dc",
+        "it is d.c."
+      ]
+    },
+    "marks": 1,
+    "hint": "Does swapping the connections let the current in the circuit reverse?",
+    "explanation": "The induced potential difference in the coil reverses every half turn, but the connections are swapped at the same time. So the current in the circuit always flows in the same direction: it is a direct current.",
+    "relies_on": ["gcse-physics-result-alternators-and-dynamos"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.3.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 42)",
+        "quote": "recall that a change in the magnetic field around a conductor can give rise to an induced potential difference across its ends, which could drive a current, generating a magnetic field that would oppose the original change; hence explain how this effect is used in an alternator to generate a.c.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:06:16Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:48:50Z",
+          "notes": "The product owner was given all 11 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  }
+]

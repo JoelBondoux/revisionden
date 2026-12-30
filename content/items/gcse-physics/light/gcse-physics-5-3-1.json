@@ -1,0 +1,383 @@
+[
+  {
+    "id": "gcse-physics-5-3-1-0101",
+    "topic": "gcse-physics-5-3-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-5-3-1-lp-reflection-and-refraction",
+    "expected_seconds": 75,
+    "prompt": "A ray of light hits a flat mirror. The angle between the ray and the surface of the mirror is 35°. Calculate the angle of reflection. Give your answer in degrees (°).",
+    "diagram_ref": "gcse-physics-5-3-1-0101-diagram",
+    "answer": {
+      "value": "55",
+      "unit": "°"
+    },
+    "verify": {
+      "expression": "90-35"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for 90 − 35", "A1 for 55"],
+    "hint": "The angle of incidence is measured from the normal, not from the mirror.",
+    "explanation": "The normal is at 90° to the mirror, so the angle of incidence is 90 − 35 = 55°. The angle of reflection equals the angle of incidence, so it is also 55°.",
+    "relies_on": ["gcse-physics-result-reflection-and-refraction"],
+    "source_ref": "DfE GCSE physics subject content DfE-P5.3.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 39)",
+        "quote": "use ray diagrams to illustrate reflection, refraction and the similarities and differences between convex and concave lenses (qualitative only).",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T18:36:35Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T18:36:35Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:46:04Z",
+          "notes": "The product owner was given all 17 questions in full with their answers and approved the set on 2026-12-29 with changes to three questions and some typed answers, which were made."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-5-3-1-0102",
+    "topic": "gcse-physics-5-3-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-5-3-1-lp-reflection-and-refraction",
+    "expected_seconds": 75,
+    "prompt": "Light travels more slowly in glass than in air. A ray in air meets the surface of a glass block with an angle of incidence of 40°. Which of these could be the angle of refraction?",
+    "diagram_ref": "gcse-physics-5-3-1-0102-diagram",
+    "options": ["25°", "40°", "50°", "65°"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Does the ray bend towards the normal or away from it when it slows down?",
+    "explanation": "The light slows down as it enters the glass, so the ray bends towards the normal. The angle of refraction must be smaller than 40°, so it could be 25°.",
+    "relies_on": ["gcse-physics-result-reflection-and-refraction"],
+    "source_ref": "DfE GCSE physics subject content DfE-P5.3.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 39)",
+        "quote": "use ray diagrams to illustrate reflection, refraction and the similarities and differences between convex and concave lenses (qualitative only).",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T18:36:35Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:46:04Z",
+          "notes": "The product owner was given all 17 questions in full with their answers and approved the set on 2026-12-29 with changes to three questions and some typed answers, which were made."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-5-3-1-0103",
+    "topic": "gcse-physics-5-3-1",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-5-3-1-lp-reflection-and-refraction",
+    "expected_seconds": 60,
+    "prompt": "When a ray of light leaves a plastic block and enters the air, it speeds up. The ray was not travelling along the normal. Does it bend towards the normal or away from the normal?",
+    "answer": {
+      "accepted": [
+        "away from the normal",
+        "away from normal",
+        "away from it",
+        "away",
+        "it bends away from the normal",
+        "it bends away",
+        "bends away from the normal",
+        "bends away",
+        "the ray bends away from the normal"
+      ]
+    },
+    "marks": 1,
+    "hint": "It does the opposite of a ray that slows down.",
+    "explanation": "The ray speeds up as it enters the air, so it bends away from the normal. The angle of refraction is larger than the angle of incidence.",
+    "relies_on": ["gcse-physics-result-reflection-and-refraction"],
+    "source_ref": "DfE GCSE physics subject content DfE-P5.3.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 39)",
+        "quote": "use ray diagrams to illustrate reflection, refraction and the similarities and differences between convex and concave lenses (qualitative only).",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T18:36:35Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:46:04Z",
+          "notes": "The product owner was given all 17 questions in full with their answers and approved the set on 2026-12-29 with changes to three questions and some typed answers, which were made."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-5-3-1-0104",
+    "topic": "gcse-physics-5-3-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-5-3-1-lp-lenses",
+    "expected_seconds": 60,
+    "prompt": "Rays of light travel parallel to the axis of a concave lens and pass through it. What happens to the rays?",
+    "diagram_ref": "gcse-physics-5-3-1-0104-diagram",
+    "options": [
+      "They come together and meet at the principal focus of the lens.",
+      "They spread out and seem to come from the principal focus.",
+      "They stay parallel but all travel in a new direction.",
+      "They spread out at first and then meet on the other side."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "Picture the shape of the lens: it is thinner in the middle than at the edges.",
+    "explanation": "A concave lens spreads parallel rays out. If the rays are traced backwards, they seem to come from the principal focus. A convex lens would bring them together instead.",
+    "relies_on": ["gcse-physics-result-convex-and-concave-lenses"],
+    "source_ref": "DfE GCSE physics subject content DfE-P5.3.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 39)",
+        "quote": "use ray diagrams to illustrate reflection, refraction and the similarities and differences between convex and concave lenses (qualitative only).",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T18:36:35Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:46:04Z",
+          "notes": "The product owner was given all 17 questions in full with their answers and approved the set on 2026-12-29 with changes to three questions and some typed answers, which were made (this question was one of them)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-5-3-1-0105",
+    "topic": "gcse-physics-5-3-1",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-5-3-1-lp-lenses",
+    "expected_seconds": 90,
+    "prompt": "Rays of light travelling parallel to the axis of a convex lens meet 12 cm from the centre of the lens. An object is then placed 8 cm from the lens. Is the image of the object real or virtual?",
+    "diagram_ref": "gcse-physics-5-3-1-0105-diagram",
+    "answer": {
+      "accepted": [
+        "virtual",
+        "a virtual image",
+        "virtual image",
+        "it is virtual",
+        "it's virtual",
+        "it’s virtual",
+        "the image is virtual",
+        "it is a virtual image"
+      ]
+    },
+    "marks": 1,
+    "hint": "First work out the focal length of the lens. Is the object closer than that?",
+    "explanation": "The rays meet at the principal focus, so the focal length is 12 cm. The object is only 8 cm away, which is closer than the focal length, so the image is virtual.",
+    "relies_on": ["gcse-physics-result-convex-and-concave-lenses"],
+    "source_ref": "DfE GCSE physics subject content DfE-P5.3.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 39)",
+        "quote": "use ray diagrams to illustrate reflection, refraction and the similarities and differences between convex and concave lenses (qualitative only).",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T18:36:35Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:46:04Z",
+          "notes": "The product owner was given all 17 questions in full with their answers and approved the set on 2026-12-29 with changes to three questions and some typed answers, which were made (this question was one of them)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-5-3-1-0106",
+    "topic": "gcse-physics-5-3-1",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-5-3-1-lp-lenses",
+    "expected_seconds": 60,
+    "prompt": "Using one lens, a student makes a sharp image of a bright window on a sheet of paper. Is the lens convex or concave?",
+    "answer": {
+      "accepted": [
+        "convex",
+        "a convex lens",
+        "convex lens",
+        "it is convex",
+        "it's convex",
+        "it’s convex",
+        "the lens is convex",
+        "it is a convex lens",
+        "converging",
+        "a converging lens",
+        "converging lens",
+        "it is converging",
+        "it is a converging lens"
+      ]
+    },
+    "marks": 1,
+    "hint": "An image on paper is a real image. Which type of lens can make one?",
+    "explanation": "Rays of light meet at the paper, so the image is real. A concave lens always forms a virtual image of an object, so the lens must be convex.",
+    "relies_on": ["gcse-physics-result-convex-and-concave-lenses"],
+    "source_ref": "DfE GCSE physics subject content DfE-P5.3.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 39)",
+        "quote": "use ray diagrams to illustrate reflection, refraction and the similarities and differences between convex and concave lenses (qualitative only).",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T18:36:35Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:46:04Z",
+          "notes": "The product owner was given all 17 questions in full with their answers and approved the set on 2026-12-29 with changes to three questions and some typed answers, which were made (this question was one of them)."
+        }
+      ]
+    }
+  }
+]

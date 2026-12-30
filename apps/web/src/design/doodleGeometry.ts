@@ -224,28 +224,46 @@ export function convexHull(points: readonly Point[]): Point[] {
   return [...lower.slice(0, -1), ...upper.slice(0, -1)];
 }
 
-function segmentDistance(p: Point, a: Point, b: Point): number {
-  const [dx, dy] = [b.x - a.x, b.y - a.y];
+/** The squared distance from a point to a line segment (squared, so the loop needs no root). */
+function segmentDistanceSquared(p: Point, a: Point, b: Point): number {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
   const len = dx * dx + dy * dy;
   const t = len === 0 ? 0 : Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / len));
-  return Math.hypot(p.x - (a.x + t * dx), p.y - (a.y + t * dy));
+  const x = p.x - (a.x + t * dx);
+  const y = p.y - (a.y + t * dy);
+  return x * x + y * y;
+}
+
+/** True when some edge of `poly` has all of `a` on one side and all of `b` on the other. */
+function separates(poly: readonly Point[], a: readonly Point[], b: readonly Point[]): boolean {
+  for (let i = 0; i < poly.length; i++) {
+    const p = poly[i]!;
+    const q = poly[i + 1 === poly.length ? 0 : i + 1]!;
+    const nx = q.y - p.y;
+    const ny = p.x - q.x;
+    let aMin = Infinity;
+    let aMax = -Infinity;
+    for (const v of a) {
+      const d = v.x * nx + v.y * ny;
+      if (d < aMin) aMin = d;
+      if (d > aMax) aMax = d;
+    }
+    let bMin = Infinity;
+    let bMax = -Infinity;
+    for (const v of b) {
+      const d = v.x * nx + v.y * ny;
+      if (d < bMin) bMin = d;
+      if (d > bMax) bMax = d;
+    }
+    if (aMax < bMin || bMax < aMin) return true;
+  }
+  return false;
 }
 
 /** True when two convex outlines overlap or touch (separating axis test). */
-function overlaps(a: readonly Point[], b: readonly Point[]): boolean {
-  for (const poly of [a, b]) {
-    for (let i = 0; i < poly.length; i++) {
-      const p = poly[i]!;
-      const q = poly[(i + 1) % poly.length]!;
-      const [nx, ny] = [q.y - p.y, p.x - q.x];
-      const project = (s: readonly Point[]) => s.map((v) => v.x * nx + v.y * ny);
-      const pa = project(a);
-      const pb = project(b);
-      if (Math.max(...pa) < Math.min(...pb) || Math.max(...pb) < Math.min(...pa)) return false;
-    }
-  }
-  return true;
-}
+const overlaps = (a: readonly Point[], b: readonly Point[]): boolean =>
+  !separates(a, a, b) && !separates(b, a, b);
 
 /** The gap between two convex outlines: 0 when they touch or overlap. */
 export function clearance(a: readonly Point[], b: readonly Point[]): number {
@@ -257,11 +275,12 @@ export function clearance(a: readonly Point[], b: readonly Point[]): number {
   ] as const) {
     for (const p of from) {
       for (let i = 0; i < to.length; i++) {
-        best = Math.min(best, segmentDistance(p, to[i]!, to[(i + 1) % to.length]!));
+        const next = to[i + 1 === to.length ? 0 : i + 1]!;
+        best = Math.min(best, segmentDistanceSquared(p, to[i]!, next));
       }
     }
   }
-  return best;
+  return Math.sqrt(best);
 }
 
 /** Every stroke a motif's markup draws, in the motif's own units (circles as closed loops). */
