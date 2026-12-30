@@ -632,8 +632,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   has to be run on them.
 - GCSE Physics magnetic fields and motors (S8, 2026-12-30): 15 draft items in
   `content/items/gcse-physics/magnetic-fields-and-motors/` on DfE-P7.1.2 (3), 7.1.3 (3), 7.2.1 (3), 7.2.2
-  (3), 7.2.5 (3, Higher only), awaiting the owner's approval. They rest on five more definition results,
-  also awaiting approval: `gcse-physics-result-magnetic-fields`,
+  (3), 7.2.5 (3, Higher only). The owner approved all 15 and the five definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run: `gcse-physics-result-magnetic-fields`,
   `gcse-physics-result-compasses-and-the-earth`, `gcse-physics-result-field-around-a-wire`,
   `gcse-physics-result-solenoids`, `gcse-physics-result-electric-motors`. The quote checker still has to be
   run on them.

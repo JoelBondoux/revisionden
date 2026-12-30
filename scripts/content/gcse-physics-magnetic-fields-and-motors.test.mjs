@@ -22,6 +22,10 @@ test('the physics magnetic fields and motors set has fifteen draft questions, ea
   for (const i of setItems()) {
     counts[i.topic] = (counts[i.topic] ?? 0) + 1;
     assert.equal(i.verification.status, 'draft', i.id);
+    assert.ok(
+      i.verification.checks.some((c) => c.name === 'human-approval' && c.result === 'pass'),
+      `${i.id}: human-approval`,
+    );
     if (i.type === 'numeric')
       assert.ok(
         i.verification.checks.some((c) => c.name === 'maths-engine' && c.result === 'pass'),
@@ -105,7 +109,7 @@ const DEFINITIONS = {
     'A simple electric motor has a coil of wire that carries a current in a magnetic field. The current flows in opposite directions in the two opposite sides of the coil, so the forces on these two sides act in opposite directions. The two forces make the coil turn. In a direct current motor, a split-ring commutator reverses the current in the coil every half turn, so the coil keeps turning in the same direction. Reversing either the supply connections or the magnetic field makes the motor turn the other way.',
 };
 
-test('the five magnetic fields and motors definitions keep their words and wait for the owner', () => {
+test('the five magnetic fields and motors definitions keep the words the owner approved', () => {
   const { results } = content.standardResults.find((r) => r.data.subject === 'gcse-physics').data;
   for (const [id, statement] of Object.entries(DEFINITIONS)) {
     const r = results.find((x) => x.id === id);
@@ -114,9 +118,9 @@ test('the five magnetic fields and motors definitions keep their words and wait 
     assert.equal(r.needs_human_approval, true);
     const passed = (name) =>
       r.verification.checks.some((c) => c.name === name && c.result === 'pass');
-    // Verified only when the owner has approved it and the quote checker has read the DfE document.
-    const verified = passed('human-approval') && passed('quote-check');
-    assert.equal(r.verification.status, verified ? 'verified' : 'draft', id);
+    assert.ok(passed('human-approval'), id);
+    // Approved, but not verified until the quote checker has read the DfE document.
+    assert.equal(r.verification.status, passed('quote-check') ? 'verified' : 'draft', id);
   }
 });
 
