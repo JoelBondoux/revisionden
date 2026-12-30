@@ -432,8 +432,8 @@
     },
     "marks": 3,
     "mark_scheme": [
-      "B1 for 3p + 2r = 390 and p + 2r = 190",
-      "M1 for a correct method to eliminate one variable, for example subtracting to get 2p = 200",
+      "M1 for comparing the two costs, or for 3p + 2r = 390 and p + 2r = 190",
+      "M1 for 2 pens = 390 - 190 = 200",
       "A1 for 100"
     ],
     "explanation": "Write 3p + 2r = 390 and p + 2r = 190. Subtract the second from the first: the rulers cancel and 2p = 200, so p = 100. One pen costs 100 pence.",
@@ -472,7 +472,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A21). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A21). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run. Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the model checks below ran before the change and have not been re-run.",
           "at": "2026-11-25T17:31:58Z"
         },
         {

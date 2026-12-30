@@ -9,8 +9,13 @@
     "expected_seconds": 40,
     "prompt": "A triangle has sides of 8 cm and 11 cm with an angle of 30° between them. Work out its area.",
     "diagram_ref": "gcse-maths-h-g23-0101-diagram",
-    "answer": { "value": "22", "unit": "cm²" },
-    "verify": { "expression": "1/2 * 8 * 11 * sin(pi/6)" },
+    "answer": {
+      "value": "22",
+      "unit": "cm²"
+    },
+    "verify": {
+      "expression": "1/2 * 8 * 11 * sin(pi/6)"
+    },
     "marks": 1,
     "explanation": "Area = 1/2 ab sin C = 1/2 × 8 × 11 × sin 30° = 44 × 0.5 = 22 cm².",
     "hint": "Use the two sides and the angle between them.",
@@ -109,8 +114,14 @@
     "learning_point": "gcse-maths-h-g23-lp-area-trig",
     "expected_seconds": 45,
     "prompt": "A triangle has sides of 6 cm and 9 cm with an angle of 50° between them. Work out its area. Give your answer correct to 2 decimal places.",
-    "answer": { "value": "20.68", "unit": "cm²", "decimal_places": 2 },
-    "verify": { "expression": "1/2 * 6 * 9 * sin(50*pi/180)" },
+    "answer": {
+      "value": "20.68",
+      "unit": "cm²",
+      "decimal_places": 2
+    },
+    "verify": {
+      "expression": "1/2 * 6 * 9 * sin(50*pi/180)"
+    },
     "marks": 1,
     "explanation": "Area = 1/2 × 6 × 9 × sin 50° = 27 × 0.766… = 20.683… ≈ 20.68 cm².",
     "hint": "Half of the product of the two sides, times the sine of the angle between them.",
@@ -209,8 +220,14 @@
     "learning_point": "gcse-maths-h-g23-lp-area-trig",
     "expected_seconds": 45,
     "prompt": "A triangle has sides of 12 cm and 7 cm with an angle of 110° between them. Work out its area. Give your answer correct to 2 decimal places.",
-    "answer": { "value": "39.47", "unit": "cm²", "decimal_places": 2 },
-    "verify": { "expression": "1/2 * 12 * 7 * sin(110*pi/180)" },
+    "answer": {
+      "value": "39.47",
+      "unit": "cm²",
+      "decimal_places": 2
+    },
+    "verify": {
+      "expression": "1/2 * 12 * 7 * sin(110*pi/180)"
+    },
     "marks": 1,
     "explanation": "Area = 1/2 × 12 × 7 × sin 110° = 42 × 0.9396… = 39.467… ≈ 39.47 cm².",
     "hint": "The formula works for obtuse angles too.",
@@ -309,8 +326,14 @@
     "learning_point": "gcse-maths-h-g23-lp-area-trig",
     "expected_seconds": 50,
     "prompt": "An equilateral triangle has sides of 6 cm. Work out its area. Give your answer correct to 1 decimal place.",
-    "answer": { "value": "15.6", "unit": "cm²", "decimal_places": 1 },
-    "verify": { "expression": "1/2 * 6 * 6 * sin(pi/3)" },
+    "answer": {
+      "value": "15.6",
+      "unit": "cm²",
+      "decimal_places": 1
+    },
+    "verify": {
+      "expression": "1/2 * 6 * 6 * sin(pi/3)"
+    },
     "marks": 1,
     "explanation": "Every angle is 60°. Area = 1/2 × 6 × 6 × sin 60° = 18 × √3/2 = 9√3 = 15.588… ≈ 15.6 cm².",
     "hint": "Every angle of an equilateral triangle is the same. What is it?",
@@ -413,12 +436,18 @@
     "learning_point": "gcse-maths-h-g23-lp-reverse",
     "expected_seconds": 100,
     "prompt": "A triangle has an area of 30 cm². Two of its sides are 10 cm and b cm, with an angle of 30° between them. Work out b.",
-    "answer": { "solutions": ["12"] },
-    "verify": { "method": "solve", "equation": "(1/2)*10*b*sin(pi/6) = 30", "variable": "b" },
+    "answer": {
+      "solutions": ["12"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "(1/2)*10*b*sin(pi/6) = 30",
+      "variable": "b"
+    },
     "steps": ["(1/2)*10*b*(1/2) = 30", "5*b/2 = 30", "b = 12"],
     "marks": 2,
     "mark_scheme": ["M1 for 1/2 × 10 × b × sin 30° = 30", "A1 for b = 12"],
-    "explanation": "Area = 1/2 ab sin C, so 1/2 × 10 × b × 1/2 = 30. That is 2.5b = 30, so b = 12 cm.",
+    "explanation": "Area = 1/2 ab sin C, so 1/2 × 10 × b × 1/2 = 30. That is 2.5b = 30, so b = 12.",
     "hint": "Put the values into the area formula and solve for b.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference G23",
     "checked_by": ["maths-engine", "author"],
@@ -453,7 +482,12 @@
       {
         "statement": "sin 30° = 1/2",
         "ask": "What is the exact value of sin 30°?",
-        "engine": { "kind": "trig_value", "function": "sin", "degrees": 30, "value": "1/2" }
+        "engine": {
+          "kind": "trig_value",
+          "function": "sin",
+          "degrees": 30,
+          "value": "1/2"
+        }
       }
     ],
     "verification": {
@@ -465,7 +499,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S4 2026-11-27",
           "result": "pass",
-          "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec G23). Answer backed by the maths engine (answer and every step). Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Decision 0009: the standard fact it uses is listed in facts for the fact-check stage.",
+          "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec G23). Answer backed by the maths engine (answer and every step). Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Decision 0009: the standard fact it uses is listed in facts for the fact-check stage. Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the model checks below ran before the change and have not been re-run.",
           "at": "2026-11-27T12:00:00Z"
         },
         {
@@ -521,7 +555,9 @@
     "expected_seconds": 60,
     "prompt": "A triangle has sides of 8 cm and 10 cm and an area of 20 cm². The angle C between these sides is acute. Work out C.",
     "options": ["30°", "150°", "60°", "45°"],
-    "answer": { "option": 0 },
+    "answer": {
+      "option": 0
+    },
     "marks": 1,
     "explanation": "1/2 × 8 × 10 × sin C = 20, so 40 sin C = 20 and sin C = 0.5. C = 30°.",
     "hint": "Rearrange the area formula to find sin C.",
@@ -613,7 +649,9 @@
     "expected_seconds": 25,
     "prompt": "Which expression gives the area of a triangle with sides a and b and angle C between them?",
     "options": ["½(a + b) sin C", "½ab cos C", "ab sin C", "½ab sin C"],
-    "answer": { "option": 3 },
+    "answer": {
+      "option": 3
+    },
     "marks": 1,
     "explanation": "The area of any triangle is ½ab sin C, using two sides and the angle between them.",
     "hint": "It looks like \"half base times height\" with the height replaced by b sin C.",
@@ -975,7 +1013,9 @@
     "expected_seconds": 60,
     "prompt": "A triangle has sides of 9 cm and 12 cm and an area of 27 cm². The angle C between these sides is acute. What is angle C?",
     "options": ["30°", "150°", "60°", "45°"],
-    "answer": { "option": 0 },
+    "answer": {
+      "option": 0
+    },
     "marks": 1,
     "explanation": "1/2 × 9 × 12 × sin C = 27, so 54 sin C = 27 and sin C = 0.5. The acute angle with sine 0.5 is 30° (150° also has sine 0.5 but is obtuse).",
     "hint": "Rearrange the area formula to find sin C.",
@@ -1066,8 +1106,14 @@
     "learning_point": "gcse-maths-h-g23-lp-reverse",
     "expected_seconds": 300,
     "prompt": "In triangle ABC, AB = 8 cm, angle ABC = 30° and the area is 30 cm². Work out the length of AC. Give your answer correct to 2 decimal places.",
-    "answer": { "value": "9.01", "decimal_places": 2, "unit": "cm" },
-    "verify": { "expression": "sqrt(64 + 225 - 240*cos(pi/6))" },
+    "answer": {
+      "value": "9.01",
+      "decimal_places": 2,
+      "unit": "cm"
+    },
+    "verify": {
+      "expression": "sqrt(64 + 225 - 240*cos(pi/6))"
+    },
     "marks": 4,
     "mark_scheme": [
       "M1 for ½ × 8 × BC × sin 30° = 30",

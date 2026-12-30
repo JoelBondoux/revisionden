@@ -7,8 +7,12 @@
     "learning_point": "gcse-maths-h-a25-lp-linear-nth",
     "expected_seconds": 45,
     "prompt": "Find an expression for the nth term of the sequence 5, 8, 11, 14, ...",
-    "answer": { "accepted": ["3n + 2", "5 + 3(n - 1)"], "any_order": true },
+    "answer": {
+      "accepted": ["3n + 2", "5 + 3(n - 1)"],
+      "any_order": true
+    },
     "marks": 2,
+    "mark_scheme": ["M1 for 3n", "A1 for 3n + 2"],
     "explanation": "The terms go up by 3, so start with 3n: 3, 6, 9, ... Add 2.",
     "hint": "Find the common difference, then compare the sequence with that number times n.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A25",
@@ -45,7 +49,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A25). Checked: 3n + 2 gives 5, 8, 11, 14 for n = 1 to 4.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A25). Checked: 3n + 2 gives 5, 8, 11, 14 for n = 1 to 4. Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the model checks below ran before the change and have not been re-run.",
           "at": "2026-11-25T18:04:52Z"
         },
         {
@@ -91,8 +95,12 @@
     "learning_point": "gcse-maths-h-a25-lp-linear-nth",
     "expected_seconds": 60,
     "prompt": "Find an expression for the nth term of the sequence 20, 16, 12, 8, ...",
-    "answer": { "accepted": ["24 - 4n", "20 - 4(n - 1)", "4(6 - n)"], "any_order": true },
+    "answer": {
+      "accepted": ["24 - 4n", "20 - 4(n - 1)", "4(6 - n)"],
+      "any_order": true
+    },
     "marks": 2,
+    "mark_scheme": ["M1 for -4n", "A1 for 24 - 4n"],
     "explanation": "The terms go down by 4 each time, so the nth term starts -4n. When n = 1, -4n = -4, and the first term is 20, so add 24: the nth term is 24 - 4n. Check: n = 2 gives 24 - 8 = 16.",
     "hint": "The terms go down by the same amount each time, so the nth term has a negative multiple of n in it.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A25",
@@ -129,7 +137,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A25). Checked: 24 - 4n gives 20, 16, 12, 8 for n = 1 to 4. Explanation added (S3-N2): written from the same cited specification point; any arithmetic in it was checked with exact fractions in Python.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A25). Checked: 24 - 4n gives 20, 16, 12, 8 for n = 1 to 4. Explanation added (S3-N2): written from the same cited specification point; any arithmetic in it was checked with exact fractions in Python. Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the model checks below ran before the change and have not been re-run.",
           "at": "2026-11-25T18:55:49Z"
         },
         {
@@ -176,7 +184,9 @@
     "expected_seconds": 25,
     "prompt": "Which is the nth term of the sequence 7, 12, 17, 22, ...?",
     "options": ["5n + 2", "5n + 7", "7n + 5", "n + 5"],
-    "answer": { "option": 0 },
+    "answer": {
+      "option": 0
+    },
     "marks": 1,
     "explanation": "The terms go up by 5, so 5n; 5 × 1 + 2 = 7.",
     "hint": "Find the common difference, then check which expression gives 7 when n = 1.",
@@ -265,6 +275,11 @@
       "any_order": true
     },
     "marks": 3,
+    "mark_scheme": [
+      "M1 for a second difference of 2",
+      "M1 for n^2 as the first part",
+      "A1 for n^2 + n"
+    ],
     "explanation": "The second difference is 2, so start with n^2: 1, 4, 9, 16, 25. What is left is 1, 2, 3, 4, 5, which is n.",
     "hint": "Find the second difference: if it is 2, start with n^2 and see what is left over.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A25",
@@ -301,7 +316,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A25). Checked: n^2 + n gives 2, 6, 12, 20, 30 for n = 1 to 5.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A25). Checked: n^2 + n gives 2, 6, 12, 20, 30 for n = 1 to 5. Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the model checks below ran before the change and have not been re-run.",
           "at": "2026-11-25T18:55:49Z"
         },
         {
@@ -347,8 +362,12 @@
     "learning_point": "gcse-maths-h-a25-lp-quadratic-nth",
     "expected_seconds": 90,
     "prompt": "Find an expression for the nth term of the quadratic sequence 4, 7, 12, 19, 28, ...",
-    "answer": { "accepted": ["n^2 + 3", "n² + 3", "n^2+3", "n²+3"], "any_order": true },
+    "answer": {
+      "accepted": ["n^2 + 3", "n² + 3", "n^2+3", "n²+3"],
+      "any_order": true
+    },
     "marks": 2,
+    "mark_scheme": ["M1 for a second difference of 2, or n^2 as the first part", "A1 for n^2 + 3"],
     "explanation": "The differences are 3, 5, 7, 9 and the second difference is 2, so the nth term starts with n^2. Subtract n^2 (1, 4, 9, 16, 25) from the terms: 3, 3, 3, 3, 3. So the nth term is n^2 + 3.",
     "hint": "Find the second difference, start with n^2, and look at what is left when you take n^2 away from each term.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A25",
@@ -385,7 +404,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A25). Checked: n^2 + 3 gives 4, 7, 12, 19, 28 for n = 1 to 5. Explanation added (S3-N2): written from the same cited specification point; any arithmetic in it was checked with exact fractions in Python.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A25). Checked: n^2 + 3 gives 4, 7, 12, 19, 28 for n = 1 to 5. Explanation added (S3-N2): written from the same cited specification point; any arithmetic in it was checked with exact fractions in Python. Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the model checks below ran before the change and have not been re-run.",
           "at": "2026-11-25T18:55:49Z"
         },
         {
@@ -432,7 +451,9 @@
     "expected_seconds": 25,
     "prompt": "Which is the nth term of the quadratic sequence 3, 9, 19, 33, 51, ...?",
     "options": ["2n^2 + 1", "n^2 + 2", "2n^2 + 2n - 1", "4n - 1"],
-    "answer": { "option": 0 },
+    "answer": {
+      "option": 0
+    },
     "marks": 1,
     "explanation": "The second difference is 4, so start with 2n^2: 2, 8, 18, 32, 50. Each term is 1 more, so 2n^2 + 1.",
     "hint": "Find the second difference: half of it is the number in front of n^2.",
@@ -516,8 +537,14 @@
     "learning_point": "gcse-maths-h-a25-lp-quadratic-nth",
     "expected_seconds": 120,
     "prompt": "The nth term of a quadratic sequence is an^2 + b. The 1st term is 5 and the 3rd term is 21. Work out a.",
-    "answer": { "solutions": ["2"] },
-    "verify": { "method": "solve", "equation": "9a + (5 - a) = 21", "variable": "a" },
+    "answer": {
+      "solutions": ["2"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "9a + (5 - a) = 21",
+      "variable": "a"
+    },
     "steps": ["9a + (5 - a) = 21", "8a + 5 = 21", "8a = 16", "a = 2"],
     "marks": 3,
     "mark_scheme": ["M1 for a + b = 5 and 9a + b = 21", "M1 for 8a = 16", "A1 for a = 2"],
@@ -1028,8 +1055,12 @@
     "learning_point": "gcse-maths-h-a25-lp-quadratic-nth",
     "expected_seconds": 300,
     "prompt": "The first four terms of a quadratic sequence are 6, 15, 28, 45. Work out the value of the first term in the sequence that is greater than 1000.",
-    "answer": { "value": "1035" },
-    "verify": { "expression": "2*22^2 + 3*22 + 1" },
+    "answer": {
+      "value": "1035"
+    },
+    "verify": {
+      "expression": "2*22^2 + 3*22 + 1"
+    },
     "marks": 4,
     "mark_scheme": [
       "M1 for nth term 2n^2 + 3n + 1",
@@ -1118,9 +1149,13 @@
     "difficulty": 3,
     "learning_point": "gcse-maths-h-a25-lp-quadratic-nth",
     "expected_seconds": 300,
-    "prompt": "Sequence A begins 3, 8, 15, 24, 35, ... Sequence B has nth term 4n + 15. For one value of n the nth terms of the two sequences are equal. Work out this value of n.",
-    "answer": { "value": "5" },
-    "verify": { "expression": "1 + sqrt(16)" },
+    "prompt": "Quadratic sequence A begins 3, 8, 15, 24, 35, ... Sequence B has nth term 4n + 15. For one value of n the nth terms of the two sequences are equal. Work out this value of n.",
+    "answer": {
+      "value": "5"
+    },
+    "verify": {
+      "expression": "1 + sqrt(16)"
+    },
     "marks": 3,
     "mark_scheme": [
       "M1 for the nth term of A: n^2 + 2n",
@@ -1163,7 +1198,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S4 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement A25; the question is original. Pitched with docs/DIFFICULTY.md at level 3: level 3 under the written guide: deduces a quadratic nth term and connects it with a second sequence by solving an equation; the steps follow one idea with the method clear, so it does not reach 4 (blind rating agreed). Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement A25; the question is original. Pitched with docs/DIFFICULTY.md at level 3: level 3 under the written guide: deduces a quadratic nth term and connects it with a second sequence by solving an equation; the steps follow one idea with the method clear, so it does not reach 4 (blind rating agreed). Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer. Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the question itself changed, so its model checks were removed and must be run again.",
           "at": "2026-12-01T12:00:00Z"
         },
         {
@@ -1173,22 +1208,6 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T10:49:06Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
-        },
-        {
-          "name": "blind-answer",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T10:51:41Z",
-          "notes": "model answered \"7\"; expected \"5\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T10:51:42Z",
-          "notes": "no problems found"
         },
         {
           "name": "maths-engine",
@@ -1209,8 +1228,12 @@
     "learning_point": "gcse-maths-h-a25-lp-quadratic-nth",
     "expected_seconds": 300,
     "prompt": "A quadratic sequence begins 2, 9, 20, 35, ... Two consecutive terms of the sequence differ by exactly 103. The smaller of these terms is the nth term. Work out n.",
-    "answer": { "value": "25" },
-    "verify": { "expression": "(103 - 3)/4" },
+    "answer": {
+      "value": "25"
+    },
+    "verify": {
+      "expression": "(103 - 3)/4"
+    },
     "marks": 4,
     "mark_scheme": [
       "M1 for the nth term 2n^2 + n - 1",

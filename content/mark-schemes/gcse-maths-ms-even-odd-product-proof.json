@@ -9,9 +9,12 @@
     },
     {
       "code": "M1",
-      "description": "Multiplies them to get 4mn + 2m (or an equivalent expression)"
+      "description": "Multiplies them to get 4mn + 2m, 2m(2n + 1) or an equivalent expression"
     },
-    { "code": "A1", "description": "Writes the product as 2(2mn + m) and concludes it is even" }
+    {
+      "code": "A1",
+      "description": "Writes the product as 2 × an integer, for example 2(2mn + m) or 2 × m(2n + 1), and concludes it is even"
+    }
   ],
   "citations": [
     {

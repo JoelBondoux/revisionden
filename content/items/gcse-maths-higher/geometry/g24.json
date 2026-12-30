@@ -8,7 +8,9 @@
     "learning_point": "gcse-maths-h-g24-lp-describe",
     "expected_seconds": 30,
     "prompt": "A shape is moved 4 units right and 3 units down. Write the translation as a vector (x, y), where x is across and y is up.",
-    "answer": { "accepted": ["(4,-3)"] },
+    "answer": {
+      "accepted": ["(4, -3)"]
+    },
     "marks": 1,
     "explanation": "Right is positive x and down is negative y, so the vector is (4, -3).",
     "hint": "Right and up are positive; left and down are negative.",
@@ -93,7 +95,9 @@
     "learning_point": "gcse-maths-h-g24-lp-describe",
     "expected_seconds": 30,
     "prompt": "A shape is moved 6 units left and 1 unit up. Write the translation as a vector (x, y), where x is across and y is up.",
-    "answer": { "accepted": ["(-6,1)"] },
+    "answer": {
+      "accepted": ["(-6, 1)"]
+    },
     "marks": 1,
     "explanation": "Left is negative x and up is positive y: (-6, 1).",
     "hint": "Which directions are negative?",
@@ -177,7 +181,9 @@
     "learning_point": "gcse-maths-h-g24-lp-describe",
     "expected_seconds": 35,
     "prompt": "The point A(2, 5) is translated to A′(-1, 7). Write the translation as a vector (x, y).",
-    "answer": { "accepted": ["(-3,2)"] },
+    "answer": {
+      "accepted": ["(-3, 2)"]
+    },
     "marks": 1,
     "explanation": "Change in x = -1 - 2 = -3. Change in y = 7 - 5 = 2. The vector is (-3, 2).",
     "hint": "Subtract the starting coordinates from the finishing ones.",
@@ -261,7 +267,9 @@
     "learning_point": "gcse-maths-h-g24-lp-apply",
     "expected_seconds": 30,
     "prompt": "The point (3, -2) is translated by the vector (-5, 4). Write down the coordinates of its image.",
-    "answer": { "accepted": ["(-2,2)"] },
+    "answer": {
+      "accepted": ["(-2, 2)"]
+    },
     "marks": 1,
     "explanation": "Add the vector to the coordinates: (3 + (-5), -2 + 4) = (-2, 2).",
     "hint": "Add the vector to the point.",
@@ -345,7 +353,9 @@
     "learning_point": "gcse-maths-h-g24-lp-apply",
     "expected_seconds": 35,
     "prompt": "After a translation by the vector (3, -2), the image of a point is (7, 4). Write down the coordinates of the original point.",
-    "answer": { "accepted": ["(4,6)"] },
+    "answer": {
+      "accepted": ["(4, 6)"]
+    },
     "marks": 1,
     "explanation": "Undo the translation by subtracting the vector: (7 - 3, 4 - (-2)) = (4, 6).",
     "hint": "Work backwards: do the opposite move.",
@@ -429,7 +439,9 @@
     "learning_point": "gcse-maths-h-g24-lp-apply",
     "expected_seconds": 35,
     "prompt": "A translation by the vector (2, 3) is followed by a translation by the vector (4, -1). Write the single translation that has the same effect as a vector (x, y).",
-    "answer": { "accepted": ["(6,2)"] },
+    "answer": {
+      "accepted": ["(6, 2)"]
+    },
     "marks": 1,
     "explanation": "Add the vectors: (2 + 4, 3 + (-1)) = (6, 2).",
     "hint": "Add the two vectors.",
@@ -520,7 +532,9 @@
       "Moves it 5 units up",
       "Moves it 5 units left"
     ],
-    "answer": { "option": 1 },
+    "answer": {
+      "option": 1
+    },
     "marks": 1,
     "explanation": "The x part is 0, so no move across; the y part is -5, so 5 units down.",
     "hint": "The second number is the move up or down.",

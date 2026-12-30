@@ -6,8 +6,12 @@
     "type": "numeric",
     "difficulty": 2,
     "prompt": "Work out 8^(2/3).",
-    "answer": { "value": "4" },
-    "verify": { "expression": "8^(2/3)" },
+    "answer": {
+      "value": "4"
+    },
+    "verify": {
+      "expression": "8^(2/3)"
+    },
     "marks": 1,
     "hint": "Find the cube root first, then square it.",
     "explanation": "The denominator 3 means a cube root and the numerator 2 means a square. The cube root of 8 is 2, because 2 × 2 × 2 = 8. Then 2^2 = 4.",
@@ -98,8 +102,13 @@
     "type": "numeric",
     "difficulty": 2,
     "prompt": "A coat costs £80. The price goes up by 15%. Work out the new price.",
-    "answer": { "value": "92", "unit": "£" },
-    "verify": { "expression": "80 * 115/100" },
+    "answer": {
+      "value": "92",
+      "unit": "£"
+    },
+    "verify": {
+      "expression": "80 * 115/100"
+    },
     "marks": 2,
     "mark_scheme": ["M1 for 80 × 1.15 or 80 + 12", "A1 for 92"],
     "explanation": "15% of £80 is 0.15 × 80 = £12. Add it on: 80 + 12 = 92, so the new price is £92.",
@@ -191,10 +200,16 @@
     "type": "numeric",
     "difficulty": 2,
     "prompt": "A circle has radius 3 cm. Work out its area. Give your answer correct to 2 decimal places.",
-    "answer": { "value": "28.27", "unit": "cm^2", "decimal_places": 2 },
-    "verify": { "expression": "pi * 3^2" },
+    "answer": {
+      "value": "28.27",
+      "unit": "cm^2",
+      "decimal_places": 2
+    },
+    "verify": {
+      "expression": "pi * 3^2"
+    },
     "marks": 2,
-    "mark_scheme": ["M1 for pi x 3^2", "A1 for 28.27"],
+    "mark_scheme": ["M1 for π × 3^2", "A1 for 28.27"],
     "explanation": "The area of a circle is π × radius^2. Here that is π × 3^2 = 9π = 28.274..., which is 28.27 cm^2 to 2 decimal places.",
     "hint": "Use area = π × radius^2. Square the radius before you multiply by π, then round.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference G17",
@@ -231,7 +246,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S2 audit 2026-11-25",
           "result": "pass",
-          "notes": "Audit after writing (no writer record existed). Question scope cited (spec G17). Answer backed by the maths engine (pi x 9 = 28.274..., 28.27 to 2 dp). Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
+          "notes": "Audit after writing (no writer record existed). Question scope cited (spec G17). Answer backed by the maths engine (pi x 9 = 28.274..., 28.27 to 2 dp). Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run. Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the model checks below ran before the change and have not been re-run.",
           "at": "2026-11-25T16:02:20Z"
         },
         {
@@ -286,8 +301,14 @@
     "type": "worked_maths",
     "difficulty": 3,
     "prompt": "Solve 3x^2 + 5x - 2 = 0",
-    "answer": { "solutions": ["1/3", "-2"] },
-    "verify": { "method": "solve", "equation": "3x^2 + 5x - 2 = 0", "variable": "x" },
+    "answer": {
+      "solutions": ["1/3", "-2"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "3x^2 + 5x - 2 = 0",
+      "variable": "x"
+    },
     "steps": ["3x^2 + 5x - 2 = 0", "(3x - 1)(x + 2) = 0", "x = 1/3 or x = -2"],
     "marks": 3,
     "mark_scheme": ["M1 for (3x - 1)(x + 2)", "A1 for x = 1/3", "A1 for x = -2"],
@@ -381,8 +402,14 @@
     "type": "worked_maths",
     "difficulty": 2,
     "prompt": "Solve 5(x - 3) = 2x + 6",
-    "answer": { "solutions": ["7"] },
-    "verify": { "method": "solve", "equation": "5(x - 3) = 2x + 6", "variable": "x" },
+    "answer": {
+      "solutions": ["7"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "5(x - 3) = 2x + 6",
+      "variable": "x"
+    },
     "steps": ["5(x - 3) = 2x + 6", "5x - 15 = 2x + 6", "3x = 21", "x = 7"],
     "marks": 3,
     "mark_scheme": [
@@ -479,8 +506,14 @@
     "type": "worked_maths",
     "difficulty": 2,
     "prompt": "Factorise fully 6x^2 + 9x",
-    "answer": { "expression": "3x(2x + 3)" },
-    "verify": { "method": "expression", "expression": "6x^2 + 9x", "form": "factorised" },
+    "answer": {
+      "expression": "3x(2x + 3)"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "6x^2 + 9x",
+      "form": "factorised"
+    },
     "steps": ["6x^2 + 9x", "(3x)(2x) + (3x)(3)", "3x(2x + 3)"],
     "marks": 2,
     "mark_scheme": [
@@ -577,8 +610,14 @@
     "type": "worked_maths",
     "difficulty": 2,
     "prompt": "Expand and simplify (2x - 1)(x + 4)",
-    "answer": { "expression": "2x^2 + 7x - 4" },
-    "verify": { "method": "expression", "expression": "(2x - 1)(x + 4)", "form": "expanded" },
+    "answer": {
+      "expression": "2x^2 + 7x - 4"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "(2x - 1)(x + 4)",
+      "form": "expanded"
+    },
     "steps": ["(2x - 1)(x + 4)", "2x^2 + 8x - x - 4", "2x^2 + 7x - 4"],
     "marks": 2,
     "mark_scheme": ["M1 for at least three of the four terms correct", "A1 for 2x^2 + 7x - 4"],
@@ -672,7 +711,9 @@
     "difficulty": 1,
     "prompt": "Which of these numbers is prime?",
     "options": ["51", "57", "59", "63"],
-    "answer": { "option": 2 },
+    "answer": {
+      "option": 2
+    },
     "marks": 1,
     "explanation": "51 = 3 × 17, 57 = 3 × 19 and 63 = 7 × 9, so only 59 is prime.",
     "hint": "Test each number for small prime factors such as 3 and 7. If the digits add up to a multiple of 3, the number divides by 3.",
@@ -755,7 +796,9 @@
     "type": "short_answer",
     "difficulty": 1,
     "prompt": "What is the name of a straight line that touches a circle at exactly one point?",
-    "answer": { "accepted": ["tangent", "a tangent"] },
+    "answer": {
+      "accepted": ["tangent", "a tangent"]
+    },
     "marks": 1,
     "explanation": "A line that touches a circle at exactly one point, without crossing into it, is called a tangent. A line that cuts the circle at two points is not a tangent.",
     "hint": "Think of a line that meets the circle at one point without crossing into it. A line that cuts through at two points has a different name.",
@@ -924,7 +967,10 @@
         }
       ]
     },
-    "back_formula": { "formula": "x = (-b +- sqrt(b^2 - 4ac)) / (2a)", "conditions": ["a ≠ 0"] }
+    "back_formula": {
+      "formula": "x = (-b +- sqrt(b^2 - 4ac)) / (2a)",
+      "conditions": ["a ≠ 0"]
+    }
   },
   {
     "id": "gcse-maths-h-a6-0001",
