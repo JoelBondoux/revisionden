@@ -17742,6 +17742,915 @@
           }
         ]
       }
+    },
+    {
+      "id": "gcse-biology-fact-4-4-2-001",
+      "draft_row": 242,
+      "topic": "gcse-biology-4-4-2",
+      "statement": "When the blood glucose concentration is high, cells in the pancreas release the hormone insulin into the blood.",
+      "tier": "foundation",
+      "source_route": "official",
+      "citations": [
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "National Cancer Institute, SEER Training Modules",
+          "title": "Pancreas—Islets of Langerhans | SEER Training",
+          "document_ref": "Web page, read 2026-12-30",
+          "url": "https://training.seer.cancer.gov/anatomy/endocrine/glands/pancreas.html",
+          "location": "Main text of the page",
+          "quote": "Beta cells in the pancreatic islets secrete the hormone insulin in response to a high concentration of glucose in the blood.",
+          "retrieved_at": "2026-12-30"
+        },
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "National Cancer Institute, SEER Training Modules",
+          "title": "Accessory Organs | SEER Training",
+          "document_ref": "Web page, read 2026-12-30",
+          "url": "https://training.seer.cancer.gov/anatomy/digestive/regions/accessory.html",
+          "location": "Main text of the page",
+          "quote": "secrete the hormones insulin and glucagon into the blood",
+          "retrieved_at": "2026-12-30"
+        },
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Coordination and control (page 14)",
+          "quote": "explain how insulin controls blood sugar levels in the body",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-30T12:07:00Z",
+            "notes": "citation 1: found; citation 2: found; citation 3: found on page 14",
+            "quotes_sha256": "1d5067ba17b6802929b16e417553e13cfd771ff3d1b38915e2cca4102eb0fb66"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T12:05:50Z",
+            "notes": "Owner approval in the lead session, 2026-12-30, of number 1 of fourteen facts on blood glucose and diabetes, in this exact wording.",
+            "statement_sha256": "75afdb64ca1aa7e196f5dd6adf227790c8db60def712307cb7354b116614d459"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-4-4-2-002",
+      "draft_row": 243,
+      "topic": "gcse-biology-4-4-2",
+      "statement": "Insulin helps glucose move from the blood into the body's cells, which lowers the blood glucose concentration.",
+      "tier": "foundation",
+      "source_route": "official",
+      "citations": [
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "MedlinePlus, National Library of Medicine",
+          "title": "Diabetes | Type 1 Diabetes | Type 2 Diabetes | MedlinePlus",
+          "document_ref": "Web page, read 2026-12-30",
+          "url": "https://medlineplus.gov/diabetes.html",
+          "location": "Main text of the page",
+          "quote": "Insulin helps move glucose from your bloodstream into your cells, where it can be used for energy.",
+          "retrieved_at": "2026-12-30"
+        },
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "MedlinePlus, National Library of Medicine",
+          "title": "Type 1 Diabetes | Juvenile Diabetes | MedlinePlus",
+          "document_ref": "Web page, read 2026-12-30",
+          "url": "https://medlineplus.gov/diabetestype1.html",
+          "location": "Main text of the page",
+          "quote": "Without insulin, too much glucose stays in your blood.",
+          "retrieved_at": "2026-12-30"
+        },
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "National Institute of Diabetes and Digestive and Kidney Diseases",
+          "title": "Type 1 Diabetes - NIDDK",
+          "document_ref": "Web page, read 2026-12-30",
+          "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/type-1-diabetes",
+          "location": "Main text of the page",
+          "quote": "If you take too much insulin, you may develop low blood glucose.",
+          "retrieved_at": "2026-12-30"
+        },
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Coordination and control (page 14)",
+          "quote": "explain how insulin controls blood sugar levels in the body",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-30T12:07:03Z",
+            "notes": "citation 1: found; citation 2: found; citation 3: found; citation 4: found on page 14",
+            "quotes_sha256": "6ef7458d682ddb71bf08820571632e4575a6c3be07315d7cd498087706f41431"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T12:05:50Z",
+            "notes": "Owner approval in the lead session, 2026-12-30, of number 2 of fourteen facts on blood glucose and diabetes, in this exact wording.",
+            "statement_sha256": "15108f1ee59fb256de3c96889723a8bb9f9b2167d354cb1b60e393cc17fb1b7d"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-4-4-2-003",
+      "draft_row": 244,
+      "topic": "gcse-biology-4-4-2",
+      "statement": "Liver and muscle cells can turn glucose into glycogen, which is stored in the cells.",
+      "tier": "foundation",
+      "source_route": "official",
+      "citations": [
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "MedlinePlus, National Library of Medicine",
+          "title": "Glycogen storage disease type 0: MedlinePlus Genetics",
+          "document_ref": "Web page, read 2026-12-30",
+          "url": "https://medlineplus.gov/genetics/condition/glycogen-storage-disease-type-0/",
+          "location": "Main text of the page",
+          "quote": "to form glycogen molecules by linking together molecules of the simple sugar glucose",
+          "retrieved_at": "2026-12-30"
+        },
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "MedlinePlus, National Library of Medicine",
+          "title": "Glycogen storage disease type 0: MedlinePlus Genetics",
+          "document_ref": "Web page, read 2026-12-30",
+          "url": "https://medlineplus.gov/genetics/condition/glycogen-storage-disease-type-0/",
+          "location": "Main text of the page",
+          "quote": "glycogen stored in muscle cells is broken down to supply the cells with energy",
+          "retrieved_at": "2026-12-30"
+        },
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "MedlinePlus, National Library of Medicine",
+          "title": "Glycogen storage disease type 0: MedlinePlus Genetics",
+          "document_ref": "Web page, read 2026-12-30",
+          "url": "https://medlineplus.gov/genetics/condition/glycogen-storage-disease-type-0/",
+          "location": "Main text of the page",
+          "quote": "Glycogen that is stored in the liver can be broken down rapidly when glucose is needed",
+          "retrieved_at": "2026-12-30"
+        },
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Coordination and control (page 14)",
+          "quote": "explain how insulin controls blood sugar levels in the body",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-30T12:07:05Z",
+            "notes": "citation 1: found; citation 2: found; citation 3: found; citation 4: found on page 14",
+            "quotes_sha256": "f0728443503b5d5f71c723de891fac51b2cfdf2f7c7c14791eda5ff188ba4129"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T12:05:50Z",
+            "notes": "Owner approval in the lead session, 2026-12-30, of number 3 of fourteen facts on blood glucose and diabetes, in this exact wording.",
+            "statement_sha256": "83920765d7d03cd4717a1cbe71dd109b88d8f13ee45dcbc12739929d1f2a9c9b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-4-4-2-004",
+      "draft_row": 245,
+      "topic": "gcse-biology-4-4-2",
+      "statement": "Insulin makes liver and muscle cells take up more glucose from the blood and store it as glycogen.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Coordination and control (page 14)",
+          "quote": "explain how insulin controls blood sugar levels in the body",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-30",
+        "sources": ["dfe", "medlineplus.gov", "niddk.nih.gov", "training.seer.cancer.gov"]
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-30T12:07:06Z",
+            "notes": "citation 1: found on page 14",
+            "quotes_sha256": "a9c11625f62dead6a09d3a3b5c39d4a901ef97af47439ecd9262597d558bcd50"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T12:05:50Z",
+            "notes": "Owner approval in the lead session, 2026-12-30, of number 4 of fourteen facts on blood glucose and diabetes, in this exact wording.",
+            "statement_sha256": "55d32f8453301d02d2b21147d07737bd18df5e3ac4c7b08e5467f4f362f73471"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-4-4-3-001",
+      "draft_row": 246,
+      "topic": "gcse-biology-4-4-3",
+      "statement": "When the blood glucose concentration is low, cells in the pancreas release the hormone glucagon into the blood.",
+      "tier": "higher",
+      "source_route": "official",
+      "citations": [
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "National Cancer Institute, SEER Training Modules",
+          "title": "Pancreas—Islets of Langerhans | SEER Training",
+          "document_ref": "Web page, read 2026-12-30",
+          "url": "https://training.seer.cancer.gov/anatomy/endocrine/glands/pancreas.html",
+          "location": "Main text of the page",
+          "quote": "secrete the hormone glucagons in response to a low concentration of glucose in the blood",
+          "retrieved_at": "2026-12-30"
+        },
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "National Cancer Institute, SEER Training Modules",
+          "title": "Accessory Organs | SEER Training",
+          "document_ref": "Web page, read 2026-12-30",
+          "url": "https://training.seer.cancer.gov/anatomy/digestive/regions/accessory.html",
+          "location": "Main text of the page",
+          "quote": "secrete the hormones insulin and glucagon into the blood",
+          "retrieved_at": "2026-12-30"
+        },
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Coordination and control (page 15)",
+          "quote": "explain how glucagon interacts with insulin to control blood sugar levels in the body",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-30T12:07:07Z",
+            "notes": "citation 1: found; citation 2: found; citation 3: found on page 15",
+            "quotes_sha256": "f5a53524c552412af640557229ae19edcecc6df84998e48aa87e6f0978db936f"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T12:05:50Z",
+            "notes": "Owner approval in the lead session, 2026-12-30, of number 5 of fourteen facts on blood glucose and diabetes, in this exact wording.",
+            "statement_sha256": "db13c5a374528bde5c3d5ddf6ec9da0a5d4033760673b95340e4077345fc2ecb"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-4-4-3-002",
+      "draft_row": 247,
+      "topic": "gcse-biology-4-4-3",
+      "statement": "Glucagon raises the blood glucose concentration.",
+      "tier": "higher",
+      "source_route": "official",
+      "citations": [
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "MedlinePlus, National Library of Medicine",
+          "title": "Hypoglycemia: MedlinePlus",
+          "document_ref": "Web page, read 2026-12-30",
+          "url": "https://medlineplus.gov/hypoglycemia.html",
+          "location": "Main text of the page",
+          "quote": "Severe hypoglycemia can be treated with glucagon, a hormone that raises blood glucose levels.",
+          "retrieved_at": "2026-12-30"
+        },
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Coordination and control (page 15)",
+          "quote": "explain how glucagon interacts with insulin to control blood sugar levels in the body",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-30T12:07:09Z",
+            "notes": "citation 1: found; citation 2: found on page 15",
+            "quotes_sha256": "cc37328507b803ee30861af451397539facf95f189639d771e23055c12642cc5"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T12:05:50Z",
+            "notes": "Owner approval in the lead session, 2026-12-30, of number 6 of fourteen facts on blood glucose and diabetes, in this exact wording.",
+            "statement_sha256": "adafeb7ab3f8415079f97e473448783bf1546151a7f42be3f3f839adb89ef950"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-4-4-3-003",
+      "draft_row": 248,
+      "topic": "gcse-biology-4-4-3",
+      "statement": "Glucagon makes the liver break down stored glycogen into glucose, which is released into the blood.",
+      "tier": "higher",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Coordination and control (page 15)",
+          "quote": "explain how glucagon interacts with insulin to control blood sugar levels in the body",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-30",
+        "sources": ["dfe", "medlineplus.gov", "niddk.nih.gov", "training.seer.cancer.gov"]
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-30T12:07:10Z",
+            "notes": "citation 1: found on page 15",
+            "quotes_sha256": "6a953e5aede4e16ec5f552e44813e03528e2837a2803a0e1846eba10d9f69f0d"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T12:05:50Z",
+            "notes": "Owner approval in the lead session, 2026-12-30, of number 7 of fourteen facts on blood glucose and diabetes, in this exact wording.",
+            "statement_sha256": "d4fb48f3c4b5f4d10d9f6e24b4565173c1a9e99789d4666f78c24d00869ef7fd"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-4-4-3-004",
+      "draft_row": 249,
+      "topic": "gcse-biology-4-4-3",
+      "statement": "Insulin and glucagon have opposite effects on the blood glucose concentration. Together they keep it within a narrow range by negative feedback.",
+      "tier": "higher",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Coordination and control (page 15)",
+          "quote": "explain how glucagon interacts with insulin to control blood sugar levels in the body",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-30",
+        "sources": ["dfe", "medlineplus.gov", "niddk.nih.gov", "training.seer.cancer.gov"]
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-30T12:07:11Z",
+            "notes": "citation 1: found on page 15",
+            "quotes_sha256": "6a953e5aede4e16ec5f552e44813e03528e2837a2803a0e1846eba10d9f69f0d"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T12:05:50Z",
+            "notes": "Owner approval in the lead session, 2026-12-30, of number 8 of fourteen facts on blood glucose and diabetes, in this exact wording.",
+            "statement_sha256": "8e5ba9bb479a28b194ffd25714f837639ee777d644914e8937085da81faeda7c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-4-4-4-001",
+      "draft_row": 250,
+      "topic": "gcse-biology-4-4-4",
+      "statement": "In type 1 diabetes, the pancreas makes little or no insulin, so the blood glucose concentration can rise too high.",
+      "tier": "foundation",
+      "source_route": "official",
+      "citations": [
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "MedlinePlus, National Library of Medicine",
+          "title": "Diabetes | Type 1 Diabetes | Type 2 Diabetes | MedlinePlus",
+          "document_ref": "Web page, read 2026-12-30",
+          "url": "https://medlineplus.gov/diabetes.html",
+          "location": "Main text of the page",
+          "quote": "If you have type 1 diabetes, your body makes little or no insulin.",
+          "retrieved_at": "2026-12-30"
+        },
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "MedlinePlus, National Library of Medicine",
+          "title": "Diabetes | Type 1 Diabetes | Type 2 Diabetes | MedlinePlus",
+          "document_ref": "Web page, read 2026-12-30",
+          "url": "https://medlineplus.gov/diabetes.html",
+          "location": "Main text of the page",
+          "quote": "Insulin is a hormone made by your pancreas.",
+          "retrieved_at": "2026-12-30"
+        },
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "MedlinePlus, National Library of Medicine",
+          "title": "Type 1 Diabetes | Juvenile Diabetes | MedlinePlus",
+          "document_ref": "Web page, read 2026-12-30",
+          "url": "https://medlineplus.gov/diabetestype1.html",
+          "location": "Main text of the page",
+          "quote": "Without insulin, too much glucose stays in your blood.",
+          "retrieved_at": "2026-12-30"
+        },
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Coordination and control (page 15)",
+          "quote": "compare type 1 and type 2 diabetes and explain how they can be treated",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-30T12:07:12Z",
+            "notes": "citation 1: found; citation 2: found; citation 3: found; citation 4: found on page 15",
+            "quotes_sha256": "e2c9ddf39a8cb6a0cb30a3afb147a83cb18187c51a1d62af2ae111fe2b2d113a"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T12:05:50Z",
+            "notes": "Owner approval in the lead session, 2026-12-30, of number 9 of fourteen facts on blood glucose and diabetes, in this exact wording.",
+            "statement_sha256": "fa77cff1f5bd811ef8ffea494ffe88d0d8ab56d57cc450e91cab5259f22d44f2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-4-4-4-002",
+      "draft_row": 251,
+      "topic": "gcse-biology-4-4-4",
+      "statement": "Type 1 diabetes develops when the body's immune system destroys the cells in the pancreas that make insulin.",
+      "tier": "foundation",
+      "source_route": "official",
+      "citations": [
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "National Institute of Diabetes and Digestive and Kidney Diseases",
+          "title": "Type 1 Diabetes - NIDDK",
+          "document_ref": "Web page, read 2026-12-30",
+          "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/type-1-diabetes",
+          "location": "Main text of the page",
+          "quote": "Type 1 diabetes develops when the body’s immune system destroys the cells in the pancreas that make insulin.",
+          "retrieved_at": "2026-12-30"
+        },
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Coordination and control (page 15)",
+          "quote": "compare type 1 and type 2 diabetes and explain how they can be treated",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-30T12:07:14Z",
+            "notes": "citation 1: found; citation 2: found on page 15",
+            "quotes_sha256": "6bdb4aa6d6cf0258f4ed6c8a6be0cf0c4191727bbd3403b9f600c54c6fadc503"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T12:05:50Z",
+            "notes": "Owner approval in the lead session, 2026-12-30, of number 10 of fourteen facts on blood glucose and diabetes, in this exact wording.",
+            "statement_sha256": "d1489d2c50435e47f4ee2f95e1d58d832642c5a8fa02844cdb0c9e64cb0a9c0a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-4-4-4-003",
+      "draft_row": 252,
+      "topic": "gcse-biology-4-4-4",
+      "statement": "In type 2 diabetes, body cells do not respond properly to insulin, and the pancreas may not make enough insulin to keep the blood glucose concentration normal.",
+      "tier": "foundation",
+      "source_route": "official",
+      "citations": [
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "National Institute of Diabetes and Digestive and Kidney Diseases",
+          "title": "What Is Diabetes? - NIDDK",
+          "document_ref": "Web page, read 2026-12-30",
+          "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes",
+          "location": "Main text of the page",
+          "quote": "The pancreas may be making insulin but is not making enough insulin to keep your blood glucose level in the normal range.",
+          "retrieved_at": "2026-12-30"
+        },
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "MedlinePlus, National Library of Medicine",
+          "title": "Diabetes | Type 1 Diabetes | Type 2 Diabetes | MedlinePlus",
+          "document_ref": "Web page, read 2026-12-30",
+          "url": "https://medlineplus.gov/diabetes.html",
+          "location": "Main text of the page",
+          "quote": "If you have type 2 diabetes, your body may still be able to make insulin, but your cells don't respond well to insulin.",
+          "retrieved_at": "2026-12-30"
+        },
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Coordination and control (page 15)",
+          "quote": "compare type 1 and type 2 diabetes and explain how they can be treated",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-30T12:07:16Z",
+            "notes": "citation 1: found; citation 2: found; citation 3: found on page 15",
+            "quotes_sha256": "e300e875297336bbf1635fd9718c6e3fae7e75e8fbfbcd0dc5cca9819e505ad1"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T12:05:50Z",
+            "notes": "Owner approval in the lead session, 2026-12-30, of number 11 of fourteen facts on blood glucose and diabetes, in this exact wording.",
+            "statement_sha256": "9c0371edf3e7466266dfd03d953e2e61f7b4c1e33da7838c9a83cd763f17976b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-4-4-4-004",
+      "draft_row": 253,
+      "topic": "gcse-biology-4-4-4",
+      "statement": "Type 1 diabetes is treated with insulin, which can be given by injection or by an insulin pump.",
+      "tier": "foundation",
+      "source_route": "official",
+      "citations": [
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "MedlinePlus, National Library of Medicine",
+          "title": "Diabetes | Type 1 Diabetes | Type 2 Diabetes | MedlinePlus",
+          "document_ref": "Web page, read 2026-12-30",
+          "url": "https://medlineplus.gov/diabetes.html",
+          "location": "Main text of the page",
+          "quote": "If you have type 1 diabetes, you will need to take daily doses of insulin, either by injection or through a special pump.",
+          "retrieved_at": "2026-12-30"
+        },
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Coordination and control (page 15)",
+          "quote": "compare type 1 and type 2 diabetes and explain how they can be treated",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-30T12:07:17Z",
+            "notes": "citation 1: found; citation 2: found on page 15",
+            "quotes_sha256": "42d5ebf0b1290d96cb8ff6dd3b6ab3b9f47bf13a2a597ac4d884010b1c397874"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T12:05:50Z",
+            "notes": "Owner approval in the lead session, 2026-12-30, of number 12 of fourteen facts on blood glucose and diabetes, in this exact wording.",
+            "statement_sha256": "7be005c664f44e7d8d0a5f9d4102212b72e4f2960999e0531a7448d07c736527"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-4-4-4-005",
+      "draft_row": 254,
+      "topic": "gcse-biology-4-4-4",
+      "statement": "Treatment for type 2 diabetes includes a healthy, carbohydrate-controlled diet and regular physical activity. Some people also need medicines, which may include insulin.",
+      "tier": "foundation",
+      "source_route": "official",
+      "citations": [
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "National Institute of Diabetes and Digestive and Kidney Diseases",
+          "title": "Type 2 Diabetes - NIDDK",
+          "document_ref": "Web page, read 2026-12-30",
+          "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/type-2-diabetes",
+          "location": "Main text of the page",
+          "quote": "Lifestyle changes that include planning healthy meals, limiting calories if you are overweight, and being physically active are also part of managing your diabetes.",
+          "retrieved_at": "2026-12-30"
+        },
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "National Institute of Diabetes and Digestive and Kidney Diseases",
+          "title": "Healthy Living with Diabetes - NIDDK",
+          "document_ref": "Web page, read 2026-12-30",
+          "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes",
+          "location": "Main text of the page",
+          "quote": "Keep carbs in mind when planning your meals.",
+          "retrieved_at": "2026-12-30"
+        },
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "National Institute of Diabetes and Digestive and Kidney Diseases",
+          "title": "Type 2 Diabetes - NIDDK",
+          "document_ref": "Web page, read 2026-12-30",
+          "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/type-2-diabetes",
+          "location": "Main text of the page",
+          "quote": "you may need diabetes medicines, which may include pills or medicines you inject under your skin, such as insulin",
+          "retrieved_at": "2026-12-30"
+        },
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Coordination and control (page 15)",
+          "quote": "compare type 1 and type 2 diabetes and explain how they can be treated",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-30T12:07:19Z",
+            "notes": "citation 1: found; citation 2: found; citation 3: found; citation 4: found on page 15",
+            "quotes_sha256": "7d463cf8a567d4e31ea63ecafdedb8f00b9c2c8043e1a47496bf726c92dcee3d"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T12:05:50Z",
+            "notes": "Owner approval in the lead session, 2026-12-30, of number 13 of fourteen facts on blood glucose and diabetes, in this exact wording.",
+            "statement_sha256": "b9630f11b415a5e11d5cd2c3dc4b228e03d11873a9e0b7e3d0e339e4e84c6bbd"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-4-4-4-006",
+      "draft_row": 255,
+      "topic": "gcse-biology-4-4-4",
+      "statement": "Someone who takes insulin needs to match the dose to their food, their physical activity and their blood glucose level. Too much insulin can make the blood glucose concentration fall too low.",
+      "tier": "foundation",
+      "source_route": "official",
+      "citations": [
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "National Institute of Diabetes and Digestive and Kidney Diseases",
+          "title": "Type 1 Diabetes - NIDDK",
+          "document_ref": "Web page, read 2026-12-30",
+          "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/type-1-diabetes",
+          "location": "Main text of the page",
+          "quote": "You should match your insulin dose with your food, physical activity, and current blood glucose level.",
+          "retrieved_at": "2026-12-30"
+        },
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "National Institute of Diabetes and Digestive and Kidney Diseases",
+          "title": "Type 1 Diabetes - NIDDK",
+          "document_ref": "Web page, read 2026-12-30",
+          "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/type-1-diabetes",
+          "location": "Main text of the page",
+          "quote": "If you take too much insulin, you may develop low blood glucose.",
+          "retrieved_at": "2026-12-30"
+        },
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Coordination and control (page 15)",
+          "quote": "compare type 1 and type 2 diabetes and explain how they can be treated",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-30T12:07:20Z",
+            "notes": "citation 1: found; citation 2: found; citation 3: found on page 15",
+            "quotes_sha256": "cf5737b539dc25c95a87c35473dc0fbc98da590de2ecb98c88a73738f547a268"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T12:05:50Z",
+            "notes": "Owner approval in the lead session, 2026-12-30, of number 14 of fourteen facts on blood glucose and diabetes, in this exact wording.",
+            "statement_sha256": "05da21be4d620dd4058d0b1208104342834c18bd85f1c8010a8b573322002827"
+          }
+        ]
+      }
     }
   ]
 }
