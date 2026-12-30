@@ -1432,6 +1432,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   group gives; the options are every NOT pattern of the same letters), each its own family
   (`cs-kmap-fewest-groups`, `cs-kmap-group-term`), 14 draft items that list `facts` (no new
   fact) and need individual human approval. The owner approved all 14 on 2026-12-15 (a `human-approval` check on each); they stay draft until the rest of the verification pipeline runs.
+- A-Level CS program forms (S5, 2026-12-16): 2.2.1 (a) has four families, adding
+  `loop-line-count` (how many times one line of a loop runs) and `branch-boundary` (the smallest
+  or largest whole number typed in that makes an if ... elseif ... else program print a word),
+  each its own family (`cs-loop-line-count`, `cs-branch-boundary`), 14 draft items that list
+  `facts` (one new: what `input` and `int` do) and need individual human approval. The owner approved all 14 on 2026-12-29 (a `human-approval` check on each); they stay draft until the rest of the verification pipeline runs.
 - A-Level CS flip-flop and adder forms (S5, 2026-12-15): 1.4.3 (e) has four families, adding
   `adder-chain-carries` (how many of four chained full adders give a carry out; answers 0 to 4
   spread evenly) and `flip-flop-timeline` (Q after each of four rising edges, with Q stated before

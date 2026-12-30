@@ -456,6 +456,11 @@ Karnaugh map forms (lead 2026-12-15, toward 10 families on 1.4.3 (b)): 14 draft 
 fewest groups that cover every 1 in a map and which product term a named group gives, taking
 1.4.3 (b) from two families to four. All 14 list `facts` and need individual human approval.
 
+Program forms (lead 2026-12-16, toward 10 families on 2.2.1 (a)): 14 draft items, how many times
+one line of a loop runs, and the smallest or largest whole number typed in that makes a
+branching program print a given word, taking 2.2.1 (a) from two families to four. All 14 list
+`facts` and need individual human approval. The owner approved all 14 on 2026-12-29 (a `human-approval` check on each); they stay draft until the rest of the verification pipeline runs.
+
 Flip-flop and adder forms (lead 2026-12-15, toward 10 families on 1.4.3 (e)): 14 draft items, how
 many full adders in a 4-bit chain give a carry out, and Q after each rising edge when D is given
 as a timeline with a pulse between edges, taking 1.4.3 (e) from two families to four. All 14 list
