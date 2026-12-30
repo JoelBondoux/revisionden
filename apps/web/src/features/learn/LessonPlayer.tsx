@@ -46,6 +46,7 @@ import { useLearnApi } from './learnApi';
 import { answerReaction, type AnswerReactionEvent } from './reaction';
 import { HelpPanel } from './HelpPanel';
 import { NO_MOMENTS, momentsAfter } from './moments';
+import { MatchUp } from './MatchUp';
 import { NewRewards } from './NewRewards';
 import { DraftNote, ItemInput, toAnswer, type Answer, type Draft, type OptionMark } from './parts';
 import { SetComplete } from './SetComplete';
@@ -162,6 +163,8 @@ interface LessonPlayerProps {
   barModel?: import('@revisionden/core').LessonResponse['barModel'];
   numberLine?: import('@revisionden/core').LessonResponse['numberLine'];
   frequencyTree?: import('@revisionden/core').LessonResponse['frequencyTree'];
+  /** PL8: a marked puzzle made from this lesson's own questions, before the rest of them. */
+  matchUp?: import('@revisionden/core').LessonResponse['matchUp'];
   title: string;
   factorGrid?: boolean;
   items: LearnItem[];
@@ -298,6 +301,7 @@ function MarkedLesson({
   aside,
   emptyAction,
   recall = false,
+  matchUp,
   // J14: Pip in the lesson header reacts to every marked answer unless a page passes its own.
   onAnswerReaction = reactToAnswer,
 }: LessonPlayerProps) {
@@ -328,9 +332,11 @@ function MarkedLesson({
   const [bestCombo, setBestCombo] = useState(0);
   const [moments, setMoments] = useState(NO_MOMENTS);
   const [done, setDone] = useState(false);
+  const [matching, setMatching] = useState(matchUp !== undefined);
   const nextLesson = useNextLesson(done);
   const shownAt = useRef(Date.now());
   const xpRef = useRef<HTMLSpanElement>(null);
+  const latestProgress = useRef<Progress | null>(null);
   const { celebrate } = useCelebrate();
 
   // Check and Continue both leave the page, so the keyboard would go back to the top of it. After
@@ -372,7 +378,7 @@ function MarkedLesson({
   }, [api]);
 
   // F16: a bug report names the question on screen (its content id, never its text).
-  const onScreen = done ? undefined : queue[index]?.item;
+  const onScreen = done || matching ? undefined : queue[index]?.item;
   useOnScreenContent(onScreen ? (onScreen.contentId ?? onScreen.id) : undefined);
   // F22: one option order per serve (a retry of the same item gets a fresh one), shared by the
   // answers and read aloud so the spoken option numbers match the screen (Codex on #448).
@@ -399,6 +405,52 @@ function MarkedLesson({
   /** True when Continue really ends the lesson (no question they know is about to be added). */
   const finishing =
     isLast && (!result || endOnSuccess(queue, result.correct, result.confidence) === queue);
+
+  /** One marked answer: its sound, reaction and rewards, and the lesson's totals. */
+  function record(marked: LearnAttemptResponse) {
+    // The API counts combos (J4); older responses without it fall back to counting here.
+    const streak = marked.combo ?? nextCombo(combo, marked.correct);
+    const before = latestProgress.current ?? progress;
+    latestProgress.current = marked.progress;
+    // The chime rises a step per right answer in a row (the first one is the plain chime).
+    play(markSound(marked), { step: comboStep(streak - 1) });
+    if (marked.progress.goalMet && before && !before.goalMet) {
+      play('streakDay', { delay: 0.4 });
+      celebrate('goal', xpRef.current);
+    }
+    setReaction({
+      kind: answerReaction({
+        correct: marked.correct,
+        helped: marked.helped === true,
+        goalWasMet: before?.goalMet ?? false,
+        goalMet: marked.progress.goalMet,
+      }),
+      combo: streak,
+    });
+    setProgress(marked.progress);
+    setMoments((so) => momentsAfter(so, marked));
+    setCombo(streak);
+    setBestCombo((best) => Math.max(best, streak));
+    setTotals((t) => ({
+      correct: t.correct + (marked.correct ? 1 : 0),
+      marked: t.marked + 1,
+      xp: t.xp + marked.xpEarned,
+    }));
+  }
+
+  async function submitMatched(matched: LearnItem, value: string) {
+    const marked = await api.submitAttempt({
+      itemId: matched.id,
+      answer: value,
+      timeMs: Math.max(0, Date.now() - shownAt.current),
+      mode: 'learn',
+      matched: true,
+    });
+    // Only questions marked without the maths engine are matched, so this is always an answer.
+    if ('unmarked' in marked || 'unreadable' in marked) throw new Error('not marked');
+    record(marked);
+    return marked;
+  }
 
   async function submit(value: Answer) {
     setChecking(true);
@@ -442,33 +494,8 @@ function MarkedLesson({
         setMiss(plan.outcome);
       }
       setComeback(marked.correct && isRetryEntry(entry));
-      // The API counts combos (J4); older responses without it fall back to counting here.
-      const streak = marked.combo ?? nextCombo(combo, marked.correct);
-      // The chime rises a step per right answer in a row (the first one is the plain chime).
-      play(markSound(marked), { step: comboStep(streak - 1) });
-      if (marked.progress.goalMet && progress && !progress.goalMet) {
-        play('streakDay', { delay: 0.4 });
-        celebrate('goal', xpRef.current);
-      }
-      setReaction({
-        kind: answerReaction({
-          correct: marked.correct,
-          helped: marked.helped === true,
-          goalWasMet: progress?.goalMet ?? false,
-          goalMet: marked.progress.goalMet,
-        }),
-        combo: streak,
-      });
+      record(marked);
       setResult(marked);
-      setProgress(marked.progress);
-      setMoments((so) => momentsAfter(so, marked));
-      setCombo(streak);
-      setBestCombo((best) => Math.max(best, streak));
-      setTotals((t) => ({
-        correct: t.correct + (marked.correct ? 1 : 0),
-        marked: t.marked + 1,
-        xp: t.xp + marked.xpEarned,
-      }));
     } catch {
       setError(true);
     } finally {
@@ -528,27 +555,50 @@ function MarkedLesson({
     yours: result?.correct === false && option === draft,
     extra: result?.correct && option === right ? <RightAnswerEffects combo={combo} /> : null,
   });
+  const opening = matchUp ? 1 : 0;
+  const header = (
+    <div className="lesson__top">
+      {/* J14b: Pip, the Home button, in the lesson's own header row. */}
+      <LessonPip />
+      <Link to={doneHref} className="icon-button" aria-label="Leave lesson">
+        <CloseIcon />
+      </Link>
+      <ArenaProgress
+        label="Lesson progress"
+        value={matching ? 0 : opening + index + (result || unmarked || skipped ? 1 : 0)}
+        max={opening + queue.length}
+      />
+      <span className="lesson__xp" ref={xpRef}>
+        <RollingNumber value={totals.xp} label="XP this lesson" suffix=" XP" />
+      </span>
+      <LessonBugButton />
+    </div>
+  );
+  if (matching && matchUp)
+    return (
+      <div className="lesson arena">
+        {header}
+        <div className="lesson__title">
+          <h1>{title}</h1>
+          {aside}
+        </div>
+        <MatchUp
+          data={matchUp}
+          submit={submitMatched}
+          onDone={() => {
+            shownAt.current = Date.now();
+            setMatching(false);
+          }}
+        />
+        {draftContent && <DraftNote />}
+      </div>
+    );
   return (
     // The header (Pip, the way out, the bug button) sits outside the answer form, so a bug report
     // sent from its sheet can never submit the answer (Codex P1 on #1096). The form lays out as
     // if it were not there (display: contents), so the page looks the same.
     <div className="lesson arena">
-      <div className="lesson__top">
-        {/* J14b: Pip, the Home button, in the lesson's own header row. */}
-        <LessonPip />
-        <Link to={doneHref} className="icon-button" aria-label="Leave lesson">
-          <CloseIcon />
-        </Link>
-        <ArenaProgress
-          label="Lesson progress"
-          value={index + (result || unmarked || skipped ? 1 : 0)}
-          max={queue.length}
-        />
-        <span className="lesson__xp" ref={xpRef}>
-          <RollingNumber value={totals.xp} label="XP this lesson" suffix=" XP" />
-        </span>
-        <LessonBugButton />
-      </div>
+      {header}
       <form className="lesson__form" onSubmit={check}>
         {/* J14b: one Pip (in the header above); his line sits beside the student's avatar. */}
         <div className="lesson__pip">

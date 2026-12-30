@@ -41,7 +41,9 @@ import {
   type Candidate,
   type ItemType,
   MASTERED_TOPIC_PERCENT,
+  MATCH_UP_SIZE,
   type LearnAttemptResponse,
+  type LessonResponse,
   type TopicNow,
   type LearnItem,
   type TopicMastery,
@@ -78,6 +80,7 @@ import type { MathsEngine } from '../learning/maths-engine';
 import { awardXp, getProgress } from '../learning/progress';
 import { creditableXp } from '../daily-limit/state';
 import { topicAndDescendants } from '../learning/topic-tree';
+import { matchUpFrom } from '../learning/match-up';
 import { startingTestDone } from '../learning/starting-test-done';
 import { pickableFor } from '../learning/tier-filter';
 import {
@@ -111,6 +114,9 @@ const LessonQuerySchema = z
 
 const noContent = () =>
   new ApiError(404, 'no_content', 'No questions are ready for this subject yet');
+
+/** How far into a topic's questions to look for a match-up (PL8). */
+const MATCH_UP_POOL = 40;
 
 function lessonResponse(list: LearnItem[]) {
   return { items: list, draftContent: list.some((i) => i.draft) };
@@ -493,17 +499,36 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
       const rows = questions.slice(0, query.count);
       const list = rows.map((r) => toLearnItem(r.item, r.topicTitle));
       const warm = await withWarmUps(studentId, rows[0]?.subjectId, list);
-      return c.json(
-        lessonResponse(
-          starters
-            ? warm.map((i) =>
-                !i.warmUp && starter.starterPuzzleOf(i.contentId)
-                  ? { ...i, puzzle: true as const }
-                  : i,
-              )
-            : warm,
-        ),
-      );
+      const served = starters
+        ? warm.map((i) =>
+            !i.warmUp && starter.starterPuzzleOf(i.contentId) ? { ...i, puzzle: true as const } : i,
+          )
+        : warm;
+      // PL8: an ordinary one-topic lesson opens with a match-up of its own questions, unless it
+      // already opens with a puzzle.
+      const matchUp =
+        topicIds.length === 1 &&
+        !served.some((i) => i.type === 'balance' || i.type === 'area_model')
+          ? await matchUpFrom(
+              // The lesson's own questions first, then the topic's others.
+              [
+                ...served,
+                ...questions
+                  .slice(query.count, MATCH_UP_POOL)
+                  .map((r) => toLearnItem(r.item, r.topicTitle)),
+              ],
+              questions.map((r) => r.item),
+            )
+          : null;
+      if (!matchUp) return c.json(lessonResponse(served));
+      const taken = new Set(matchUp.items.map((i) => i.id));
+      return c.json({
+        items: served
+          .filter((i) => !taken.has(i.id))
+          .slice(0, Math.max(1, served.length - MATCH_UP_SIZE)),
+        draftContent: served.some((i) => i.draft),
+        matchUp,
+      } satisfies LessonResponse);
     }
     const list = await subjectLesson(studentId, query.subjectId!, query.count);
     return c.json(lessonResponse(await withWarmUps(studentId, query.subjectId, list)));
@@ -738,7 +763,8 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
         mode: input.recall ? RECALL_MODE : input.mode,
         xpEarned,
         startingTestId: input.startingTestId ?? null,
-        retry: learning && input.retry === true,
+        // A matched answer (PL8) is easier than recalling it, so it takes the retry's half weight.
+        retry: learning && (input.retry === true || input.matched === true),
         helped,
         createdAt: now,
       })
@@ -752,6 +778,8 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
     const timed = learning && row.type !== 'flashcard' && row.type !== 'extended_answer';
     const shaky =
       timed &&
+      // Three matched questions share one clock (PL8), so their time says nothing.
+      input.matched !== true &&
       isShaky({
         type: row.type as ItemType,
         correct: marked.correct,

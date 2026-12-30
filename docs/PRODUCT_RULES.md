@@ -683,6 +683,27 @@ with a check constraint). It appears in the family data download. Existing enrol
 - Implemented: `packages/core/src/learning.ts`, `apps/api/src/routes/learn.ts`,
   `apps/api/src/routes/flashcards.ts`.
 
+## Match-ups in ordinary lessons (PL8, owner decision 2026-12-30)
+
+An ordinary one-topic lesson opens with a puzzle: three of its own questions and their three
+answers, to be matched. This changes the earlier rule that a lesson's puzzle is never marked and
+earns nothing; the interactive steps below keep that rule.
+
+- **No new content.** The questions, answers, explanations and marking are the items' own, so only
+  questions that may be served appear. No separate approval is needed.
+- **Marked by the API** like any answer: usual XP, combo, review ladder and wrong-answer flashcard.
+  Choosing from three is easier than recalling, so each counts at half weight for mastery, like a
+  retry. Its time is not judged. A miss does not come back as a retry in the same lesson.
+- **Fair sets only** (`apps/api/src/learning/match-up.ts`): numbers with numbers, words with the
+  same number of words, each answer right for one question only. Answers are in size or alphabet
+  order. Units are shown only when all three match. No pictures, programs, warm-ups or long text.
+- **Same length lesson:** the three come out of the lesson's questions and are not asked again. At
+  least two ordinary questions stay.
+- **Not** in unit challenges, subject lessons, the 5-a-day, tests, the quick welcome-back mission or
+  a lesson that already opens with another puzzle. A topic with no fair three opens as before (today
+  that is about two thirds of topics, mostly in the sciences, whose questions are longer).
+- Tap a question, tap its answer. No dragging, no clock, and any answer can be moved until Check.
+
 ## Interactive lesson pilot (workstream W8, owner decision 2026-11-26)
 
 In draft previews only, AP3 opens a single weak A4 topic with three local multiplication
