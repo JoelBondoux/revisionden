@@ -2897,6 +2897,8 @@ Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md
   their answers, when a fair three exists. Marked as usual for usual XP, but at half weight for
   mastery. Not in unit challenges, subject lessons, the 5-a-day, tests or the welcome-back mission.
   (PL8)
+- **Looks:** the first right answer unlocks Sticker Book and Pop Burst, and the student picks there
+  and then. Any locked look can be previewed from Settings. (PL9)
 
 ## Rewards progression
 
@@ -3569,9 +3571,9 @@ Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md
   `apps/web/src/features/juice/styles/registry.ts`; one stylesheet per style, scoped to
   `:root[data-effect-style='<id>']`. Chosen per device in `localStorage` key
   `revisionden.effectStyle` (cookies and storage policy 1.7); a style that is not unlocked falls
-  back to Doodle Diary. Unlock ladder (owner, 2026-11-26; J10b): Sticker Book `level-3`, Pop Burst
-  `level-5`, Garden Grow `subject-topics-5`, Starlight `topics-mastered-10`, Comic Pop `level-20`,
-  Pixel Arcade `level-40`, added as `effectStyle` items by `withEffectStyles`
+  back to Doodle Diary. Unlock ladder (J10b, shortened by PL9, owner 2026-12-30): Sticker Book and Pop
+  Burst `secret-first-light`, Garden Grow `subject-topics-5`, Starlight `topics-mastered-10`, Comic Pop
+  `level-6`, Pixel Arcade `level-10` (looks earned on the old ladder are kept), added as `effectStyle` items by `withEffectStyles`
   (`packages/core/src/catalogue/effect-styles.ts`). All seven built (J10c, J10d): Doodle Diary (default), Sticker Book, Pop
   Burst, Garden Grow, Starlight, Comic Pop, Pixel Arcade. Unlocked list:
   `GET /v1/student/rewards/effect-styles`, loaded by `EffectStyleRoute` inside the router: never on `/help` or `/parent/help`, again whenever the picker opens, and retried on the next screen after a failed load (J10e). Picker: Settings → Effect style (students only), with
