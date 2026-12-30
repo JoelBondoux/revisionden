@@ -2864,8 +2864,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md`.
 
 - **Subject mastery badges** (50%, 75%, Subject master) count every topic of the student's course,
-  tried or not. Left out: Higher-only topics for a Foundation pupil and separate-only ones for a
-  Combined pupil. Badges given under the old rule are kept. (PL2)
+  tried or not. Left out: Higher-only topics for a Foundation pupil (`topics.higher_only`, set from the
+  topic tree by content sync, migration 0042) and separate-only ones for a Combined pupil. A topic
+  mastered on a tier or course since left still counts as mastered, never towards the percentage.
+  Badges given under the old rule are kept. (PL2)
 
 ## Rewards progression
 
