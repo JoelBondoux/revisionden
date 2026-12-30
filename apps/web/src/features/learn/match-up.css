@@ -30,8 +30,8 @@
 }
 
 .match-up__question[aria-pressed='true'] {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 2px var(--color-primary);
+  border-color: var(--color-selected);
+  box-shadow: 0 0 0 2px var(--color-selected);
 }
 
 .match-up__question:disabled,
