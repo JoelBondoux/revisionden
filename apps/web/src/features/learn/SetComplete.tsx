@@ -76,8 +76,8 @@ function BigMoments({ moments }: { moments: LessonMoments }) {
   return (
     <ul className="big-moments" aria-label="Big moments">
       {levelUp && level && <li className="big-moment">Level {level.level} reached</li>}
-      {mastered.map((title) => (
-        <li key={title} className="big-moment">
+      {mastered.map(({ topicId, title }) => (
+        <li key={topicId} className="big-moment">
           Topic mastered: {title}
         </li>
       ))}

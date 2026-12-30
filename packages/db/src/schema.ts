@@ -575,6 +575,9 @@ export const topics = pgTable(
     // on a topic applies to every topic below it (set by content sync).
     separateOnly: boolean('separate_only').notNull().default(false),
     combinedOnly: boolean('combined_only').notNull().default(false),
+    // PL2: Higher tier only, itself or through a topic above it (set by content sync), so a topic
+    // with no questions yet is known to be out of a Foundation pupil's course.
+    higherOnly: boolean('higher_only').notNull().default(false),
   },
   (t) => [index('topics_subject_board_idx').on(t.subjectId, t.board)],
 );
