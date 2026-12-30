@@ -93,8 +93,8 @@ export function ComplaintsPage({ api: given }: { api?: ComplaintsApi }) {
       <p>
         If something has gone wrong and you want a formal answer, tell us here. We aim to reply
         within 2 working days and to sort it out within 14 days. If it takes longer, we tell you why
-        and when to expect an answer. Read our{' '}
-        <TextLink to="/legal/complaints-policy">complaints policy</TextLink>.
+        and when to expect an answer. Our{' '}
+        <TextLink to="/legal/complaints-policy">complaints policy</TextLink> explains how it works.
       </p>
 
       {requests.length > 0 && (
