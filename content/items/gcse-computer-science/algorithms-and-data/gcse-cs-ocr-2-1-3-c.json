@@ -1,0 +1,234 @@
+[
+  {
+    "id": "gcse-cs-ocr-2-1-3-c-0101",
+    "topic": "gcse-cs-ocr-2-1-3-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-cs-ocr-2-1-3-c-lp-bubble-sort",
+    "expected_seconds": 90,
+    "prompt": "A bubble sort puts this list in ascending order: 5, 2, 8, 1. It compares each pair of neighbours from left to right. What is the list after the first full pass?",
+    "answer": { "accepted": ["2, 5, 1, 8", "2 5 1 8", "[2, 5, 1, 8]"] },
+    "marks": 2,
+    "mark_scheme": ["M1 for 2, 5, 8, 1 after the first swap", "A1 for 2, 5, 1, 8"],
+    "hint": "Compare the first pair and swap them if needed. Then move one place to the right and compare again.",
+    "explanation": "5 and 2 are swapped, giving 2, 5, 8, 1. 5 and 8 are in the right order. 8 and 1 are swapped, giving 2, 5, 1, 8.",
+    "facts": [
+      {
+        "statement": "In each pass, a bubble sort compares each pair of neighbours from left to right and swaps them if they are in the wrong order. It stops after a pass with no swaps.",
+        "ask": "What happens in one pass of a bubble sort, and when can the sort stop?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR J277 specification 2.1.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+        "document_ref": "J277 Version 3.1 (May 2026)",
+        "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+        "location": "J277 2.1.3 (page 16; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCSE subject content for computer science",
+        "document_ref": "Web page, updated 31 March 2025",
+        "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+        "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+        "quote": "standard algorithms, including binary search and merge sort",
+        "retrieved_at": "2026-12-30",
+        "supports": ["question"],
+        "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "at": "2026-12-30T16:29:44Z",
+          "notes": "Written by this session (lead); the question is original, not taken from any paper or board document. The quoted DfE line names the topic. The rules the answer needs are listed in facts. scripts/content/gcse-computing-algorithms-and-data.test.mjs checks the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T16:29:46Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T16:28:27.094Z",
+          "notes": "Owner approval in the lead session, 2026-12-30, of all 24 questions shown in full, with their answers, hints, explanations and mark schemes."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-cs-ocr-2-1-3-c-0102",
+    "topic": "gcse-cs-ocr-2-1-3-c",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-cs-ocr-2-1-3-c-lp-bubble-sort",
+    "expected_seconds": 75,
+    "prompt": "A bubble sort puts this list in ascending order: 4, 7, 3, 9, 6. How many swaps does it make in the first pass from left to right?",
+    "answer": { "accepted": ["2", "2 swaps", "two"] },
+    "marks": 1,
+    "hint": "Use the new list after each swap, not the original one.",
+    "explanation": "7 and 3 are swapped, then 9 and 6 are swapped. The other pairs are already in the right order, so there are 2 swaps.",
+    "facts": [
+      {
+        "statement": "In each pass, a bubble sort compares each pair of neighbours from left to right and swaps them if they are in the wrong order. It stops after a pass with no swaps.",
+        "ask": "What happens in one pass of a bubble sort, and when can the sort stop?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR J277 specification 2.1.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+        "document_ref": "J277 Version 3.1 (May 2026)",
+        "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+        "location": "J277 2.1.3 (page 16; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCSE subject content for computer science",
+        "document_ref": "Web page, updated 31 March 2025",
+        "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+        "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+        "quote": "standard algorithms, including binary search and merge sort",
+        "retrieved_at": "2026-12-30",
+        "supports": ["question"],
+        "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "at": "2026-12-30T16:29:44Z",
+          "notes": "Written by this session (lead); the question is original, not taken from any paper or board document. The quoted DfE line names the topic. The rules the answer needs are listed in facts. scripts/content/gcse-computing-algorithms-and-data.test.mjs checks the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T16:29:48Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T16:28:27.094Z",
+          "notes": "Owner approval in the lead session, 2026-12-30, of all 24 questions shown in full, with their answers, hints, explanations and mark schemes."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-cs-ocr-2-1-3-c-0103",
+    "topic": "gcse-cs-ocr-2-1-3-c",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-cs-ocr-2-1-3-c-lp-bubble-sort",
+    "expected_seconds": 60,
+    "prompt": "A bubble sort makes a full pass through a list and does not swap anything. What does this show?",
+    "options": [
+      "The list is in order, so the sort can stop",
+      "The list needs one more pass to sort it",
+      "Only the largest item is in its final place",
+      "The list must contain some repeated items"
+    ],
+    "answer": { "option": 0 },
+    "marks": 1,
+    "hint": "If two neighbours were in the wrong order, what would the pass have done?",
+    "explanation": "A pass compares every pair of neighbours. If none of them needs swapping, every item is in the right order, so the sort is finished.",
+    "facts": [
+      {
+        "statement": "In each pass, a bubble sort compares each pair of neighbours from left to right and swaps them if they are in the wrong order. It stops after a pass with no swaps.",
+        "ask": "What happens in one pass of a bubble sort, and when can the sort stop?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR J277 specification 2.1.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+        "document_ref": "J277 Version 3.1 (May 2026)",
+        "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+        "location": "J277 2.1.3 (page 16; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCSE subject content for computer science",
+        "document_ref": "Web page, updated 31 March 2025",
+        "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+        "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+        "quote": "standard algorithms, including binary search and merge sort",
+        "retrieved_at": "2026-12-30",
+        "supports": ["question"],
+        "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "at": "2026-12-30T16:29:44Z",
+          "notes": "Written by this session (lead); the question is original, not taken from any paper or board document. The quoted DfE line names the topic. The rules the answer needs are listed in facts. scripts/content/gcse-computing-algorithms-and-data.test.mjs checks the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T16:29:50Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T16:28:27.094Z",
+          "notes": "Owner approval in the lead session, 2026-12-30, of all 24 questions shown in full, with their answers, hints, explanations and mark schemes."
+        }
+      ]
+    }
+  }
+]

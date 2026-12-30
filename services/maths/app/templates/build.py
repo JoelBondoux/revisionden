@@ -86,11 +86,13 @@ def _load(path: Path) -> list[dict]:
 
 
 def existing_prompts(items_dir: Path) -> frozenset[str]:
-    """Questions already in the hand-written bank (template files are left out)."""
+    """Questions already in the hand-written bank (template files are left out). A program is
+    part of its question, as in ``generate``."""
     prompts = set()
     for path in Path(items_dir).rglob("*.json"):
         if path.parent.name != OUT_DIR.name:
-            prompts.update(i.get("prompt") for i in _load(path) if i.get("prompt"))
+            prompts.update(i["prompt"] + ("\n" + i["code"] if "code" in i else "")
+                           for i in _load(path) if i.get("prompt"))
     return frozenset(prompts)
 
 

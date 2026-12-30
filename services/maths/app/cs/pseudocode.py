@@ -5,7 +5,8 @@ Covered: assignment, ``global``, casting (``int``, ``str``, ``float``), ``print`
 (from a supplied list), ``for ... to ... [step] / next``, ``while / endwhile``, ``do / until``,
 ``if / elseif / else / endif``, ``switch / case / default / endswitch``, the arithmetic,
 comparison and logical operators, ``.length`` and ``.substring``, functions and procedures with
-``byVal`` and ``byRef``, recursion, arrays of any dimension, and ``//`` comments. Not covered
+``byVal`` and ``byRef``, recursion, arrays of any dimension (or a one-dimensional array declared
+with its values, ``array a = [1, 2]``, GCSE J277), and ``//`` comments. Not covered
 yet: files and classes.
 
 Our choices where appendix 5d is silent (items must not depend on them): ``/`` gives a whole
@@ -337,6 +338,12 @@ class _Program:
         if head == "global":
             return self.assignment(_Line(no, t[1:]), is_global=True)
         if head == "array":
+            if len(t) > 4 and t[1].kind == "name" and t[2].value == "=" and t[3].value == "[":
+                parser = _Expr(t[4:], no)
+                values = parser.args("]")
+                if not values or not parser.done():
+                    raise self.error(line, "an array's values read 'array name = [1, 2, 3]'")
+                return ("array_values", no, t[1].value, values)
             if len(t) < 4 or t[1].kind != "name" or t[2].value != "[":
                 raise self.error(line, "an array reads 'array name[size]'")
             parser = _Expr(t[3:], no)
@@ -579,6 +586,8 @@ class _Machine:
         elif kind == "array":
             sizes = [self.eval(s) for s in node[3]]
             self.set(node[2], self._make_array(sizes))
+        elif kind == "array_values":
+            self.set(node[2], [self.eval(v) for v in node[3]])
 
     def _make_array(self, sizes: list):
         if not all(isinstance(s, int) and s > 0 for s in sizes):

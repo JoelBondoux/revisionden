@@ -199,7 +199,9 @@ Shared definitions live in `content/schemas/common.schema.json`.
   for indentation (no tabs), at most 30 lines of at most 60 characters, no trailing newline;
   `code_language` is `pseudocode` (OCR reference pseudocode), `lmc` (Little Man Computer) or `sql`
   (an SQL query, lead ruling 2026-12-09; the table it runs on is one prompt sentence) and is the
-  block's caption. Only template items may carry it, the two fields always come together, and
+  block's caption. Template items may carry it, and so may a hand-written item whose program was run
+  by the computing engine (lead ruling 2026-12-30: a passing `maths-engine` check by
+  `revisionden-cs-engine`; a Python test runs it again). The two fields always come together, and
   the prompt has no line break. The app shows it as a code block (W29); the adversarial review sees
   it. An explanation that refers to the program names its line numbers (counted from 1).
 
@@ -343,7 +345,9 @@ consonant sounds and word families), all approved by the owner on 2026-12-29. Re
 `content/topic-trees/gcse-computer-science-ocr-j277.json`: 70 topics in 11 units, approved by the
 owner on 2026-12-30, still `draft`. Set 1 (18 draft questions, approved by the owner the same day)
 covers data units, file sizes, binary, binary addition, hexadecimal and shifts, in
-`content/items/gcse-computer-science/numbers/`. Order of work: calculation questions first
+`content/items/gcse-computer-science/numbers/`. Set 2 (18, approved the same day) covers logic
+gates, combining gates, trace tables, selection, loops and arithmetic, in `logic-and-programs/`.
+Set 3 (24, approved the same day) covers searching, sorting, text, arrays and functions, in `algorithms-and-data/`. Order of work: calculation questions first
 (binary, hexadecimal, file sizes, logic, tracing), then knowledge questions resting on
 owner-approved facts. Record: [`sourcing/gcse-cs-ocr-j277.md`](sourcing/gcse-cs-ocr-j277.md).
 

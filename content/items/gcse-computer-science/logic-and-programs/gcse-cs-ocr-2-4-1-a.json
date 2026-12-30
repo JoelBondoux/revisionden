@@ -1,0 +1,227 @@
+[
+  {
+    "id": "gcse-cs-ocr-2-4-1-a-0101",
+    "topic": "gcse-cs-ocr-2-4-1-a",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-cs-ocr-2-4-1-a-lp-logic-gates",
+    "expected_seconds": 45,
+    "prompt": "A logic gate has two inputs. Its output is 0 only when both inputs are 0. For every other pair of inputs, its output is 1. Which logic gate is it?",
+    "answer": { "accepted": ["OR", "OR gate", "an OR gate"] },
+    "marks": 1,
+    "hint": "Write out the four rows of the truth table, then compare them with the gates you know.",
+    "explanation": "An OR gate gives 1 when at least one input is 1. The only way to get 0 is for both inputs to be 0.",
+    "facts": [
+      {
+        "statement": "An OR gate gives an output of 1 when at least one input is 1.",
+        "ask": "When does an OR gate give an output of 1?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR J277 specification 2.4.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+        "document_ref": "J277 Version 3.1 (May 2026)",
+        "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+        "location": "J277 2.4.1 (page 20; PDF page 22)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCSE subject content for computer science",
+        "document_ref": "Web page, updated 31 March 2025",
+        "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+        "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+        "quote": "Boolean logic using AND, OR and NOT, combinations of these, and the application of logical operators in appropriate truth tables to solve problems",
+        "retrieved_at": "2026-12-30",
+        "supports": ["question"],
+        "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "at": "2026-12-30T15:26:13Z",
+          "notes": "Written by this session (lead); the question is original, not taken from any paper or board document. The quoted DfE line names the topic. The rules the answer needs are listed in facts. scripts/content/gcse-computing-logic-and-programs.test.mjs checks the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T15:26:16Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T15:23:42.667Z",
+          "notes": "Owner approval in the lead session, 2026-12-30, of all 18 questions shown in full, with their answers, hints, explanations and mark schemes. The owner asked for more accepted spellings on 2-4-1-a-0101, 2-4-1-b-0102, 2-1-2-d-0102 and 2-2-1-b-0101; the marker takes them all."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-cs-ocr-2-4-1-a-0102",
+    "topic": "gcse-cs-ocr-2-4-1-a",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-cs-ocr-2-4-1-a-lp-logic-gates",
+    "expected_seconds": 45,
+    "prompt": "An AND gate has inputs A and B. Input A is 1 and the output is 0. What is the value of B?",
+    "answer": { "accepted": ["0", "B = 0"] },
+    "marks": 1,
+    "hint": "Think about what an AND gate needs before it gives an output of 1.",
+    "explanation": "An AND gate gives 1 only when both inputs are 1. A is 1 but the output is 0, so B must be 0.",
+    "facts": [
+      {
+        "statement": "An AND gate gives an output of 1 only when both inputs are 1.",
+        "ask": "When does a two-input AND gate give an output of 1?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR J277 specification 2.4.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+        "document_ref": "J277 Version 3.1 (May 2026)",
+        "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+        "location": "J277 2.4.1 (page 20; PDF page 22)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCSE subject content for computer science",
+        "document_ref": "Web page, updated 31 March 2025",
+        "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+        "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+        "quote": "Boolean logic using AND, OR and NOT, combinations of these, and the application of logical operators in appropriate truth tables to solve problems",
+        "retrieved_at": "2026-12-30",
+        "supports": ["question"],
+        "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "at": "2026-12-30T15:26:13Z",
+          "notes": "Written by this session (lead); the question is original, not taken from any paper or board document. The quoted DfE line names the topic. The rules the answer needs are listed in facts. scripts/content/gcse-computing-logic-and-programs.test.mjs checks the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T15:26:18Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T15:23:42.667Z",
+          "notes": "Owner approval in the lead session, 2026-12-30, of all 18 questions shown in full, with their answers, hints, explanations and mark schemes. The owner asked for more accepted spellings on 2-4-1-a-0101, 2-4-1-b-0102, 2-1-2-d-0102 and 2-2-1-b-0101; the marker takes them all."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-cs-ocr-2-4-1-a-0103",
+    "topic": "gcse-cs-ocr-2-4-1-a",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-cs-ocr-2-4-1-a-lp-logic-gates",
+    "expected_seconds": 45,
+    "prompt": "A logic circuit has three inputs, A, B and C. How many rows of input values does its full truth table need? Do not count the heading row.",
+    "answer": { "accepted": ["8", "8 rows", "eight", "eight rows"] },
+    "marks": 1,
+    "hint": "Each input can be 0 or 1. Work out how many combinations two inputs have, then add the third.",
+    "explanation": "Each input has 2 possible values, so there are 2 × 2 × 2 = 8 different combinations of A, B and C.",
+    "facts": [
+      {
+        "statement": "The truth table for n inputs has 2 to the power n rows.",
+        "ask": "How many rows does a truth table need for a given number of inputs?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR J277 specification 2.4.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+        "document_ref": "J277 Version 3.1 (May 2026)",
+        "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+        "location": "J277 2.4.1 (page 20; PDF page 22)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCSE subject content for computer science",
+        "document_ref": "Web page, updated 31 March 2025",
+        "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+        "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+        "quote": "Boolean logic using AND, OR and NOT, combinations of these, and the application of logical operators in appropriate truth tables to solve problems",
+        "retrieved_at": "2026-12-30",
+        "supports": ["question"],
+        "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "at": "2026-12-30T15:26:13Z",
+          "notes": "Written by this session (lead); the question is original, not taken from any paper or board document. The quoted DfE line names the topic. The rules the answer needs are listed in facts. scripts/content/gcse-computing-logic-and-programs.test.mjs checks the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T15:26:21Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T15:23:42.667Z",
+          "notes": "Owner approval in the lead session, 2026-12-30, of all 18 questions shown in full, with their answers, hints, explanations and mark schemes. The owner asked for more accepted spellings on 2-4-1-a-0101, 2-4-1-b-0102, 2-1-2-d-0102 and 2-2-1-b-0101; the marker takes them all."
+        }
+      ]
+    }
+  }
+]

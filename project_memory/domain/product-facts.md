@@ -90,7 +90,10 @@ Tags: #product #rules #limits #defaults
 - Exam boards and tiers are picked in the app; "not sure" is allowed and reminded later.
 - GCSE Computer Science (owner, 2026-12-30): board **OCR J277**, no tiers. The owner approved its 70
   topics in 11 units; all draft. Set 1 has 18 owner-approved draft questions on 1.2.3 and 1.2.4
-  (numbers). Commas and lowercase hexadecimal are marked right; 1 KB is 1,000 bytes, and where a
+  (numbers). Set 2 has 18 more on 2.1.2, 2.2.1 and 2.4.1
+  (logic gates and following code); its 12 programs are run by the computing engine in a test. Set 3 has 24 on 2.1.3 and 2.2.3
+  (searching, sorting, text, arrays, functions). The computing engine also reads an array declared
+  with its values (`array a = [1, 2]`). Commas and lowercase hexadecimal are marked right; 1 KB is 1,000 bytes, and where a
   question does not say so, 1,024 is marked right too. The app offers all four boards, but
   content is for OCR only. OCR is cited by location only; 63 topics also quote the DfE GCSE subject
   content, 7 are location only. Both papers are non-calculator. Record: `docs/sourcing/gcse-cs-ocr-j277.md`.
@@ -2586,6 +2589,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   only, and the prompt has no line break. Schema and validator: S5; display: W (W29). The app handles `sql`: `packages/core`
   `ProgramLanguageSchema` and `programTitle` ("SQL query"), which the API's content sync and the
   flashcards route use (F41), and read aloud (W37).
+  Since 2026-12-30 a hand-written item may carry `code` too, if it has a passing `maths-engine`
+  check by `revisionden-cs-engine` (the program was run).
 - Look-alike families (lead request 2026-12-10, owner bug: near-identical A-Level CS questions back
   to back): an item may carry `look_alike`, an optional kebab-case family name (at most 40
   characters). Items in one family read alike although they sit on different learning points, so
