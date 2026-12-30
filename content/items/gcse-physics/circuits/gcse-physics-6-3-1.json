@@ -74,6 +74,7 @@
     "learning_point": "gcse-physics-6-3-1-lp-mains-supply",
     "expected_seconds": 75,
     "prompt": "The potential difference of a power supply changes smoothly from +6 V to −6 V and back again, over and over. Which statement about the supply is correct?",
+    "diagram_ref": "gcse-physics-6-3-1-0102-diagram",
     "options": [
       "It is a direct supply, because it never goes above 6 V.",
       "It is a direct supply, because it keeps repeating the same pattern.",

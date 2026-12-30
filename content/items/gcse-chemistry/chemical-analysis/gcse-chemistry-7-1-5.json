@@ -7,6 +7,7 @@
     "learning_point": "gcse-chemistry-7-1-5-lp-rf-values",
     "expected_seconds": 60,
     "prompt": "On a chromatogram, a dye moves 3.6 cm from the start line and the solvent moves 8.0 cm from the start line. Calculate the Rf value of the dye.",
+    "diagram_ref": "gcse-chemistry-7-1-5-0101-diagram",
     "answer": {
       "value": "0.45"
     },
@@ -75,6 +76,7 @@
     "learning_point": "gcse-chemistry-7-1-5-lp-rf-values",
     "expected_seconds": 60,
     "prompt": "A dye has an Rf value of 0.6 in a solvent. The solvent moves 9.0 cm from the start line. Calculate the distance that the dye moves from the start line, in cm.",
+    "diagram_ref": "gcse-chemistry-7-1-5-0102-diagram",
     "answer": {
       "value": "5.4",
       "unit": "cm"

@@ -74,6 +74,7 @@
     "learning_point": "gcse-physics-9-2-5-lp-penetration",
     "expected_seconds": 45,
     "prompt": "A detector is behind a sheet of aluminium that is 5 mm thick. A source on the other side emits alpha, beta and gamma radiation. Which type reaches the detector?",
+    "diagram_ref": "gcse-physics-9-2-5-0102-diagram",
     "answer": {
       "accepted": [
         "gamma",
