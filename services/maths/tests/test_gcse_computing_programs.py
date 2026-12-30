@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from app.cs.pseudocode import run
+from app.cs.pseudocode import PseudocodeError, run
 
 ITEMS = Path(__file__).resolve().parents[3] / "content/items/gcse-computer-science"
 PROGRAMS = {
@@ -64,7 +64,25 @@ def eggs_left(item):
         item["answer"]["option"]]
 
 
+def loop_runs_past_the_end(item):
+    # Prints every colour, then fails on index 5; stopping at 4 cures it.
+    with pytest.raises(PseudocodeError, match=r"index 5 is outside the array \(0 to 4\)"):
+        run(item["code"])
+    colours = "red, blue, green, pink, gold"
+    assert printed(item["code"].replace("0 to 5", "0 to 4")) == colours
+    assert item["options"][item["answer"]["option"]] == "There is no element with index 5"
+
+
+def line_that_calls(item):
+    calls = [f"Line {i}" for i, line in enumerate(item["code"].split("\n"), 1)
+             if "square(" in line and not line.startswith("function")]
+    assert calls == [item["options"][item["answer"]["option"]]]
+    assert printed(item["code"]) == "9"
+
+
 OTHER = {
+    "2-2-3-d-0103": loop_runs_past_the_end,
+    "2-2-3-e-0103": line_that_calls,
     "2-1-2-d-0103": total_fixed,
     "2-2-1-b-0102": pass_mark,
     "2-2-1-c-0101": hellos,
@@ -74,7 +92,7 @@ OTHER = {
 
 
 def test_there_are_programs_to_run():
-    assert len(PROGRAMS) >= 12
+    assert len(PROGRAMS) >= 21
     assert set(OTHER) <= set(PROGRAMS)
 
 

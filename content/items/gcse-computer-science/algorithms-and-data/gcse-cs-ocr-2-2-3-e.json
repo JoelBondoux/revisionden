@@ -1,0 +1,260 @@
+[
+  {
+    "id": "gcse-cs-ocr-2-2-3-e-0101",
+    "topic": "gcse-cs-ocr-2-2-3-e",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-cs-ocr-2-2-3-e-lp-functions",
+    "expected_seconds": 75,
+    "prompt": "What does this program print?",
+    "code": "function area(width, height)\n    return width * height\nendfunction\nprint(area(3, 4) + area(2, 5))",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["22"] },
+    "marks": 2,
+    "mark_scheme": ["M1 for 12 or 10", "A1 for 22"],
+    "hint": "The program calls the function twice. Work out each returned value first.",
+    "explanation": "area(3, 4) returns 3 × 4 = 12. area(2, 5) returns 2 × 5 = 10. The program adds them, and 12 + 10 = 22.",
+    "facts": [
+      {
+        "statement": "Calling a function runs it with the values given, and the call is replaced by the value it returns.",
+        "ask": "What happens when a program calls a function?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR J277 specification 2.2.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+        "document_ref": "J277 Version 3.1 (May 2026)",
+        "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+        "location": "J277 2.2.3 (page 18; PDF page 20)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCSE subject content for computer science",
+        "document_ref": "Web page, updated 31 March 2025",
+        "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+        "location": "Subject content, under the heading \"Skills\"",
+        "quote": "appropriately structure programs into modular parts with clear, well-documented interfaces",
+        "retrieved_at": "2026-12-30",
+        "supports": ["question"],
+        "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "at": "2026-12-30T16:29:44Z",
+          "notes": "Written by this session (lead); the question is original, not taken from any paper or board document. The quoted DfE line names the topic. The rules the answer needs are listed in facts. scripts/content/gcse-computing-algorithms-and-data.test.mjs checks the answer."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "pseudocode 6597596c1502",
+          "at": "2026-12-30T16:29:44Z",
+          "notes": "The computing engine ran the program and the answer matches. services/maths/tests/test_gcse_computing_programs.py runs it again."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T16:29:52Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T16:28:27.094Z",
+          "notes": "Owner approval in the lead session, 2026-12-30, of all 24 questions shown in full, with their answers, hints, explanations and mark schemes."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-cs-ocr-2-2-3-e-0102",
+    "topic": "gcse-cs-ocr-2-2-3-e",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "gcse-cs-ocr-2-2-3-e-lp-functions",
+    "expected_seconds": 90,
+    "prompt": "What does this program print?",
+    "code": "function fare(age)\n    if age < 12 then\n        return 3\n    else\n        return 5\n    endif\nendfunction\nprint(fare(10) + fare(12) + fare(40))",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["13"] },
+    "marks": 2,
+    "mark_scheme": ["M1 for two correct returned values from 3, 5 and 5", "A1 for 13"],
+    "hint": "Work out the value returned for each age. Look closely at the age of 12.",
+    "explanation": "10 < 12 is true, so fare(10) returns 3. 12 < 12 is false, so fare(12) returns 5. fare(40) also returns 5. So the total is 3 + 5 + 5 = 13.",
+    "facts": [
+      {
+        "statement": "Calling a function runs it with the values given, and the call is replaced by the value it returns.",
+        "ask": "What happens when a program calls a function?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR J277 specification 2.2.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+        "document_ref": "J277 Version 3.1 (May 2026)",
+        "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+        "location": "J277 2.2.3 (page 18; PDF page 20)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCSE subject content for computer science",
+        "document_ref": "Web page, updated 31 March 2025",
+        "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+        "location": "Subject content, under the heading \"Skills\"",
+        "quote": "appropriately structure programs into modular parts with clear, well-documented interfaces",
+        "retrieved_at": "2026-12-30",
+        "supports": ["question"],
+        "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "at": "2026-12-30T16:29:44Z",
+          "notes": "Written by this session (lead); the question is original, not taken from any paper or board document. The quoted DfE line names the topic. The rules the answer needs are listed in facts. scripts/content/gcse-computing-algorithms-and-data.test.mjs checks the answer."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "pseudocode 6597596c1502",
+          "at": "2026-12-30T16:29:44Z",
+          "notes": "The computing engine ran the program and the answer matches. services/maths/tests/test_gcse_computing_programs.py runs it again."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T16:29:54Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T16:28:27.094Z",
+          "notes": "Owner approval in the lead session, 2026-12-30, of all 24 questions shown in full, with their answers, hints, explanations and mark schemes."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-cs-ocr-2-2-3-e-0103",
+    "topic": "gcse-cs-ocr-2-2-3-e",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-cs-ocr-2-2-3-e-lp-functions",
+    "expected_seconds": 45,
+    "prompt": "Which line of this program calls the function square?",
+    "code": "function square(n)\n    return n * n\nendfunction\nx = 3\ny = square(x)\nprint(y)",
+    "code_language": "pseudocode",
+    "options": ["Line 1", "Line 2", "Line 5", "Line 6"],
+    "answer": { "option": 2 },
+    "marks": 1,
+    "hint": "Calling a function means making it run. Defining it only says what it will do.",
+    "explanation": "Lines 1 to 3 define the function. Line 5 calls it: square(x) runs the function with the value of x, and the result is stored in y.",
+    "facts": [
+      {
+        "statement": "Calling a function runs it with the values given, and the call is replaced by the value it returns.",
+        "ask": "What happens when a program calls a function?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR J277 specification 2.2.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+        "document_ref": "J277 Version 3.1 (May 2026)",
+        "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+        "location": "J277 2.2.3 (page 18; PDF page 20)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCSE subject content for computer science",
+        "document_ref": "Web page, updated 31 March 2025",
+        "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+        "location": "Subject content, under the heading \"Skills\"",
+        "quote": "appropriately structure programs into modular parts with clear, well-documented interfaces",
+        "retrieved_at": "2026-12-30",
+        "supports": ["question"],
+        "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "at": "2026-12-30T16:29:44Z",
+          "notes": "Written by this session (lead); the question is original, not taken from any paper or board document. The quoted DfE line names the topic. The rules the answer needs are listed in facts. scripts/content/gcse-computing-algorithms-and-data.test.mjs checks the answer."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "pseudocode 6597596c1502",
+          "at": "2026-12-30T16:29:44Z",
+          "notes": "The computing engine ran the program and the answer matches. services/maths/tests/test_gcse_computing_programs.py runs it again."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T16:29:57Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T16:28:27.094Z",
+          "notes": "Owner approval in the lead session, 2026-12-30, of all 24 questions shown in full, with their answers, hints, explanations and mark schemes."
+        }
+      ]
+    }
+  }
+]

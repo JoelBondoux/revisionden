@@ -1,0 +1,264 @@
+[
+  {
+    "id": "gcse-cs-ocr-2-2-3-d-0101",
+    "topic": "gcse-cs-ocr-2-2-3-d",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-cs-ocr-2-2-3-d-lp-arrays",
+    "expected_seconds": 45,
+    "prompt": "What does this program print? The first element of an array has index 0.",
+    "code": "array scores = [12, 7, 15, 9]\nprint(scores[2])",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["15"] },
+    "marks": 1,
+    "hint": "Write the index above each element, starting from 0.",
+    "explanation": "scores[0] is 12, scores[1] is 7 and scores[2] is 15, so the program prints 15.",
+    "facts": [
+      {
+        "statement": "In OCR Exam Reference Language, the first element of an array has index 0, so an array of n elements has indexes 0 to n − 1.",
+        "ask": "Which indexes does an array of n elements have in OCR Exam Reference Language?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR J277 specification 2.2.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+        "document_ref": "J277 Version 3.1 (May 2026)",
+        "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+        "location": "J277 2.2.3 (page 18; PDF page 20)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCSE subject content for computer science",
+        "document_ref": "Web page, updated 31 March 2025",
+        "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+        "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+        "quote": "the concept of data type, including integer, Boolean, real, character and string, and data structures, including records and one- and two-dimensional arrays",
+        "retrieved_at": "2026-12-30",
+        "supports": ["question"],
+        "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "at": "2026-12-30T16:29:44Z",
+          "notes": "Written by this session (lead); the question is original, not taken from any paper or board document. The quoted DfE line names the topic. The rules the answer needs are listed in facts. scripts/content/gcse-computing-algorithms-and-data.test.mjs checks the answer."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "pseudocode 6597596c1502",
+          "at": "2026-12-30T16:29:44Z",
+          "notes": "The computing engine ran the program and the answer matches. services/maths/tests/test_gcse_computing_programs.py runs it again."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T16:29:46Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T16:28:27.094Z",
+          "notes": "Owner approval in the lead session, 2026-12-30, of all 24 questions shown in full, with their answers, hints, explanations and mark schemes."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-cs-ocr-2-2-3-d-0102",
+    "topic": "gcse-cs-ocr-2-2-3-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-cs-ocr-2-2-3-d-lp-arrays",
+    "expected_seconds": 90,
+    "prompt": "What does this program print?",
+    "code": "array temps = [14, 9, 21, 17, 10]\ncount = 0\nfor i = 0 to 4\n    if temps[i] > 10 then\n        count = count + 1\n    endif\nnext i\nprint(count)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["3"] },
+    "marks": 2,
+    "mark_scheme": ["M1 for 14, 21 and 17 chosen", "A1 for 3"],
+    "hint": "Check each element against the condition. Look closely at whether 10 itself counts.",
+    "explanation": "The program counts the elements that are greater than 10. These are 14, 21 and 17. 10 is not greater than 10, so the program prints 3.",
+    "facts": [
+      {
+        "statement": "In OCR Exam Reference Language, the first element of an array has index 0, so an array of n elements has indexes 0 to n − 1.",
+        "ask": "Which indexes does an array of n elements have in OCR Exam Reference Language?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR J277 specification 2.2.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+        "document_ref": "J277 Version 3.1 (May 2026)",
+        "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+        "location": "J277 2.2.3 (page 18; PDF page 20)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCSE subject content for computer science",
+        "document_ref": "Web page, updated 31 March 2025",
+        "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+        "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+        "quote": "the concept of data type, including integer, Boolean, real, character and string, and data structures, including records and one- and two-dimensional arrays",
+        "retrieved_at": "2026-12-30",
+        "supports": ["question"],
+        "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "at": "2026-12-30T16:29:44Z",
+          "notes": "Written by this session (lead); the question is original, not taken from any paper or board document. The quoted DfE line names the topic. The rules the answer needs are listed in facts. scripts/content/gcse-computing-algorithms-and-data.test.mjs checks the answer."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "pseudocode 6597596c1502",
+          "at": "2026-12-30T16:29:44Z",
+          "notes": "The computing engine ran the program and the answer matches. services/maths/tests/test_gcse_computing_programs.py runs it again."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T16:29:48Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T16:28:27.094Z",
+          "notes": "Owner approval in the lead session, 2026-12-30, of all 24 questions shown in full, with their answers, hints, explanations and mark schemes."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-cs-ocr-2-2-3-d-0103",
+    "topic": "gcse-cs-ocr-2-2-3-d",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-cs-ocr-2-2-3-d-lp-arrays",
+    "expected_seconds": 60,
+    "prompt": "This program prints the five colours and then stops with an error. The first element of an array has index 0. What causes the error?",
+    "code": "array colours = [\"red\", \"blue\", \"green\", \"pink\", \"gold\"]\nfor i = 0 to 5\n    print(colours[i])\nnext i",
+    "code_language": "pseudocode",
+    "options": [
+      "There is no element with index 0",
+      "The loop misses the last element",
+      "The array must be put in order first",
+      "There is no element with index 5"
+    ],
+    "answer": { "option": 3 },
+    "marks": 1,
+    "hint": "Write down the index of each of the five colours. Then compare them with the values of i.",
+    "explanation": "The five elements have indexes 0 to 4. The loop also uses i = 5, and colours[5] does not exist, so the program stops with an error.",
+    "facts": [
+      {
+        "statement": "In OCR Exam Reference Language, the first element of an array has index 0, so an array of n elements has indexes 0 to n − 1.",
+        "ask": "Which indexes does an array of n elements have in OCR Exam Reference Language?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR J277 specification 2.2.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+        "document_ref": "J277 Version 3.1 (May 2026)",
+        "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+        "location": "J277 2.2.3 (page 18; PDF page 20)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCSE subject content for computer science",
+        "document_ref": "Web page, updated 31 March 2025",
+        "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+        "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+        "quote": "the concept of data type, including integer, Boolean, real, character and string, and data structures, including records and one- and two-dimensional arrays",
+        "retrieved_at": "2026-12-30",
+        "supports": ["question"],
+        "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "at": "2026-12-30T16:29:44Z",
+          "notes": "Written by this session (lead); the question is original, not taken from any paper or board document. The quoted DfE line names the topic. The rules the answer needs are listed in facts. scripts/content/gcse-computing-algorithms-and-data.test.mjs checks the answer."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "pseudocode 6597596c1502",
+          "at": "2026-12-30T16:29:44Z",
+          "notes": "The computing engine ran the program and the answer matches. services/maths/tests/test_gcse_computing_programs.py runs it again."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T16:29:50Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T16:28:27.094Z",
+          "notes": "Owner approval in the lead session, 2026-12-30, of all 24 questions shown in full, with their answers, hints, explanations and mark schemes."
+        }
+      ]
+    }
+  }
+]

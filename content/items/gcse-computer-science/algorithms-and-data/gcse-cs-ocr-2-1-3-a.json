@@ -1,0 +1,237 @@
+[
+  {
+    "id": "gcse-cs-ocr-2-1-3-a-0101",
+    "topic": "gcse-cs-ocr-2-1-3-a",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-cs-ocr-2-1-3-a-lp-linear-search",
+    "expected_seconds": 45,
+    "prompt": "A linear search looks for 23 in this list: 8, 15, 4, 23, 42, 16. It starts with the first item. How many items does it check, including 23?",
+    "answer": { "accepted": ["4", "4 items", "four"] },
+    "marks": 1,
+    "hint": "A linear search checks the items one at a time, in order.",
+    "explanation": "It checks 8, 15, 4 and then 23. That is 4 items, and it stops because it has found 23.",
+    "facts": [
+      {
+        "statement": "A linear search checks the items one at a time from the start until it finds the item or reaches the end of the list.",
+        "ask": "How does a linear search look for an item in a list?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR J277 specification 2.1.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+        "document_ref": "J277 Version 3.1 (May 2026)",
+        "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+        "location": "J277 2.1.3 (page 16; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCSE subject content for computer science",
+        "document_ref": "Web page, updated 31 March 2025",
+        "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+        "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+        "quote": "standard algorithms, including binary search and merge sort",
+        "retrieved_at": "2026-12-30",
+        "supports": ["question"],
+        "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "at": "2026-12-30T16:29:44Z",
+          "notes": "Written by this session (lead); the question is original, not taken from any paper or board document. The quoted DfE line names the topic. The rules the answer needs are listed in facts. scripts/content/gcse-computing-algorithms-and-data.test.mjs checks the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T16:29:46Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T16:28:27.094Z",
+          "notes": "Owner approval in the lead session, 2026-12-30, of all 24 questions shown in full, with their answers, hints, explanations and mark schemes."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-cs-ocr-2-1-3-a-0102",
+    "topic": "gcse-cs-ocr-2-1-3-a",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-cs-ocr-2-1-3-a-lp-linear-search",
+    "expected_seconds": 45,
+    "prompt": "A linear search looks for a name in a list of 40 names. The list is not in order, and the name is not in it. How many names must the search check before it can say so?",
+    "answer": { "accepted": ["40", "40 names", "forty", "all 40"] },
+    "marks": 1,
+    "hint": "Could the name still be in a part of the list that has not been checked?",
+    "explanation": "The name could be anywhere, so the search must check every name in the list. That is all 40.",
+    "facts": [
+      {
+        "statement": "A linear search checks the items one at a time from the start until it finds the item or reaches the end of the list.",
+        "ask": "How does a linear search look for an item in a list?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR J277 specification 2.1.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+        "document_ref": "J277 Version 3.1 (May 2026)",
+        "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+        "location": "J277 2.1.3 (page 16; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCSE subject content for computer science",
+        "document_ref": "Web page, updated 31 March 2025",
+        "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+        "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+        "quote": "standard algorithms, including binary search and merge sort",
+        "retrieved_at": "2026-12-30",
+        "supports": ["question"],
+        "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "at": "2026-12-30T16:29:44Z",
+          "notes": "Written by this session (lead); the question is original, not taken from any paper or board document. The quoted DfE line names the topic. The rules the answer needs are listed in facts. scripts/content/gcse-computing-algorithms-and-data.test.mjs checks the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T16:29:48Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T16:28:27.094Z",
+          "notes": "Owner approval in the lead session, 2026-12-30, of all 24 questions shown in full, with their answers, hints, explanations and mark schemes."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-cs-ocr-2-1-3-a-0103",
+    "topic": "gcse-cs-ocr-2-1-3-a",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-cs-ocr-2-1-3-a-lp-linear-search",
+    "expected_seconds": 60,
+    "prompt": "A program must search this list: 31, 7, 52, 18, 40. Why can it use a linear search but not a binary search?",
+    "options": [
+      "The list has an odd number of items",
+      "The list is not in order",
+      "The list has no repeated items",
+      "The list contains only numbers"
+    ],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "hint": "Think about what a binary search does after it checks the middle item.",
+    "explanation": "A binary search uses the order of the list to decide which half to throw away, so the list must be in order. A linear search checks every item in turn, so it works on any list.",
+    "facts": [
+      {
+        "statement": "A linear search checks the items one at a time from the start until it finds the item or reaches the end of the list.",
+        "ask": "How does a linear search look for an item in a list?"
+      },
+      {
+        "statement": "A binary search checks the middle item, then keeps only the half that could contain the item, and repeats. The list must be in order.",
+        "ask": "How does a binary search work, and what must be true of the list?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR J277 specification 2.1.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+        "document_ref": "J277 Version 3.1 (May 2026)",
+        "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+        "location": "J277 2.1.3 (page 16; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCSE subject content for computer science",
+        "document_ref": "Web page, updated 31 March 2025",
+        "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+        "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+        "quote": "standard algorithms, including binary search and merge sort",
+        "retrieved_at": "2026-12-30",
+        "supports": ["question"],
+        "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "at": "2026-12-30T16:29:44Z",
+          "notes": "Written by this session (lead); the question is original, not taken from any paper or board document. The quoted DfE line names the topic. The rules the answer needs are listed in facts. scripts/content/gcse-computing-algorithms-and-data.test.mjs checks the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T16:29:50Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T16:28:27.094Z",
+          "notes": "Owner approval in the lead session, 2026-12-30, of all 24 questions shown in full, with their answers, hints, explanations and mark schemes."
+        }
+      ]
+    }
+  }
+]
