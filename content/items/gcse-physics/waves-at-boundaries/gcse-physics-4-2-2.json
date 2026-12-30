@@ -1,0 +1,176 @@
+[
+  {
+    "id": "gcse-physics-4-2-2-0101",
+    "topic": "gcse-physics-4-2-2",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-4-2-2-lp-sound-and-hearing",
+    "expected_seconds": 45,
+    "prompt": "Which thin part of the ear starts to vibrate when sound waves in the air reach it?",
+    "answer": {
+      "accepted": [
+        "the eardrum",
+        "it is the eardrum",
+        "it's the eardrum",
+        "it’s the eardrum",
+        "eardrum",
+        "it is eardrum",
+        "it's eardrum",
+        "it’s eardrum",
+        "the ear drum",
+        "it is the ear drum",
+        "it's the ear drum",
+        "it’s the ear drum",
+        "ear drum",
+        "it is ear drum",
+        "it's ear drum",
+        "it’s ear drum",
+        "ear-drum",
+        "an eardrum",
+        "the ear-drum",
+        "eardrums",
+        "called the eardrum",
+        "tympanic membrane",
+        "the tympanic membrane"
+      ]
+    },
+    "marks": 1,
+    "hint": "Its name includes a musical instrument that is hit to make a sound.",
+    "explanation": "Sound waves in the air make the eardrum vibrate. The vibrations then pass through small bones to the inner ear.",
+    "relies_on": ["gcse-physics-result-sound-and-hearing"],
+    "source_ref": "DfE GCSE physics subject content DfE-P4.2.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Waves in matter (page 38)",
+        "quote": "describe, with examples, processes which convert wave disturbances between sound waves and vibrations in solids, and explain why such processes only work over a limited frequency range, and the relevance of this to human audition",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:15:41Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-4-2-2-0102",
+    "topic": "gcse-physics-4-2-2",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-4-2-2-lp-sound-and-hearing",
+    "expected_seconds": 45,
+    "prompt": "What is the range of normal human hearing?",
+    "options": [
+      "About 2 Hz to 200 Hz",
+      "About 20 Hz to 20 000 Hz",
+      "About 200 Hz to 200 000 Hz",
+      "About 20 000 Hz to 2 000 000 Hz"
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "Ultrasound is too high for people to hear. It has frequencies above 20 000 Hz.",
+    "explanation": "People with normal hearing can hear sounds from about 20 Hz to about 20 000 Hz.",
+    "relies_on": ["gcse-physics-result-sound-and-hearing"],
+    "source_ref": "DfE GCSE physics subject content DfE-P4.2.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Waves in matter (page 38)",
+        "quote": "describe, with examples, processes which convert wave disturbances between sound waves and vibrations in solids, and explain why such processes only work over a limited frequency range, and the relevance of this to human audition",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:15:41Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-4-2-2-0103",
+    "topic": "gcse-physics-4-2-2",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-4-2-2-lp-sound-and-hearing",
+    "expected_seconds": 75,
+    "prompt": "Why can a person not hear a sound wave with a frequency of 30 000 Hz?",
+    "options": [
+      "The wave cannot travel through the air to the ear.",
+      "The wave is too slow to reach the ear before it stops.",
+      "The wave turns into light before it reaches the ear.",
+      "The parts of the ear do not vibrate well enough."
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "A solid object vibrates well only at some frequencies.",
+    "explanation": "The wave does reach the ear, but 30 000 Hz is above the range in which the parts of the ear vibrate well. So the person does not hear it.",
+    "relies_on": ["gcse-physics-result-sound-and-hearing"],
+    "source_ref": "DfE GCSE physics subject content DfE-P4.2.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Waves in matter (page 38)",
+        "quote": "describe, with examples, processes which convert wave disturbances between sound waves and vibrations in solids, and explain why such processes only work over a limited frequency range, and the relevance of this to human audition",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:15:41Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  }
+]

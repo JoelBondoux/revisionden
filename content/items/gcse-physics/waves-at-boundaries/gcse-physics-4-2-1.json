@@ -1,0 +1,177 @@
+[
+  {
+    "id": "gcse-physics-4-2-1-0101",
+    "topic": "gcse-physics-4-2-1",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-4-2-1-lp-waves-at-boundaries",
+    "expected_seconds": 45,
+    "prompt": "A hiker shouts towards a cliff and hears an echo. What happened to the sound wave at the cliff: was it reflected, transmitted or absorbed?",
+    "answer": {
+      "accepted": [
+        "reflected",
+        "it is reflected",
+        "it's reflected",
+        "it’s reflected",
+        "reflection",
+        "it is reflection",
+        "it's reflection",
+        "it’s reflection",
+        "reflect",
+        "is reflected",
+        "it was reflected",
+        "reflects",
+        "it reflects",
+        "being reflected",
+        "the wave is reflected",
+        "the sound is reflected",
+        "it has been reflected"
+      ]
+    },
+    "marks": 1,
+    "hint": "The echo came back to the hiker through the air.",
+    "explanation": "The echo is sound that went back into the air from the cliff, so the wave was reflected.",
+    "relies_on": ["gcse-physics-result-waves-at-boundaries"],
+    "source_ref": "DfE GCSE physics subject content DfE-P4.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Waves in matter (page 38)",
+        "quote": "describe the effects of reflection, transmission, and absorption of waves at material interfaces",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:15:41Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-4-2-1-0102",
+    "topic": "gcse-physics-4-2-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-4-2-1-lp-waves-at-boundaries",
+    "expected_seconds": 75,
+    "prompt": "Sunlight shines on a window. Which observation shows that the glass absorbs some of the light?",
+    "options": [
+      "The glass becomes slightly warmer.",
+      "Objects can be seen through the glass.",
+      "The window shines brightly from outside.",
+      "There is a patch of light on the floor."
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "What happens to the energy of a wave that is absorbed?",
+    "explanation": "When light is absorbed, its energy is transferred to the glass, so the glass gets warmer. Seeing through the glass shows that light is transmitted, and the bright shine shows that light is reflected.",
+    "relies_on": ["gcse-physics-result-waves-at-boundaries"],
+    "source_ref": "DfE GCSE physics subject content DfE-P4.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Waves in matter (page 38)",
+        "quote": "describe the effects of reflection, transmission, and absorption of waves at material interfaces",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:15:41Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-4-2-1-0103",
+    "topic": "gcse-physics-4-2-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-4-2-1-lp-waves-at-boundaries",
+    "expected_seconds": 75,
+    "prompt": "A sound wave transfers 40 J of energy to a wall. At the wall, 28 J is reflected and 3 J is transmitted. The rest is absorbed. How much energy does the wall absorb? Give your answer in joules (J).",
+    "answer": {
+      "value": "9",
+      "unit": "J"
+    },
+    "verify": {
+      "expression": "40-28-3"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for 40 − 28 − 3, or for 28 + 3 = 31", "A1 for 9"],
+    "hint": "The three amounts of energy must add up to the total.",
+    "explanation": "The total energy stays the same, so the wall absorbs 40 − 28 − 3 = 9 J of energy.",
+    "relies_on": ["gcse-physics-result-waves-at-boundaries"],
+    "source_ref": "DfE GCSE physics subject content DfE-P4.2.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Waves in matter (page 38)",
+        "quote": "describe the effects of reflection, transmission, and absorption of waves at material interfaces",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:15:41Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-30T01:15:41Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        }
+      ]
+    }
+  }
+]

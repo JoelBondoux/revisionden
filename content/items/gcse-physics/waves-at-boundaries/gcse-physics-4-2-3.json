@@ -1,0 +1,262 @@
+[
+  {
+    "id": "gcse-physics-4-2-3-0101",
+    "topic": "gcse-physics-4-2-3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-4-2-3-lp-waves-for-detection",
+    "expected_seconds": 120,
+    "prompt": "A ship sends a pulse of sound straight down to the sea bed. The reflected pulse returns to the ship after 0.40 s. The speed of sound in seawater is 1500 m/s. Calculate the depth of the water below the ship. Give your answer in metres (m).",
+    "answer": {
+      "value": "300",
+      "unit": "m"
+    },
+    "verify": {
+      "expression": "1500*0.40/2"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for 1500 × 0.40, or 600",
+      "M1 for dividing the distance or the time by 2",
+      "A1 for 300"
+    ],
+    "hint": "The pulse goes down to the sea bed and then back up again.",
+    "explanation": "The pulse travels a total distance of 1500 × 0.40 = 600 m, using distance = speed × time. This is down and back, so the depth is 600 ÷ 2 = 300 m.",
+    "relies_on": [
+      "gcse-physics-result-waves-for-detection",
+      "gcse-physics-result-distance-speed-time"
+    ],
+    "source_ref": "DfE GCSE physics subject content DfE-P4.2.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Waves in matter (page 38)",
+        "quote": "explain, in qualitative terms, how the differences in velocity, absorption and reflection between different types of waves in solids and liquids can be used both for detection and for exploration of structures which are hidden from direct observation, notably in our bodies, in the earth’s core and in deep water.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "distance travelled = speed x time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:15:41Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-30T01:15:41Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-4-2-3-0102",
+    "topic": "gcse-physics-4-2-3",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-4-2-3-lp-waves-for-detection",
+    "expected_seconds": 60,
+    "prompt": "Earthquakes produce P-waves and S-waves. Which type can travel through both solids and liquids?",
+    "answer": {
+      "accepted": [
+        "P-waves",
+        "it is P-waves",
+        "it's P-waves",
+        "it’s P-waves",
+        "P waves",
+        "it is P waves",
+        "it's P waves",
+        "it’s P waves",
+        "P-wave",
+        "it is P-wave",
+        "it's P-wave",
+        "it’s P-wave",
+        "P wave",
+        "it is P wave",
+        "it's P wave",
+        "it’s P wave",
+        "P",
+        "it is P",
+        "it's P",
+        "it’s P",
+        "the P-waves",
+        "the P-wave",
+        "the P waves",
+        "the P wave",
+        "a P-wave",
+        "a P wave",
+        "Pwaves",
+        "primary waves",
+        "P type",
+        "they are P-waves",
+        "they are P waves"
+      ]
+    },
+    "marks": 1,
+    "hint": "These waves are longitudinal, like sound waves.",
+    "explanation": "P-waves are longitudinal and can travel through solids and liquids. S-waves are transverse and cannot travel through a liquid.",
+    "relies_on": ["gcse-physics-result-waves-for-detection"],
+    "source_ref": "DfE GCSE physics subject content DfE-P4.2.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Waves in matter (page 38)",
+        "quote": "explain, in qualitative terms, how the differences in velocity, absorption and reflection between different types of waves in solids and liquids can be used both for detection and for exploration of structures which are hidden from direct observation, notably in our bodies, in the earth’s core and in deep water.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:15:41Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-4-2-3-0103",
+    "topic": "gcse-physics-4-2-3",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-4-2-3-lp-waves-for-detection",
+    "expected_seconds": 90,
+    "prompt": "After an earthquake, S-waves that travel down to the Earth's core do not pass through it. What does this suggest about the core?",
+    "options": [
+      "The whole core is made of solid iron.",
+      "The core is empty and has no mass.",
+      "Part of the core is liquid.",
+      "The core is colder than the surface."
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "What type of material can S-waves not travel through?",
+    "explanation": "S-waves cannot travel through a liquid. Because they do not pass through the core, scientists think that part of the core is liquid.",
+    "relies_on": ["gcse-physics-result-waves-for-detection"],
+    "source_ref": "DfE GCSE physics subject content DfE-P4.2.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Waves in matter (page 38)",
+        "quote": "explain, in qualitative terms, how the differences in velocity, absorption and reflection between different types of waves in solids and liquids can be used both for detection and for exploration of structures which are hidden from direct observation, notably in our bodies, in the earth’s core and in deep water.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:15:41Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-4-2-3-0104",
+    "topic": "gcse-physics-4-2-3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-4-2-3-lp-waves-for-detection",
+    "expected_seconds": 75,
+    "prompt": "Ultrasound can make an image of an unborn baby. What happens to the ultrasound at the boundary between two types of tissue?",
+    "options": [
+      "It is all absorbed and heats the tissue.",
+      "It is partly reflected back to the detector.",
+      "It changes into X-rays that make an image.",
+      "It is stopped, so no waves pass any deeper."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "The detector is on the outside of the body, on the same side as the source.",
+    "explanation": "Some of the ultrasound is reflected at each boundary. The time the reflections take to return shows how far away each boundary is.",
+    "relies_on": ["gcse-physics-result-waves-for-detection"],
+    "source_ref": "DfE GCSE physics subject content DfE-P4.2.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Waves in matter (page 38)",
+        "quote": "explain, in qualitative terms, how the differences in velocity, absorption and reflection between different types of waves in solids and liquids can be used both for detection and for exploration of structures which are hidden from direct observation, notably in our bodies, in the earth’s core and in deep water.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:15:41Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  }
+]

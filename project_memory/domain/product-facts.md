@@ -684,6 +684,20 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   approval: `gcse-physics-result-half-life-and-hazard`, `gcse-physics-result-radiation-in-medicine`,
   `gcse-physics-result-nuclear-fission`, `gcse-physics-result-nuclear-fusion`. The quote checker still has
   to be run on them.
+- GCSE Physics waves at boundaries (S8, 2026-12-30): 13 draft items in
+  `content/items/gcse-physics/waves-at-boundaries/` on DfE-P4.2.1 (3, separate Physics only), 4.2.2 (3,
+  Higher and separate Physics only), 4.2.3 (4, Higher and separate Physics only), 4.3.2 (3, separate Physics
+  only), awaiting the owner's approval. They rest on four more definition results, also awaiting approval:
+  `gcse-physics-result-waves-at-boundaries`, `gcse-physics-result-sound-and-hearing`,
+  `gcse-physics-result-waves-for-detection`, `gcse-physics-result-sound-changing-medium`. The quote checker
+  still has to be run on them.
+- GCSE Physics waves at boundaries (S8, 2026-12-30): 13 draft items in
+  `content/items/gcse-physics/waves-at-boundaries/` on DfE-P4.2.1 (3, separate Physics only), 4.2.2 (3,
+  Higher and separate Physics only), 4.2.3 (4, Higher and separate Physics only), 4.3.2 (3, separate Physics
+  only), awaiting the owner's approval. They rest on four more definition results, also awaiting approval:
+  `gcse-physics-result-waves-at-boundaries`, `gcse-physics-result-sound-and-hearing`,
+  `gcse-physics-result-waves-for-detection`, `gcse-physics-result-sound-changing-medium`. The quote checker
+  still has to be run on them.
 - GCSE Physics squared-term questions (S8, 2026-12-15): equations of the form y = 0.5 × a × b²
   come from `services/maths/app/templates/gcse_physics_squares.py`, three templates per relation
   (find y, difficulty 2; find a, 3; find b by an exact square root, 4, three marks), one
