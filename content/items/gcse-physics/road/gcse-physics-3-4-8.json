@@ -5,13 +5,18 @@
     "type": "multiple_choice",
     "difficulty": 2,
     "learning_point": "gcse-physics-3-4-8-lp-estimating-large-accelerations",
-    "expected_seconds": 90,
-    "prompt": "A cyclist falls off, and their helmet hits the road at about 6.0 m/s. The helmet cushions the cyclist's head, which stops in about 0.010 s. Which is the best estimate of the size of the average deceleration of the head?",
-    "options": ["About 6000 m/s²", "About 600 m/s²", "About 60 m/s²", "About 6 m/s²"],
+    "expected_seconds": 120,
+    "prompt": "In four crash tests, a car is brought to rest from a different speed and in a different time. In which test is the size of the car's average deceleration largest?",
+    "options": [
+      "From 30 m/s, in 0.25 s",
+      "From 20 m/s, in 0.10 s",
+      "From 6.0 m/s, in 0.040 s",
+      "From 10 m/s, in 0.20 s"
+    ],
     "answer": { "option": 1 },
     "marks": 1,
-    "hint": "Divide the change in velocity by the time. Should the answer be bigger or smaller than 6?",
-    "explanation": "The size of the deceleration is about 6.0 ÷ 0.010 = 600 m/s². Dividing by 0.010 is the same as multiplying by 100.",
+    "hint": "Does the deceleration depend on the speed, on the time, or on both?",
+    "explanation": "The size of the deceleration is the change in velocity ÷ time. The four values are 30 ÷ 0.25 = 120 m/s², 20 ÷ 0.10 = 200 m/s², 6.0 ÷ 0.040 = 150 m/s² and 10 ÷ 0.20 = 50 m/s². The largest is neither the fastest crash nor the shortest one.",
     "relies_on": ["gcse-physics-result-acceleration", "gcse-physics-result-deceleration"],
     "source_ref": "DfE GCSE physics subject content DfE-P3.4.8",
     "checked_by": ["author"],
@@ -48,9 +53,9 @@
         {
           "name": "grounded-writing",
           "tool": "anthropic:content-session",
-          "tool_version": "S8 writer 2026-12-23",
+          "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-23T04:58:39Z",
+          "at": "2026-12-30T01:09:26Z",
           "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. The equations are quoted from the DfE text. What deceleration means comes from the definition result in relies_on (decision 0008)."
         },
         {
@@ -58,7 +63,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-30T01:02:58Z",
+          "at": "2026-12-30T01:09:36Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
@@ -75,7 +80,11 @@
     "answer": { "value": "16", "unit": "m/s" },
     "verify": { "expression": "sqrt(2*200*0.64)" },
     "marks": 3,
-    "mark_scheme": ["M1 for 2 × 200 × 0.64 (or 200 × 0.64 ÷ 0.5)", "A1 for 256", "A1 for 16"],
+    "mark_scheme": [
+      "M1 for 2 × 200 × 0.64 (or 200 × 0.64 ÷ 0.5, or 2 × 0.64 ÷ 200)",
+      "A1 for 256 (or 0.08)",
+      "A1 for 16"
+    ],
     "hint": "You know a distance but not a time. Which equation links velocity, acceleration and distance?",
     "explanation": "The final velocity is 0, so (initial velocity)² = 2 × 200 × 0.64 = 256. The speed was √256 = 16 m/s.",
     "relies_on": ["gcse-physics-result-uniform-acceleration", "gcse-physics-result-deceleration"],
@@ -114,9 +123,9 @@
         {
           "name": "grounded-writing",
           "tool": "anthropic:content-session",
-          "tool_version": "S8 writer 2026-12-23",
+          "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-23T04:58:39Z",
+          "at": "2026-12-30T01:09:26Z",
           "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. The equations are quoted from the DfE text. What deceleration means comes from the definition result in relies_on (decision 0008)."
         },
         {
@@ -124,7 +133,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-30T01:02:50Z",
+          "at": "2026-12-30T01:09:27Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         },
         {
@@ -132,7 +141,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-30T01:02:59Z",
+          "at": "2026-12-30T01:09:37Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
@@ -154,7 +163,7 @@
       "M1 for 40 × 0.15 (or 6000 ÷ 1000)",
       "A1 for 6"
     ],
-    "hint": "Use the force and the mass to find the acceleration, then use the time.",
+    "hint": "What does a resultant force do to the velocity of a car that is at rest?",
     "explanation": "The acceleration is 40 000 ÷ 1000 = 40 m/s². In 0.15 s the velocity changes by 40 × 0.15 = 6 m/s. The car was at rest, so its speed is about 6 m/s.",
     "relies_on": [
       "gcse-physics-result-force-mass-acceleration",
@@ -207,9 +216,9 @@
         {
           "name": "grounded-writing",
           "tool": "anthropic:content-session",
-          "tool_version": "S8 writer 2026-12-23",
+          "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-23T04:58:39Z",
+          "at": "2026-12-30T01:09:26Z",
           "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
         },
         {
@@ -217,7 +226,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-23T04:58:39Z",
+          "at": "2026-12-30T01:09:27Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         },
         {
@@ -225,7 +234,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-23T04:58:57Z",
+          "at": "2026-12-30T01:09:38Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]

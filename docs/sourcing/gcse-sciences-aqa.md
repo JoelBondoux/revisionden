@@ -566,7 +566,7 @@ terms "thinking distance" and "braking distance" are not used until the owner ap
 
 **12 draft items, written by hand (2026-12-23, revised on 2026-12-30)**, in `content/items/gcse-physics/road/`: DfE-P3.4.5,
 3.4.6, 3.4.7 and 3.4.8 (3 each, all separate science only). Every item rests on the DfE GCSE text and
-equations; no other source is used. Reaction times, decelerations and masses are given in the question.
+equations, and five also use the owner-approved definition of deceleration. No other source is used. Reaction times, decelerations and masses are given in the question.
 
 ## Physics set: light, colour and radiation
 

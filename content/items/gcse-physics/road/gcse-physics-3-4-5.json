@@ -75,19 +75,19 @@
     "type": "numeric",
     "difficulty": 4,
     "learning_point": "gcse-physics-3-4-5-lp-stopping-distance-and-speed",
-    "expected_seconds": 180,
-    "prompt": "On a motorway, a driver travelling at 30 m/s sees that the traffic ahead has stopped. The driver takes 0.80 s to react, and the car then slows with a uniform deceleration of 7.5 m/s² until it stops. Estimate the total distance the car travels from the moment the driver sees the stopped traffic. Give your answer in metres (m).",
-    "answer": { "value": "84", "unit": "m" },
-    "verify": { "expression": "30*0.8 + 30**2/(2*7.5)" },
+    "expected_seconds": 240,
+    "prompt": "The same car and driver make two emergency stops, one from 10 m/s and one from 30 m/s. Each time, the driver takes 0.80 s to react and the car then slows with a uniform deceleration of 5.0 m/s². How much further does the car travel in the stop from 30 m/s than in the stop from 10 m/s? Count each distance from the moment the driver sees the danger. Give your answer in metres (m).",
+    "answer": { "value": "96", "unit": "m" },
+    "verify": { "expression": "(30-10)*0.8 + (30**2-10**2)/(2*5)" },
     "marks": 4,
     "mark_scheme": [
-      "B1 for 24",
-      "M1 for 30² ÷ (2 × 7.5) (or 0.5 × 30 × 4)",
-      "A1 for 60",
-      "A1 for 84"
+      "M1 for 30² ÷ (2 × 5.0) or 10² ÷ (2 × 5.0) (or 0.5 × 30 × 6)",
+      "A1 for 90 and 10 (or 80)",
+      "M1 for (24 + 90) − (8 + 10) (or 16 + 80)",
+      "A1 for 96"
     ],
-    "hint": "Split the motion into two parts: before the brakes go on, and while the car is braking.",
-    "explanation": "While the driver reacts, the car travels 30 × 0.80 = 24 m. While braking, 30² = 2 × 7.5 × distance, so the distance is 900 ÷ 15 = 60 m. The total is 24 + 60 = 84 m.",
+    "hint": "Each stop has two parts: before the brakes go on, and while the car is braking.",
+    "explanation": "From 10 m/s, the car travels 10 × 0.80 = 8 m while the driver reacts and 10² ÷ (2 × 5.0) = 10 m while braking, which is 18 m altogether. From 30 m/s, it travels 30 × 0.80 = 24 m and then 30² ÷ (2 × 5.0) = 90 m, which is 114 m altogether. The difference is 114 − 18 = 96 m.",
     "relies_on": [
       "gcse-physics-result-distance-speed-time",
       "gcse-physics-result-uniform-acceleration",
@@ -140,9 +140,9 @@
         {
           "name": "grounded-writing",
           "tool": "anthropic:content-session",
-          "tool_version": "S8 writer 2026-12-23",
+          "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-23T04:58:39Z",
+          "at": "2026-12-30T01:09:26Z",
           "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. The equations are quoted from the DfE text. What deceleration means comes from the definition result in relies_on (decision 0008)."
         },
         {
@@ -150,7 +150,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-30T01:02:50Z",
+          "at": "2026-12-30T01:09:27Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         },
         {
@@ -158,7 +158,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-30T01:02:52Z",
+          "at": "2026-12-30T01:09:28Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
@@ -214,9 +214,9 @@
         {
           "name": "grounded-writing",
           "tool": "anthropic:content-session",
-          "tool_version": "S8 writer 2026-12-23",
+          "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-23T04:58:39Z",
+          "at": "2026-12-30T01:09:26Z",
           "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
         },
         {
@@ -224,7 +224,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-30T01:02:50Z",
+          "at": "2026-12-30T01:09:27Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         },
         {
@@ -232,7 +232,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-30T01:02:53Z",
+          "at": "2026-12-30T01:09:29Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]

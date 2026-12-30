@@ -49,9 +49,9 @@
         {
           "name": "grounded-writing",
           "tool": "anthropic:content-session",
-          "tool_version": "S8 writer 2026-12-23",
+          "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-23T04:58:39Z",
+          "at": "2026-12-30T01:09:26Z",
           "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
         },
         {
@@ -59,7 +59,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-30T01:02:50Z",
+          "at": "2026-12-30T01:09:27Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         },
         {
@@ -67,7 +67,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-30T01:02:54Z",
+          "at": "2026-12-30T01:09:31Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
@@ -150,13 +150,13 @@
     "difficulty": 3,
     "learning_point": "gcse-physics-3-4-6-lp-weight-mass-and-field-strength",
     "expected_seconds": 120,
-    "prompt": "A rock weighs 24 N on planet P, where the gravitational field strength is 8.0 N/kg. The same rock weighs 36 N on planet Q. Calculate the gravitational field strength on planet Q. Give your answer in newtons per kilogram (N/kg).",
-    "answer": { "value": "12", "unit": "N/kg" },
-    "verify": { "expression": "36/(24/8)" },
+    "prompt": "On planet Q, a rock of mass 5.0 kg weighs 27 N more than a rock of mass 2.0 kg. Calculate the gravitational field strength on planet Q. Give your answer in newtons per kilogram (N/kg).",
+    "answer": { "value": "9", "unit": "N/kg" },
+    "verify": { "expression": "27/(5-2)" },
     "marks": 3,
-    "mark_scheme": ["M1 for 24 ÷ 8.0 (or 36 ÷ 24)", "M1 for 36 ÷ 3 (or 8.0 × 1.5)", "A1 for 12"],
-    "hint": "Use planet P to find the mass of the rock.",
-    "explanation": "The mass of the rock is 24 ÷ 8.0 = 3 kg, and it is the same on both planets. On planet Q the field strength is 36 ÷ 3 = 12 N/kg.",
+    "mark_scheme": ["M1 for 5.0 − 2.0 (or 5.0 × g − 2.0 × g)", "M1 for 27 ÷ 3", "A1 for 9"],
+    "hint": "What makes one rock weigh more than the other?",
+    "explanation": "The heavier rock has 5.0 − 2.0 = 3 kg more mass, and this extra mass weighs 27 N. The field strength is 27 ÷ 3 = 9 N/kg.",
     "relies_on": ["gcse-physics-result-gravity-force"],
     "source_ref": "DfE GCSE physics subject content DfE-P3.4.6",
     "checked_by": ["maths-engine", "author"],
@@ -193,9 +193,9 @@
         {
           "name": "grounded-writing",
           "tool": "anthropic:content-session",
-          "tool_version": "S8 writer 2026-12-23",
+          "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-23T04:58:39Z",
+          "at": "2026-12-30T01:09:26Z",
           "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
         },
         {
@@ -203,7 +203,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-23T05:33:53Z",
+          "at": "2026-12-30T01:09:27Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         },
         {
@@ -211,7 +211,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-23T04:59:03Z",
+          "at": "2026-12-30T01:09:32Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
