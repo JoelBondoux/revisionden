@@ -2872,6 +2872,14 @@
             "tool_version": "S8 writer 2026-12-30",
             "at": "2026-12-30T00:16:06Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks for the differences in density between the states of matter to be explained by how the particles are arranged (page 42) but does not explain them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T00:48:54Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }
@@ -2907,6 +2915,14 @@
             "tool_version": "S8 writer 2026-12-30",
             "at": "2026-12-30T00:16:06Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content states that mass is conserved and that the material recovers its original properties (page 42), but does not say what each change of state is or why mass is conserved. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T00:48:54Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }
@@ -2942,6 +2958,14 @@
             "tool_version": "S8 writer 2026-12-30",
             "at": "2026-12-30T00:16:06Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content states that heating changes the energy stored in a system and raises its temperature or changes its state (page 42), but not what happens to the particles. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T00:48:54Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }
