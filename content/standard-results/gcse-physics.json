@@ -3573,6 +3573,178 @@
       }
     },
     {
+      "id": "gcse-physics-result-waves-at-boundaries",
+      "statement": "When a wave reaches the boundary between two materials, it can be reflected, transmitted or absorbed. A reflected wave goes back into the first material. A transmitted wave passes into the second material and carries on through it. When a wave is absorbed, its energy is transferred to the material. More than one of these can happen at the same time, and the total energy stays the same.",
+      "ask": "What can happen to a wave at the boundary between two materials?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Waves in matter (page 38)",
+          "quote": "describe the effects of reflection, transmission, and absorption of waves at material interfaces",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T01:15:16Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names reflection, transmission and absorption (page 38) but does not describe them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:01Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-sound-and-hearing",
+      "statement": "When a sound wave in air reaches a solid, the changes in air pressure can make the solid vibrate. A vibrating solid can also make sound waves in the air around it. In the ear, sound waves make the eardrum vibrate. The vibrations pass through small bones to the inner ear, and this causes the sensation of sound. A solid object vibrates well only at some frequencies, so this process works only over a limited range of frequencies. The range of normal human hearing is from about 20 Hz to 20 000 Hz.",
+      "ask": "How do sound waves make solids vibrate, and why is human hearing limited?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Waves in matter (page 38)",
+          "quote": "describe, with examples, processes which convert wave disturbances between sound waves and vibrations in solids, and explain why such processes only work over a limited frequency range, and the relevance of this to human audition",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T01:15:16Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks for this explanation (page 38) but does not give it. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:01Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-waves-for-detection",
+      "statement": "Ultrasound is sound with a frequency above 20 000 Hz. It is partly reflected at a boundary between two different materials, such as two types of tissue in the body. The time taken for the reflections to return shows how far away each boundary is, and a computer can use this to make an image. In echo sounding, a pulse of sound is sent down through water and is reflected by the sea bed. The pulse travels down and back, so it travels twice the depth of the water. Earthquakes produce P-waves and S-waves. P-waves are longitudinal and can travel through solids and liquids. S-waves are transverse and cannot travel through a liquid. S-waves do not pass through the Earth's core, which is evidence that part of the core is liquid.",
+      "ask": "How are waves used to explore structures we cannot see?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Waves in matter (page 38)",
+          "quote": "explain, in qualitative terms, how the differences in velocity, absorption and reflection between different types of waves in solids and liquids can be used both for detection and for exploration of structures which are hidden from direct observation, notably in our bodies, in the earth’s core and in deep water.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T01:15:16Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks for this explanation (page 38) but does not give it. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:01Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-sound-changing-medium",
+      "statement": "When a sound wave passes from one medium into another, its frequency stays the same. Its speed usually changes. Wave speed equals frequency multiplied by wavelength, so the wavelength changes in the same proportion as the speed. If the speed doubles, the wavelength doubles.",
+      "ask": "What happens to the frequency and wavelength of a sound wave that passes into another medium?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Waves in matter (page 38)",
+          "quote": "show how changes in velocity, frequency and wavelength, in transmission of sound waves from one medium to another, are inter-related (1c, 3c).",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T01:15:16Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content says that these changes are related (page 38) but does not state how. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:01Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
       "id": "gcse-physics-result-deceleration",
       "statement": "When an object slows down, its acceleration in the direction it is moving is negative. Its deceleration is the size of that acceleration, written as a positive number: an acceleration of −4 m/s² is a deceleration of 4 m/s².",
       "ask": "What is meant by the deceleration of an object?",
