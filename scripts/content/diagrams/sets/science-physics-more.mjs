@@ -158,15 +158,18 @@ function sunlitPlate(d) {
 
 // ---------------------------------------------------------------- magnets
 
-/** A bar magnet or iron bar with the end that matters shaded. */
-function bar(d, x, shadedEnd) {
+/**
+ * A bar magnet or iron bar with the end that matters marked off: shaded when the question names its
+ * pole, plain white when the pole is what is asked, so that no colour suggests it.
+ */
+function bar(d, x, end, shade = 'd-shape-2') {
   d.rect([x, 56], 116, 34);
-  d.rect([shadedEnd === 'right' ? x + 76 : x, 56], 40, 34, 'd-shape-2');
+  d.rect([end === 'right' ? x + 76 : x, 56], 40, 34, shade);
 }
 
 function repelling(d) {
   bar(d, 24, 'right');
-  bar(d, 180, 'left');
+  bar(d, 180, 'left', 'd-white');
   d.arrow([136, 36], [94, 36], 'd-accent').arrow([184, 36], [226, 36], 'd-accent');
   note(d, [160, 14], 'they repel');
   note(d, [106, 112], 'north pole');
@@ -175,7 +178,7 @@ function repelling(d) {
 
 function inducedBar(d) {
   bar(d, 24, 'right');
-  bar(d, 176, 'left');
+  bar(d, 176, 'left', 'd-white');
   note(d, [68, 36], 'magnet');
   note(d, [248, 36], 'iron bar');
   note(d, [110, 112], 'south pole');
@@ -268,7 +271,7 @@ function buoy(d) {
   wave(d, { from: 20, to: 230, middle: 104, height: 40, length: 140, name: 'd-line' });
   d.circle([55, 62], 12, 'd-accent-solid');
   note(d, [55, 34], 'buoy');
-  d.line([55, 64], [246, 64], 'd-dash').line([125, 144], [246, 144], 'd-dash');
+  d.line([55, 64], [246, 64], 'd-dash').line([55, 144], [246, 144], 'd-dash');
   d.line([236, 66], [236, 142], 'd-thin').head([236, 64], 90).head([236, 144], 270);
   d.label([243, 104], '0.6 m', { anchor: 'start' });
 }
@@ -424,7 +427,7 @@ function slowingCar(d) {
   force(d, [128, 98], [28, 98]);
   force(d, [194, 98], [244, 98]);
   note(d, [90, 58], 'resistive force');
-  note(d, [236, 152], 'driving force');
+  note(d, [236, 58], 'driving force');
 }
 
 /** Velocity up, time across: the line of a graph, with the values the question gives marked. */
@@ -633,7 +636,7 @@ export const diagrams = [
   ),
   entry(
     id('2-1-3-0104'),
-    166,
+    140,
     'A car moving forwards along a flat road. The arrow labelled driving force points forwards. It is shorter than the arrow labelled resistive force, which points backwards.',
     slowingCar,
   ),

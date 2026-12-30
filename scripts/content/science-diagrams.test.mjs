@@ -148,3 +148,30 @@ test('each question chosen for the second batch has its diagram', () => {
 test('every science diagram says what it shows, in words short enough to be read aloud', () => {
   for (const d of built) assert.ok(d.alt.length >= 40 && d.alt.length <= 400, d.id);
 });
+
+const svgOf = (tail) => built.find((d) => d.id === `gcse-physics-${tail}-diagram`).svg;
+
+test('the wave drawing marks its height between two dashed lines of the same length', () => {
+  const ends = [
+    ...svgOf('4-1-1-0101').matchAll(
+      /<line class="d-dash" x1="([\d.]+)" y1="[\d.]+" x2="([\d.]+)"/g,
+    ),
+  ];
+  assert.equal(ends.length, 2);
+  assert.deepEqual(ends[0].slice(1), ends[1].slice(1));
+});
+
+test('the unknown end of a magnet is left unshaded, so its colour suggests no pole', () => {
+  for (const tail of ['7-1-1-0101', '7-1-1-0104']) {
+    const ends = [
+      ...svgOf(tail).matchAll(/<rect class="([\w-]+)" x="[\d.]+" y="[\d.]+" width="40"/g),
+    ];
+    assert.deepEqual(ends.map((m) => m[1]).sort(), ['d-shape-2', 'd-white'], tail);
+  }
+});
+
+test('the car diagram labels its two forces level with each other, above the car', () => {
+  const heights = [...svgOf('2-1-3-0104').matchAll(/<text [^>]*y="([\d.]+)"[^>]*>[a-z]+ force</g)];
+  assert.equal(heights.length, 2);
+  assert.equal(heights[0][1], heights[1][1]);
+});
