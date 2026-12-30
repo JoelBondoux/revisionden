@@ -7,6 +7,7 @@
     "learning_point": "gcse-physics-3-3-2-lp-stopping-in-an-emergency",
     "expected_seconds": 120,
     "prompt": "A car travels at 20 m/s. The driver sees a hazard and brakes 0.70 s later. The car then travels a further 38 m while it is braking, and stops. How far does the car travel altogether, from the moment the driver sees the hazard? Give your answer in metres (m).",
+    "diagram_ref": "gcse-physics-3-3-2-0101-diagram",
     "answer": { "value": "52", "unit": "m" },
     "verify": { "expression": "20*0.7 + 38" },
     "marks": 3,

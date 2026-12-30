@@ -1,0 +1,37 @@
+{
+  "id": "gcse-physics-9-2-1-0101-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 180\"><circle class=\"d-solid\" cx=\"110\" cy=\"96\" r=\"12\"/><circle class=\"d-dash\" cx=\"110\" cy=\"96\" r=\"44\"/><circle class=\"d-dash\" cx=\"110\" cy=\"96\" r=\"76\"/><circle class=\"d-accent-solid\" cx=\"154\" cy=\"96\" r=\"7\"/><path class=\"d-accent\" d=\"M306 96 q-8 -14 -16 0 t-16 0 t-16 0 t-16 0 t-16 0 t-16 0\"/><polygon class=\"d-accent-solid\" points=\"200,96 210.1,100.3 210.1,91.7\"/><text class=\"d-small\" x=\"262\" y=\"72.9\" text-anchor=\"middle\">radiation</text><text class=\"d-small\" x=\"262\" y=\"156.9\" text-anchor=\"middle\">electron</text><line class=\"d-thin\" x1=\"228\" y1=\"148\" x2=\"158\" y2=\"103\"/></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-newer.mjs",
+  "data": {},
+  "alt": "An electron on a shell around a nucleus, with electromagnetic radiation arriving at it.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Atomic structure (page 43)",
+      "quote": "recall that in each atom its electrons are arranged at different distances from the nucleus, that such arrangements may change with absorption or emission of",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T13:20:49Z",
+        "notes": "Owner approved the drawing after review in the project (the question's wording is not covered)."
+      }
+    ]
+  }
+}

@@ -42,3 +42,11 @@ export function wave(d, { from, to, middle, height, length, name = 'd-accent' })
   }
   return d.polyline(points, name);
 }
+
+/** A battery of two cells in a level wire: the gap it needs runs from x - 12 to x + 12. */
+export function battery(d, [x, y]) {
+  for (const at of [x - 12, x + 6]) {
+    d.line([at, y - 15], [at, y + 15]).rect([at + 4, y - 8], 4, 16, 'd-solid');
+  }
+  return d.line([x - 4, y], [x + 6, y], 'd-dash');
+}

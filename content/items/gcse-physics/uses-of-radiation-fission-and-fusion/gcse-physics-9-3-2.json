@@ -144,6 +144,7 @@
     "learning_point": "gcse-physics-9-3-2-lp-radiation-in-medicine",
     "expected_seconds": 90,
     "prompt": "Doctors aim beams of gamma rays at a tumour from several different directions. Why do they use more than one direction?",
+    "diagram_ref": "gcse-physics-9-3-2-0103-diagram",
     "options": [
       "To make the tumour become radioactive for longer",
       "To give a lower dose to the healthy tissue around it",

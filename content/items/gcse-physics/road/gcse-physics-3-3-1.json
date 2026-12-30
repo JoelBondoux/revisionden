@@ -7,6 +7,7 @@
     "learning_point": "gcse-physics-3-3-1-lp-measuring-reaction-time",
     "expected_seconds": 150,
     "prompt": "In a test, one student holds a ruler upright and lets go of it without warning. A second student catches it as soon as they see it move. The ruler falls 0.24 m before it is caught. The distance fallen is given by: distance = 0.5 × g × (reaction time)². Use g = 10 m/s². Calculate the reaction time of the second student. Give your answer in seconds (s) to 2 significant figures.",
+    "diagram_ref": "gcse-physics-3-3-1-0101-diagram",
     "answer": { "value": "0.22", "unit": "s", "significant_figures": 2 },
     "verify": { "expression": "sqrt(0.24/(0.5*10))" },
     "marks": 3,

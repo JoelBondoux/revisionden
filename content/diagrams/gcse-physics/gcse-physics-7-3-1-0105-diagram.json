@@ -1,0 +1,37 @@
+{
+  "id": "gcse-physics-7-3-1-0105-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 194\"><rect class=\"d-white\" x=\"14\" y=\"24\" width=\"46\" height=\"76\"/><rect class=\"d-white\" x=\"260\" y=\"24\" width=\"46\" height=\"76\"/><text class=\"d-small\" x=\"37\" y=\"66.9\" text-anchor=\"middle\">N</text><text class=\"d-small\" x=\"283\" y=\"66.9\" text-anchor=\"middle\">S</text><path class=\"d-line\" d=\"M140 76 H96 L112 34 L212 34 L196 76 H180\"/><path class=\"d-line\" d=\"M 176.9,17.9 A 22 22 0 0 0 143.1,17.9\"/><polygon class=\"d-solid\" points=\"176.9,17.9 174.2,9.3 168.8,13.8\"/><line class=\"d-line\" x1=\"140\" y1=\"76\" x2=\"140\" y2=\"116\"/><line class=\"d-line\" x1=\"180\" y1=\"76\" x2=\"180\" y2=\"138\"/><ellipse class=\"d-accent\" cx=\"160\" cy=\"116\" rx=\"26\" ry=\"7\"/><ellipse class=\"d-accent\" cx=\"160\" cy=\"138\" rx=\"26\" ry=\"7\"/><rect class=\"d-solid\" x=\"126\" y=\"110\" width=\"8\" height=\"12\"/><rect class=\"d-solid\" x=\"186\" y=\"132\" width=\"8\" height=\"12\"/><path class=\"d-line\" d=\"M126 116 H96 V170 H138\"/><path class=\"d-line\" d=\"M194 138 H224 V170 H182\"/><circle class=\"d-white\" cx=\"160\" cy=\"170\" r=\"20\"/><text class=\"d-small\" x=\"160\" y=\"174.9\" text-anchor=\"middle\">V</text><text class=\"d-small\" x=\"240\" y=\"124.9\">slip</text><text class=\"d-small\" x=\"240\" y=\"142.9\">rings</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-newer.mjs",
+  "data": {},
+  "alt": "An alternator: a coil turning between the poles of a magnet, joined through two slip rings to a voltmeter.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Magnetism and electromagnetism (page 42)",
+      "quote": "recall that a change in the magnetic field around a conductor can give rise to an induced potential difference across its ends, which could drive a current, generating a magnetic field that would oppose the original change; hence explain how this effect is used in an alternator to generate a.c.",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T13:20:49Z",
+        "notes": "Owner approved the drawing after review in the project (the question's wording is not covered)."
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "gcse-physics-6-5-2-0104-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 162\"><path class=\"d-shape\" d=\"M40 80 C40 26 140 26 140 80 Z\"/><rect class=\"d-white\" x=\"78\" y=\"80\" width=\"24\" height=\"70\"/><circle class=\"d-shape\" cx=\"238\" cy=\"68\" r=\"24\"/><line class=\"d-line\" x1=\"238\" y1=\"92\" x2=\"238\" y2=\"150\"/><line class=\"d-line\" x1=\"20\" y1=\"150\" x2=\"300\" y2=\"150\"/><line class=\"d-thin\" x1=\"28\" y1=\"150\" x2=\"22\" y2=\"158\"/><line class=\"d-thin\" x1=\"42\" y1=\"150\" x2=\"36\" y2=\"158\"/><line class=\"d-thin\" x1=\"56\" y1=\"150\" x2=\"50\" y2=\"158\"/><line class=\"d-thin\" x1=\"70\" y1=\"150\" x2=\"64\" y2=\"158\"/><line class=\"d-thin\" x1=\"84\" y1=\"150\" x2=\"78\" y2=\"158\"/><line class=\"d-thin\" x1=\"98\" y1=\"150\" x2=\"92\" y2=\"158\"/><line class=\"d-thin\" x1=\"112\" y1=\"150\" x2=\"106\" y2=\"158\"/><line class=\"d-thin\" x1=\"126\" y1=\"150\" x2=\"120\" y2=\"158\"/><line class=\"d-thin\" x1=\"140\" y1=\"150\" x2=\"134\" y2=\"158\"/><line class=\"d-thin\" x1=\"154\" y1=\"150\" x2=\"148\" y2=\"158\"/><line class=\"d-thin\" x1=\"168\" y1=\"150\" x2=\"162\" y2=\"158\"/><line class=\"d-thin\" x1=\"182\" y1=\"150\" x2=\"176\" y2=\"158\"/><line class=\"d-thin\" x1=\"196\" y1=\"150\" x2=\"190\" y2=\"158\"/><line class=\"d-thin\" x1=\"210\" y1=\"150\" x2=\"204\" y2=\"158\"/><line class=\"d-thin\" x1=\"224\" y1=\"150\" x2=\"218\" y2=\"158\"/><line class=\"d-thin\" x1=\"238\" y1=\"150\" x2=\"232\" y2=\"158\"/><line class=\"d-thin\" x1=\"252\" y1=\"150\" x2=\"246\" y2=\"158\"/><line class=\"d-thin\" x1=\"266\" y1=\"150\" x2=\"260\" y2=\"158\"/><line class=\"d-thin\" x1=\"280\" y1=\"150\" x2=\"274\" y2=\"158\"/><line class=\"d-thin\" x1=\"294\" y1=\"150\" x2=\"288\" y2=\"158\"/><text class=\"d-small\" x=\"90\" y=\"22.9\" text-anchor=\"middle\">metal dome</text><text class=\"d-small\" x=\"242\" y=\"28.9\" text-anchor=\"middle\">metal ball</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-newer.mjs",
+  "data": {},
+  "alt": "A large metal dome on a column, with a small metal ball on a stand a short way from it.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Electricity (page 41)",
+      "quote": "explain the concept of an electric field and how it helps to explain the phenomena of static electricity.",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T13:20:49Z",
+        "notes": "Owner approved the drawing after review in the project (the question's wording is not covered)."
+      }
+    ]
+  }
+}

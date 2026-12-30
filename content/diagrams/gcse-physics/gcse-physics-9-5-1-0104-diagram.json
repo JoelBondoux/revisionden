@@ -1,0 +1,37 @@
+{
+  "id": "gcse-physics-9-5-1-0104-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 170\"><rect class=\"d-shape\" x=\"12\" y=\"36\" width=\"56\" height=\"44\"/><text class=\"d-label\" x=\"40\" y=\"63.6\" text-anchor=\"middle\">90</text><rect class=\"d-shape\" x=\"132\" y=\"36\" width=\"56\" height=\"44\"/><text class=\"d-label d-ask\" x=\"160\" y=\"63.6\" text-anchor=\"middle\">?</text><rect class=\"d-shape\" x=\"252\" y=\"36\" width=\"56\" height=\"44\"/><text class=\"d-label d-ask\" x=\"280\" y=\"63.6\" text-anchor=\"middle\">?</text><rect class=\"d-shape-2\" x=\"252\" y=\"118\" width=\"56\" height=\"44\"/><text class=\"d-label d-ask\" x=\"280\" y=\"145.6\" text-anchor=\"middle\">?</text><line class=\"d-line\" x1=\"72\" y1=\"58\" x2=\"122\" y2=\"58\"/><polygon class=\"d-solid\" points=\"128,58 117.9,53.7 117.9,62.3\"/><line class=\"d-line\" x1=\"192\" y1=\"58\" x2=\"242\" y2=\"58\"/><polygon class=\"d-solid\" points=\"248,58 237.9,53.7 237.9,62.3\"/><line class=\"d-line\" x1=\"280\" y1=\"84\" x2=\"280\" y2=\"108\"/><polygon class=\"d-solid\" points=\"280,114 284.3,103.9 275.7,103.9\"/><text class=\"d-small\" x=\"100\" y=\"28.9\" text-anchor=\"middle\">alpha</text><text class=\"d-small\" x=\"220\" y=\"28.9\" text-anchor=\"middle\">beta</text><text class=\"d-small\" x=\"262\" y=\"104.9\" text-anchor=\"end\">beta</text><text class=\"d-small\" x=\"8\" y=\"104.9\">thorium-232</text><text class=\"d-small\" x=\"120\" y=\"152.9\" text-anchor=\"middle\">atomic numbers</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-newer.mjs",
+  "data": {},
+  "alt": "A decay chain starting at thorium-232, atomic number 90: an alpha decay and then two beta decays. The three atomic numbers that follow are marked with question marks.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Atomic structure (page 44)",
+      "quote": "balance equations representing alpha-, beta- or gamma-radiations in terms of the masses, and charges of the atoms involved (1b, 1c, 3c)",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T13:20:49Z",
+        "notes": "Owner approved the drawing after review in the project (the question's wording is not covered)."
+      }
+    ]
+  }
+}

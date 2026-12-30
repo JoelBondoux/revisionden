@@ -7,6 +7,7 @@
     "learning_point": "gcse-physics-3-4-3-lp-area-under-graph",
     "expected_seconds": 45,
     "prompt": "What does the area between the line and the time axis of a velocity-time graph represent?",
+    "diagram_ref": "gcse-physics-3-4-3-0101-diagram",
     "options": [
       "The acceleration of the object",
       "The average speed of the object",
@@ -275,6 +276,7 @@
     "learning_point": "gcse-physics-3-4-3-lp-area-under-graph",
     "expected_seconds": 90,
     "prompt": "The line on an object's velocity-time graph is horizontal, at a velocity greater than zero. What happens to the area under the line as time passes?",
+    "diagram_ref": "gcse-physics-3-4-3-0105-diagram",
     "options": [
       "It stays the same, because the velocity does not change.",
       "It decreases, because the object is slowing down.",

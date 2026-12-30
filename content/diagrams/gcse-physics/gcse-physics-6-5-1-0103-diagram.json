@@ -1,0 +1,37 @@
+{
+  "id": "gcse-physics-6-5-1-0103-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 150\"><line class=\"d-line\" x1=\"80\" y1=\"18\" x2=\"240\" y2=\"18\"/><line class=\"d-thin\" x1=\"88\" y1=\"18\" x2=\"94\" y2=\"10\"/><line class=\"d-thin\" x1=\"102\" y1=\"18\" x2=\"108\" y2=\"10\"/><line class=\"d-thin\" x1=\"116\" y1=\"18\" x2=\"122\" y2=\"10\"/><line class=\"d-thin\" x1=\"130\" y1=\"18\" x2=\"136\" y2=\"10\"/><line class=\"d-thin\" x1=\"144\" y1=\"18\" x2=\"150\" y2=\"10\"/><line class=\"d-thin\" x1=\"158\" y1=\"18\" x2=\"164\" y2=\"10\"/><line class=\"d-thin\" x1=\"172\" y1=\"18\" x2=\"178\" y2=\"10\"/><line class=\"d-thin\" x1=\"186\" y1=\"18\" x2=\"192\" y2=\"10\"/><line class=\"d-thin\" x1=\"200\" y1=\"18\" x2=\"206\" y2=\"10\"/><line class=\"d-thin\" x1=\"214\" y1=\"18\" x2=\"220\" y2=\"10\"/><line class=\"d-thin\" x1=\"228\" y1=\"18\" x2=\"234\" y2=\"10\"/><line class=\"d-line\" x1=\"118\" y1=\"18\" x2=\"118\" y2=\"74\"/><ellipse class=\"d-shape\" cx=\"118\" cy=\"108\" rx=\"28\" ry=\"34\"/><text class=\"d-small\" x=\"108\" y=\"100.9\" text-anchor=\"middle\">−</text><text class=\"d-small\" x=\"128\" y=\"100.9\" text-anchor=\"middle\">−</text><text class=\"d-small\" x=\"118\" y=\"124.9\" text-anchor=\"middle\">−</text><line class=\"d-line\" x1=\"202\" y1=\"18\" x2=\"202\" y2=\"74\"/><ellipse class=\"d-shape\" cx=\"202\" cy=\"108\" rx=\"28\" ry=\"34\"/><text class=\"d-small\" x=\"192\" y=\"100.9\" text-anchor=\"middle\">−</text><text class=\"d-small\" x=\"212\" y=\"100.9\" text-anchor=\"middle\">−</text><text class=\"d-small\" x=\"202\" y=\"124.9\" text-anchor=\"middle\">−</text><text class=\"d-label d-ask\" x=\"160\" y=\"113.6\" text-anchor=\"middle\">?</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-newer.mjs",
+  "data": {},
+  "alt": "Two balloons hanging side by side on threads from a ceiling, each marked with minus signs, with a question mark between them.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Electricity (page 41)",
+      "quote": "describe the production of static electricity, and sparking, by rubbing surfaces, and evidence that charged objects exert forces of attraction or repulsion on one another when not in contact; explain how transfer of electrons between objects can explain the phenomena of static electricity",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T13:20:49Z",
+        "notes": "Owner approved the drawing after review in the project (the question's wording is not covered)."
+      }
+    ]
+  }
+}

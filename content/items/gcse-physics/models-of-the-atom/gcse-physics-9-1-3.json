@@ -7,6 +7,7 @@
     "learning_point": "gcse-physics-9-1-3-lp-atomic-models",
     "expected_seconds": 45,
     "prompt": "In an early model, an atom was a ball of positive charge with electrons embedded in it. What is this model called?",
+    "diagram_ref": "gcse-physics-9-1-3-0101-diagram",
     "answer": {
       "accepted": [
         "plum pudding",
@@ -75,6 +76,7 @@
     "learning_point": "gcse-physics-9-1-3-lp-atomic-models",
     "expected_seconds": 75,
     "prompt": "When alpha particles were fired at thin gold foil, most of them went straight through. What did this show about atoms?",
+    "diagram_ref": "gcse-physics-9-1-3-0102-diagram",
     "options": [
       "The nucleus of an atom has a negative charge.",
       "An atom contains the same number of each particle.",
@@ -135,6 +137,7 @@
     "learning_point": "gcse-physics-9-1-3-lp-atomic-models",
     "expected_seconds": 90,
     "prompt": "A very small number of the alpha particles fired at the gold foil bounced back. Why did scientists stop using the plum pudding model after seeing this?",
+    "diagram_ref": "gcse-physics-9-1-3-0103-diagram",
     "options": [
       "It showed that atoms have no electrons in them, but the plum pudding model has many electrons.",
       "It showed that positive charge and most of the mass are concentrated in a tiny nucleus.",

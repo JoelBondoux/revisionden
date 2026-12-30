@@ -7,6 +7,7 @@
     "learning_point": "gcse-physics-7-4-1-lp-microphones-and-loudspeakers",
     "expected_seconds": 90,
     "prompt": "Which list gives the events in a moving-coil microphone in the correct order?",
+    "diagram_ref": "gcse-physics-7-4-1-0101-diagram",
     "options": [
       "The coil moves, the diaphragm vibrates, sound waves are produced",
       "The coil moves, a p.d. is induced, sound waves reach the diaphragm",
@@ -137,6 +138,7 @@
     "learning_point": "gcse-physics-7-4-1-lp-microphones-and-loudspeakers",
     "expected_seconds": 90,
     "prompt": "An alternating current flows in the coil of a loudspeaker. The coil is in the magnetic field of a permanent magnet. Why does the coil move backwards and forwards?",
+    "diagram_ref": "gcse-physics-7-4-1-0103-diagram",
     "options": [
       "The magnet loses its magnetism each time the current reverses.",
       "The force on the coil reverses each time the current reverses.",

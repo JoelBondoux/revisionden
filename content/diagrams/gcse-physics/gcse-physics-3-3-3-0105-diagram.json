@@ -1,0 +1,37 @@
+{
+  "id": "gcse-physics-3-3-3-0105-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 150\"><line class=\"d-line\" x1=\"10\" y1=\"112\" x2=\"310\" y2=\"112\"/><line class=\"d-thin\" x1=\"18\" y1=\"112\" x2=\"12\" y2=\"120\"/><line class=\"d-thin\" x1=\"32\" y1=\"112\" x2=\"26\" y2=\"120\"/><line class=\"d-thin\" x1=\"46\" y1=\"112\" x2=\"40\" y2=\"120\"/><line class=\"d-thin\" x1=\"60\" y1=\"112\" x2=\"54\" y2=\"120\"/><line class=\"d-thin\" x1=\"74\" y1=\"112\" x2=\"68\" y2=\"120\"/><line class=\"d-thin\" x1=\"88\" y1=\"112\" x2=\"82\" y2=\"120\"/><line class=\"d-thin\" x1=\"102\" y1=\"112\" x2=\"96\" y2=\"120\"/><line class=\"d-thin\" x1=\"116\" y1=\"112\" x2=\"110\" y2=\"120\"/><line class=\"d-thin\" x1=\"130\" y1=\"112\" x2=\"124\" y2=\"120\"/><line class=\"d-thin\" x1=\"144\" y1=\"112\" x2=\"138\" y2=\"120\"/><line class=\"d-thin\" x1=\"158\" y1=\"112\" x2=\"152\" y2=\"120\"/><line class=\"d-thin\" x1=\"172\" y1=\"112\" x2=\"166\" y2=\"120\"/><line class=\"d-thin\" x1=\"186\" y1=\"112\" x2=\"180\" y2=\"120\"/><line class=\"d-thin\" x1=\"200\" y1=\"112\" x2=\"194\" y2=\"120\"/><line class=\"d-thin\" x1=\"214\" y1=\"112\" x2=\"208\" y2=\"120\"/><line class=\"d-thin\" x1=\"228\" y1=\"112\" x2=\"222\" y2=\"120\"/><line class=\"d-thin\" x1=\"242\" y1=\"112\" x2=\"236\" y2=\"120\"/><line class=\"d-thin\" x1=\"256\" y1=\"112\" x2=\"250\" y2=\"120\"/><line class=\"d-thin\" x1=\"270\" y1=\"112\" x2=\"264\" y2=\"120\"/><line class=\"d-thin\" x1=\"284\" y1=\"112\" x2=\"278\" y2=\"120\"/><line class=\"d-thin\" x1=\"298\" y1=\"112\" x2=\"292\" y2=\"120\"/><path class=\"d-shape\" d=\"M92 104 V92 H104 L110 81 H128 L134 92 H140 V104 Z\"/><circle class=\"d-solid\" cx=\"103\" cy=\"106\" r=\"6\"/><circle class=\"d-solid\" cx=\"129\" cy=\"106\" r=\"6\"/><rect class=\"d-dash\" x=\"246\" y=\"81\" width=\"48\" height=\"26\"/><line class=\"d-line\" x1=\"144\" y1=\"96\" x2=\"194\" y2=\"96\"/><polygon class=\"d-solid\" points=\"200,96 189.9,91.7 189.9,100.3\"/><text class=\"d-small\" x=\"172\" y=\"80.9\" text-anchor=\"middle\">20 m/s</text><line class=\"d-accent\" x1=\"90\" y1=\"96\" x2=\"20\" y2=\"96\"/><polygon class=\"d-accent-solid\" points=\"14,96 24.1,100.3 24.1,91.7\"/><text class=\"d-label d-ask\" x=\"52\" y=\"83.6\" text-anchor=\"middle\">?</text><text class=\"d-small\" x=\"6\" y=\"60.9\">braking force</text><line class=\"d-thin\" x1=\"116\" y1=\"127\" x2=\"116\" y2=\"136\"/><line class=\"d-thin\" x1=\"270\" y1=\"127\" x2=\"270\" y2=\"136\"/><line class=\"d-thin\" x1=\"116\" y1=\"132\" x2=\"270\" y2=\"132\"/><polygon class=\"d-solid\" points=\"116,132 123.4,135.1 123.4,128.9\"/><polygon class=\"d-solid\" points=\"270,132 262.6,128.9 262.6,135.1\"/><text class=\"d-label\" x=\"193\" y=\"146.6\" text-anchor=\"middle\">40 m</text><text class=\"d-small\" x=\"140\" y=\"40.9\" text-anchor=\"middle\">1200 kg</text><text class=\"d-small\" x=\"270\" y=\"64.9\" text-anchor=\"middle\">stops</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-newer.mjs",
+  "data": {},
+  "alt": "A 1200 kg car moving at 20 m/s brakes and stops 40 m further on. The braking force, pointing backwards, is marked with a question mark.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Forces and motion (page 37)",
+      "quote": "explain the dangers caused by large decelerations and estimate the forces involved in typical situations on a public road.",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T13:20:49Z",
+        "notes": "Owner approved the drawing after review in the project (the question's wording is not covered)."
+      }
+    ]
+  }
+}

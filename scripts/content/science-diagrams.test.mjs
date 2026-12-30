@@ -212,3 +212,161 @@ test('the buoy has a dot at its centre, where the top dashed line starts', () =>
   const [, x, y] = svgOf('4-1-1-0101').match(/<line class="d-dash" x1="([\d.]+)" y1="([\d.]+)"/);
   assert.match(svgOf('4-1-1-0101'), new RegExp(`<circle class="d-solid" cx="${x}" cy="${y}"`));
 });
+
+const THIRD_BATCH = [
+  '3-3-1-0101',
+  '3-3-2-0101',
+  '3-3-3-0105',
+  '3-4-3-0101',
+  '3-4-3-0105',
+  '6-4-3-0101',
+  '6-4-3-0102',
+  '6-4-3-0103',
+  '6-5-1-0103',
+  '6-5-2-0101',
+  '6-5-2-0104',
+  '7-1-2-0101',
+  '7-1-2-0102',
+  '7-2-1-0103',
+  '7-2-2-0102',
+  '7-2-5-0101',
+  '7-2-5-0102',
+  '7-2-5-0103',
+  '7-3-1-0102',
+  '7-3-1-0103',
+  '7-3-1-0105',
+  '7-4-1-0101',
+  '7-4-1-0103',
+  '8-2-1-0101',
+  '8-3-2-0102',
+  '8-3-3-0101',
+  '8-3-3-0102',
+  '9-1-2-0102',
+  '9-1-3-0101',
+  '9-1-3-0102',
+  '9-1-3-0103',
+  '9-2-1-0101',
+  '9-2-1-0102',
+  '9-2-3-0103',
+  '9-3-2-0103',
+  '9-4-1-0103',
+  '9-4-2-0101',
+  '9-5-1-0104',
+];
+
+test('each question chosen from the newer physics sets has its diagram', () => {
+  const missing = THIRD_BATCH.filter((id) => !items.get(`gcse-physics-${id}`)?.diagram_ref);
+  assert.deepEqual(missing, []);
+});
+
+const polylines = (tail) =>
+  [...svgOf(tail).matchAll(/<polyline class="d-line" points="([^"]+)"/g)].map(([, points]) =>
+    points.split(' ').map((p) => p.split(',').map(Number)),
+  );
+
+function crosses([a, b], [c, d]) {
+  const side = (p, q, r) =>
+    Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]));
+  return side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0;
+}
+
+test('magnetic field lines never cross one another', () => {
+  for (const tail of ['7-1-2-0101', '7-1-2-0102']) {
+    const lines = polylines(tail);
+    assert.ok(lines.length >= 8, `${tail} has ${lines.length} field lines`);
+    const segments = lines.map((l) => l.slice(1).map((end, i) => [l[i], end]));
+    for (let i = 0; i < segments.length; i += 1) {
+      for (let j = i + 1; j < segments.length; j += 1) {
+        const hit = segments[i].some((s) => segments[j].some((t) => crosses(s, t)));
+        assert.equal(hit, false, `${tail}: lines ${i} and ${j} cross`);
+      }
+    }
+  }
+});
+
+/** The straight pieces of a drawing's plain paths, from their M, L, H, V and Z commands. */
+function pieces(svg) {
+  return [...svg.matchAll(/<path class="d-line" d="(M[\d .LHVMZ-]+)"/g)].flatMap(([, d]) => {
+    const found = [];
+    let at;
+    let start;
+    for (const [, command, rest] of d.matchAll(/([MLHVZ])([^MLHVZ]*)/g)) {
+      const [a, b] = rest.trim().split(' ').map(Number);
+      const next =
+        command === 'H'
+          ? [a, at[1]]
+          : command === 'V'
+            ? [at[0], a]
+            : command === 'Z'
+              ? start
+              : [a, b];
+      if (command === 'M') start = next;
+      else found.push([at, next]);
+      at = next;
+    }
+    return found;
+  });
+}
+
+test('a coil joined to a circuit is open between its two ends, so nothing shorts it out', () => {
+  for (const tail of ['7-2-5-0102', '7-3-1-0105']) {
+    const leads = [...svgOf(tail).matchAll(/<line class="d-line" x1="([\d.]+)" y1="76" x2="\1"/g)];
+    assert.equal(leads.length, 2, tail);
+    const [left, right] = leads.map((m) => Number(m[1])).sort((a, b) => a - b);
+    const bridge = pieces(svgOf(tail)).filter(
+      ([[x1, y1], [x2, y2]]) =>
+        y1 === 76 && y2 === 76 && Math.min(x1, x2) < right && Math.max(x1, x2) > left,
+    );
+    assert.deepEqual(bridge, [], tail);
+  }
+});
+
+test('field lines meet a bar magnet only at its two ends, never its top or bottom', () => {
+  // The magnet of these two drawings runs from (100, 86) to (220, 114).
+  const inside = ([x, y]) => x > 100.5 && x < 219.5 && y > 86 && y < 114;
+  const onEnd = ([x, y]) => (x === 100 || x === 220) && y >= 86 && y <= 114;
+  for (const tail of ['7-1-2-0101', '7-1-2-0102']) {
+    const lines = polylines(tail);
+    for (const line of lines) {
+      for (let i = 1; i < line.length; i += 1) {
+        const [a, b] = [line[i - 1], line[i]];
+        for (let t = 0.1; t < 1; t += 0.1) {
+          const p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+          assert.equal(inside(p), false, `${tail}: a line runs into the magnet at ${p}`);
+        }
+      }
+      assert.ok(onEnd(line[0]), `${tail}: a line starts away from the magnet's ends`);
+    }
+    const loops = lines.filter((l) => onEnd(l.at(-1)) && l.at(-1)[0] !== l[0][0]);
+    const above = loops.filter((l) => l.some(([, y]) => y < 86)).length;
+    assert.ok(above >= 2 && loops.length - above >= 2, `${tail}: two loops over and two under`);
+  }
+});
+
+test('a motor joined to a battery is drawn with a battery of two cells', () => {
+  const plates = [...svgOf('7-2-5-0103').matchAll(/<rect class="d-solid"/g)];
+  assert.equal(plates.length, 2);
+});
+
+test('the slip rings of an alternator are touched by two brushes', () => {
+  const brushes = [...svgOf('7-3-1-0105').matchAll(/<rect class="d-solid"/g)];
+  assert.equal(brushes.length, 2);
+});
+
+test('the diaphragm of a microphone is joined to the end of its coil', () => {
+  const svg = svgOf('7-4-1-0101');
+  const [, left] =
+    svg.match(/<path class="d-accent" d="M[\d.]+ [\d.]+ Q[\d. ]+ ([\d.]+) 74 V114/) ?? [];
+  const rings = [...svg.matchAll(/<ellipse class="d-line" cx="([\d.]+)" cy="94" rx="([\d.]+)"/g)];
+  const coilEnd = Math.min(...rings.map(([, cx, rx]) => Number(cx) - Number(rx)));
+  assert.equal(Number(left), coilEnd);
+});
+
+test('a piston shows where its push takes it', () => {
+  assert.match(svgOf('8-3-3-0102'), /<rect class="d-dash"/);
+});
+
+test('the decay chain picks out the nucleus the question asks for', () => {
+  const boxes = rects('9-5-1-0104').map((box) => box.split(' ')[0]);
+  assert.deepEqual(boxes, ['d-shape', 'd-shape', 'd-shape', 'd-shape-2']);
+});

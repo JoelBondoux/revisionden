@@ -350,6 +350,7 @@
     "learning_point": "gcse-physics-3-3-3-lp-higher",
     "expected_seconds": 180,
     "prompt": "A car of mass 1200 kg travels at 20 m/s along a level road. The driver brakes and the car stops after travelling a further 40 m. Assume that all the car's kinetic energy is transferred by the work done by the braking force. Estimate the size of the average braking force. Give your answer in newtons (N).",
+    "diagram_ref": "gcse-physics-3-3-3-0105-diagram",
     "answer": { "value": "6000", "unit": "N" },
     "verify": { "expression": "0.5*1200*20**2/40" },
     "marks": 4,

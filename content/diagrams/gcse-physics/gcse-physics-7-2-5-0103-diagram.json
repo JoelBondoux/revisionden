@@ -1,0 +1,37 @@
+{
+  "id": "gcse-physics-7-2-5-0103-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 196\"><rect class=\"d-white\" x=\"14\" y=\"36\" width=\"46\" height=\"80\"/><rect class=\"d-white\" x=\"260\" y=\"36\" width=\"46\" height=\"80\"/><text class=\"d-small\" x=\"37\" y=\"80.9\" text-anchor=\"middle\">N</text><text class=\"d-small\" x=\"283\" y=\"80.9\" text-anchor=\"middle\">S</text><line class=\"d-accent\" x1=\"112\" y1=\"98\" x2=\"148\" y2=\"81\"/><line class=\"d-accent\" x1=\"172\" y1=\"71\" x2=\"208\" y2=\"54\"/><circle class=\"d-solid\" cx=\"160\" cy=\"76\" r=\"3\"/><path class=\"d-line\" d=\"M 157.9,64.2 A 12 12 0 0 0 157.9,87.8\"/><path class=\"d-line\" d=\"M 162.1,87.8 A 12 12 0 0 0 162.1,64.2\"/><path class=\"d-line\" d=\"M 196,33.1 A 56 56 0 0 0 124,33.1\"/><polygon class=\"d-solid\" points=\"196,33.1 191,23.3 185.5,29.9\"/><path class=\"d-line\" d=\"M148 76 H136 V156 H148\"/><path class=\"d-line\" d=\"M172 76 H184 V156 H172\"/><line class=\"d-line\" x1=\"148\" y1=\"141\" x2=\"148\" y2=\"171\"/><rect class=\"d-solid\" x=\"152\" y=\"148\" width=\"4\" height=\"16\"/><line class=\"d-line\" x1=\"166\" y1=\"141\" x2=\"166\" y2=\"171\"/><rect class=\"d-solid\" x=\"170\" y=\"148\" width=\"4\" height=\"16\"/><line class=\"d-dash\" x1=\"156\" y1=\"156\" x2=\"166\" y2=\"156\"/><text class=\"d-small\" x=\"160\" y=\"14.9\" text-anchor=\"middle\">turns clockwise</text><text class=\"d-small\" x=\"160\" y=\"188.9\" text-anchor=\"middle\">battery</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-newer.mjs",
+  "data": {},
+  "alt": "A motor coil seen end on between the poles of a magnet, joined to a battery and turning clockwise.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Magnetism and electromagnetism (page 41)",
+      "quote": "explain how this force is used to cause rotation in electric motors.",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T13:20:49Z",
+        "notes": "Owner approved the drawing after review in the project (the question's wording is not covered)."
+      }
+    ]
+  }
+}

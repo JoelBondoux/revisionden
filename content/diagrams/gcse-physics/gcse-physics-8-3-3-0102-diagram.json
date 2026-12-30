@@ -1,0 +1,37 @@
+{
+  "id": "gcse-physics-8-3-3-0102-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 172\"><line class=\"d-line\" x1=\"96\" y1=\"50\" x2=\"274\" y2=\"50\"/><line class=\"d-thin\" x1=\"104\" y1=\"50\" x2=\"110\" y2=\"42\"/><line class=\"d-thin\" x1=\"118\" y1=\"50\" x2=\"124\" y2=\"42\"/><line class=\"d-thin\" x1=\"132\" y1=\"50\" x2=\"138\" y2=\"42\"/><line class=\"d-thin\" x1=\"146\" y1=\"50\" x2=\"152\" y2=\"42\"/><line class=\"d-thin\" x1=\"160\" y1=\"50\" x2=\"166\" y2=\"42\"/><line class=\"d-thin\" x1=\"174\" y1=\"50\" x2=\"180\" y2=\"42\"/><line class=\"d-thin\" x1=\"188\" y1=\"50\" x2=\"194\" y2=\"42\"/><line class=\"d-thin\" x1=\"202\" y1=\"50\" x2=\"208\" y2=\"42\"/><line class=\"d-thin\" x1=\"216\" y1=\"50\" x2=\"222\" y2=\"42\"/><line class=\"d-thin\" x1=\"230\" y1=\"50\" x2=\"236\" y2=\"42\"/><line class=\"d-thin\" x1=\"244\" y1=\"50\" x2=\"250\" y2=\"42\"/><line class=\"d-thin\" x1=\"258\" y1=\"50\" x2=\"264\" y2=\"42\"/><line class=\"d-thin\" x1=\"272\" y1=\"50\" x2=\"278\" y2=\"42\"/><line class=\"d-line\" x1=\"96\" y1=\"126\" x2=\"274\" y2=\"126\"/><line class=\"d-thin\" x1=\"104\" y1=\"126\" x2=\"98\" y2=\"134\"/><line class=\"d-thin\" x1=\"118\" y1=\"126\" x2=\"112\" y2=\"134\"/><line class=\"d-thin\" x1=\"132\" y1=\"126\" x2=\"126\" y2=\"134\"/><line class=\"d-thin\" x1=\"146\" y1=\"126\" x2=\"140\" y2=\"134\"/><line class=\"d-thin\" x1=\"160\" y1=\"126\" x2=\"154\" y2=\"134\"/><line class=\"d-thin\" x1=\"174\" y1=\"126\" x2=\"168\" y2=\"134\"/><line class=\"d-thin\" x1=\"188\" y1=\"126\" x2=\"182\" y2=\"134\"/><line class=\"d-thin\" x1=\"202\" y1=\"126\" x2=\"196\" y2=\"134\"/><line class=\"d-thin\" x1=\"216\" y1=\"126\" x2=\"210\" y2=\"134\"/><line class=\"d-thin\" x1=\"230\" y1=\"126\" x2=\"224\" y2=\"134\"/><line class=\"d-thin\" x1=\"244\" y1=\"126\" x2=\"238\" y2=\"134\"/><line class=\"d-thin\" x1=\"258\" y1=\"126\" x2=\"252\" y2=\"134\"/><line class=\"d-thin\" x1=\"272\" y1=\"126\" x2=\"266\" y2=\"134\"/><line class=\"d-line\" x1=\"274\" y1=\"50\" x2=\"274\" y2=\"126\"/><line class=\"d-thin\" x1=\"274\" y1=\"58\" x2=\"282\" y2=\"52\"/><line class=\"d-thin\" x1=\"274\" y1=\"72\" x2=\"282\" y2=\"66\"/><line class=\"d-thin\" x1=\"274\" y1=\"86\" x2=\"282\" y2=\"80\"/><line class=\"d-thin\" x1=\"274\" y1=\"100\" x2=\"282\" y2=\"94\"/><line class=\"d-thin\" x1=\"274\" y1=\"114\" x2=\"282\" y2=\"108\"/><rect class=\"d-solid\" x=\"140\" y=\"52\" width=\"12\" height=\"72\"/><rect class=\"d-dash\" x=\"188\" y=\"54\" width=\"12\" height=\"68\"/><line class=\"d-line\" x1=\"140\" y1=\"88\" x2=\"66\" y2=\"88\"/><line class=\"d-accent\" x1=\"12\" y1=\"88\" x2=\"56\" y2=\"88\"/><polygon class=\"d-accent-solid\" points=\"62,88 51.9,83.7 51.9,92.3\"/><text class=\"d-small\" x=\"40\" y=\"70.9\" text-anchor=\"middle\">150 N</text><text class=\"d-small\" x=\"236\" y=\"92.9\" text-anchor=\"middle\">gas</text><line class=\"d-thin\" x1=\"140\" y1=\"151\" x2=\"140\" y2=\"156\"/><line class=\"d-thin\" x1=\"188\" y1=\"151\" x2=\"188\" y2=\"156\"/><line class=\"d-thin\" x1=\"140\" y1=\"152\" x2=\"188\" y2=\"152\"/><polygon class=\"d-solid\" points=\"140,152 147.4,155.1 147.4,148.9\"/><polygon class=\"d-solid\" points=\"188,152 180.6,148.9 180.6,155.1\"/><text class=\"d-label\" x=\"164\" y=\"169.6\" text-anchor=\"middle\">0.20 m</text><text class=\"d-small\" x=\"198\" y=\"26.9\" text-anchor=\"middle\">insulated</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-newer.mjs",
+  "data": {},
+  "alt": "A piston in an insulated cylinder of gas. A force of 150 N pushes the piston 0.20 m into the cylinder.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Particle model of matter (page 43)",
+      "quote": "explain how doing work on a gas can increase its temperature (e.g. bicycle pump).",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T13:20:49Z",
+        "notes": "Owner approved the drawing after review in the project (the question's wording is not covered)."
+      }
+    ]
+  }
+}

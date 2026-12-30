@@ -208,6 +208,7 @@
     "learning_point": "gcse-physics-9-5-1-lp-balancing-decay-equations",
     "expected_seconds": 120,
     "prompt": "A thorium-232 nucleus has an atomic number of 90. It emits one alpha particle. The nucleus produced then emits a beta particle, and the nucleus after that emits another beta particle. What is the atomic number of the final nucleus?",
+    "diagram_ref": "gcse-physics-9-5-1-0104-diagram",
     "answer": {
       "value": "90"
     },

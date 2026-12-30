@@ -1,0 +1,37 @@
+{
+  "id": "gcse-physics-9-4-2-0101-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 192\"><circle class=\"d-shape\" cx=\"54\" cy=\"56\" r=\"20\"/><circle class=\"d-shape\" cx=\"54\" cy=\"140\" r=\"20\"/><line class=\"d-accent\" x1=\"76\" y1=\"66\" x2=\"134.4\" y2=\"87.9\"/><polygon class=\"d-accent-solid\" points=\"140,90 132,82.4 129,90.5\"/><line class=\"d-accent\" x1=\"76\" y1=\"130\" x2=\"134.4\" y2=\"108.1\"/><polygon class=\"d-accent-solid\" points=\"140,106 129,105.5 132,113.6\"/><circle class=\"d-shape-2\" cx=\"196\" cy=\"98\" r=\"34\"/><text class=\"d-small\" x=\"6\" y=\"22.9\">light nucleus</text><text class=\"d-small\" x=\"6\" y=\"184.9\">light nucleus</text><text class=\"d-small\" x=\"232\" y=\"158.9\" text-anchor=\"middle\">heavier nucleus</text><text class=\"d-label d-ask\" x=\"196\" y=\"41.6\" text-anchor=\"middle\">?</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-newer.mjs",
+  "data": {},
+  "alt": "Two light nuclei move together and join into one heavier nucleus. The process is marked with a question mark.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Atomic structure (page 44)",
+      "quote": "describe the process of nuclear fusion and recall that in this process some of the mass may be converted into the energy of radiation.",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T13:20:49Z",
+        "notes": "Owner approved the drawing after review in the project (the question's wording is not covered)."
+      }
+    ]
+  }
+}

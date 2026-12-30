@@ -137,6 +137,7 @@
     "learning_point": "gcse-physics-6-5-1-lp-static-charge",
     "expected_seconds": 45,
     "prompt": "Two light balloons hang side by side on threads. Both balloons are negatively charged. Do they attract each other, repel each other or have no effect on each other?",
+    "diagram_ref": "gcse-physics-6-5-1-0103-diagram",
     "answer": {
       "accepted": [
         "repel",

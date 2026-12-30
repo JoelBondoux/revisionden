@@ -1,0 +1,37 @@
+{
+  "id": "gcse-physics-7-3-1-0102-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 200\"><ellipse class=\"d-line\" cx=\"150\" cy=\"92\" rx=\"8\" ry=\"30\"/><ellipse class=\"d-line\" cx=\"164\" cy=\"92\" rx=\"8\" ry=\"30\"/><ellipse class=\"d-line\" cx=\"178\" cy=\"92\" rx=\"8\" ry=\"30\"/><ellipse class=\"d-line\" cx=\"192\" cy=\"92\" rx=\"8\" ry=\"30\"/><ellipse class=\"d-line\" cx=\"206\" cy=\"92\" rx=\"8\" ry=\"30\"/><ellipse class=\"d-line\" cx=\"220\" cy=\"92\" rx=\"8\" ry=\"30\"/><ellipse class=\"d-line\" cx=\"234\" cy=\"92\" rx=\"8\" ry=\"30\"/><path class=\"d-line\" d=\"M150 122 V170 H258\"/><path class=\"d-line\" d=\"M234 122 V156 H254\"/><circle class=\"d-white\" cx=\"276\" cy=\"156\" r=\"22\"/><line class=\"d-accent\" x1=\"276\" y1=\"162\" x2=\"287\" y2=\"143\"/><line class=\"d-thin\" x1=\"276\" y1=\"134\" x2=\"276\" y2=\"142\"/><text class=\"d-small\" x=\"276\" y=\"124.9\" text-anchor=\"middle\">zero</text><rect class=\"d-white\" x=\"20\" y=\"78\" width=\"48\" height=\"28\"/><rect class=\"d-white\" x=\"68\" y=\"78\" width=\"48\" height=\"28\"/><text class=\"d-small\" x=\"44\" y=\"96.9\" text-anchor=\"middle\">S</text><text class=\"d-small\" x=\"92\" y=\"96.9\" text-anchor=\"middle\">N</text><line class=\"d-accent\" x1=\"48\" y1=\"58\" x2=\"108\" y2=\"58\"/><polygon class=\"d-accent-solid\" points=\"114,58 103.9,53.7 103.9,62.3\"/><text class=\"d-small\" x=\"68\" y=\"44.9\" text-anchor=\"middle\">pushed in</text><text class=\"d-small\" x=\"192\" y=\"48.9\" text-anchor=\"middle\">coil</text><text class=\"d-small\" x=\"262\" y=\"193.9\" text-anchor=\"middle\">voltmeter</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-newer.mjs",
+  "data": {},
+  "alt": "A magnet with its north pole being pushed into a coil. The needle of the voltmeter joined to the coil is to the right of zero.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Magnetism and electromagnetism (page 42)",
+      "quote": "recall that a change in the magnetic field around a conductor can give rise to an induced potential difference across its ends, which could drive a current, generating a magnetic field that would oppose the original change; hence explain how this effect is used in an alternator to generate a.c.",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T13:20:49Z",
+        "notes": "Owner approved the drawing after review in the project (the question's wording is not covered)."
+      }
+    ]
+  }
+}

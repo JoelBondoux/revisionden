@@ -67,6 +67,7 @@
     "learning_point": "gcse-physics-7-3-1-lp-induced-potential-difference",
     "expected_seconds": 60,
     "prompt": "When the north pole of a magnet is pushed into a coil, the needle of a voltmeter connected to the coil moves to the right of zero. The north pole is then pulled back out in the opposite direction. Which way from zero does the needle move now?",
+    "diagram_ref": "gcse-physics-7-3-1-0102-diagram",
     "answer": {
       "accepted": [
         "left",
@@ -133,6 +134,7 @@
     "learning_point": "gcse-physics-7-3-1-lp-induced-potential-difference",
     "expected_seconds": 120,
     "prompt": "The north pole of a magnet is pushed towards one end of a coil that is part of a complete circuit. The induced current makes the coil act as a magnet. Which pole forms at the end of the coil nearest the magnet?",
+    "diagram_ref": "gcse-physics-7-3-1-0103-diagram",
     "options": [
       "A north pole, which repels the magnet",
       "A north pole, which attracts the magnet",
@@ -270,6 +272,7 @@
     "learning_point": "gcse-physics-7-3-1-lp-alternators",
     "expected_seconds": 90,
     "prompt": "The coil of an alternator turns at a steady rate in a magnetic field. Why does the induced potential difference keep reversing?",
+    "diagram_ref": "gcse-physics-7-3-1-0105-diagram",
     "options": [
       "The coil stops and changes its direction after every half turn.",
       "The magnet swaps its north and south poles after every half turn.",

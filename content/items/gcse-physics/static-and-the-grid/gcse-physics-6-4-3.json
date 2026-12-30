@@ -7,6 +7,7 @@
     "learning_point": "gcse-physics-6-4-3-lp-core",
     "expected_seconds": 75,
     "prompt": "Power is sent along the transmission cables of the national grid at a very high potential difference. Why is this an efficient way to transfer energy?",
+    "diagram_ref": "gcse-physics-6-4-3-0101-diagram",
     "options": [
       "The current is larger, so the energy arrives more quickly.",
       "The cables have no resistance at a high potential difference.",
@@ -67,6 +68,7 @@
     "learning_point": "gcse-physics-6-4-3-lp-core",
     "expected_seconds": 45,
     "prompt": "Before power from the national grid reaches homes, it passes through a transformer near the homes. Does this transformer increase or decrease the potential difference?",
+    "diagram_ref": "gcse-physics-6-4-3-0102-diagram",
     "answer": {
       "accepted": [
         "decrease",
@@ -145,6 +147,7 @@
     "learning_point": "gcse-physics-6-4-3-lp-core",
     "expected_seconds": 120,
     "prompt": "In a model power line, 60 W of power is sent along the cables, first at 12 V and then at 240 V. How many times larger is the current at 12 V than the current at 240 V?",
+    "diagram_ref": "gcse-physics-6-4-3-0103-diagram",
     "answer": {
       "value": "20",
       "unit": "times"

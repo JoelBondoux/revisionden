@@ -7,6 +7,7 @@
     "learning_point": "gcse-physics-6-5-2-lp-electric-fields",
     "expected_seconds": 60,
     "prompt": "The electric field at a point close to a negatively charged sphere has a direction. Is it towards the sphere or away from the sphere?",
+    "diagram_ref": "gcse-physics-6-5-2-0101-diagram",
     "answer": {
       "accepted": [
         "towards",
@@ -197,6 +198,7 @@
     "learning_point": "gcse-physics-6-5-2-lp-electric-fields",
     "expected_seconds": 60,
     "prompt": "More and more charge is added to a metal dome until a spark jumps to a metal ball nearby. While the charge is being added, does the electric field between the dome and the ball become stronger, become weaker or stay the same?",
+    "diagram_ref": "gcse-physics-6-5-2-0104-diagram",
     "answer": {
       "accepted": [
         "stronger",
