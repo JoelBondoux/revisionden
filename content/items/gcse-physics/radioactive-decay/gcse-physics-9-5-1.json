@@ -1,0 +1,272 @@
+[
+  {
+    "id": "gcse-physics-9-5-1-0101",
+    "topic": "gcse-physics-9-5-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-9-5-1-lp-balancing-decay-equations",
+    "expected_seconds": 75,
+    "prompt": "Radium-226 decays by emitting one alpha particle. What is the mass number of the nucleus that is produced?",
+    "answer": {
+      "value": "222"
+    },
+    "verify": {
+      "expression": "226-4"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for 226 − 4", "A1 for 222"],
+    "hint": "How many protons and neutrons does an alpha particle contain altogether?",
+    "explanation": "An alpha particle has a mass number of 4. The new nucleus has a mass number of 226 − 4 = 222 because the totals must balance.",
+    "relies_on": [
+      "gcse-physics-result-nuclear-emissions",
+      "gcse-physics-result-balancing-decay-equations"
+    ],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.5.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "balance equations representing alpha-, beta- or gamma-radiations in terms of the masses, and charges of the atoms involved (1b, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T11:06:25Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-30T11:06:25Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T11:25:53Z",
+          "notes": "The product owner was given all 18 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-5-1-0102",
+    "topic": "gcse-physics-9-5-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-9-5-1-lp-balancing-decay-equations",
+    "expected_seconds": 75,
+    "prompt": "Strontium-90 has an atomic number of 38. It decays by emitting one beta particle. What is the atomic number of the nucleus that is produced?",
+    "answer": {
+      "value": "39"
+    },
+    "verify": {
+      "expression": "38+1"
+    },
+    "marks": 2,
+    "mark_scheme": [
+      "M1 for 38 + 1, or for using a charge of −1 for the beta particle",
+      "A1 for 39"
+    ],
+    "hint": "A beta particle has a charge of −1. The total charge must stay at +38.",
+    "explanation": "The total charge must stay at +38, and the beta particle has a charge of −1. The atomic number becomes 38 + 1 = 39 to balance this.",
+    "relies_on": [
+      "gcse-physics-result-nuclear-emissions",
+      "gcse-physics-result-balancing-decay-equations"
+    ],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.5.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "balance equations representing alpha-, beta- or gamma-radiations in terms of the masses, and charges of the atoms involved (1b, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T11:06:25Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-30T11:06:25Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T11:25:53Z",
+          "notes": "The product owner was given all 18 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-5-1-0103",
+    "topic": "gcse-physics-9-5-1",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-9-5-1-lp-balancing-decay-equations",
+    "expected_seconds": 60,
+    "prompt": "Which totals must be the same on both sides of a decay equation?",
+    "options": [
+      "The total mass number and the total charge",
+      "The number of nuclei and the number of electrons",
+      "The number of neutrons and the number of protons",
+      "The total charge, but not the total mass number"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Two different totals are balanced in these equations.",
+    "explanation": "In a decay equation, the total mass number and the total charge are the same before and after the decay. In beta decay, the numbers of neutrons and protons both change.",
+    "relies_on": ["gcse-physics-result-balancing-decay-equations"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.5.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "balance equations representing alpha-, beta- or gamma-radiations in terms of the masses, and charges of the atoms involved (1b, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T11:06:25Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T11:25:53Z",
+          "notes": "The product owner was given all 18 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-5-1-0104",
+    "topic": "gcse-physics-9-5-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-9-5-1-lp-balancing-decay-equations",
+    "expected_seconds": 120,
+    "prompt": "A thorium-232 nucleus has an atomic number of 90. It emits one alpha particle. The nucleus produced then emits a beta particle, and the nucleus after that emits another beta particle. What is the atomic number of the final nucleus?",
+    "answer": {
+      "value": "90"
+    },
+    "verify": {
+      "expression": "90-2+1+1"
+    },
+    "marks": 3,
+    "mark_scheme": ["M1 for 90 − 2, or 88", "M1 for adding 1 for each beta particle", "A1 for 90"],
+    "hint": "Work through the three decays one at a time. How does each one change the atomic number?",
+    "explanation": "The alpha particle takes the atomic number down by 2, and each beta particle takes it up by 1. The final atomic number is 90 − 2 + 1 + 1 = 90 after the three decays.",
+    "relies_on": [
+      "gcse-physics-result-nuclear-emissions",
+      "gcse-physics-result-balancing-decay-equations"
+    ],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.5.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "balance equations representing alpha-, beta- or gamma-radiations in terms of the masses, and charges of the atoms involved (1b, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T11:06:25Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-30T11:06:25Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T11:25:53Z",
+          "notes": "The product owner was given all 18 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  }
+]
