@@ -337,7 +337,10 @@ function MarkedLesson({
   const questionRef = useRef<HTMLHeadingElement>(null);
   const firstQuestion = useRef(true);
   useEffect(() => {
-    if (result) feedbackRef.current?.focus();
+    if (!result) return;
+    feedbackRef.current?.focus();
+    // PL4: focus does not scroll to a box already partly on screen, under the pinned Continue.
+    feedbackRef.current?.scrollIntoView?.({ block: 'nearest' });
   }, [result]);
   useEffect(() => {
     if (firstQuestion.current) firstQuestion.current = false;

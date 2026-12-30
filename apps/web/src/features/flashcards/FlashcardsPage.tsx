@@ -429,27 +429,35 @@ function ReviewSession({
               Next card
             </Button>
           )
-        ) : revealed ? (
-          <div className="ratings">
-            {RATINGS.map(({ rating, label, variant }) => {
-              const when = formatReviewDelay(card.nextReviewMs[rating] ?? 0);
-              return (
-                <Button
-                  key={rating}
-                  variant={variant}
-                  disabled={busy}
-                  onClick={() => void rate(rating)}
-                >
-                  <span className="ratings__label">{label}</span>
-                  <small className="ratings__when">{when}</small>
-                </Button>
-              );
-            })}
-          </div>
         ) : (
-          <Button block onClick={turn}>
-            Show answer
-          </Button>
+          // The ratings keep their place, unseen, behind Show answer: turning the card never moves
+          // the button under a finger, whatever the text size.
+          <>
+            <div
+              className={`ratings${revealed ? '' : ' ratings--waiting'}`}
+              aria-hidden={!revealed}
+            >
+              {RATINGS.map(({ rating, label, variant }) => {
+                const when = formatReviewDelay(card.nextReviewMs[rating] ?? 0);
+                return (
+                  <Button
+                    key={rating}
+                    variant={variant}
+                    disabled={busy || !revealed}
+                    onClick={() => void rate(rating)}
+                  >
+                    <span className="ratings__label">{label}</span>
+                    <small className="ratings__when">{when}</small>
+                  </Button>
+                );
+              })}
+            </div>
+            {!revealed && (
+              <Button block onClick={turn}>
+                Show answer
+              </Button>
+            )}
+          </>
         )}
       </div>
     </div>

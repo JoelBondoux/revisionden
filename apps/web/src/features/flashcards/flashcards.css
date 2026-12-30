@@ -54,6 +54,19 @@
   background: var(--arena-raised);
 }
 
+/* Show answer lies over the space the ratings will take. */
+.review__actions {
+  display: grid;
+}
+
+.review__actions > * {
+  grid-area: 1 / 1;
+}
+
+.ratings--waiting {
+  visibility: hidden;
+}
+
 .review__actions:empty {
   display: none;
 }

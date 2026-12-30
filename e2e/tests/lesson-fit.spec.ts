@@ -39,9 +39,10 @@ async function expectReachable(page: Page, control: Locator) {
     .toBe(true);
 }
 
-async function lesson(page: Page, recall: boolean) {
+async function lesson(page: Page, recall: boolean, prompt?: string) {
   await seedApp(page, 'pupil');
-  const set = { items: [question(1), question(2), question(3)], draftContent: false };
+  const items = [1, 2, 3].map((n) => ({ ...question(n), ...(prompt && { prompt }) }));
+  const set = { items, draftContent: false };
   await page.route('**/v1/student/recall**', (route) =>
     route.fulfill({ json: recall ? set : { items: [], draftContent: false } }),
   );
@@ -95,6 +96,28 @@ test('Pip and his line stay in sight on the next question', async ({ page }) => 
   await expectReachable(page, page.locator('.lesson__pip-line'));
   await expectReachable(page, page.getByRole('button', { name: 'Check', exact: true }));
 });
+
+// The pinned button must never sit on the feedback it follows. Several
+// heights are tried here; pupil-session.spec.ts (320px) has the case that caught it, a feedback box
+// already partly on screen, which focus alone does not scroll to.
+for (const [width, heights] of [
+  [390, [844, 760, 680]],
+  [320, [700, 640, 568]],
+] as const) {
+  test(`marking an answer brings the feedback into view above Continue at ${width}px`, async ({
+    page,
+  }) => {
+    for (const height of heights) {
+      await page.setViewportSize({ width, height });
+      await lesson(page, false, 'A short made-up question?');
+      await page.locator('.answer-option').first().click();
+      await page.getByRole('button', { name: 'Check', exact: true }).click();
+      await expectReachable(page, page.getByText('Correct!', { exact: true }));
+      await expectReachable(page, page.getByRole('button', { name: 'Read the feedback aloud' }));
+      await expectReachable(page, page.getByRole('button', { name: 'Continue' }));
+    }
+  });
+}
 
 test('a flashcard’s ratings are above the bottom nav, not under it', async ({ page }) => {
   await seedApp(page, 'pupil');

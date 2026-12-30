@@ -185,6 +185,11 @@
   line-height: 1.35;
 }
 
+/* Room for the pinned Continue when marking scrolls the feedback into view. */
+.lesson__footer .feedback {
+  scroll-margin-block: var(--space-4) calc(52px + var(--space-8));
+}
+
 /* Read aloud sits in the question's corner instead of taking a row of its own. */
 .lesson__stage {
   position: relative;
