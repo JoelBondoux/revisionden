@@ -2356,6 +2356,14 @@
             "tool_version": "S8 writer 2026-12-29",
             "at": "2026-12-29T23:52:57Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks how domestic devices transfer energy from batteries and the a.c. mains to motors and heating devices (page 40) but does not say how. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T00:09:36Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }
@@ -2391,6 +2399,14 @@
             "tool_version": "S8 writer 2026-12-29",
             "at": "2026-12-29T23:52:57Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content states that the grid transfers power at high voltages, and at lower voltages for homes (page 40), but not why this is efficient. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T00:09:36Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }
@@ -2426,6 +2442,14 @@
             "tool_version": "S8 writer 2026-12-29",
             "at": "2026-12-29T23:52:57Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content names static electricity, sparking and the transfer of electrons (page 41) but does not state the explanation. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T00:09:36Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }
@@ -2461,6 +2485,14 @@
             "tool_version": "S8 writer 2026-12-29",
             "at": "2026-12-29T23:52:57Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the concept of an electric field and its link to static electricity (page 41) but does not state either. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T00:09:36Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }
