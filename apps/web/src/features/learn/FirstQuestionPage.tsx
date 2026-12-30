@@ -8,6 +8,7 @@ import { Button, ButtonLink } from '../../components/Button';
 import { useStudent } from '../../session/StudentContext';
 import { useLearnApi } from './learnApi';
 import { LessonPlayer } from './LessonPlayer';
+import { LookChoice } from './LookChoice';
 
 /** One tap answers these, so they make the kindest first question. */
 const firstOf = (items: readonly LearnItem[]) =>
@@ -19,7 +20,8 @@ type First = Pick<LessonResponse, 'draftContent'> & { item: LearnItem };
 
 /**
  * A new student's first minute (PL7), after their avatar and the privacy notice: Pip says hello,
- * one real question from their first topic, then Home. The first right answer earns a real prize.
+ * one real question from their first topic, a choice of look (PL9), then Home. The first right
+ * answer earns a real prize.
  * Anyone who has started already, or has nothing to try yet, goes straight Home.
  */
 export function FirstQuestionPage() {
@@ -28,6 +30,7 @@ export function FirstQuestionPage() {
   const learn = useLearnApi();
   const navigate = useNavigate();
   const [started, setStarted] = useState(false);
+  const [answered, setAnswered] = useState(false);
   const first = useApiResource(async (): Promise<First | null> => {
     if (!studentId) return null;
     try {
@@ -45,6 +48,7 @@ export function FirstQuestionPage() {
 
   if (first.status !== 'ready') return <LoadingOrError resource={first} />;
   if (!first.data) return <Navigate to="/home" replace />;
+  if (answered) return <LookChoice onDone={() => navigate('/home')} />;
   if (started)
     return (
       <LessonPlayer
@@ -52,7 +56,7 @@ export function FirstQuestionPage() {
         items={[first.data.item]}
         draftContent={first.data.draftContent}
         doneHref="/home"
-        onFinish={() => navigate('/home')}
+        onFinish={() => setAnswered(true)}
       />
     );
   // Pip is already top left, as on every lesson screen: this is what Pip says.

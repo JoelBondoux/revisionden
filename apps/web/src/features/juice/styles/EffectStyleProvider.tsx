@@ -37,9 +37,14 @@ import './bars.css';
 export interface EffectStyleApi {
   style: EffectStyle;
   styleId: EffectStyleId;
+  /** The child's own look, which a preview does not change. */
+  chosenId: EffectStyleId;
   /** Styles this child can use (Doodle Diary is always one of them). */
   unlocked: readonly EffectStyleId[];
   choose(id: EffectStyleId): void;
+  /** Shows any look on the page for now (PL9), or null to stop. Unlocks and saves nothing. */
+  preview(id: EffectStyleId | null): void;
+  previewing: EffectStyleId | null;
   /** Checks the server again for styles earned since the last check (the picker calls it). */
   refresh(): void;
   /**
@@ -62,8 +67,11 @@ export interface StyleTester {
 const fallback: EffectStyleApi = {
   style: EFFECT_STYLES[DEFAULT_EFFECT_STYLE],
   styleId: DEFAULT_EFFECT_STYLE,
+  chosenId: DEFAULT_EFFECT_STYLE,
   unlocked: [DEFAULT_EFFECT_STYLE],
   choose: () => undefined,
+  preview: () => undefined,
+  previewing: null,
   refresh: () => undefined,
   tester: null,
 };
@@ -140,6 +148,7 @@ export function EffectStyleProvider({
   const { studentId } = useStudent();
   usePauseWhileHidden();
   const [saved, setSaved] = useState<EffectStyleId>(() => loadEffectStyle(deviceStorage()));
+  const [previewing, preview] = useState<EffectStyleId | null>(null);
   const [earned, setEarned] = useState<readonly EffectStyleId[]>([]);
   const [testerStyles, setTesterStyles] = useState<readonly EffectStyleId[] | null>(null);
   const [trying, setTrying] = useState<EffectStyleId | null>(() => loadTrying(deviceStorage()));
@@ -206,7 +215,8 @@ export function EffectStyleProvider({
     testerStyles && trying && (trying === DEFAULT_EFFECT_STYLE || testerStyles.includes(trying))
       ? trying
       : null;
-  const styleId = testing ?? chooseEffectStyle(saved, unlocked);
+  const chosenId = testing ?? chooseEffectStyle(saved, unlocked);
+  const styleId = previewing ?? chosenId;
 
   useEffect(() => {
     applyEffectStyle(document.documentElement, styleId);
@@ -216,6 +226,7 @@ export function EffectStyleProvider({
 
   const choose = useCallback((id: EffectStyleId) => {
     setSaved(id);
+    preview(null);
     saveEffectStyle(deviceStorage(), id);
   }, []);
 
@@ -244,8 +255,18 @@ export function EffectStyleProvider({
   );
 
   const value = useMemo(
-    () => ({ style: EFFECT_STYLES[styleId], styleId, unlocked, choose, refresh: load, tester }),
-    [styleId, unlocked, choose, load, tester],
+    () => ({
+      style: EFFECT_STYLES[styleId],
+      styleId,
+      chosenId,
+      unlocked,
+      choose,
+      preview,
+      previewing,
+      refresh: load,
+      tester,
+    }),
+    [styleId, chosenId, unlocked, choose, previewing, load, tester],
   );
   return <EffectStyleContext.Provider value={value}>{children}</EffectStyleContext.Provider>;
 }

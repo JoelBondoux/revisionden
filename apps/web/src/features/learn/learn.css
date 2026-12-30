@@ -386,6 +386,22 @@
   gap: var(--space-4);
 }
 
+.first-question > p {
+  margin: 0;
+}
+
+.look-choice {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.look-choice .effect-style {
+  background: var(--color-surface);
+}
+
 .first-question__hello {
   display: grid;
   gap: var(--space-2);

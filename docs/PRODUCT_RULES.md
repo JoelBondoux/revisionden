@@ -152,10 +152,13 @@ formula and its assumptions. Summary of what is built:
 - Newly earned rewards arrive in a prize box (J17). It only appears after the rewards are earned,
   holds exactly those and shows each one's reason, so it is never a mystery box or a random draw.
 - Avatar items only unlock from the reward that locks them; locked items are refused when saving.
-- Effect styles (J10b, owner decision 2026-11-26): the ladder is Sticker Book at level 3, Pop
-  Burst at level 5, Garden Grow at 5 topics mastered in a subject, Starlight at 10 topics
-  mastered, Comic Pop at level 20 and Pixel Arcade at level 40, each on an existing reward (table
-  in `REWARDS.md`). Styles are never bought, never random and never tied to a streak. Doodle Diary
+- Effect styles (J10b, owner decision 2026-11-26; ladder shortened by PL9, owner decision
+  2026-12-30): Sticker Book and Pop Burst with the first right answer, Comic Pop at level 6,
+  Pixel Arcade at level 10, Garden Grow at 5 topics mastered in a subject and Starlight at 10
+  topics mastered, each on an existing reward (table in `REWARDS.md`). A look earned on the old
+  ladder is kept. A new student picks between the looks they have after their first question. Any
+  locked look can be previewed on the page from Settings; a preview unlocks and saves nothing and
+  ends on leaving the page. Styles are never bought, never random and never tied to a streak. Doodle Diary
   is the free default (J10d). The child chooses in Settings
   → Effect style.
 - Rewards are celebrated where they are earned (workstream F4, product owner via lead,

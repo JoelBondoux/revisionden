@@ -24,8 +24,14 @@ const lesson = (items: unknown[]) =>
     http.get('*/v1/student/learn/lesson', () => HttpResponse.json({ items, draftContent: false })),
   );
 
+const unlocked = (styles: string[]) =>
+  server.use(
+    http.get('*/v1/student/rewards/effect-styles', () => HttpResponse.json({ unlocked: styles })),
+  );
+
 it('Pip says hello, then one question and Home', async () => {
   newStudent();
+  unlocked([]);
   lesson([demoItems[1], demoItems[0], demoItems[2]]);
   renderRoute('/welcome/start');
   expect(
@@ -37,6 +43,44 @@ it('Pip says hello, then one question and Home', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Check' }));
   await userEvent.click(await screen.findByRole('button', { name: 'Finish' }));
   expect(await home()).toBeInTheDocument();
+});
+
+describe('choosing a look at the end of the first question (PL9)', () => {
+  const play = async (option: string) => {
+    newStudent();
+    lesson([demoItems[0]]);
+    renderRoute('/welcome/start');
+    await userEvent.click(await screen.findByRole('button', { name: "Let's try one" }));
+    await userEvent.click(await screen.findByRole('radio', { name: option }));
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Finish' }));
+  };
+  const look = () => document.documentElement.dataset.effectStyle;
+  beforeEach(() => window.localStorage.removeItem('revisionden.effectStyle'));
+
+  it('offers the looks they now have, live on the page, then Home', async () => {
+    unlocked(['sticker-book', 'pop-burst']);
+    await play('Option B');
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Pick your look' }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByRole('radio').map((r) => r.getAttribute('value'))).toEqual([
+      'doodle-diary',
+      'sticker-book',
+      'pop-burst',
+    ]);
+    await userEvent.click(screen.getByRole('radio', { name: 'Pop Burst' }));
+    expect(look()).toBe('pop-burst');
+    await userEvent.click(screen.getByRole('button', { name: 'Keep Pop Burst' }));
+    expect(await home()).toBeInTheDocument();
+    expect(look()).toBe('pop-burst');
+  });
+
+  it('goes straight Home when there is nothing to choose between yet', async () => {
+    unlocked([]);
+    await play('Option B');
+    expect(await home()).toBeInTheDocument();
+  });
 });
 
 it('can be skipped', async () => {

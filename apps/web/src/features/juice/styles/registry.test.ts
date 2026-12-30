@@ -42,13 +42,13 @@ describe('effect style registry', () => {
   it('has Pop Burst and Starlight to unlock, each saying how', () => {
     expect(EFFECT_STYLES['pop-burst']).toMatchObject({
       name: 'Pop Burst',
-      unlock: 'Reach level 5',
+      unlock: 'Get your first right answer',
     });
     expect(EFFECT_STYLES.starlight).toMatchObject({
       name: 'Starlight',
       unlock: 'Master 10 topics',
     });
-    expect(EFFECT_STYLES['sticker-book'].unlock).toBe('Reach level 3');
+    expect(EFFECT_STYLES['sticker-book'].unlock).toBe('Get your first right answer');
   });
 
   it('lists every style the rewards catalogue unlocks: built ones, then the ones coming soon', () => {
@@ -69,12 +69,12 @@ describe('effect style registry', () => {
         EFFECT_STYLES[id].unlock,
       ]),
     ).toEqual([
-      ['Sticker Book', 'Reach level 3'],
-      ['Pop Burst', 'Reach level 5'],
+      ['Sticker Book', 'Get your first right answer'],
+      ['Pop Burst', 'Get your first right answer'],
       ['Garden Grow', 'Master 5 topics in a subject'],
       ['Starlight', 'Master 10 topics'],
-      ['Comic Pop', 'Reach level 20'],
-      ['Pixel Arcade', 'Reach level 40'],
+      ['Comic Pop', 'Reach level 6'],
+      ['Pixel Arcade', 'Reach level 10'],
       ['Petal Glow', 'Finish your starting test'],
       ['Turbo Drive', 'Finish your starting test'],
       ['Rainbow Parade', 'Finish your starting test'],

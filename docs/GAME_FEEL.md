@@ -171,10 +171,10 @@ tab say so to screen readers.
   (combo badge, stars, bursts, confetti, "+XP"), the Home screen (topic map) and Rewards. The
   owner picked **Doodle Diary** as the free default (J10d). The other styles unlock through normal
   progress on the owner's ladder, never by buying (J10b, `docs/REWARDS.md` "Effect styles"):
-  Sticker Book at level 3, Pop Burst at level 5, Garden Grow at
-  5 topics mastered in a subject, Starlight at 10 topics mastered, Comic Pop at level 20 and Pixel
-  Arcade at level 40. The child picks in Settings → Effect style, where
-  locked styles show a three-colour preview and "Locked. Unlock: …". More styles may follow once
+  Sticker Book and Pop Burst with the first right answer, Comic Pop at level 6, Pixel Arcade at
+  level 10, Garden Grow at 5 topics mastered in a subject and Starlight at 10 topics mastered
+  (PL9). The child picks after their first question or in Settings → Effect style, where locked
+  styles say "Locked. Unlock: …" and have a one-tap Preview on the page itself. More styles may follow once
   the owner has reviewed them.
 - **Full looks (J15s, owner direction 2026-11-26).** The owner, trying styles on dev: "When I
   change theme only the Today box on the Map page changes." Each style is now a full look for the

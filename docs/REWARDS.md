@@ -298,22 +298,22 @@ league (FL, dev only for now) shows each student's title under their nickname to
 ## Effect styles (J10b)
 
 An effect style is how rewards, combos, celebrations, the Home screen and Rewards look (see
-`docs/GAME_FEEL.md` "Effect styles"). The owner set the ladder on 2026-11-26, spread across the
-years so there is always a next one to aim for. Each style comes as an extra `effectStyle` item
+`docs/GAME_FEEL.md` "Effect styles"). The owner set the ladder on 2026-11-26 and shortened it on
+2026-12-30 (PL9), so a second look comes in the first session. Each style comes as an extra `effectStyle` item
 on a reward that already exists, tied to learning progress, so children who already earned it
 have the style straight away:
 
-| Style        | Comes with                      | Reward id            | Roughly when             |
-| ------------ | ------------------------------- | -------------------- | ------------------------ |
-| Sticker Book | Reaching level 3                | `level-3`            | The first week or two    |
-| Pop Burst    | Reaching level 5                | `level-5`            | The first month          |
-| Garden Grow  | Mastering 5 topics in a subject | `subject-topics-5`   | Usually the first term   |
-| Starlight    | Mastering 10 topics             | `topics-mastered-10` | Usually the first term   |
-| Comic Pop    | Reaching level 20               | `level-20`           | About the end of Year 9  |
-| Pixel Arcade | Reaching level 40               | `level-40`           | About the end of Year 10 |
+| Style        | Comes with                      | Reward id            | Roughly when           |
+| ------------ | ------------------------------- | -------------------- | ---------------------- |
+| Sticker Book | The first right answer          | `secret-first-light` | The first session      |
+| Pop Burst    | The first right answer          | `secret-first-light` | The first session      |
+| Garden Grow  | Mastering 5 topics in a subject | `subject-topics-5`   | Usually the first term |
+| Starlight    | Mastering 10 topics             | `topics-mastered-10` | Usually the first term |
+| Comic Pop    | Reaching level 6                | `level-6`            | The first months       |
+| Pixel Arcade | Reaching level 10               | `level-10`           | Usually the first year |
 
-Doodle Diary is everyone's free default (owner decision 2026-11-26, built in J10d); Sticker Book
-is the level 3 reward. All six unlockable styles are built (J10c).
+Doodle Diary is everyone's free default (owner decision 2026-11-26, built in J10d); a look
+earned on the old ladder (levels 3, 5, 20 and 40) is kept. All six unlockable styles are built (J10c).
 
 They are added by `withEffectStyles` (`packages/core/src/catalogue/effect-styles.ts`), the same
 way as title words, so the source catalogue files are unchanged. `GET /v1/student/rewards/effect-styles`
