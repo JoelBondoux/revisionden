@@ -234,19 +234,13 @@ for (const size of SIZES) {
     await expect(page.getByLabel('Your answer')).toBeVisible();
     await check('the lesson');
 
-    // A right answer earns a reward, which arrives in the prize box.
+    // A right answer earns a reward, named at once and opened later (PL11).
     await page.getByLabel('Your answer').fill('demo');
     await page.getByRole('button', { name: 'Check' }).click();
     await expect.poll(() => calls.answered).toBe(true);
-    const box = page.getByRole('dialog');
-    await expect(box.getByRole('heading', { name: 'A prize box!' })).toBeVisible();
-    await box.getByRole('button', { name: 'Open the prize box' }).click();
-    await expect(box.getByRole('listitem')).toContainText('7-day streak');
-    await expect(box.getByRole('button', { name: 'Collect' })).toBeFocused();
-    await check('the prize box', true);
-    await box.getByRole('button', { name: 'Collect' }).click();
-    await expect(box).toBeHidden();
-    await check('the lesson after the prize');
+    await expect(page.getByText(/Open it at the end/)).toBeVisible();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await check('the lesson after the answer');
 
     // Pip goes back Home, checking first, since the lesson is still open.
     await page.getByRole('button', { name: 'Home' }).click();
@@ -255,6 +249,16 @@ for (const size of SIZES) {
       .getByRole('button', { name: 'Leave' })
       .click();
     await expect(page).toHaveURL(/\/home$/);
+
+    // Leaving early loses nothing: the prize box opens here.
+    const box = page.getByRole('dialog');
+    await expect(box.getByRole('heading', { name: 'A prize box!' })).toBeVisible();
+    await box.getByRole('button', { name: 'Open the prize box' }).click();
+    await expect(box.getByRole('listitem')).toContainText('7-day streak');
+    await expect(box.getByRole('button', { name: 'Collect' })).toBeFocused();
+    await check('the prize box', true);
+    await box.getByRole('button', { name: 'Collect' }).click();
+    await expect(box).toBeHidden();
     await expect(page.getByRole('link', { name: /^Go:/ })).toBeVisible();
     await check('Home, back from the lesson');
   });
