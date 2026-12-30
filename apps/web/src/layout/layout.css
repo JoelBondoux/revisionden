@@ -46,6 +46,31 @@
   }
 }
 
+/* PL12: big monitors. A little larger all round on the very widest, and lessons use the sides. */
+@media (min-width: 1600px) {
+  .app-main {
+    max-width: 1000px;
+  }
+
+  .focus-main:has(> .lesson .pip-home) {
+    max-width: 1400px;
+  }
+}
+
+@media (min-width: 2200px) {
+  :root {
+    font-size: 131.25%;
+  }
+
+  .app-main {
+    max-width: 1300px;
+  }
+
+  .focus-main:has(> .lesson .pip-home) {
+    max-width: 1700px;
+  }
+}
+
 .page-header {
   display: flex;
   align-items: center;

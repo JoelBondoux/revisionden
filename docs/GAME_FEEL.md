@@ -72,6 +72,18 @@
   ("Remember this?", Q4) never resets the combo; a right one still adds to it. All daily caps and healthy limits
   still apply.
 
+## Big monitors (PL12)
+
+From 1600 px wide the app uses the room instead of centring a phone's column.
+
+- **Home** has three columns, with the topic map itself beside the mission (`useWide`, loaded only
+  there). Everywhere else the map stays one tap away.
+- **Lessons** keep the question in the middle. Pip, larger, and his line stand at its left; the
+  student's avatar and the combo at its right. Placement only: the reading and tab order does not
+  change, and there is still one Pip. Check follows the question.
+- From 2200 px everything is about a third larger, on top of the reader's own text size.
+- `e2e/tests/big-screens.spec.ts` checks 1920 × 1080 (light) and 2560 × 1440 (dark), with axe.
+
 ## Links (J7, owner request 2026-11-25)
 
 No plain underlined text links. Use the shared components in `apps/web/src/components/links.tsx`:
