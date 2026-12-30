@@ -1,7 +1,7 @@
 // GCSE Physics, the newer question sets (docs/DIAGRAMS.md). Each shows the set-up the question
 // describes, in the style of an exam paper, with only what the question gives. A drawing never adds
 // the arrow, name or value that is asked for, and no colour hints at it.
-import { ask, entry, hatched, note, ray } from '../science-kit.mjs';
+import { ask, battery, entry, hatched, note, ray } from '../science-kit.mjs';
 import { polar } from '../svg.mjs';
 
 const id = (tail) => `gcse-physics-${tail}`;
@@ -187,62 +187,56 @@ function domeAndBall(d) {
 
 // ---------------------------------------------------------------- magnetic fields
 
-/** The two poles of the magnet drawn at (100, 86), 120 wide: where its field lines start and end. */
-const POLES = [
-  { at: [112, 100], charge: 1 },
-  { at: [208, 100], charge: -1 },
-];
-
-/** Which way the field points at a place, as a step one unit long. */
-function fieldAt([x, y]) {
-  let [fx, fy] = [0, 0];
-  for (const { at, charge } of POLES) {
-    const [dx, dy] = [x - at[0], y - at[1]];
-    const cube = Math.hypot(dx, dy) ** 3;
-    fx += (charge * dx) / cube;
-    fy += (charge * dy) / cube;
-  }
-  const size = Math.hypot(fx, fy);
-  return [fx / size, fy / size];
-}
+/** A cubic curve as the points of a line. */
+const curve = ([a, b, c, e], steps = 40) =>
+  Array.from({ length: steps + 1 }, (_, i) => {
+    const t = i / steps;
+    const at = (k) =>
+      (1 - t) ** 3 * a[k] +
+      3 * (1 - t) ** 2 * t * b[k] +
+      3 * (1 - t) * t ** 2 * c[k] +
+      t ** 3 * e[k];
+    return [at(0), at(1)];
+  });
 
 /**
- * One field line, traced from a pole: from the left pole along the field, or from the right pole
- * against it, leaving at `angle` degrees. Only the part outside the magnet and inside the drawing
- * is kept, with whether it got back to the magnet.
+ * The field of the bar magnet drawn at (100, 86), 120 wide, as an exam paper draws it: every line
+ * leaves or enters an end of the magnet, two loops pass over it and two under, and the lines are
+ * crowded at the ends. Drawn for the left end and the top, then mirrored.
  */
-function fieldLine(pole, angle) {
-  const way = POLES[pole].charge;
-  let place = polar(POLES[pole].at, 3, angle);
-  const points = [];
-  let closed = false;
-  for (let step = 0; step < 600; step += 1) {
-    const [ux, uy] = fieldAt(place);
-    const middle = [place[0] + way * ux, place[1] + way * uy];
-    const [vx, vy] = fieldAt(middle);
-    place = [place[0] + way * 2 * vx, place[1] + way * 2 * vy];
-    const [x, y] = place;
-    // A little inside the magnet, which is drawn over the lines, so that no line stops short of it.
-    const inMagnet = x > 104 && x < 216 && y > 90 && y < 110;
-    if (x < 8 || x > 312 || y < 30 || y > 170) break;
-    if (inMagnet) {
-      closed = points.length > 0;
-      if (closed) break;
-    } else if (step % 3 === 0 || (x > 90 && x < 230 && y > 76 && y < 124)) {
-      points.push(place);
-    }
-  }
-  return { points, closed };
-}
-
-/** Lines from both poles, a mirror image each side, crowded at the ends as a real field is. */
 function fieldLines(d) {
-  for (const angle of [180, 135, 90, 45]) {
-    for (const way of angle === 180 ? [1] : [1, -1]) {
-      const out = fieldLine(0, way * angle);
-      d.polyline(out.points, 'd-line');
-      // A line that leaves the drawing needs its other end too: the mirror image at the right pole.
-      if (!out.closed) d.polyline(fieldLine(1, 180 - way * angle).points, 'd-line');
+  const line = (points) => d.polyline(points, 'd-line');
+  const mirrored = ([x, y], flipX, flipY) => [flipX ? 320 - x : x, flipY ? 200 - y : y];
+  for (const flipX of [false, true]) {
+    line([mirrored([100, 100], flipX), mirrored([8, 100], flipX)]);
+  }
+  for (const flipY of [false, true]) {
+    // Loops from one end to the other: the one from nearer the corner stays nearer the magnet.
+    for (const loop of [
+      [
+        [100, 89],
+        [66, 58],
+        [254, 58],
+        [220, 89],
+      ],
+      [
+        [100, 93],
+        [18, 34],
+        [302, 34],
+        [220, 93],
+      ],
+    ]) {
+      line(curve(loop).map((p) => mirrored(p, false, flipY)));
+    }
+    // The lines from the middle of each end reach the edge of the drawing before they come round.
+    for (const flipX of [false, true]) {
+      const out = curve([
+        [100, 97],
+        [76, 93],
+        [44, 70],
+        [22, 36],
+      ]);
+      line(out.map((p) => mirrored(p, flipX, flipY)));
     }
   }
 }
@@ -250,9 +244,9 @@ function fieldLines(d) {
 function crowdedLines(d) {
   fieldLines(d);
   magnet(d, [100, 86], 120, 28, ['', '']);
-  d.dot([84, 93], 4.5).dot([160, 40], 4.5);
-  d.label([70, 76], 'X');
-  d.label([160, 14], 'Y');
+  d.dot([80, 80], 4.5).dot([160, 34], 4.5);
+  d.label([66, 65], 'X');
+  d.label([160, 13], 'Y');
 }
 
 function barField(d) {
@@ -331,8 +325,8 @@ function turningCoil(d) {
   d.arc([160, 76], 12, 100, 260, 'd-line').arc([160, 76], 12, 280, 80, 'd-line');
   d.arc([160, 76], 56, 50, 130, 'd-line');
   d.head(polar([160, 76], 56, 50), -40, 'd-solid', 11);
-  d.path('M148 76 H136 V156 H154').path('M172 76 H184 V156 H166');
-  d.line([154, 142], [154, 170]).rect([162, 148], 5, 16, 'd-solid');
+  d.path('M148 76 H136 V156 H148').path('M172 76 H184 V156 H172');
+  battery(d, [160, 156]);
   note(d, [160, 10], 'turns clockwise');
   note(d, [160, 184], 'battery');
 }
@@ -375,7 +369,8 @@ function alternator(d) {
   d.arc([160, 32], 22, 40, 140, 'd-line').head(polar([160, 32], 22, 40), -50, 'd-solid', 9);
   d.line([140, 76], [140, 116]).line([180, 76], [180, 138]);
   d.ellipse([160, 116], 26, 7, 'd-accent').ellipse([160, 138], 26, 7, 'd-accent');
-  d.path('M134 116 H96 V170 H138').path('M186 138 H224 V170 H182');
+  d.rect([126, 110], 8, 12, 'd-solid').rect([186, 132], 8, 12, 'd-solid');
+  d.path('M126 116 H96 V170 H138').path('M194 138 H224 V170 H182');
   d.circle([160, 170], 20, 'd-white');
   note(d, [160, 170], 'V');
   note(d, [240, 120], 'slip', 'start');
@@ -383,17 +378,18 @@ function alternator(d) {
 }
 
 function microphone(d) {
-  d.path('M84 34 C66 74 66 114 84 154', 'd-accent');
-  d.line([76, 74], [150, 74]).line([76, 114], [150, 114]);
-  coil(d, { from: 120, turns: 4, step: 10, middle: 94, radius: 20 });
-  d.path('M110 50 H230 V138 H110 V124 H206 V106 H110 V82 H206 V64 H110 Z', 'd-shape');
-  d.path('M150 114 V166 H262').path('M130 114 V178 H262');
+  // Flat where it is fixed to the coil, curving back to its rim.
+  d.path('M104 34 Q126 56 118 74 V114 Q126 132 104 154', 'd-accent');
+  d.line([118, 74], [156, 74]).line([118, 114], [156, 114]);
+  coil(d, { from: 126, turns: 4, step: 10, middle: 94, radius: 20 });
+  d.path('M124 50 H236 V138 H124 V124 H214 V106 H124 V82 H214 V64 H124 Z', 'd-shape');
+  d.path('M160 114 V166 H262').path('M140 114 V178 H262');
   d.dot([262, 166]).dot([262, 178]);
-  for (const y of [74, 94, 114]) force(d, [14, y], [50, y]);
-  note(d, [34, 48], 'sound');
-  note(d, [84, 18], 'diaphragm');
-  note(d, [134, 36], 'coil');
-  note(d, [268, 94], 'magnet');
+  for (const y of [74, 94, 114]) force(d, [34, y], [72, y]);
+  note(d, [54, 48], 'sound');
+  note(d, [104, 18], 'diaphragm');
+  note(d, [150, 34], 'coil');
+  note(d, [276, 94], 'magnet');
 }
 
 function loudspeaker(d) {
@@ -454,11 +450,12 @@ function insulatedPiston(d) {
   hatched(d, [96, 126], [274, 126], [-6, 8]);
   hatched(d, [274, 50], [274, 126], [8, -6]);
   d.rect([140, 52], 12, 72, 'd-solid');
+  d.rect([188, 54], 12, 68, 'd-dash');
   d.line([140, 88], [66, 88]);
   force(d, [12, 88], [62, 88]);
   note(d, [40, 66], '150 N');
-  note(d, [212, 88], 'gas');
-  d.dimension([92, 146], [140, 146], '0.20 m', { out: -6 });
+  note(d, [236, 88], 'gas');
+  d.dimension([140, 146], [188, 146], '0.20 m', { out: -6, gap: 12 });
   note(d, [198, 22], 'insulated');
 }
 
@@ -546,8 +543,8 @@ function fallingElectron(d) {
 }
 
 /** A nucleus as a box with its name above and its atomic number inside. */
-function nucleus(d, x, y, number, name, width = 92) {
-  d.rect([x - width / 2, y - 22], width, 44, 'd-shape');
+function nucleus(d, x, y, number, name, width = 92, shade = 'd-shape') {
+  d.rect([x - width / 2, y - 22], width, 44, shade);
   if (number === '?') ask(d, [x, y]);
   else d.label([x, y], number);
   if (name) note(d, [x, y - 36], name);
@@ -566,7 +563,7 @@ function thoriumChain(d) {
   nucleus(d, 40, 58, '90', '', 56);
   nucleus(d, 160, 58, '?', '', 56);
   nucleus(d, 280, 58, '?', '', 56);
-  nucleus(d, 280, 140, '?', '', 56);
+  nucleus(d, 280, 140, '?', '', 56, 'd-shape-2');
   d.arrow([72, 58], [128, 58], 'd-line', 9).arrow([192, 58], [248, 58], 'd-line', 9);
   d.arrow([280, 84], [280, 114], 'd-line', 9);
   note(d, [100, 24], 'alpha');

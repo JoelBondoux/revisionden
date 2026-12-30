@@ -320,3 +320,53 @@ test('a coil joined to a circuit is open between its two ends, so nothing shorts
     assert.deepEqual(bridge, [], tail);
   }
 });
+
+test('field lines meet a bar magnet only at its two ends, never its top or bottom', () => {
+  // The magnet of these two drawings runs from (100, 86) to (220, 114).
+  const inside = ([x, y]) => x > 100.5 && x < 219.5 && y > 86 && y < 114;
+  const onEnd = ([x, y]) => (x === 100 || x === 220) && y >= 86 && y <= 114;
+  for (const tail of ['7-1-2-0101', '7-1-2-0102']) {
+    const lines = polylines(tail);
+    for (const line of lines) {
+      for (let i = 1; i < line.length; i += 1) {
+        const [a, b] = [line[i - 1], line[i]];
+        for (let t = 0.1; t < 1; t += 0.1) {
+          const p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+          assert.equal(inside(p), false, `${tail}: a line runs into the magnet at ${p}`);
+        }
+      }
+      assert.ok(onEnd(line[0]), `${tail}: a line starts away from the magnet's ends`);
+    }
+    const loops = lines.filter((l) => onEnd(l.at(-1)) && l.at(-1)[0] !== l[0][0]);
+    const above = loops.filter((l) => l.some(([, y]) => y < 86)).length;
+    assert.ok(above >= 2 && loops.length - above >= 2, `${tail}: two loops over and two under`);
+  }
+});
+
+test('a motor joined to a battery is drawn with a battery of two cells', () => {
+  const plates = [...svgOf('7-2-5-0103').matchAll(/<rect class="d-solid"/g)];
+  assert.equal(plates.length, 2);
+});
+
+test('the slip rings of an alternator are touched by two brushes', () => {
+  const brushes = [...svgOf('7-3-1-0105').matchAll(/<rect class="d-solid"/g)];
+  assert.equal(brushes.length, 2);
+});
+
+test('the diaphragm of a microphone is joined to the end of its coil', () => {
+  const svg = svgOf('7-4-1-0101');
+  const [, left] =
+    svg.match(/<path class="d-accent" d="M[\d.]+ [\d.]+ Q[\d. ]+ ([\d.]+) 74 V114/) ?? [];
+  const rings = [...svg.matchAll(/<ellipse class="d-line" cx="([\d.]+)" cy="94" rx="([\d.]+)"/g)];
+  const coilEnd = Math.min(...rings.map(([, cx, rx]) => Number(cx) - Number(rx)));
+  assert.equal(Number(left), coilEnd);
+});
+
+test('a piston shows where its push takes it', () => {
+  assert.match(svgOf('8-3-3-0102'), /<rect class="d-dash"/);
+});
+
+test('the decay chain picks out the nucleus the question asks for', () => {
+  const boxes = rects('9-5-1-0104').map((box) => box.split(' ')[0]);
+  assert.deepEqual(boxes, ['d-shape', 'd-shape', 'd-shape', 'd-shape-2']);
+});
