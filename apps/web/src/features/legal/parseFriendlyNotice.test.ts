@@ -1,5 +1,5 @@
 import { parsePolicy } from './policy';
-import { parseFriendlyNotice } from './friendlyNotice';
+import { parseFriendlyNotice } from './parseFriendlyNotice';
 
 const md = `# Notice
 

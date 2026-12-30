@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { StudentProvider } from '../../session/StudentContext';
 import { LessonPlayer } from './LessonPlayer';
-import { useLessonShowsPip } from '../juice/pip/lessonPip';
+import { useLessonShowsPip } from '../juice/pip/lessonPipRow';
 
 function ShowsPip() {
   return <p data-testid="claim">{useLessonShowsPip() ? 'lesson has Pip' : 'layout shows Pip'}</p>;

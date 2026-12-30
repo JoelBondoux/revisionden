@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { FriendlyNotice } from './FriendlyNotice';
-import type { FriendlyNoticeContent } from './friendlyNotice';
+import type { FriendlyNoticeContent } from './parseFriendlyNotice';
 
 const content: FriendlyNoticeContent = {
   intro: 'This is for you.',

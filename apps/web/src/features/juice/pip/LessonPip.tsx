@@ -1,5 +1,5 @@
 import { PipHomeButton } from './PipHomeButton';
-import { useShowsLessonPip } from './lessonPip';
+import { useShowsLessonPip } from './lessonPipRow';
 import { usePipSubject } from './subject';
 
 /**

@@ -1,5 +1,5 @@
 import { render } from '@testing-library/react';
-import { useLessonShowsPip, useShowsLessonPip } from './lessonPip';
+import { useLessonShowsPip, useShowsLessonPip } from './lessonPipRow';
 
 function Lesson() {
   useShowsLessonPip();

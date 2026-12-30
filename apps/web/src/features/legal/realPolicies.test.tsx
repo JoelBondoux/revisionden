@@ -2,7 +2,7 @@ import { screen } from '@testing-library/react';
 import { renderRoute } from '../../test/render';
 import { POLICIES } from './library';
 import { defaultPolicyLibrary } from './policyFiles';
-import { parseFriendlyNotice } from './friendlyNotice';
+import { parseFriendlyNotice } from './parseFriendlyNotice';
 import { iconNames } from './NoticeIcon';
 
 describe('the policies built into the app', () => {
