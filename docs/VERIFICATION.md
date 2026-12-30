@@ -696,8 +696,10 @@ French_required_words_(F), row 261, cell C261`), and the quote must equal that c
   "Part …" heading before the quote must be that Part. Only a heading element on the page counts
   (text extraction marks where each heading starts; the marks are kept as positions only, so a quote that runs across a heading still matches exactly), never a "See Part III" cross-reference in
   the running text;
-- a web page has no pages, so its citations need a code; a location with neither a page nor a
-  code fails. Anything the checker cannot confirm fails, for a person to fix.
+- a web page with no codes can be located by its heading (`under the heading "Skills"`): the
+  nearest heading element above the quote must start with those words;
+- a web page has no pages, so its citations need a code, a Part or a heading; a location with
+  nothing to check fails. Anything the checker cannot confirm fails, for a person to fix.
 
 **Blind marking for extended answers (step 3).** The item lists three `exemplars` (`band`: top,
 middle or low; the intended `level`; the `answer`), written from the mark scheme. Each is marked

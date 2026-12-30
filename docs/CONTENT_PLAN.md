@@ -4,10 +4,10 @@
 
 ## Initial subject set
 
-| Level   | Subjects                                                                                                                         |
-| ------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| GCSE    | English Language, English Literature, Maths, Combined Science, Biology, Chemistry, Physics, Drama, Film Studies, French, History |
-| A-Level | Maths, Further Maths, Computer Science, Physics                                                                                  |
+| Level   | Subjects                                                                                                                                           |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GCSE    | English Language, English Literature, Maths, Combined Science, Biology, Chemistry, Physics, Drama, Film Studies, French, History, Computer Science |
+| A-Level | Maths, Further Maths, Computer Science, Physics                                                                                                    |
 
 Exam boards and tiers are chosen in the app. Content is built only for the board and tier
 combinations actually selected, starting with the subjects that need most help.
@@ -337,6 +337,13 @@ and longitudinal waves), which bring the physics definitions to six.
 eight sets of draft questions in `content/items/gcse-french/` (nouns and articles, adjectives, pronouns
 and negatives, present and future, past tenses, conditional, commands and passive, vowel sounds, and
 consonant sounds and word families), all approved by the owner on 2026-12-29. Record: [`sourcing/gcse-french.md`](sourcing/gcse-french.md). Still `draft`.
+
+## GCSE Computer Science (OCR J277)
+
+`content/topic-trees/gcse-computer-science-ocr-j277.json`: 70 topics in 11 units, approved by the
+owner on 2026-12-30, still `draft`. There are no questions yet. Order of work: calculation questions first
+(binary, hexadecimal, file sizes, logic, tracing), then knowledge questions resting on
+owner-approved facts. Record: [`sourcing/gcse-cs-ocr-j277.md`](sourcing/gcse-cs-ocr-j277.md).
 
 ## A-Level Computer Science (OCR H446)
 

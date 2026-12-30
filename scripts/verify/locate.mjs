@@ -8,6 +8,8 @@ const PART = /\bPart\s+([IVXLC]+)\b/gi;
 // III" cross-reference in the text (Codex on #435). legislation.gov.uk runs the extent straight
 // on ("Part IIIU.K."), so the numeral ends at any letter that is not a numeral.
 const PART_HEADING = /^\s*Part\s+([IVXLC]+)(?![IVXLCa-z])/;
+// A heading named in full on a web page with no pages or codes: under the heading "Skills".
+const UNDER_HEADING = /\bunder the heading "([^"]*)"/gi;
 const CODE = /(?<![A-Za-z0-9.])([A-Z]{1,3}\d+[a-z]?|\d+(?:\.\d+)+[a-z]?)(?![A-Za-z0-9]|\.\d)/g;
 
 /** Page numbers and specification codes (N7, A17, 4.2.1a) named in a citation location. */
@@ -17,10 +19,11 @@ export function parseLocation(location) {
     const last = to ? Number(to) : Number(from);
     for (let p = Number(from); p <= last; p += 1) pages.push(p);
   }
-  const rest = location.replace(PAGE_PHRASE, ' ');
+  const headings = [...normaliseText(location).matchAll(UNDER_HEADING)].map((m) => m[1].trim());
+  const rest = normaliseText(location).replace(UNDER_HEADING, ' ').replace(PAGE_PHRASE, ' ');
   const codes = [...rest.matchAll(CODE)].map((m) => m[1]);
   const parts = [...rest.matchAll(PART)].map((m) => m[1].toUpperCase());
-  return { pages, codes, parts };
+  return { pages, codes, parts, headings };
 }
 
 /**
@@ -243,7 +246,15 @@ function locationProblems(
       );
     }
   }
-  if (!loc.pages.length && !loc.codes.length && !loc.parts?.length) {
+  // The nearest heading above the quote must start with the stated words, whole words only.
+  const above = headings.findLast((h) => h < at);
+  const nearestHeading = above === undefined ? '' : text.slice(above, at).trimStart();
+  for (const heading of loc.headings ?? []) {
+    if (!heading || !nearestHeading.startsWith(`${heading} `)) {
+      problems.push(`the quote is not directly under the heading "${heading}"`);
+    }
+  }
+  if (!loc.pages.length && !loc.codes.length && !loc.parts?.length && !loc.headings?.length) {
     problems.push('the location has no page number or specification code to check');
   }
   return problems;

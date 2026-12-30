@@ -1,0 +1,11 @@
+{
+  "id": "gcse-computer-science",
+  "name": "Computer Science",
+  "level": "GCSE",
+  "boards": [
+    {
+      "board": "ocr",
+      "spec_code": "J277"
+    }
+  ]
+}

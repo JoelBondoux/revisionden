@@ -1,0 +1,1970 @@
+{
+  "id": "gcse-computer-science-ocr-j277",
+  "subject": "gcse-computer-science",
+  "board": "ocr",
+  "specification": {
+    "code": "J277",
+    "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+    "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+    "version": "3.1 (May 2026)"
+  },
+  "notes": "Board and topic list approved by the owner on 2026-12-30. References follow sections 2b and 2c of the specification (J277/01 and J277/02), each numbered subsection split into short topics; the letters in the topic ids are ours. Topic titles are written for RevisionDen, not specification text. The course has no tiers.",
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "quote-check",
+        "result": "pass",
+        "tool": "revisionden-quote-check",
+        "tool_version": "1.0.0",
+        "at": "2026-12-30T13:43:56Z",
+        "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 3: location only, not fetched; citation 4: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 5: location only, not fetched; citation 6: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 7: location only, not fetched; citation 8: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 9: location only, not fetched; citation 10: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 11: location only, not fetched; citation 12: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 13: location only, not fetched; citation 14: location only, not fetched; citation 15: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 16: location only, not fetched; citation 17: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 18: location only, not fetched; citation 19: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 20: location only, not fetched; citation 21: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 22: location only, not fetched; citation 23: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 24: location only, not fetched; citation 25: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 26: location only, not fetched; citation 27: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 28: location only, not fetched; citation 29: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 30: location only, not fetched; citation 31: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 32: location only, not fetched; citation 33: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 34: location only, not fetched; citation 35: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 36: location only, not fetched; citation 37: location only, not fetched; citation 38: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 39: location only, not fetched; citation 40: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 41: location only, not fetched; citation 42: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 43: location only, not fetched; citation 44: location only, not fetched; citation 45: location only, not fetched; citation 46: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 47: location only, not fetched; citation 48: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 49: location only, not fetched; citation 50: location only, not fetched; citation 51: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 52: location only, not fetched; citation 53: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 54: location only, not fetched; citation 55: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 56: location only, not fetched; citation 57: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 58: location only, not fetched; citation 59: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 60: location only, not fetched; citation 61: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 62: location only, not fetched; citation 63: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 64: location only, not fetched; citation 65: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 66: location only, not fetched; citation 67: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 68: location only, not fetched; citation 69: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 70: location only, not fetched; citation 71: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 72: location only, not fetched; citation 73: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 74: location only, not fetched; citation 75: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 76: location only, not fetched; citation 77: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 78: location only, not fetched; citation 79: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 80: location only, not fetched; citation 81: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 82: location only, not fetched; citation 83: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 84: location only, not fetched; citation 85: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 86: location only, not fetched; citation 87: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 88: location only, not fetched; citation 89: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 90: location only, not fetched; citation 91: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 92: location only, not fetched; citation 93: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 94: location only, not fetched; citation 95: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 96: location only, not fetched; citation 97: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 98: location only, not fetched; citation 99: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 100: location only, not fetched; citation 101: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 102: location only, not fetched; citation 103: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 104: location only, not fetched; citation 105: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 106: location only, not fetched; citation 107: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 108: location only, not fetched; citation 109: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 110: location only, not fetched; citation 111: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 112: location only, not fetched; citation 113: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 114: location only, not fetched; citation 115: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 116: location only, not fetched; citation 117: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 118: location only, not fetched; citation 119: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 120: location only, not fetched; citation 121: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 122: location only, not fetched; citation 123: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 124: location only, not fetched; citation 125: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 126: location only, not fetched; citation 127: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 128: location only, not fetched; citation 129: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 130: location only, not fetched; citation 131: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552); citation 132: location only, not fetched; citation 133: location only, not fetched"
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "gcse-cs-ocr-1-1",
+      "title": "How a computer works",
+      "children": [
+        {
+          "id": "gcse-cs-ocr-1-1-1-a",
+          "title": "The CPU and the fetch-execute cycle",
+          "spec_ref": ["1.1.1"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.1.1 (page 6; PDF page 8)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "CPU architecture, and the role of the components of the CPU in the fetch-execute cycle",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-1-1-1-b",
+          "title": "Parts of the CPU",
+          "spec_ref": ["1.1.1"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.1.1 (page 6; PDF page 8)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "CPU architecture, and the role of the components of the CPU in the fetch-execute cycle",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-1-1-1-c",
+          "title": "The Von Neumann registers",
+          "spec_ref": ["1.1.1"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.1.1 (page 6; PDF page 8)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "CPU architecture, and the role of the components of the CPU in the fetch-execute cycle",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-1-1-2-a",
+          "title": "What affects CPU speed",
+          "spec_ref": ["1.1.2"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.1.2 (page 6; PDF page 8)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "CPU architecture, and the role of the components of the CPU in the fetch-execute cycle",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-1-1-3-a",
+          "title": "Embedded systems",
+          "spec_ref": ["1.1.3"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.1.3 (page 6; PDF page 8)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "hardware components and embedded systems",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-cs-ocr-1-2",
+      "title": "Memory and storage",
+      "children": [
+        {
+          "id": "gcse-cs-ocr-1-2-1-a",
+          "title": "RAM and ROM",
+          "spec_ref": ["1.2.1"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.2.1 (page 7; PDF page 9)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "main and contemporary secondary storage and ways of storing data on devices",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-1-2-1-b",
+          "title": "Virtual memory",
+          "spec_ref": ["1.2.1"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.2.1 (page 7; PDF page 9)",
+              "supports": ["topic"]
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-1-2-2-a",
+          "title": "Types of storage",
+          "spec_ref": ["1.2.2"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.2.2 (page 7; PDF page 9)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "main and contemporary secondary storage and ways of storing data on devices",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-1-2-2-b",
+          "title": "Choosing storage for a job",
+          "spec_ref": ["1.2.2"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.2.2 (page 7; PDF page 9)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "main and contemporary secondary storage and ways of storing data on devices",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-1-2-3-a",
+          "title": "Units of data",
+          "spec_ref": ["1.2.3"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.2.3 (page 8; PDF page 10)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "data capacity and calculation of data capacity requirements",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-1-2-3-b",
+          "title": "Working out file sizes",
+          "spec_ref": ["1.2.3"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.2.3 (page 8; PDF page 10)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "data capacity and calculation of data capacity requirements",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-1-2-4-a",
+          "title": "Binary and denary numbers",
+          "spec_ref": ["1.2.4"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.2.4 (page 8; PDF page 10)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "representation of numbers in binary and hexadecimal; conversion between these and decimal; binary addition and shifts",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-1-2-4-b",
+          "title": "Adding binary, and overflow",
+          "spec_ref": ["1.2.4"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.2.4 (page 8; PDF page 10)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "representation of numbers in binary and hexadecimal; conversion between these and decimal; binary addition and shifts",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-1-2-4-c",
+          "title": "Hexadecimal",
+          "spec_ref": ["1.2.4"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.2.4 (page 8; PDF page 10)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "representation of numbers in binary and hexadecimal; conversion between these and decimal; binary addition and shifts",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-1-2-4-d",
+          "title": "Binary shifts",
+          "spec_ref": ["1.2.4"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.2.4 (page 8; PDF page 10)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "representation of numbers in binary and hexadecimal; conversion between these and decimal; binary addition and shifts",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-1-2-4-e",
+          "title": "Storing text",
+          "spec_ref": ["1.2.4"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.2.4 (page 9; PDF page 11)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "representation of text, sound, and graphics",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-1-2-4-f",
+          "title": "Storing images",
+          "spec_ref": ["1.2.4"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.2.4 (page 9; PDF page 11)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "representation of text, sound, and graphics",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-1-2-4-g",
+          "title": "Storing sound",
+          "spec_ref": ["1.2.4"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.2.4 (page 9; PDF page 11)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "representation of text, sound, and graphics",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-1-2-5-a",
+          "title": "Compression",
+          "spec_ref": ["1.2.5"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.2.5 (page 9; PDF page 11)",
+              "supports": ["topic"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-cs-ocr-1-3",
+      "title": "Networks",
+      "children": [
+        {
+          "id": "gcse-cs-ocr-1-3-1-a",
+          "title": "LANs, WANs and network speed",
+          "spec_ref": ["1.3.1"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.3.1 (page 10; PDF page 12)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "types of network",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-1-3-1-b",
+          "title": "Client-server and peer-to-peer networks",
+          "spec_ref": ["1.3.1"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.3.1 (page 10; PDF page 12)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "types of network",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-1-3-1-c",
+          "title": "Network hardware",
+          "spec_ref": ["1.3.1"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.3.1 (page 10; PDF page 12)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "connectivity, both wired and wireless",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-1-3-1-d",
+          "title": "The internet, DNS and the cloud",
+          "spec_ref": ["1.3.1"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.3.1 (page 10; PDF page 12)",
+              "supports": ["topic"]
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-1-3-1-e",
+          "title": "Star and mesh networks",
+          "spec_ref": ["1.3.1"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.3.1 (page 10; PDF page 12)",
+              "supports": ["topic"]
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-1-3-2-a",
+          "title": "Wired and wireless connections",
+          "spec_ref": ["1.3.2"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.3.2 (page 11; PDF page 13)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "connectivity, both wired and wireless",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-1-3-2-b",
+          "title": "Encryption",
+          "spec_ref": ["1.3.2"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.3.2 (page 11; PDF page 13)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "network security",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-1-3-2-c",
+          "title": "IP and MAC addresses",
+          "spec_ref": ["1.3.2"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.3.2 (page 11; PDF page 13)",
+              "supports": ["topic"]
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-1-3-2-d",
+          "title": "Standards and protocols",
+          "spec_ref": ["1.3.2"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.3.2 (page 11; PDF page 13)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "the concept of networking protocols",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-1-3-2-e",
+          "title": "Layers",
+          "spec_ref": ["1.3.2"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.3.2 (page 11; PDF page 13)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "layers",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-cs-ocr-1-4",
+      "title": "Network security",
+      "children": [
+        {
+          "id": "gcse-cs-ocr-1-4-1-a",
+          "title": "Malware and tricking people",
+          "spec_ref": ["1.4.1"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.4.1 (page 12; PDF page 14)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "forms of attack (based on technical weaknesses and behaviour)",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-1-4-1-b",
+          "title": "Attacks on systems",
+          "spec_ref": ["1.4.1"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.4.1 (page 12; PDF page 14)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "forms of attack (based on technical weaknesses and behaviour)",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-1-4-2-a",
+          "title": "Preventing attacks",
+          "spec_ref": ["1.4.2"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.4.2 (page 12; PDF page 14)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "ways to protect software systems (during design, creation, testing, and use)",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-cs-ocr-1-5",
+      "title": "System software",
+      "children": [
+        {
+          "id": "gcse-cs-ocr-1-5-1-a",
+          "title": "What an operating system does",
+          "spec_ref": ["1.5.1"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.5.1 (page 13; PDF page 15)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "the purpose and functionality of systems software, including the operating system and utility software",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-1-5-1-b",
+          "title": "Managing users, files and devices",
+          "spec_ref": ["1.5.1"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.5.1 (page 13; PDF page 15)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "the purpose and functionality of systems software, including the operating system and utility software",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-1-5-2-a",
+          "title": "Utility software",
+          "spec_ref": ["1.5.2"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.5.2 (page 13; PDF page 15)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "the purpose and functionality of systems software, including the operating system and utility software",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-cs-ocr-1-6",
+      "title": "Impacts on society",
+      "children": [
+        {
+          "id": "gcse-cs-ocr-1-6-1-a",
+          "title": "Ethics, culture and privacy",
+          "spec_ref": ["1.6.1"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.6.1 (page 14; PDF page 16)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "the ethical, legal and environmental impacts of digital technology on wider society, including issues of privacy and cyber security",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-1-6-1-b",
+          "title": "Technology and the environment",
+          "spec_ref": ["1.6.1"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.6.1 (page 14; PDF page 16)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "the ethical, legal and environmental impacts of digital technology on wider society, including issues of privacy and cyber security",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-1-6-1-c",
+          "title": "Computing laws",
+          "spec_ref": ["1.6.1"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.6.1 (page 14; PDF page 16)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "the ethical, legal and environmental impacts of digital technology on wider society, including issues of privacy and cyber security",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-1-6-1-d",
+          "title": "Software licences",
+          "spec_ref": ["1.6.1"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 1.6.1 (page 14; PDF page 16)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "the ethical, legal and environmental impacts of digital technology on wider society, including issues of privacy and cyber security",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-cs-ocr-2-1",
+      "title": "Algorithms",
+      "children": [
+        {
+          "id": "gcse-cs-ocr-2-1-1-a",
+          "title": "Thinking like a programmer",
+          "spec_ref": ["2.1.1"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 2.1.1 (page 15; PDF page 17)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Skills\"",
+              "quote": "take a systematic approach to problem solving including the use of decomposition and abstraction, and make use of conventions including pseudo code and flowcharts",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-2-1-2-a",
+          "title": "Inputs, processes and outputs",
+          "spec_ref": ["2.1.2"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 2.1.2 (page 15; PDF page 17)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "input, processing and output",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-2-1-2-b",
+          "title": "Flowcharts",
+          "spec_ref": ["2.1.2"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 2.1.2 (page 15; PDF page 17)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Skills\"",
+              "quote": "take a systematic approach to problem solving including the use of decomposition and abstraction, and make use of conventions including pseudo code and flowcharts",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-2-1-2-c",
+          "title": "Writing and fixing algorithms",
+          "spec_ref": ["2.1.2"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 2.1.2 (page 15; PDF page 17)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "following and writing algorithms to solve problems including",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-2-1-2-d",
+          "title": "Trace tables",
+          "spec_ref": ["2.1.2"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 2.1.2 (page 15; PDF page 17)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "how particular programs and algorithms work",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-2-1-3-a",
+          "title": "Linear search",
+          "spec_ref": ["2.1.3"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 2.1.3 (page 16; PDF page 18)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "standard algorithms, including binary search and merge sort",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-2-1-3-b",
+          "title": "Binary search",
+          "spec_ref": ["2.1.3"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 2.1.3 (page 16; PDF page 18)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "standard algorithms, including binary search and merge sort",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-2-1-3-c",
+          "title": "Bubble sort",
+          "spec_ref": ["2.1.3"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 2.1.3 (page 16; PDF page 18)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "standard algorithms, including binary search and merge sort",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-2-1-3-d",
+          "title": "Insertion sort",
+          "spec_ref": ["2.1.3"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 2.1.3 (page 16; PDF page 18)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "standard algorithms, including binary search and merge sort",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-2-1-3-e",
+          "title": "Merge sort",
+          "spec_ref": ["2.1.3"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 2.1.3 (page 16; PDF page 18)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "standard algorithms, including binary search and merge sort",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-cs-ocr-2-2",
+      "title": "Programming",
+      "children": [
+        {
+          "id": "gcse-cs-ocr-2-2-1-a",
+          "title": "Variables, inputs and outputs",
+          "spec_ref": ["2.2.1"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 2.2.1 (page 17; PDF page 19)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Skills\"",
+              "quote": "design, write, test and refine programs, using one or more high-level programming language with a textual program definition, either to a specification or to solve a problem",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-2-2-1-b",
+          "title": "Selection",
+          "spec_ref": ["2.2.1"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 2.2.1 (page 17; PDF page 19)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "sequence, selection and iteration",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-2-2-1-c",
+          "title": "Loops",
+          "spec_ref": ["2.2.1"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 2.2.1 (page 17; PDF page 19)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "sequence, selection and iteration",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-2-2-1-d",
+          "title": "Arithmetic and comparisons",
+          "spec_ref": ["2.2.1"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 2.2.1 (page 17; PDF page 19)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Skills\"",
+              "quote": "apply computing-related mathematics",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-2-2-1-e",
+          "title": "AND, OR and NOT in conditions",
+          "spec_ref": ["2.2.1"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 2.2.1 (page 17; PDF page 19)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "Boolean logic using AND, OR and NOT, combinations of these, and the application of logical operators in appropriate truth tables to solve problems",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-2-2-2-a",
+          "title": "Data types",
+          "spec_ref": ["2.2.2"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 2.2.2 (page 18; PDF page 20)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "the concept of data type, including integer, Boolean, real, character and string, and data structures, including records and one- and two-dimensional arrays",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-2-2-3-a",
+          "title": "Working with text",
+          "spec_ref": ["2.2.3"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 2.2.3 (page 18; PDF page 20)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Skills\"",
+              "quote": "design, write, test and refine programs, using one or more high-level programming language with a textual program definition, either to a specification or to solve a problem",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-2-2-3-b",
+          "title": "Files",
+          "spec_ref": ["2.2.3"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 2.2.3 (page 18; PDF page 20)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Skills\"",
+              "quote": "design, write, test and refine programs, using one or more high-level programming language with a textual program definition, either to a specification or to solve a problem",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-2-2-3-c",
+          "title": "Records and SQL",
+          "spec_ref": ["2.2.3"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 2.2.3 (page 18; PDF page 20)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "the concept of data type, including integer, Boolean, real, character and string, and data structures, including records and one- and two-dimensional arrays",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-2-2-3-d",
+          "title": "Arrays",
+          "spec_ref": ["2.2.3"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 2.2.3 (page 18; PDF page 20)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "the concept of data type, including integer, Boolean, real, character and string, and data structures, including records and one- and two-dimensional arrays",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-2-2-3-e",
+          "title": "Functions and procedures",
+          "spec_ref": ["2.2.3"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 2.2.3 (page 18; PDF page 20)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Skills\"",
+              "quote": "appropriately structure programs into modular parts with clear, well-documented interfaces",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-2-2-3-f",
+          "title": "Random numbers",
+          "spec_ref": ["2.2.3"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 2.2.3 (page 18; PDF page 20)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Skills\"",
+              "quote": "design, write, test and refine programs, using one or more high-level programming language with a textual program definition, either to a specification or to solve a problem",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-cs-ocr-2-3",
+      "title": "Reliable programs",
+      "children": [
+        {
+          "id": "gcse-cs-ocr-2-3-1-a",
+          "title": "Checking inputs and logins",
+          "spec_ref": ["2.3.1"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 2.3.1 (page 19; PDF page 21)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Skills\"",
+              "quote": "use appropriate security techniques, including validation and authentication",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-2-3-1-b",
+          "title": "Readable code",
+          "spec_ref": ["2.3.1"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 2.3.1 (page 19; PDF page 21)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Skills\"",
+              "quote": "appropriately structure programs into modular parts with clear, well-documented interfaces",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-2-3-2-a",
+          "title": "Types of testing and errors",
+          "spec_ref": ["2.3.2"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 2.3.2 (page 19; PDF page 21)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Skills\"",
+              "quote": "design, write, test and refine programs, using one or more high-level programming language with a textual program definition, either to a specification or to solve a problem",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-2-3-2-b",
+          "title": "Choosing test data",
+          "spec_ref": ["2.3.2"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 2.3.2 (page 19; PDF page 21)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Skills\"",
+              "quote": "design, write, test and refine programs, using one or more high-level programming language with a textual program definition, either to a specification or to solve a problem",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-cs-ocr-2-4",
+      "title": "Logic",
+      "children": [
+        {
+          "id": "gcse-cs-ocr-2-4-1-a",
+          "title": "Logic gates and truth tables",
+          "spec_ref": ["2.4.1"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 2.4.1 (page 20; PDF page 22)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "Boolean logic using AND, OR and NOT, combinations of these, and the application of logical operators in appropriate truth tables to solve problems",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-2-4-1-b",
+          "title": "Combining logic gates",
+          "spec_ref": ["2.4.1"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 2.4.1 (page 20; PDF page 22)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "Boolean logic using AND, OR and NOT, combinations of these, and the application of logical operators in appropriate truth tables to solve problems",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-cs-ocr-2-5",
+      "title": "Languages and tools",
+      "children": [
+        {
+          "id": "gcse-cs-ocr-2-5-1-a",
+          "title": "High-level and low-level languages",
+          "spec_ref": ["2.5.1"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 2.5.1 (page 21; PDF page 23)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCSE subject content for computer science",
+              "document_ref": "Web page, updated 31 March 2025",
+              "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+              "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+              "quote": "characteristics and purpose of different levels of programming language, including low-level language",
+              "retrieved_at": "2026-12-30",
+              "supports": ["topic"],
+              "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-2-5-1-b",
+          "title": "Compilers and interpreters",
+          "spec_ref": ["2.5.1"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 2.5.1 (page 21; PDF page 23)",
+              "supports": ["topic"]
+            }
+          ]
+        },
+        {
+          "id": "gcse-cs-ocr-2-5-2-a",
+          "title": "Programming tools (IDEs)",
+          "spec_ref": ["2.5.2"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+              "document_ref": "J277 Version 3.1 (May 2026)",
+              "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+              "location": "J277 2.5.2 (page 21; PDF page 23)",
+              "supports": ["topic"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
