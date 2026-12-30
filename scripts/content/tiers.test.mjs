@@ -119,11 +119,6 @@ test('every learning point taught at Foundation has at least 2 easy (level 1 or 
   assert.deepEqual(thin, []);
 });
 
-// Topics below the hard-item floor only because their surd or inequality items are held back
-// until the app marks an equivalent form as right (lead ruling 2026-12-01 on #587: equivalence-
-// aware marking in packages/core first). The held items are in their own draft pull request.
-const HELD_FOR_MARKING = new Set(['a19', 'a22', 'a24', 'n8']);
-
 // Hard-item floor (b) (S4, lead ruling 2026-12-01): every topic with Higher-only content (a
 // Higher-only learning point, or a DfE statement that mixes bold and plain text) has at least 2
 // live items at difficulty 4 or 5.
@@ -139,14 +134,7 @@ test('every topic with Higher-only content has at least 2 hard (level 4 or 5) it
   }
   const thin = [...topics]
     .sort()
-    .filter((t) => (hard.get(t) ?? 0) < 2 && !HELD_FOR_MARKING.has(t))
+    .filter((t) => (hard.get(t) ?? 0) < 2)
     .map((t) => `${t}: ${hard.get(t) ?? 0}`);
   assert.deepEqual(thin, []);
-  // A held topic must really be short of the floor, so the exception is dropped once it is not.
-  const met = [...HELD_FOR_MARKING].filter((t) => (hard.get(t) ?? 0) >= 2);
-  assert.deepEqual(
-    met,
-    [],
-    'held topics that now meet the floor: remove them from HELD_FOR_MARKING',
-  );
 });

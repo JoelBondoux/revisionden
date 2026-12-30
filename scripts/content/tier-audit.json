@@ -1022,6 +1022,15 @@
       "independent": "both"
     },
     {
+      "id": "a19-0201",
+      "tier": "higher",
+      "skill": "solve linear/quadratic simultaneous equations algebraically",
+      "dfe": "linear/quadratic",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
       "id": "a19-0202",
       "tier": "higher",
       "skill": "solve a linear and a quadratic simultaneous equation algebraically",
@@ -1301,6 +1310,15 @@
       "independent": "higher"
     },
     {
+      "id": "a22-0202",
+      "tier": "higher",
+      "skill": "solve a quadratic inequality in one variable",
+      "dfe": "quadratic inequalities in one variable",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
       "id": "a24-0101",
       "tier": "both",
       "skill": "recognise triangular numbers",
@@ -1416,6 +1434,15 @@
       "bold": false,
       "basis": "agreed",
       "independent": "both"
+    },
+    {
+      "id": "a24-0202",
+      "tier": "higher",
+      "skill": "find terms in a geometric progression with a surd common ratio",
+      "dfe": "simple geometric progressions ( 8 r n where n is an integer, and r is a rational number > 0 or a surd )",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
     },
     {
       "id": "a25-0101",
@@ -4119,6 +4146,33 @@
       "tier": "higher",
       "skill": "multiply and simplify surd expressions",
       "dfe": "simplify surd expressions",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "n8-0201",
+      "tier": "higher",
+      "skill": "calculate exactly with surds",
+      "dfe": "surds",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "n8-0202",
+      "tier": "higher",
+      "skill": "calculate exactly with surds",
+      "dfe": "surds",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "n8-0203",
+      "tier": "higher",
+      "skill": "simplify surd expressions",
+      "dfe": "simplify surd expressions involving squares",
       "bold": true,
       "basis": "agreed",
       "independent": "higher"
