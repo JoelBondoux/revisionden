@@ -760,7 +760,7 @@
     "steps": ["(14*27)/(21*9)", "(14/21)*(27/9)", "(2/3)*3", "2"],
     "marks": 2,
     "mark_scheme": ["M1 for cancelling, e.g. (14 ÷ 21) × (27 ÷ 9) = 2/3 × 3", "A1 for 2"],
-    "explanation": "27 ÷ 9 = 3, so this is 14 × 3 ÷ 21. 14 × 3 = 42, and 42 ÷ 21 = 2.",
+    "explanation": "Cancel in pairs: 14/21 = 2/3 and 27 ÷ 9 = 3. Then 2/3 × 3 = 2.",
     "hint": "Cancel common factors: 14 and 21 share a factor, and so do 27 and 9.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference N3",
     "checked_by": ["maths-engine", "author"],
@@ -796,7 +796,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-N 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N3). Answer and every step backed by the maths engine. Mark points written by this session. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
+          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N3). Answer and every step backed by the maths engine. Mark points written by this session. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run. Explanation reworded on 2026-12-30 to follow the worked steps; the answer is unchanged and the model checks have not been re-run.",
           "at": "2026-11-25T17:18:15Z"
         },
         {

@@ -1175,9 +1175,9 @@
     "mark_scheme": [
       "M1 for 8 = 2^3 and x^2 = 2^(2p)",
       "M1 for √y = 2^(q/2)",
-      "A1 for 2^(3 + 2p - q/2)"
+      "A1 for k = 3 + 2p - q/2"
     ],
-    "explanation": "8 = 2^3, x^2 = (2^p)^2 = 2^(2p) and √y = (2^q)^(1/2) = 2^(q/2). So 8x^2/√y = 2^3 × 2^(2p) ÷ 2^(q/2) = 2^(3 + 2p - q/2). The power is 3 + 2p - q/2.",
+    "explanation": "8 = 2^3, x^2 = (2^p)^2 = 2^(2p) and √y = (2^q)^(1/2) = 2^(q/2). So 8x^2/√y = 2^3 × 2^(2p) ÷ 2^(q/2) = 2^(3 + 2p - q/2). The power is k, so k = 3 + 2p - q/2.",
     "hint": "Write each part as a power of 2, then use the index laws.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference N7",
     "checked_by": ["maths-engine", "author"],
@@ -1213,7 +1213,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S4 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement N7; the question is original. Pitched with docs/DIFFICULTY.md at level 3: level 3 under the written guide: connects several index laws, including a fractional index, in algebra; the steps follow one idea with the method clear, so it does not reach 4 (blind rating agreed). Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement N7; the question is original. Pitched with docs/DIFFICULTY.md at level 3: level 3 under the written guide: connects several index laws, including a fractional index, in algebra; the steps follow one idea with the method clear, so it does not reach 4 (blind rating agreed). Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer. Final mark scheme line and last sentence of the explanation reworded on 2026-12-30 to give k, as the question asks; the answer is unchanged and the model checks have not been re-run.",
           "at": "2026-12-01T12:00:00Z"
         },
         {

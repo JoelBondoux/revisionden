@@ -7,6 +7,7 @@
 - More Higher maths questions now explain the working after you answer.
 - Names and Pip the fox no longer show twice on the same screen.
 - Boxes and menus are easier to tap, and chart labels are bigger.
+- For money questions, the £ sign now sits in front of the answer box.
 
 ### Added
 
@@ -26,3 +27,4 @@
 - The parent stats dashboard no longer links to "Add a school report", which can't be done yet; it says it is coming.
 - Keyboard focus moves to the feedback after Check and to the next question after Continue, instead of back to the top of the page.
 - The Friends page no longer has two sections with the same name.
+- Reviewer corrections to four GCSE Maths Higher questions: the last mark point of `gcse-maths-h-n7-0202` now gives k, the explanation of `gcse-maths-h-n3-0009` follows its working, and two questions in `pilot.json` use × instead of x.

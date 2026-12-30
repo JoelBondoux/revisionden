@@ -179,6 +179,13 @@ function TextAnswer({
 }) {
   const id = useId();
   const field = useRef<HTMLInputElement>(null);
+  // Money is written with its sign first (£11.20); every other unit follows the number.
+  const unitFirst = item.type === 'numeric' && item.unit === '£';
+  const unit = item.type === 'numeric' && item.unit && (
+    <span className="field__unit">
+      <MathText text={item.unit} subject={item.topicId} />
+    </span>
+  );
   return (
     <div className="question">
       <p className="question__prompt">
@@ -191,6 +198,7 @@ function TextAnswer({
           Your answer
         </label>
         <span className="field__row">
+          {unitFirst && unit}
           <input
             ref={field}
             id={id}
@@ -201,11 +209,7 @@ function TextAnswer({
             inputMode={item.type === 'numeric' ? 'decimal' : undefined}
             onChange={(event) => onChange(event.target.value)}
           />
-          {item.type === 'numeric' && item.unit && (
-            <span className="field__unit">
-              <MathText text={item.unit} subject={item.topicId} />
-            </span>
-          )}
+          {!unitFirst && unit}
         </span>
       </div>
       <PowerTools

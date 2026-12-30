@@ -2181,6 +2181,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   typed with the number (`15 m`, `£9600`, `100p`, `28.3 cm²`, or with a plain digit for the power,
   `28.3 cm2`, F58); a different unit or power is wrong (S2,
   rule in PRODUCT_RULES "Learning loop").
+- A £ unit shows in front of the answer box; every other unit shows after it (2026-12-30).
 - Bearings (owner ruling 2026-12-29): a numeric item whose answer is a bearing sets
   `answer.bearing: true` (GCSE Maths Higher G15 0101 to 0103). Under 100° the question asks for a
   three-figure bearing, the answer is shown as 035°, and a typed 35 is right with a note in Learn
