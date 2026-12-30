@@ -393,7 +393,7 @@ function microphone(d) {
   note(d, [34, 48], 'sound');
   note(d, [84, 18], 'diaphragm');
   note(d, [134, 36], 'coil');
-  note(d, [256, 94], 'magnet');
+  note(d, [268, 94], 'magnet');
 }
 
 function loudspeaker(d) {
