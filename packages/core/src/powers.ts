@@ -26,6 +26,25 @@ export function showsPowers(subjectOrTopicId: string | undefined): boolean {
   return !/comput/.test(subjectOrTopicId ?? '');
 }
 
+/** A power (or a raised charge), or the words that ask for one. */
+const ASKS_FOR_POWER = /[\^²³¹⁰⁴-⁹⁺⁻ⁿ]|standard form/i;
+
+/**
+ * Whether the answer box has a Power key (owner, 2026-12-30): on every maths question, so it
+ * never hints that the answer has a power; elsewhere only when the question or its unit has one.
+ */
+export function needsPowerKey(item: {
+  topicId: string;
+  prompt: string;
+  unit?: string | null | undefined;
+}): boolean {
+  // Topic ids shorten two subjects: "alevel-cs-…" is computing, "alevel-fm-…" is Further Maths.
+  if (!showsPowers(item.topicId) || /-cs-/.test(item.topicId)) return false;
+  return (
+    /maths|-fm-/.test(item.topicId) || ASKS_FOR_POWER.test(`${item.prompt} ${item.unit ?? ''}`)
+  );
+}
+
 /** Splits text into plain parts and raised (superscript) parts, which may nest. */
 export function parsePowers(text: string): PowerPart[] {
   const parts: PowerPart[] = [];

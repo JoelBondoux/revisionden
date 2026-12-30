@@ -1158,8 +1158,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `attempts.helped` (migration 0029).
 - Powers (F9, owner 2026-11-26): shown as superscripts everywhere students see maths
   (`packages/core/src/powers.ts`, web `MathText`), with spoken words for screen readers; stored
-  content keeps ^. A lone ^ stays ("Use ^ for powers"). Answer boxes have a Power key and a
-  "Shows as:" preview. Computing subjects (id containing "comput") keep ^ as typed (owner).
+  content keeps ^. A lone ^ stays ("Use ^ for powers"). Answer boxes have a "Shows as:"
+  preview, and a Power key where it may be needed (owner, 2026-12-30): on every typed maths question, so it
+  never hints that the answer has a power, and in other subjects only when the question or its unit has a
+  power or asks for standard form (`needsPowerKey`). Computing subjects (id containing "comput") keep ^ as typed (owner).
   A tap on any power switches every power on screen between x² and x^2 (F9b, owner), remembered
   on the device; it never chooses an answer or turns a card.
 - Mascot: Pip, an angular geometric fox (orange `#FF7A2F`). Brand violet `#6C47F5`; font Nunito,
