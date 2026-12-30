@@ -283,3 +283,40 @@ test('magnetic field lines never cross one another', () => {
     }
   }
 });
+
+/** The straight pieces of a drawing's plain paths, from their M, L, H, V and Z commands. */
+function pieces(svg) {
+  return [...svg.matchAll(/<path class="d-line" d="(M[\d .LHVMZ-]+)"/g)].flatMap(([, d]) => {
+    const found = [];
+    let at;
+    let start;
+    for (const [, command, rest] of d.matchAll(/([MLHVZ])([^MLHVZ]*)/g)) {
+      const [a, b] = rest.trim().split(' ').map(Number);
+      const next =
+        command === 'H'
+          ? [a, at[1]]
+          : command === 'V'
+            ? [at[0], a]
+            : command === 'Z'
+              ? start
+              : [a, b];
+      if (command === 'M') start = next;
+      else found.push([at, next]);
+      at = next;
+    }
+    return found;
+  });
+}
+
+test('a coil joined to a circuit is open between its two ends, so nothing shorts it out', () => {
+  for (const tail of ['7-2-5-0102', '7-3-1-0105']) {
+    const leads = [...svgOf(tail).matchAll(/<line class="d-line" x1="([\d.]+)" y1="76" x2="\1"/g)];
+    assert.equal(leads.length, 2, tail);
+    const [left, right] = leads.map((m) => Number(m[1])).sort((a, b) => a - b);
+    const bridge = pieces(svgOf(tail)).filter(
+      ([[x1, y1], [x2, y2]]) =>
+        y1 === 76 && y2 === 76 && Math.min(x1, x2) < right && Math.max(x1, x2) > left,
+    );
+    assert.deepEqual(bridge, [], tail);
+  }
+});

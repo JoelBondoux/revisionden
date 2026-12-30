@@ -289,7 +289,8 @@ function poles(d, y = 50, height = 80) {
 
 /** The one turn of a coil between the poles, seen a little from above. */
 function loop(d) {
-  d.path('M112 62 L232 62 L208 118 L88 118 Z', 'd-line');
+  d.path('M140 118 H88 L112 62 L232 62 L208 118 H180', 'd-line');
+  d.line([140, 118], [140, 136]).line([180, 118], [180, 136]);
 }
 
 function motorForces(d) {
@@ -302,10 +303,18 @@ function motorForces(d) {
   note(d, [160, 90], 'coil');
 }
 
+/**
+ * The one turn of a coil above its slip rings or commutator: open along its near side, so that its
+ * two ends are what the circuit is joined to.
+ */
+function openCoil(d) {
+  d.path('M140 76 H96 L112 34 L212 34 L196 76 H180', 'd-line');
+}
+
 /** A split ring under the coil, with its brushes and the cell. */
 function splitRing(d) {
   poles(d, 24, 80);
-  d.path('M112 34 L212 34 L196 76 L96 76 Z', 'd-line');
+  openCoil(d);
   d.line([140, 76], [140, 104]).line([180, 76], [180, 104]);
   d.arc([160, 116], 24, 100, 260, 'd-accent').arc([160, 116], 24, 280, 80, 'd-accent');
   d.rect([120, 108], 14, 16, 'd-solid').rect([186, 108], 14, 16, 'd-solid');
@@ -362,7 +371,7 @@ function approachingPole(d) {
 
 function alternator(d) {
   poles(d, 24, 76);
-  d.path('M112 34 L212 34 L196 76 L96 76 Z', 'd-line');
+  openCoil(d);
   d.arc([160, 32], 22, 40, 140, 'd-line').head(polar([160, 32], 22, 40), -50, 'd-solid', 9);
   d.line([140, 76], [140, 116]).line([180, 76], [180, 138]);
   d.ellipse([160, 116], 26, 7, 'd-accent').ellipse([160, 138], 26, 7, 'd-accent');
