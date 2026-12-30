@@ -301,12 +301,6 @@ compressing gases. They rest on three further draft definitions.
 `content/items/gcse-physics/models-of-the-atom/` holds 14 more draft physics understanding questions, on
 models of the atom. They rest on three further draft definitions.
 
-`content/items/gcse-physics/models-of-the-atom/` holds 14 more draft physics understanding questions, on
-models of the atom. They rest on three further draft definitions.
-
-`content/items/gcse-physics/radioactive-decay/` holds 18 more draft physics understanding questions, on
-radioactive decay. They rest on four further draft definitions.
-
 `content/items/gcse-physics/radioactive-decay/` holds 18 more draft physics understanding questions, on
 radioactive decay. They rest on four further draft definitions.
 
