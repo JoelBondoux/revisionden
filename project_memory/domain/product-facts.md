@@ -2908,6 +2908,8 @@ Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md
 - **Big monitors:** from 1600 px Home shows the map beside the mission, and a lesson has Pip at the
   left of the question and the avatar and combo at the right. From 2200 px everything is about a
   third larger. (PL12)
+- **Waiting and errors:** the one Pip on the page holds a pose while it loads, breaks or has no
+  connection. Parent pages keep the plain words. (PL13)
 
 ## Rewards progression
 
