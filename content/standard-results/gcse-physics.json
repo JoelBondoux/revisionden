@@ -2326,6 +2326,178 @@
       }
     },
     {
+      "id": "gcse-physics-result-domestic-devices",
+      "statement": "A household device transfers energy electrically, either from the mains supply or from the chemical energy store of a battery. An electric motor transfers this energy usefully to the kinetic energy store of the parts it turns. A heating device, such as a kettle, transfers it usefully to the thermal energy store of whatever it heats. In every device, some energy is also dissipated to the surroundings.",
+      "ask": "How do household devices transfer energy from batteries and the mains?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Electricity (page 40)",
+          "quote": "describe how, in different domestic devices, energy is transferred from batteries and the a.c. mains to the energy of motors or of heating devices",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T23:52:57Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks how domestic devices transfer energy from batteries and the a.c. mains to motors and heating devices (page 40) but does not say how. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T00:09:36Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-efficient-transmission",
+      "statement": "A current heats the cables it passes through, so energy is dissipated to the surroundings. For the same power, a higher potential difference means a smaller current. A smaller current in the same cables dissipates less energy each second. In the national grid, step-up transformers increase the potential difference before the power is sent along the transmission cables. Step-down transformers then decrease it to a safer value for homes.",
+      "ask": "Why does the national grid use high potential differences?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Electricity (page 40)",
+          "quote": "recall that, in the national grid, electrical power is transferred at high voltages from power stations, and then transferred at lower voltages in each locality for domestic use, and explain how this system is an efficient way to transfer energy.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T23:52:57Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content states that the grid transfers power at high voltages, and at lower voltages for homes (page 40), but not why this is efficient. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T00:09:36Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-static-electricity",
+      "statement": "When two uncharged insulators are rubbed together, electrons can move from one to the other. Electrons have a negative charge. The object that gains electrons becomes negatively charged, and the object that loses electrons becomes positively charged. The protons do not move from one object to the other. Two objects with the same type of charge repel each other, and two objects with opposite types of charge attract each other, even when they are not touching. A spark happens when charge jumps through the air between a charged object and another object.",
+      "ask": "How does rubbing charge an object, and what do charged objects do to each other?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Electricity (page 41)",
+          "quote": "describe the production of static electricity, and sparking, by rubbing surfaces, and evidence that charged objects exert forces of attraction or repulsion on one another when not in contact; explain how transfer of electrons between objects can explain the phenomena of static electricity",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T23:52:57Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names static electricity, sparking and the transfer of electrons (page 41) but does not state the explanation. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T00:09:36Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-electric-fields",
+      "statement": "A charged object has an electric field around it. Another charged object placed in the field experiences a force, even though the two objects are not touching. The direction of the field at any point is the direction of the force on a positive charge placed there, so the field points away from a positively charged object and towards a negatively charged object. The field is stronger closer to the charged object, and stronger when the object has more charge. If the field in the air between two objects becomes strong enough, a spark jumps between them.",
+      "ask": "What is an electric field?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Electricity (page 41)",
+          "quote": "explain the concept of an electric field and how it helps to explain the phenomena of static electricity.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T23:52:57Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the concept of an electric field and its link to static electricity (page 41) but does not state either. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T00:09:36Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
       "id": "gcse-physics-result-deceleration",
       "statement": "When an object slows down, its acceleration in the direction it is moving is negative. Its deceleration is the size of that acceleration, written as a positive number: an acceleration of −4 m/s² is a deceleration of 4 m/s².",
       "ask": "What is meant by the deceleration of an object?",
