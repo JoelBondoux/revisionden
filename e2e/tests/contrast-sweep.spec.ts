@@ -250,6 +250,13 @@ const OVERLAYS: Overlay[] = [
       mockNextRewards([{ id: 'streak-7', name: '7-day streak', rarity: 'common' }]);
       await page.getByText('Option B', { exact: true }).click();
       await page.getByRole('button', { name: 'Check' }).click();
+      // A prize waits for the end of the lesson, or for Home when it is left early (PL11).
+      await page.getByText(/Open it at the end/).waitFor();
+      await page.getByRole('button', { name: 'Home' }).click();
+      await page
+        .getByRole('dialog', { name: 'Leave this lesson?' })
+        .getByRole('button', { name: 'Leave' })
+        .click();
       const box = page.getByRole('dialog');
       await box.getByRole('button', { name: 'Open the prize box' }).click();
       await box.getByRole('button', { name: 'Collect' }).waitFor();
