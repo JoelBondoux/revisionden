@@ -150,7 +150,7 @@ function SubjectPicker({
       {/* F36: a pupil may add any subject just for fun, themselves. */}
       <p className="map-subjects-ask">
         Curious about another subject? Try one just for fun.{' '}
-        <TextLink to="/settings#my-subjects">Add one in My subjects</TextLink>
+        <TextLink to="/settings/more#my-subjects">Add one in My subjects</TextLink>
       </p>
     </section>
   );

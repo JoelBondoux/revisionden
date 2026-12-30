@@ -18,6 +18,11 @@ function fakeApi(over: Partial<RewardsApi> = {}): RewardsApi {
   };
 }
 
+const avatar = vi.hoisted(() => ({ refresh: vi.fn() }));
+vi.mock('../me/MyAvatarContext', () => ({
+  useMyAvatar: () => ({ earnedRewardIds: [], refreshUnlocks: avatar.refresh }),
+}));
+
 const show = (api: RewardsApi) => render(<RewardsScreen api={api} />);
 
 describe('Student rewards screen', () => {
@@ -25,6 +30,24 @@ describe('Student rewards screen', () => {
     show(fakeApi());
     expect(await screen.findByRole('heading', { name: 'Your title' })).toBeInTheDocument();
     expect(await screen.findByText('Cosmic Scholar')).toBeInTheDocument();
+  });
+
+  it('asks for the shelf again only once the rewards are in, as reading them may give one', async () => {
+    avatar.refresh.mockClear();
+    let answer: () => void = () => undefined;
+    const waiting = new Promise<void>((resolve) => (answer = resolve));
+    show(
+      fakeApi({
+        getMyRewards: async () => {
+          await waiting;
+          return sampleRewards();
+        },
+      }),
+    );
+    expect(avatar.refresh).not.toHaveBeenCalled();
+    answer();
+    await screen.findByRole('heading', { name: 'Level 4' });
+    expect(avatar.refresh).toHaveBeenCalledTimes(1);
   });
 
   it('shows the level and progress to the next one', async () => {

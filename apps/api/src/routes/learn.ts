@@ -80,7 +80,7 @@ import type { MathsEngine } from '../learning/maths-engine';
 import { awardXp, getProgress } from '../learning/progress';
 import { creditableXp } from '../daily-limit/state';
 import { topicAndDescendants } from '../learning/topic-tree';
-import { matchUpFrom } from '../learning/match-up';
+import { MIN_LESSON, matchUpFrom } from '../learning/match-up';
 import { startingTestDone } from '../learning/starting-test-done';
 import { pickableFor } from '../learning/tier-filter';
 import {
@@ -508,6 +508,8 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
       // already opens with a puzzle.
       const matchUp =
         topicIds.length === 1 &&
+        // The lesson's own length, not the pool's: a lesson of three would have nothing left.
+        rows.length >= MIN_LESSON &&
         !served.some((i) => i.type === 'balance' || i.type === 'area_model')
           ? await matchUpFrom(
               // The lesson's own questions first, then the topic's others.
@@ -523,9 +525,7 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
       if (!matchUp) return c.json(lessonResponse(served));
       const taken = new Set(matchUp.items.map((i) => i.id));
       return c.json({
-        items: served
-          .filter((i) => !taken.has(i.id))
-          .slice(0, Math.max(1, served.length - MATCH_UP_SIZE)),
+        items: served.filter((i) => !taken.has(i.id)).slice(0, served.length - MATCH_UP_SIZE),
         draftContent: served.some((i) => i.draft),
         matchUp,
       } satisfies LessonResponse);
