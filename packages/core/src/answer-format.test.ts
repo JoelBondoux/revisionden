@@ -428,6 +428,22 @@ describe('a counted number of forces, and speed in words', () => {
       expect(withoutUnit(answer, 'm/s'), answer).toBe('9');
   });
 
+  it('accepts "times" with the comparing words a pupil adds', () => {
+    for (const answer of [
+      '25 times',
+      '25 times as big',
+      '25 times bigger',
+      '25 times as large',
+      '25 times larger',
+      '25 times as great',
+      '25 times greater',
+      '25 Times Greater',
+    ])
+      expect(withoutUnit(answer, 'times'), answer).toBe('25');
+    for (const answer of ['25 times smaller', '25 times less', '25 times as small', '25 bigger'])
+      expect(withoutUnit(answer, 'times'), answer).toBe(answer);
+  });
+
   it('accepts kilometres per second as km/s, km/sec and in words', () => {
     for (const answer of [
       '3 km/s',
