@@ -527,3 +527,20 @@ describe('a percentage as the decimal it stands for (F51)', () => {
     }
   });
 });
+
+describe('data units (GCSE Computing)', () => {
+  it.each([
+    ['bytes', ['bytes', 'byte', 'B']],
+    ['KB', ['KB', 'kB', 'kb', 'kilobytes', 'Kilobyte']],
+    ['MB', ['MB', 'mb', 'megabytes']],
+    ['GB', ['GB', 'gb', 'gigabytes']],
+  ])('reads a number of %s however the unit is written', (unit, spellings) => {
+    for (const s of spellings) expect(withoutUnit(`6 ${s}`, unit)).toBe('6');
+  });
+
+  it('does not take one data unit for another', () => {
+    expect(withoutUnit('6 MB', 'KB')).toBe('6 MB');
+    expect(withoutUnit('6 bits', 'bytes')).toBe('6 bits');
+    expect(withoutUnit('6 b', 'bytes')).toBe('6 b');
+  });
+});

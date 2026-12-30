@@ -1,0 +1,234 @@
+[
+  {
+    "id": "gcse-cs-ocr-1-2-3-a-0101",
+    "topic": "gcse-cs-ocr-1-2-3-a",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-cs-ocr-1-2-3-a-lp-units-of-data",
+    "expected_seconds": 45,
+    "prompt": "A video file is 3 GB. How many megabytes (MB) is this?",
+    "answer": { "accepted": ["3000", "3,000", "3072", "3,072"], "units": ["MB"] },
+    "marks": 1,
+    "hint": "Think about how many megabytes are in one gigabyte.",
+    "explanation": "1 GB is 1,000 MB, so 3 × 1,000 = 3,000 MB. Using 1 GB = 1,024 MB gives 3,072 MB, which is also accepted.",
+    "facts": [
+      {
+        "statement": "1 KB is 1,000 bytes, 1 MB is 1,000 KB and 1 GB is 1,000 MB. Using 1,024 instead of 1,000 is also accepted.",
+        "ask": "At GCSE, how many bytes are in a kilobyte, kilobytes in a megabyte and megabytes in a gigabyte?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR J277 specification 1.2.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+        "document_ref": "J277 Version 3.1 (May 2026)",
+        "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+        "location": "J277 1.2.3 (page 8; PDF page 10)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCSE subject content for computer science",
+        "document_ref": "Web page, updated 31 March 2025",
+        "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+        "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+        "quote": "data capacity and calculation of data capacity requirements",
+        "retrieved_at": "2026-12-30",
+        "supports": ["question"],
+        "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "at": "2026-12-30T13:59:25Z",
+          "notes": "Written by this session (lead); the question is original, not taken from any paper or board document. The quoted DfE line names the topic. The rules the answer needs are listed in facts. scripts/content/gcse-computing-numbers.test.mjs works the answer out again from the question."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T13:59:26Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T13:57:20.095Z",
+          "notes": "Owner approval in the lead session, 2026-12-30, of all 18 questions shown in full, with their answers, hints and explanations. The owner added a second route to the mark schemes of 1-2-3-b-0102 and 1-2-4-c-0103. The mark scheme lines were then laid out in the usual M1 and A1 form; other wording unchanged."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-cs-ocr-1-2-3-a-0102",
+    "topic": "gcse-cs-ocr-1-2-3-a",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-cs-ocr-1-2-3-a-lp-units-of-data",
+    "expected_seconds": 75,
+    "prompt": "A photo is stored using 48,000 bits. How many kilobytes (KB) is this? Use 1 KB = 1,000 bytes.",
+    "answer": { "value": "6", "unit": "KB" },
+    "verify": { "expression": "48000/8/1000" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 48,000 ÷ 8 = 6,000 bytes", "A1 for 6 KB"],
+    "hint": "Change the bits into bytes first. There are 8 bits in a byte.",
+    "explanation": "48,000 ÷ 8 = 6,000 bytes. Then 6,000 ÷ 1,000 = 6 KB.",
+    "facts": [{ "statement": "A byte is 8 bits.", "ask": "How many bits are in a byte?" }],
+    "needs_human_approval": true,
+    "source_ref": "OCR J277 specification 1.2.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+        "document_ref": "J277 Version 3.1 (May 2026)",
+        "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+        "location": "J277 1.2.3 (page 8; PDF page 10)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCSE subject content for computer science",
+        "document_ref": "Web page, updated 31 March 2025",
+        "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+        "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+        "quote": "data capacity and calculation of data capacity requirements",
+        "retrieved_at": "2026-12-30",
+        "supports": ["question"],
+        "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "at": "2026-12-30T13:59:25Z",
+          "notes": "Written by this session (lead); the question is original, not taken from any paper or board document. The quoted DfE line names the topic. The rules the answer needs are listed in facts. scripts/content/gcse-computing-numbers.test.mjs works the answer out again from the question."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-30T13:59:25Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T13:59:28Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T13:57:20.095Z",
+          "notes": "Owner approval in the lead session, 2026-12-30, of all 18 questions shown in full, with their answers, hints and explanations. The owner added a second route to the mark schemes of 1-2-3-b-0102 and 1-2-4-c-0103. The mark scheme lines were then laid out in the usual M1 and A1 form; other wording unchanged."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-cs-ocr-1-2-3-a-0103",
+    "topic": "gcse-cs-ocr-1-2-3-a",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-cs-ocr-1-2-3-a-lp-units-of-data",
+    "expected_seconds": 90,
+    "prompt": "Which of these is the largest amount of data?",
+    "options": ["5,000 KB", "4 MB", "0.006 GB", "16,000,000 bits"],
+    "answer": { "option": 2 },
+    "marks": 1,
+    "hint": "Change all four amounts into the same unit before you compare them.",
+    "explanation": "In megabytes, 5,000 KB is 5 MB, 0.006 GB is 6 MB, and 16,000,000 bits is 2,000,000 bytes, which is 2 MB. So 0.006 GB is the largest.",
+    "facts": [
+      {
+        "statement": "1 KB is 1,000 bytes, 1 MB is 1,000 KB and 1 GB is 1,000 MB. Using 1,024 instead of 1,000 is also accepted.",
+        "ask": "At GCSE, how many bytes are in a kilobyte, kilobytes in a megabyte and megabytes in a gigabyte?"
+      },
+      { "statement": "A byte is 8 bits.", "ask": "How many bits are in a byte?" }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR J277 specification 1.2.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+        "document_ref": "J277 Version 3.1 (May 2026)",
+        "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+        "location": "J277 1.2.3 (page 8; PDF page 10)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCSE subject content for computer science",
+        "document_ref": "Web page, updated 31 March 2025",
+        "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+        "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+        "quote": "data capacity and calculation of data capacity requirements",
+        "retrieved_at": "2026-12-30",
+        "supports": ["question"],
+        "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "at": "2026-12-30T13:59:25Z",
+          "notes": "Written by this session (lead); the question is original, not taken from any paper or board document. The quoted DfE line names the topic. The rules the answer needs are listed in facts. scripts/content/gcse-computing-numbers.test.mjs works the answer out again from the question."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T13:59:29Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T13:57:20.095Z",
+          "notes": "Owner approval in the lead session, 2026-12-30, of all 18 questions shown in full, with their answers, hints and explanations. The owner added a second route to the mark schemes of 1-2-3-b-0102 and 1-2-4-c-0103. The mark scheme lines were then laid out in the usual M1 and A1 form; other wording unchanged."
+        }
+      ]
+    }
+  }
+]

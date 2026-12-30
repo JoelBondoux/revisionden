@@ -119,6 +119,11 @@ const UNIT_SPELLINGS: Record<string, { before?: string[]; after?: string[] }> = 
       'joules per kilogram per degrees Celsius',
     ],
   ),
+  // Data units (GCSE Computing). "b" alone is bits, so it never stands for bytes.
+  ...same(['bytes'], ['bytes', 'byte', 'B']),
+  ...same(['kb'], ['KB', 'kB', 'kb', 'Kb', 'kilobytes', 'kilobyte']),
+  ...same(['mb'], ['MB', 'mb', 'Mb', 'megabytes', 'megabyte']),
+  ...same(['gb'], ['GB', 'gb', 'Gb', 'gigabytes', 'gigabyte']),
   ...same(['j'], ['J', 'joules', 'joule']),
   ...same(['kj'], ['kJ', 'kilojoules', 'kilojoule']),
   ...same(['kj/kg'], ['kJ/kg', 'kilojoules per kilogram', 'kilojoule per kilogram']),

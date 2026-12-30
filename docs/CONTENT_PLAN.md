@@ -341,7 +341,9 @@ consonant sounds and word families), all approved by the owner on 2026-12-29. Re
 ## GCSE Computer Science (OCR J277)
 
 `content/topic-trees/gcse-computer-science-ocr-j277.json`: 70 topics in 11 units, approved by the
-owner on 2026-12-30, still `draft`. There are no questions yet. Order of work: calculation questions first
+owner on 2026-12-30, still `draft`. Set 1 (18 draft questions, approved by the owner the same day)
+covers data units, file sizes, binary, binary addition, hexadecimal and shifts, in
+`content/items/gcse-computer-science/numbers/`. Order of work: calculation questions first
 (binary, hexadecimal, file sizes, logic, tracing), then knowledge questions resting on
 owner-approved facts. Record: [`sourcing/gcse-cs-ocr-j277.md`](sourcing/gcse-cs-ocr-j277.md).
 

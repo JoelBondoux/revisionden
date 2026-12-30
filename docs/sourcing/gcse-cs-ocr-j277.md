@@ -39,3 +39,13 @@ The OCR file is not committed. It was read for section numbers, pages and what e
 - 1 KB is 1,000 bytes; the specification also accepts 1,024, so file size answers must accept both.
 - Binary is up to 8 bits and hexadecimal up to 2 digits.
 - Code follows the OCR Exam Reference Language (section 3c, printed pages 25 to 31), cited by location only.
+
+## Questions
+
+Set 1, numbers (18 draft questions, approved by the owner on 2026-12-30): three on each of 1-2-3-a,
+1-2-3-b and 1-2-4-a to 1-2-4-d. All original. Each cites its topic's OCR location and DfE line,
+which name the topic; the rules an answer needs (data units, file size formulas, place values,
+overflow, hexadecimal digits, shifts) are listed in the question's `facts`, and every question
+needs individual human approval. `scripts/content/gcse-computing-numbers.test.mjs` works each
+answer out again from the question. Not covered yet: comparing one binary number with another, and
+text file sizes when the character set changes.

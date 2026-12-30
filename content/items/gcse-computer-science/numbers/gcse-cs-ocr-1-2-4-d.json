@@ -1,0 +1,246 @@
+[
+  {
+    "id": "gcse-cs-ocr-1-2-4-d-0101",
+    "topic": "gcse-cs-ocr-1-2-4-d",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-cs-ocr-1-2-4-d-lp-binary-shifts",
+    "expected_seconds": 45,
+    "prompt": "Shift the binary number 00010110 left by 2 places. Give your answer as 8 bits.",
+    "answer": { "accepted": ["01011000", "0101 1000"] },
+    "marks": 1,
+    "hint": "Move every bit two columns to the left, then fill the gaps on the right with 0s.",
+    "explanation": "Every bit moves two places left and two 0s fill the gaps on the right: 01011000. In denary, 22 has become 22 × 4 = 88.",
+    "facts": [
+      {
+        "statement": "Each place shifted left multiplies a binary number by 2 if no 1s are lost, and a 0 fills the gap on the right.",
+        "ask": "What does a left shift of one place do to a binary number?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR J277 specification 1.2.4",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+        "document_ref": "J277 Version 3.1 (May 2026)",
+        "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+        "location": "J277 1.2.4 (page 8; PDF page 10)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCSE subject content for computer science",
+        "document_ref": "Web page, updated 31 March 2025",
+        "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+        "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+        "quote": "representation of numbers in binary and hexadecimal; conversion between these and decimal; binary addition and shifts",
+        "retrieved_at": "2026-12-30",
+        "supports": ["question"],
+        "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "at": "2026-12-30T13:59:25Z",
+          "notes": "Written by this session (lead); the question is original, not taken from any paper or board document. The quoted DfE line names the topic. The rules the answer needs are listed in facts. scripts/content/gcse-computing-numbers.test.mjs works the answer out again from the question."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T13:59:44Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T13:57:20.095Z",
+          "notes": "Owner approval in the lead session, 2026-12-30, of all 18 questions shown in full, with their answers, hints and explanations. The owner added a second route to the mark schemes of 1-2-3-b-0102 and 1-2-4-c-0103. The mark scheme lines were then laid out in the usual M1 and A1 form; other wording unchanged."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-cs-ocr-1-2-4-d-0102",
+    "topic": "gcse-cs-ocr-1-2-4-d",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-cs-ocr-1-2-4-d-lp-binary-shifts",
+    "expected_seconds": 45,
+    "prompt": "A binary number is shifted left by 3 places. No 1s are lost. What has the number been multiplied by? Give your answer in denary.",
+    "answer": {
+      "accepted": [
+        "8",
+        "×8",
+        "x8",
+        "by 8",
+        "times 8",
+        "8 times",
+        "eight",
+        "times eight",
+        "multiplied by 8",
+        "it has been multiplied by 8"
+      ]
+    },
+    "marks": 1,
+    "hint": "Think about what a shift of just one place does to the number, then repeat it.",
+    "explanation": "Each place shifted left multiplies the number by 2. Three places give 2 × 2 × 2 = 8 in denary.",
+    "facts": [
+      {
+        "statement": "Each place shifted left multiplies a binary number by 2 if no 1s are lost, and a 0 fills the gap on the right.",
+        "ask": "What does a left shift of one place do to a binary number?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR J277 specification 1.2.4",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+        "document_ref": "J277 Version 3.1 (May 2026)",
+        "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+        "location": "J277 1.2.4 (page 8; PDF page 10)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCSE subject content for computer science",
+        "document_ref": "Web page, updated 31 March 2025",
+        "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+        "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+        "quote": "representation of numbers in binary and hexadecimal; conversion between these and decimal; binary addition and shifts",
+        "retrieved_at": "2026-12-30",
+        "supports": ["question"],
+        "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "at": "2026-12-30T13:59:25Z",
+          "notes": "Written by this session (lead); the question is original, not taken from any paper or board document. The quoted DfE line names the topic. The rules the answer needs are listed in facts. scripts/content/gcse-computing-numbers.test.mjs works the answer out again from the question."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T13:59:45Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T13:57:20.095Z",
+          "notes": "Owner approval in the lead session, 2026-12-30, of all 18 questions shown in full, with their answers, hints and explanations. The owner added a second route to the mark schemes of 1-2-3-b-0102 and 1-2-4-c-0103. The mark scheme lines were then laid out in the usual M1 and A1 form; other wording unchanged."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-cs-ocr-1-2-4-d-0103",
+    "topic": "gcse-cs-ocr-1-2-4-d",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-cs-ocr-1-2-4-d-lp-binary-shifts",
+    "expected_seconds": 60,
+    "prompt": "Shifting 00101101 (45 in denary) right by 2 places gives 00001011 (11 in denary). But 45 ÷ 4 is 11.25. Why are the two results different?",
+    "options": [
+      "A right shift of 2 places divides a number by 2, not by 4.",
+      "Two bits move off the left-hand end and are lost.",
+      "A right shift fills the gaps on the left with 1s.",
+      "Two bits move off the right-hand end and are lost."
+    ],
+    "answer": { "option": 3 },
+    "marks": 1,
+    "hint": "Look at which bits of 00101101 are missing from the result.",
+    "explanation": "A right shift of 2 places divides by 4, but the last two bits, 01, move off the right-hand end. They are lost, so the part after the decimal point is lost too.",
+    "facts": [
+      {
+        "statement": "Each place shifted right divides a binary number by 2. Bits that move off the right-hand end are lost.",
+        "ask": "What does a right shift of one place do to a binary number, and what happens to the bits that move off the end?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR J277 specification 1.2.4",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+        "document_ref": "J277 Version 3.1 (May 2026)",
+        "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+        "location": "J277 1.2.4 (page 8; PDF page 10)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCSE subject content for computer science",
+        "document_ref": "Web page, updated 31 March 2025",
+        "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+        "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+        "quote": "representation of numbers in binary and hexadecimal; conversion between these and decimal; binary addition and shifts",
+        "retrieved_at": "2026-12-30",
+        "supports": ["question"],
+        "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "at": "2026-12-30T13:59:25Z",
+          "notes": "Written by this session (lead); the question is original, not taken from any paper or board document. The quoted DfE line names the topic. The rules the answer needs are listed in facts. scripts/content/gcse-computing-numbers.test.mjs works the answer out again from the question."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T13:59:46Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T13:57:20.095Z",
+          "notes": "Owner approval in the lead session, 2026-12-30, of all 18 questions shown in full, with their answers, hints and explanations. The owner added a second route to the mark schemes of 1-2-3-b-0102 and 1-2-4-c-0103. The mark scheme lines were then laid out in the usual M1 and A1 form; other wording unchanged."
+        }
+      ]
+    }
+  }
+]
