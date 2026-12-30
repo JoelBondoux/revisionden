@@ -645,6 +645,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `content/items/gcse-physics/density-and-changes-of-state/` on DfE-P8.1.1 (4), 8.1.2 (4), 8.2.1 (4). The owner approved all 12 and the three definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run:
   `gcse-physics-result-density-and-states-of-matter`, `gcse-physics-result-changes-of-state`,
   `gcse-physics-result-heating-a-system`. The quote checker still has to be run on them.
+- GCSE Physics compressing gases (S8, 2026-12-30): 9 draft items in
+  `content/items/gcse-physics/compressing-gases/` on DfE-P8.3.1 (3, separate Physics only), 8.3.2 (3,
+  separate Physics only), 8.3.3 (3, Higher and separate Physics only). The owner approved all 9 and the three definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run: `gcse-physics-result-compressing-gases`,
+  `gcse-physics-result-gas-volume-and-pressure`, `gcse-physics-result-doing-work-on-a-gas`. The quote
+  checker still has to be run on them.
 - GCSE Physics squared-term questions (S8, 2026-12-15): equations of the form y = 0.5 × a × b²
   come from `services/maths/app/templates/gcse_physics_squares.py`, three templates per relation
   (find y, difficulty 2; find a, 3; find b by an exact square root, 4, three marks), one

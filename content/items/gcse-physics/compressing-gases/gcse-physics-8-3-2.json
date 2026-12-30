@@ -1,0 +1,220 @@
+[
+  {
+    "id": "gcse-physics-8-3-2-0101",
+    "topic": "gcse-physics-8-3-2",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-8-3-2-lp-volume-and-pressure",
+    "expected_seconds": 75,
+    "prompt": "A fixed amount of gas expands to fill a larger container, and its temperature stays the same. Why is the pressure of the gas now lower?",
+    "options": [
+      "The particles hit each part of the walls less often.",
+      "The particles move more slowly than they did before.",
+      "The particles have become lighter than they were before.",
+      "The number of particles in the gas has gone down."
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "The temperature has not changed, so what has stayed the same about the particles? What has changed?",
+    "explanation": "The temperature is constant, so the particles still have the same average speed. They are more spread out, so each part of the walls is hit less often and the pressure is lower.",
+    "relies_on": ["gcse-physics-result-gas-volume-and-pressure"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.3.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 43)",
+        "quote": "explain how increasing the volume in which a gas is contained, at constant temperature can lead to a decrease in pressure",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:18:32Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:48:59Z",
+          "notes": "The product owner was given all 9 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-8-3-2-0102",
+    "topic": "gcse-physics-8-3-2",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-8-3-2-lp-volume-and-pressure",
+    "expected_seconds": 60,
+    "prompt": "Some air is trapped in a sealed syringe. The plunger is pulled out slowly, so that the air expands but its temperature does not change. What happens to the pressure of the trapped air?",
+    "answer": {
+      "accepted": [
+        "decrease",
+        "decreases",
+        "it decreases",
+        "it will decrease",
+        "decreased",
+        "it falls",
+        "falls",
+        "it drops",
+        "drops",
+        "it goes down",
+        "goes down",
+        "it gets lower",
+        "gets lower",
+        "lower",
+        "it gets smaller",
+        "gets smaller",
+        "it becomes lower",
+        "becomes lower",
+        "it becomes smaller",
+        "it reduces",
+        "reduces",
+        "it is reduced",
+        "it is lower",
+        "the pressure decreases",
+        "the pressure falls",
+        "the pressure drops"
+      ]
+    },
+    "marks": 1,
+    "hint": "The same number of particles is now spread through a larger volume.",
+    "explanation": "The volume increases at constant temperature, so the particles hit each part of the walls less often. The pressure decreases.",
+    "relies_on": ["gcse-physics-result-gas-volume-and-pressure"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.3.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 43)",
+        "quote": "explain how increasing the volume in which a gas is contained, at constant temperature can lead to a decrease in pressure",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:18:32Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:48:59Z",
+          "notes": "The product owner was given all 9 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-8-3-2-0103",
+    "topic": "gcse-physics-8-3-2",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-8-3-2-lp-volume-and-pressure",
+    "expected_seconds": 60,
+    "prompt": "The volume of a gas is made smaller while its temperature is kept constant. Does the average speed of the gas particles increase, decrease or stay the same?",
+    "answer": {
+      "accepted": [
+        "stay the same",
+        "stays the same",
+        "it stays the same",
+        "it stay the same",
+        "same",
+        "the same",
+        "no change",
+        "it does not change",
+        "does not change",
+        "it doesn't change",
+        "it doesn’t change",
+        "unchanged",
+        "it is unchanged",
+        "it is the same",
+        "it remains the same",
+        "remains the same",
+        "it stays constant",
+        "stays constant",
+        "constant",
+        "it is constant",
+        "the average speed stays the same",
+        "it will stay the same"
+      ]
+    },
+    "marks": 1,
+    "hint": "What does the average speed of the particles depend on?",
+    "explanation": "The average speed of the particles depends on the temperature of the gas. The temperature is constant, so the average speed stays the same. The pressure rises because the walls are hit more often.",
+    "relies_on": ["gcse-physics-result-gas-volume-and-pressure"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.3.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 43)",
+        "quote": "explain how increasing the volume in which a gas is contained, at constant temperature can lead to a decrease in pressure",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:18:32Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:48:59Z",
+          "notes": "The product owner was given all 9 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  }
+]
