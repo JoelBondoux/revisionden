@@ -676,6 +676,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `gcse-physics-result-waves-at-boundaries`, `gcse-physics-result-sound-and-hearing`,
   `gcse-physics-result-waves-for-detection`, `gcse-physics-result-sound-changing-medium`. The quote checker
   still has to be run on them.
+- GCSE Physics light and the spectrum (S8, 2026-12-30): 15 draft items in
+  `content/items/gcse-physics/light-and-the-spectrum/` on DfE-P5.1.1 (3), 5.2.1 (3, Higher only), 5.2.3 (3),
+  5.6.1 (3), 5.6.2 (3, separate Physics only). The owner approved all 15 and the four definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run: `gcse-physics-result-light-as-a-wave`,
+  `gcse-physics-result-wavelength-and-materials`, `gcse-physics-result-radiation-from-atoms-and-nuclei`,
+  `gcse-physics-result-drawing-ray-diagrams`. The quote checker still has to be run on them.
 - GCSE Physics squared-term questions (S8, 2026-12-15): equations of the form y = 0.5 × a × b²
   come from `services/maths/app/templates/gcse_physics_squares.py`, three templates per relation
   (find y, difficulty 2; find a, 3; find b by an exact square root, 4, three marks), one
