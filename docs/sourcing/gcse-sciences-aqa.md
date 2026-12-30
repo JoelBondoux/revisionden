@@ -434,7 +434,7 @@ questions.
 - **Four new definition results** (decision 0008), because the DfE names these ideas (pages 43 and 44) but
   does not state them: `gcse-physics-result-electrons-and-radiation`,
   `gcse-physics-result-nuclear-emissions`, `gcse-physics-result-balancing-decay-equations`,
-  `gcse-physics-result-half-life-and-randomness`. All are drafts until the owner approves the exact words.
+  `gcse-physics-result-half-life-and-randomness`. The owner approved all 18 questions and the exact words of the four definitions on 2026-12-30; the definitions stay drafts until the quote check has been run.
   All 18 questions rest on them. No question needs a drawing.
 - Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
   quote checker itself has **not** been run on these items or definitions: the session could not reach the
