@@ -7,13 +7,13 @@ import { useApiResource } from '../../api/useApiResource';
 import { Button, ButtonLink } from '../../components/Button';
 import { useStudent } from '../../session/StudentContext';
 import { useLearnApi } from './learnApi';
-import { LessonPlayer } from './LessonPlayer';
+import { LessonPlayer, markedOnly } from './LessonPlayer';
 
-/** One tap answers these, so they make the kindest first question. */
-const firstOf = (items: readonly LearnItem[]) =>
-  items.find((i) => i.type === 'balance') ??
-  items.find((i) => i.type === 'multiple_choice') ??
-  items[0];
+/** One tap answers a multiple choice question, so it makes the kindest first one. */
+const firstOf = (items: readonly LearnItem[]) => {
+  const marked = markedOnly(items);
+  return marked.find((i) => i.type === 'multiple_choice') ?? marked[0];
+};
 
 type First = Pick<LessonResponse, 'draftContent'> & { item: LearnItem };
 
@@ -50,6 +50,7 @@ export function FirstQuestionPage() {
       <LessonPlayer
         title="Your first question"
         items={[first.data.item]}
+        fixedLength
         draftContent={first.data.draftContent}
         doneHref="/home"
         onFinish={() => navigate('/home')}
