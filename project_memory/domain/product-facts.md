@@ -2200,6 +2200,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   again (one review says its quoted source does not cover working out f(2)), so a person decides.
   N11 0006 and G25 0201 were reworded before their reviews: both pass
   them, but G25 0201 fails its new blind answer (the reply said 2, its working said -2).
+  The owner approved A20 0107, P5 0103 (keeping "a dice") and G25 0201 individually on 2026-12-30, after
+  seeing each in full; their failed AI checks stay on record and all three stay drafts.
 - GCSE Maths Higher tests conditional probability in words, tables, Venn diagrams and trees only: the
   `P(A | B)` notation is A-Level (2026-12-30).
 - Bearings (owner ruling 2026-12-29): a numeric item whose answer is a bearing sets
