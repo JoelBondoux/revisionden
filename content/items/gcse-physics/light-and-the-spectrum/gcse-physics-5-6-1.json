@@ -56,7 +56,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-30T01:22:22Z",
+          "at": "2026-12-30T11:10:23Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The answer follows from the figures in the question and the equation in relies_on."
         },
         {
@@ -64,7 +64,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-30T01:22:22Z",
+          "at": "2026-12-30T11:10:23Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         }
       ]
@@ -131,7 +131,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-30T01:22:22Z",
+          "at": "2026-12-30T11:10:23Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The answer follows from the figures in the question and the equation in relies_on."
         },
         {
@@ -139,7 +139,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-30T01:22:22Z",
+          "at": "2026-12-30T11:10:23Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         }
       ]
@@ -155,6 +155,7 @@
     "prompt": "All electromagnetic waves travel at the same speed in a vacuum. As their frequency increases, what happens to their wavelength?",
     "answer": {
       "accepted": [
+        "it decreases",
         "decreasing",
         "it is decreasing",
         "it's decreasing",
@@ -168,7 +169,6 @@
         "it's smaller",
         "it’s smaller",
         "decreases",
-        "it decreases",
         "decrease",
         "gets shorter",
         "it gets shorter",
@@ -227,7 +227,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-30T01:22:22Z",
+          "at": "2026-12-30T11:10:23Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
         }
       ]

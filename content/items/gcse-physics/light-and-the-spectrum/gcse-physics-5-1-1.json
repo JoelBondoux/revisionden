@@ -9,11 +9,11 @@
     "prompt": "Light, radio waves and X-rays all belong to the same family of waves. What are the waves in this family called?",
     "answer": {
       "accepted": [
+        "electromagnetic waves",
         "electromagnetic",
         "it is electromagnetic",
         "it's electromagnetic",
         "it’s electromagnetic",
-        "electromagnetic waves",
         "it is electromagnetic waves",
         "it's electromagnetic waves",
         "it’s electromagnetic waves",
@@ -69,7 +69,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-30T01:22:22Z",
+          "at": "2026-12-30T11:10:23Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
         }
       ]
@@ -121,7 +121,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-30T01:22:22Z",
+          "at": "2026-12-30T11:10:23Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
         }
       ]
@@ -180,7 +180,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-30T01:22:22Z",
+          "at": "2026-12-30T11:10:23Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
         }
       ]

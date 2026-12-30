@@ -48,7 +48,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-30T01:22:22Z",
+          "at": "2026-12-30T11:10:23Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
         }
       ]
@@ -61,7 +61,7 @@
     "difficulty": 3,
     "learning_point": "gcse-physics-5-6-2-lp-drawing-ray-diagrams",
     "expected_seconds": 120,
-    "prompt": "Two flat mirrors are joined at an angle of 90°. A ray of light hits the first mirror with an angle of incidence of 30°. The reflected ray then hits the second mirror. Draw a ray diagram, and work out the angle of incidence at the second mirror. Give your answer in degrees (°).",
+    "prompt": "Two flat mirrors are joined at an angle of 90°. A ray of light hits the first mirror with an angle of incidence of 30°. The reflected ray then hits the second mirror. Sketch a ray diagram to help you work out the angle of incidence at the second mirror. Give your answer in degrees (°).",
     "answer": {
       "value": "60",
       "unit": "°"
@@ -106,7 +106,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-30T01:22:22Z",
+          "at": "2026-12-30T11:10:23Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
         },
         {
@@ -114,7 +114,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-30T01:22:22Z",
+          "at": "2026-12-30T11:10:23Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         }
       ]
@@ -166,7 +166,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-30T01:22:22Z",
+          "at": "2026-12-30T11:10:23Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
         }
       ]
