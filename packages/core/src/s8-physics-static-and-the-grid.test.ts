@@ -46,6 +46,7 @@ const RIGHT: Record<string, string[]> = {
     'repel each other',
     'They repel each other',
     'repulsion',
+    'they repel each other',
   ],
   'gcse-physics-6-5-2-0101': [
     'towards',
@@ -53,7 +54,14 @@ const RIGHT: Record<string, string[]> = {
     'toward',
     'it is towards the sphere',
   ],
-  'gcse-physics-6-5-2-0104': ['stronger', 'it gets stronger', 'becomes stronger', 'Stronger'],
+  'gcse-physics-6-5-2-0104': [
+    'stronger',
+    'it gets stronger',
+    'becomes stronger',
+    'Stronger',
+    'become stronger',
+    'it becomes stronger',
+  ],
 };
 const WRONG: Record<string, string[]> = {
   'gcse-physics-6-4-2-0101': ['kinetic', 'thermal', 'electrical', 'elastic potential'],

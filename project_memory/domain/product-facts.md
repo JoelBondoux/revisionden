@@ -608,8 +608,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   drafts until the quote check has been run: `gcse-physics-result-free-body-diagrams`,
   `gcse-physics-result-area-under-a-velocity-time-graph`. The quote checker still has to be run on them.
 - GCSE Physics static electricity and the grid (S8, 2026-12-29): 15 draft items in
-  `content/items/gcse-physics/static-and-the-grid/` on DfE-P6.4.2 (3), 6.4.3 (4), 6.5.1 (4), 6.5.2 (4),
-  awaiting the owner's approval. They rest on four more definition results, also awaiting approval:
+  `content/items/gcse-physics/static-and-the-grid/` on DfE-P6.4.2 (3), 6.4.3 (4), 6.5.1 (4, separate Physics only),
+  6.5.2 (4, separate Physics only). The owner approved all 15 and the four definition results behind them on
+  2026-12-30; the definitions stay drafts until the quote check has been run:
   `gcse-physics-result-domestic-devices`, `gcse-physics-result-efficient-transmission`,
   `gcse-physics-result-static-electricity`, `gcse-physics-result-electric-fields`. The quote checker still
   has to be run on them.
