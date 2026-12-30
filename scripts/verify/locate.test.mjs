@@ -390,3 +390,33 @@ test('a heading does not excuse a wrong page or code in the same location', () =
   assert.equal(r.locationConfirmed, false);
   assert.match(r.reason, /N7 does not appear/);
 });
+
+test('the first words after a heading are not part of it (Codex on #1214)', () => {
+  const page = [
+    htmlToText(
+      '<h2>Knowledge</h2><p>and Understanding of algorithms.</p><ul><li>forms of attack</li></ul>',
+    ),
+  ];
+  const at = (location) =>
+    locateQuote({ quote: 'forms of attack', location }, page, { paged: false }).locationConfirmed;
+  assert.equal(at('Under the heading "Knowledge and Understanding"'), false);
+  assert.equal(at('Under the heading "Knowledge"'), true);
+});
+
+test('only a whole heading is confirmed, not its first words', () => {
+  assert.equal(under('forms of attack', 'Under the heading "Knowledge"').locationConfirmed, false);
+});
+
+test('a heading written with tags inside it is read whole', () => {
+  const page = [
+    htmlToText('<h3 id="s"> <strong>Skills</strong> and&nbsp;tools </h3><p>use it</p>'),
+  ];
+  const r = locateQuote(
+    { quote: 'use it', location: 'under the heading "Skills and tools"' },
+    page,
+    {
+      paged: false,
+    },
+  );
+  assert.equal(r.locationConfirmed, true);
+});

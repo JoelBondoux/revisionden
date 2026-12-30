@@ -697,7 +697,7 @@ French_required_words_(F), row 261, cell C261`), and the quote must equal that c
   (text extraction marks where each heading starts; the marks are kept as positions only, so a quote that runs across a heading still matches exactly), never a "See Part III" cross-reference in
   the running text;
 - a web page with no codes can be located by its heading (`under the heading "Skills"`): the
-  nearest heading element above the quote must start with those words;
+  nearest heading element above the quote must be exactly that heading;
 - a web page has no pages, so its citations need a code, a Part or a heading; a location with
   nothing to check fails. Anything the checker cannot confirm fails, for a person to fix.
 
