@@ -44,7 +44,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-30T00:54:14Z",
+          "at": "2026-12-30T11:06:13Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
         },
         {
@@ -52,7 +52,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-30T00:54:14Z",
+          "at": "2026-12-30T11:06:13Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         }
       ]
@@ -104,7 +104,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-30T00:54:14Z",
+          "at": "2026-12-30T11:06:13Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
         }
       ]
@@ -122,8 +122,6 @@
       "accepted": [
         "atomic number",
         "the atomic number",
-        "atomic",
-        "the atomic",
         "proton number",
         "the proton number",
         "it is the atomic number",
@@ -164,7 +162,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-30T00:54:14Z",
+          "at": "2026-12-30T11:06:13Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
         }
       ]
@@ -216,7 +214,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-30T00:54:14Z",
+          "at": "2026-12-30T11:06:13Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
         }
       ]

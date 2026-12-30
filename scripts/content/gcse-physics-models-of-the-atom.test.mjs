@@ -97,7 +97,7 @@ const DEFINITIONS = {
   'gcse-physics-result-atomic-models':
     'Atoms were once thought to be tiny spheres that could not be divided. The discovery of the electron led to the plum pudding model, in which an atom is a ball of positive charge with negative electrons embedded in it. In the alpha scattering experiment, alpha particles were fired at thin gold foil. Most of them went straight through, which showed that most of an atom is empty space. A very small number bounced back, which showed that the positive charge and most of the mass are concentrated in a tiny nucleus. This led to the nuclear model. Niels Bohr then suggested that electrons orbit the nucleus at specific distances. Later experiments showed that the nucleus contains protons and neutrons. Scientists change a model when new evidence does not fit it.',
   'gcse-physics-result-representing-isotopes':
-    'The atomic number of an atom is the number of protons in its nucleus, so it shows the charge of the nucleus. The mass number is the total number of protons and neutrons in the nucleus. The number of neutrons is the mass number minus the atomic number. In a name such as carbon-14, the number is the mass number. Isotopes of an element have the same atomic number but different mass numbers, because they have the same number of protons and different numbers of neutrons.',
+    'The atomic number of an atom is the number of protons in its nucleus, so it shows the relative positive charge of the nucleus. The mass number is the total number of protons and neutrons in the nucleus. The number of neutrons is the mass number minus the atomic number. In a name such as carbon-14, the number is the mass number. Isotopes of an element have the same atomic number but different mass numbers, because they have the same number of protons and different numbers of neutrons.',
 };
 
 test('the three models of the atom definitions keep their words and wait for the owner', () => {
@@ -157,7 +157,7 @@ const KEYS = {
   'gcse-physics-9-1-3-0102': [1, 'Most of the space inside an atom is empty.'],
   'gcse-physics-9-1-3-0103': [
     1,
-    'It showed that charge and mass are concentrated in a tiny nucleus.',
+    'It showed that positive charge and most of the mass are concentrated in a tiny nucleus.',
   ],
   'gcse-physics-9-1-3-0104': [1, 'neutrons'],
   'gcse-physics-9-1-5-0101': [2, '33'],
@@ -201,11 +201,11 @@ const WORDING = {
   'gcse-physics-9-1-1-0102': 'aed809755ab0',
   'gcse-physics-9-1-1-0103': '05e461687f5a',
   'gcse-physics-9-1-2-0101': 'fadcc32e656b',
-  'gcse-physics-9-1-2-0102': 'e3bb96394dff',
+  'gcse-physics-9-1-2-0102': 'e5afbeb79575',
   'gcse-physics-9-1-2-0103': 'eb65fdeb28fb',
   'gcse-physics-9-1-3-0101': '29d23edc1b4a',
   'gcse-physics-9-1-3-0102': '608c8e086e67',
-  'gcse-physics-9-1-3-0103': '5d8f2f870d96',
+  'gcse-physics-9-1-3-0103': '469ce7305254',
   'gcse-physics-9-1-3-0104': '3086695730de',
   'gcse-physics-9-1-5-0101': '66613ecce07a',
   'gcse-physics-9-1-5-0102': 'fbc68d001fff',
