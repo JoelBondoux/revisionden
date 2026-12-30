@@ -532,6 +532,16 @@ with a check constraint). It appears in the family data download. Existing enrol
   every topic with its mastery. The Your subjects sheet, opened from the subject button on Home,
   Learn and Cards, links to it ("Maths: tests and practice") once the subject has questions. A
   topic the student has no mastery in yet is marked **New**, never "Weak spot".
+- **First minute** (PL7): after the avatar and the privacy notice (short version first), Pip says
+  hello and offers one real question from the student's first topic, one that a tap answers where
+  there is one, then Home. It can be skipped. A student who already has XP, or has no question
+  ready, goes straight Home. Until three topics are tried, Home offers the starting test as **Show
+  Pip what you know** in place of "Fix these".
+- **Welcome back** (PL7): after 7 days or more without an answer, Home's one big button is an easy
+  start: the open topic in that subject they know best, three questions, no warm-up check. It shows
+  their best streak as a record that is still theirs. It never says how long they were away, what
+  was missed or that a streak ended, and it goes once they answer anything. It gives no extra XP,
+  so there is nothing to gain by staying away.
 - **Lessons** run in Learn mode at feedback level 1: every answer is marked at once with the right
   answer, the explanation and, for maths working, the first line that goes wrong (maths engine,
   no AI). Long answers are shown with a "marked by AI soon" note and are not marked yet.

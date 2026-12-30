@@ -5,7 +5,7 @@ import { useApi } from '../../api/ApiContext';
 import { LoadingOrError } from '../../api/LoadingOrError';
 import { useApiResource } from '../../api/useApiResource';
 import { CardsIcon, FlameIcon, StarIcon } from '../../components/icons';
-import { TextLink } from '../../components/links';
+import { LinkButton, TextLink } from '../../components/links';
 import { InstallRow } from '../../map/InstallRow';
 import { useStudent } from '../../session/StudentContext';
 import { useDailyApi } from '../daily/dailyApi';
@@ -101,10 +101,13 @@ function weakSpots(map: TopicMap) {
 }
 
 /** PL3: before any topic is tried there is nothing to fix, and nothing to praise for it either. */
-const hasTried = (map: TopicMap) =>
-  map.units.some((u) =>
-    u.topics.some((t) => t.mastery > 0 || t.status === 'weak' || t.status === 'mastered'),
-  );
+const triedTopics = (map: TopicMap) =>
+  map.units
+    .flatMap((u) => u.topics)
+    .filter((t) => t.mastery > 0 || t.status === 'weak' || t.status === 'mastered').length;
+
+/** PL7: fewer than this many topics tried is still new here. */
+const FEW_TOPICS = 3;
 
 /** "20 new cards" while none of them has been seen, else "3 cards to review" (PL3). */
 function cardsLabel({ due, fresh }: CardsDue): string {
@@ -180,7 +183,24 @@ function HomeBody({
 }) {
   const smashed = map.dailyGoalXp > 0 && map.xpToday >= map.dailyGoalXp;
   const weak = weakSpots(map);
-  const tried = hasTried(map);
+  const back = map.welcomeBack;
+  const mission = back
+    ? {
+        href: `/learn/topic/${back.lessonId}?quick=1`,
+        title: `Easy start: ${back.title}`,
+        minutes: 2,
+      }
+    : map.nextMission && {
+        ...map.nextMission,
+        href: `/learn/topic/${map.nextMission.lessonId}`,
+      };
+  // PL7: a new student is offered the starting test, not a list of things to fix after one answer.
+  const offerTest =
+    map.startingTestDone === false &&
+    map.subjectId !== undefined &&
+    map.nextMission !== null &&
+    triedTopics(map) < FEW_TOPICS;
+  const showFixes = !back && !offerTest && triedTopics(map) > 0;
   const studied = days?.filter((d) => d.value > 0).length ?? 0;
   const subject = map.subjectId ?? map.subject;
   // Pip, the Home button, dresses for this subject too.
@@ -288,11 +308,15 @@ function HomeBody({
         </section>
 
         <section className="home-next" aria-label="Up next">
-          <p className="home-next__kicker" aria-hidden="true">
-            Up next
-          </p>
-          {map.nextMission ? (
-            <Link to={`/learn/topic/${map.nextMission.lessonId}`} className="home-cta">
+          {back ? (
+            <p className="home-next__kicker">Welcome back!</p>
+          ) : (
+            <p className="home-next__kicker" aria-hidden="true">
+              Up next
+            </p>
+          )}
+          {mission ? (
+            <Link to={mission.href} className="home-cta">
               <span className="home-cta__play" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="26" height="26">
                   <path d="M6 3l15 9-15 9z" fill="currentColor" />
@@ -301,9 +325,9 @@ function HomeBody({
               <span className="home-cta__text">
                 <b>
                   <span className="visually-hidden">Go: </span>
-                  {map.nextMission.title}
+                  {mission.title}
                 </b>
-                <span>{map.nextMission.minutes} min</span>
+                <span>{mission.minutes} min</span>
               </span>
             </Link>
           ) : (
@@ -313,16 +337,26 @@ function HomeBody({
               </span>
             </Link>
           )}
+          {back && back.bestStreak > 1 && (
+            <p className="home-next__record">
+              Your best streak: {back.bestStreak} days. Still yours.
+            </p>
+          )}
         </section>
       </div>
       <div className="home-column">
         <div className="home-row-title">
-          {tried && <h2 id="home-fix">Fix these</h2>}
+          {showFixes && <h2 id="home-fix">Fix these</h2>}
           {/* The rank chip where friends are available (dev only for now, FL); nothing otherwise
             (UX-1: no "Friends league · Soon" pill). */}
           <LeagueChip />
         </div>
-        {weak.length > 0 ? (
+        {offerTest && (
+          <LinkButton to={`/learn/subject/${map.subjectId}/start`} variant="secondary" block>
+            Show Pip what you know (about 5 minutes)
+          </LinkButton>
+        )}
+        {showFixes && weak.length > 0 ? (
           <>
             <ul className="home-fix" aria-labelledby="home-fix">
               {weak.slice(0, FIX_SHOWN).map((t) => (
@@ -347,7 +381,7 @@ function HomeBody({
             </ul>
           </>
         ) : (
-          tried && <p className="home-fix__none">Nothing to fix. Nice!</p>
+          showFixes && <p className="home-fix__none">Nothing to fix. Nice!</p>
         )}
 
         <ul className="home-extras">

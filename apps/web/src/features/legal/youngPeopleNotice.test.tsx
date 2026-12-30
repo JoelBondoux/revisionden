@@ -62,6 +62,7 @@ describe("young people's notice page", () => {
       [
         { path: '/welcome/privacy', element: <YoungPeopleNoticePage storage={storage} /> },
         { path: '/learn', element: <h1>Learn</h1> },
+        { path: '/welcome/start', element: <h1>Hello from Pip</h1> },
       ],
       { initialEntries: ['/welcome/privacy'] },
     );
@@ -78,7 +79,8 @@ describe("young people's notice page", () => {
     );
     await userEvent.click(screen.getByRole('button', { name: 'Got it' }));
     expect(storage.data.get(NOTICE_KEY)).toBe('1.0');
-    expect(await screen.findByRole('heading', { name: 'Learn' })).toBeInTheDocument();
+    // PL7: then Pip says hello, with one question to try.
+    expect(await screen.findByRole('heading', { name: 'Hello from Pip' })).toBeInTheDocument();
   });
 
   it('moves on when the notice is missing from this build', () => {
@@ -95,5 +97,34 @@ describe("young people's notice page", () => {
       </PolicyLibraryProvider>,
     );
     expect(screen.getByRole('heading', { name: 'Learn' })).toBeInTheDocument();
+  });
+});
+
+// PL7: a new student met every part of the notice at once. The short version comes first; the
+// rest is one tap away on the same screen, in the same words.
+describe('the notice in two layers', () => {
+  const long = createPolicyLibrary(
+    {
+      'a/privacy-for-young-people.md':
+        '# Your privacy\n\nVersion: 1.0\n\n## In plain English\n\nThis is for you.\n\n### The short version\n\n- <!-- icon: mask --> You use a nickname.\n\n## Full text\n\n### What we keep\n\n<!-- icon: folder -->\n\n**In short:**\n\n- Your nickname.\n- Your scores.\n\nThe long part.\n',
+    },
+    {},
+  );
+
+  it('shows the short version, then every part when asked', async () => {
+    const router = createMemoryRouter(
+      [{ path: '/', element: <YoungPeopleNoticePage storage={memory()} /> }],
+      { initialEntries: ['/'] },
+    );
+    render(
+      <PolicyLibraryProvider library={long}>
+        <RouterProvider router={router} />
+      </PolicyLibraryProvider>,
+    );
+    expect(screen.getByText('You use a nickname.')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'What we keep' })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Read the rest here' }));
+    expect(screen.getByRole('heading', { name: 'What we keep' })).toBeInTheDocument();
+    expect(screen.getByText('Your scores.')).toBeInTheDocument();
   });
 });

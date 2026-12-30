@@ -2895,6 +2895,10 @@ Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md
 - **Lesson complete** says when the lesson reached a level, mastered a topic or unlocked a look.
   Next mission and Done for today are equal in size. Learn mode answers carry optional `level` and
   `topic`. (PL6)
+- **First run:** avatar, privacy notice (short version first), one real question with Pip, then
+  Home; it can be skipped. Until three topics are tried Home offers the starting test as "Show Pip
+  what you know". **Welcome back:** after 7 days without an answer Home offers an easy
+  three-question start, with no mention of time away or a lost streak. (PL7)
 
 ## Rewards progression
 
@@ -3182,7 +3186,8 @@ Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md
   hours for those versions only (`revisionden.policyNotice`). A newly linked student
   device shows the young people's notice once (`revisionden.youngPeopleNotice` in local storage).
 - The young people's notice has a friendly view built from the same file: 6 short-version cards,
-  2 to 4 key points per part always visible, "Read more" and "Expand all", original icons and Pip;
+  2 to 4 key points per part visible (in the first run the cards come alone and the parts open with one
+  tap, PL7), "Read more" and "Expand all", original icons and Pip;
   motion off under reduced motion. Format rules in `docs/LEGAL.md` (Friendly view).
 
 ## Sound

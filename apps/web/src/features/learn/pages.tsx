@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useSearchParams } from 'react-router-dom';
 import { WEAK_SPOT_THRESHOLD } from '@revisionden/core';
 import { useApi } from '../../api/ApiContext';
 import { LoadingOrError } from '../../api/LoadingOrError';
@@ -10,7 +10,7 @@ import { ProgressBar } from '../../components/ProgressBar';
 import { TextLink } from '../../components/links';
 import { LearnItFirst, checkedLinksFor, learnLinksByTopic } from '../learn-links';
 import { RecallGate } from '../recall';
-import { LessonPlayer } from './LessonPlayer';
+import { LessonPlayer, markedOnly } from './LessonPlayer';
 import { subjectLabel, useLearnApi } from './learnApi';
 
 /**
@@ -39,11 +39,25 @@ function ReadyTopicLink({ topicId }: { topicId: string }) {
 }
 
 /** A lesson on one topic: `/learn/topic/:topicId`. */
+const QUICK_QUESTIONS = 3;
+
 export function TopicLessonPage() {
   const { topicId = '' } = useParams();
+  const [query] = useSearchParams();
   const api = useLearnApi();
   const lesson = useApiResource(() => api.getLesson({ topicId }), [api, topicId]);
   if (lesson.status !== 'ready') return <LoadingOrError resource={lesson} />;
+  // PL7: the way back in after a break: a few questions, with no warm-up check first.
+  const quick = query.get('quick') === '1' ? markedOnly(lesson.data.items) : [];
+  if (quick.length > 0)
+    return (
+      <LessonPlayer
+        key={`quick-${topicId}`}
+        title={quick[0]!.topicTitle}
+        items={quick.slice(0, QUICK_QUESTIONS)}
+        draftContent={lesson.data.draftContent}
+      />
+    );
   const learnFirst = <LearnItFirst links={checkedLinksFor(learnLinksByTopic, topicId)} />;
   const empty = lesson.data.items.length === 0;
   return (
@@ -121,7 +135,7 @@ export function SubjectPage() {
           <div className="subject-page__actions">
             {!topics.data.startingTestDone && (
               <ButtonLink to={`/learn/subject/${subjectId}/start`} block>
-                Take the starting test (about 5 minutes)
+                Show Pip what you know (about 5 minutes)
               </ButtonLink>
             )}
             <ButtonLink to={`/learn/subject/${subjectId}/practice`} variant="secondary" block>

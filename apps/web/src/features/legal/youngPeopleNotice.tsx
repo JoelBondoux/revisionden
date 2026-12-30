@@ -54,13 +54,13 @@ export function YoungPeopleNoticePage({ storage = browserStorage() }: { storage?
     } catch {
       // Storage blocked (private mode): the notice shows again next time, which is fine.
     }
-    navigate('/learn');
+    navigate('/welcome/start');
   };
 
   return (
     <article className="policy stack">
       <h1>{notice.title}</h1>
-      <FriendlyNotice content={parseFriendlyNotice(notice)} />
+      <FriendlyNotice content={parseFriendlyNotice(notice)} shortFirst />
       <LinkButton to={`/legal/${NOTICE}`} variant="quiet" icon={<DocumentIcon />}>
         Open this notice on its own page
       </LinkButton>

@@ -1,5 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
+import { topicMap } from '../../mocks/data';
 import { server } from '../../mocks/server';
 import { renderRoute } from '../../test/render';
 import { demoStats } from '../stats/mocks';
@@ -203,5 +204,64 @@ describe('Home', () => {
     );
     renderRoute('/home');
     expect(await screen.findByText('Nothing to fix. Nice!')).toBeInTheDocument();
+  });
+});
+
+// PL7: coming back after a week away, and a new student's first Home.
+describe('Home for someone new or coming back', () => {
+  const withMap = (over: object) =>
+    server.use(http.get('*/v1/student/map', () => HttpResponse.json({ ...topicMap, ...over })));
+
+  it('welcomes them back with a short easy mission, and nothing about what was missed', async () => {
+    withMap({
+      streakDays: 0,
+      welcomeBack: { lessonId: 'fractions', title: 'Fractions', bestStreak: 12 },
+    });
+    renderRoute('/home');
+    const go = await screen.findByRole('link', { name: /^Go: Easy start: Fractions/ });
+    expect(go).toHaveAttribute('href', '/learn/topic/fractions?quick=1');
+    expect(go).toHaveTextContent('2 min');
+    expect(screen.getByText('Welcome back!')).toBeInTheDocument();
+    expect(screen.getByText('Your best streak: 12 days. Still yours.')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Fix these' })).not.toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/missed you|lost|broke|days away/i);
+  });
+
+  it('leaves out a best streak that was never more than a day', async () => {
+    withMap({ welcomeBack: { lessonId: 'fractions', title: 'Fractions', bestStreak: 1 } });
+    renderRoute('/home');
+    await screen.findByText('Welcome back!');
+    expect(screen.queryByText(/best streak/)).not.toBeInTheDocument();
+  });
+
+  const fresh = (tried: number) =>
+    topicMap.units.map((u, i) => ({
+      ...u,
+      topics: u.topics.map((t, j) => ({
+        ...t,
+        status: t.status === 'locked' ? 'locked' : i === 0 && j < tried ? 'weak' : 'in-progress',
+        mastery: i === 0 && j < tried ? 33 : 0,
+      })),
+    }));
+
+  it('offers the starting test to a new student in place of a list to fix', async () => {
+    withMap({ subjectId: 'gcse-maths', units: fresh(1), startingTestDone: false });
+    renderRoute('/home');
+    expect(
+      await screen.findByRole('link', { name: 'Show Pip what you know (about 5 minutes)' }),
+    ).toHaveAttribute('href', '/learn/subject/gcse-maths/start');
+    expect(screen.queryByRole('heading', { name: 'Fix these' })).not.toBeInTheDocument();
+  });
+
+  it('does not offer it once done, or when the API does not say', async () => {
+    withMap({ subjectId: 'gcse-maths', units: fresh(1), startingTestDone: true });
+    const { unmount } = renderRoute('/home');
+    expect(await screen.findByRole('heading', { name: 'Fix these' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Show Pip/ })).not.toBeInTheDocument();
+    unmount();
+    withMap({ units: fresh(0) });
+    renderRoute('/home');
+    await screen.findByRole('list', { name: "Today's goals" });
+    expect(screen.queryByRole('link', { name: /Show Pip/ })).not.toBeInTheDocument();
   });
 });

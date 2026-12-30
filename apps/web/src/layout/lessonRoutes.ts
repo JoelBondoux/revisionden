@@ -10,6 +10,7 @@ export const LESSON_PATHS = {
   practice: '/learn/subject/:subjectId/practice',
   start: '/learn/subject/:subjectId/start',
   commandWords: '/learn/command-words',
+  first: '/welcome/start',
 } as const;
 
 /** True on a lesson or test screen: Pip sits top left and asks before leaving (J15b). */

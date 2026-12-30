@@ -258,3 +258,11 @@
 .policy--friendly {
   max-width: 980px;
 }
+
+/* PL7: on a narrow phone, or with large text, Pip sits above the words instead of squeezing them. */
+@media (max-width: 24rem) {
+  .friendly-notice__intro {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

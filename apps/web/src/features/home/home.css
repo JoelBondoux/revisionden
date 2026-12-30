@@ -193,6 +193,11 @@
   font-size: var(--font-size-lg);
 }
 
+.home-next__record {
+  margin: var(--space-2) 0 0;
+  font-weight: var(--font-weight-bold);
+}
+
 .home-cta {
   display: flex;
   align-items: center;

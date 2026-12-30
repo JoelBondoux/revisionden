@@ -9,7 +9,13 @@
  */
 import { Hono } from 'hono';
 import { and, desc, eq, inArray, sql } from 'drizzle-orm';
-import { buildTopicMap, localDate, type CardsDue, type TopicMap } from '@revisionden/core';
+import {
+  buildTopicMap,
+  localDate,
+  welcomeBack,
+  type CardsDue,
+  type TopicMap,
+} from '@revisionden/core';
 import { attempts, items, mastery, topics } from '@revisionden/db';
 import type { AppEnv } from '../context';
 import { ApiError } from '../errors';
@@ -17,6 +23,7 @@ import { todaysCards } from '../learning/card-limit';
 import { flashcardStore } from '../learning/flashcard-store';
 import { lessonReadyItem, servableItem } from '../learning/items';
 import { getProgress } from '../learning/progress';
+import { startingTestDone } from '../learning/starting-test-done';
 import type { LearnDeps } from './learn';
 import { pickableFor } from '../learning/tier-filter';
 import { courseAllowedTopic, studentCourse } from '../learning/course-view';
@@ -138,7 +145,17 @@ export function studentMapRoutes({ db, clock, config, mathsEngine }: LearnDeps) 
         streakDays: progress.streak.current,
       },
     });
-    return c.json(body);
+    const back = welcomeBack({
+      lastDay: latest ? localDate(latest.at) : null,
+      today,
+      topics: body.units.flatMap((u) => u.topics),
+      bestStreak: progress.streak.best,
+    });
+    return c.json({
+      ...body,
+      ...(back ? { welcomeBack: back } : {}),
+      startingTestDone: await startingTestDone(db, studentId, subjectId),
+    } satisfies TopicMap);
   });
 
   app.get('/cards/due', async (c) => {
