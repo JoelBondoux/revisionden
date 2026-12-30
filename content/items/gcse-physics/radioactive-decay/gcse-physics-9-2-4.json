@@ -45,7 +45,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-30T00:59:34Z",
+          "at": "2026-12-30T11:06:25Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
         }
       ]
@@ -58,7 +58,7 @@
     "difficulty": 2,
     "learning_point": "gcse-physics-9-2-4-lp-half-life-and-randomness",
     "expected_seconds": 90,
-    "prompt": "The half-life of an isotope is 5 days. A sample contains 8 000 000 nuclei of this isotope. About how many of these nuclei have not decayed after 10 days?",
+    "prompt": "The half-life of an isotope is 5 days. A sample contains 8 000 000 nuclei of this isotope. About how many of these nuclei have not decayed after 10 days? Give your answer as an ordinary number.",
     "answer": {
       "value": "2000000"
     },
@@ -98,7 +98,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-30T00:59:34Z",
+          "at": "2026-12-30T11:06:25Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
         },
         {
@@ -106,7 +106,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-30T00:59:34Z",
+          "at": "2026-12-30T11:06:25Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         }
       ]
@@ -178,7 +178,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-30T00:59:34Z",
+          "at": "2026-12-30T11:06:25Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
         }
       ]
@@ -194,7 +194,7 @@
     "prompt": "Decay is random, so why does about half of a large sample decay in each half-life?",
     "options": [
       "The nuclei decay in a fixed order, one after another.",
-      "There are very many nuclei, each with the same chance of decaying.",
+      "There are a huge number of nuclei, each with the same chance of decaying.",
       "Each nucleus slowly loses half of its mass during one half-life.",
       "The nuclei that decay first make all of the others decay as well."
     ],
@@ -230,7 +230,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-30T00:59:34Z",
+          "at": "2026-12-30T11:06:25Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
         }
       ]

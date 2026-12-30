@@ -62,7 +62,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-30T00:59:34Z",
+          "at": "2026-12-30T11:06:25Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
         }
       ]
@@ -114,7 +114,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-30T00:59:34Z",
+          "at": "2026-12-30T11:06:25Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
         }
       ]
@@ -166,7 +166,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-30T00:59:34Z",
+          "at": "2026-12-30T11:06:25Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
         }
       ]
@@ -182,6 +182,7 @@
     "prompt": "An unstable nucleus emits one neutron and nothing else. What happens to the charge of the nucleus?",
     "answer": {
       "accepted": [
+        "stays the same",
         "the same",
         "it is the same",
         "it's the same",
@@ -194,7 +195,8 @@
         "it is constant",
         "it's constant",
         "it’s constant",
-        "stays the same",
+        "doesn't change",
+        "doesn’t change",
         "stay the same",
         "it stays the same",
         "no change",
@@ -238,7 +240,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-30T00:59:34Z",
+          "at": "2026-12-30T11:06:25Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
         }
       ]
