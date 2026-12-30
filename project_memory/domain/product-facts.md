@@ -651,8 +651,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `gcse-physics-result-gas-volume-and-pressure`, `gcse-physics-result-doing-work-on-a-gas`. The quote
   checker still has to be run on them.
 - GCSE Physics models of the atom (S8, 2026-12-30): 14 draft items in
-  `content/items/gcse-physics/models-of-the-atom/` on DfE-P9.1.1 (3), 9.1.2 (3), 9.1.3 (4), 9.1.5 (4),
-  awaiting the owner's approval. They rest on three more definition results, also awaiting approval:
+  `content/items/gcse-physics/models-of-the-atom/` on DfE-P9.1.1 (3), 9.1.2 (3), 9.1.3 (4), 9.1.5 (4). The owner approved all 14 and the three definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run:
   `gcse-physics-result-sizes-of-atoms`, `gcse-physics-result-atomic-models`,
   `gcse-physics-result-representing-isotopes`. The quote checker still has to be run on them.
 - GCSE Physics models of the atom (S8, 2026-12-30): 14 draft items in

@@ -404,7 +404,7 @@ DfE-P9.1.1 (3), 9.1.2 (3), 9.1.3 (4), 9.1.5 (4). They cover topics that had no u
 
 - **Three new definition results** (decision 0008), because the DfE names these ideas (page 43) but does not
   state them: `gcse-physics-result-sizes-of-atoms`, `gcse-physics-result-atomic-models`,
-  `gcse-physics-result-representing-isotopes`. All are drafts until the owner approves the exact words.
+  `gcse-physics-result-representing-isotopes`. The owner approved all 14 questions and the exact words of the three definitions on 2026-12-30; the definitions stay drafts until the quote check has been run.
   Eleven of the 14 questions rest on them. The DfE line itself states the answers on 9.1.1. No question
   needs a drawing.
 - Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
