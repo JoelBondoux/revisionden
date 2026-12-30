@@ -363,8 +363,7 @@ DfE-P6.4.2 (3), 6.4.3 (4), 6.5.1 (4, separate Physics only), 6.5.2 (4, separate 
 
 - **Three new definition results** (decision 0008), because the DfE names these ideas (page 42) but does not
   state them: `gcse-physics-result-induced-potential-difference`,
-  `gcse-physics-result-alternators-and-dynamos`, `gcse-physics-result-microphones-and-loudspeakers`. All are
-  drafts until the owner approves the exact words. All 11 questions rest on them. No question needs a
+  `gcse-physics-result-alternators-and-dynamos`, `gcse-physics-result-microphones-and-loudspeakers`. The owner approved all 11 questions and the exact words of the three definitions on 2026-12-30; the definitions stay drafts until the quote check has been run. All 11 questions rest on them. No question needs a
   drawing.
 - Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
   quote checker itself has **not** been run on these items or definitions: the session could not reach the

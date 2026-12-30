@@ -638,8 +638,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   run on them.
 - GCSE Physics induction and sound devices (S8, 2026-12-30): 11 draft items in
   `content/items/gcse-physics/induction-and-sound-devices/` on DfE-P7.3.1 (7, Higher and separate Physics
-  only), 7.4.1 (4, Higher and separate Physics only), awaiting the owner's approval. They rest on three more
-  definition results, also awaiting approval: `gcse-physics-result-induced-potential-difference`,
+  only), 7.4.1 (4, Higher and separate Physics only). The owner approved all 11 and the three definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run: `gcse-physics-result-induced-potential-difference`,
   `gcse-physics-result-alternators-and-dynamos`, `gcse-physics-result-microphones-and-loudspeakers`. The
   quote checker still has to be run on them.
 - GCSE Physics squared-term questions (S8, 2026-12-15): equations of the form y = 0.5 × a × b²
