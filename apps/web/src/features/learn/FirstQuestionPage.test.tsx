@@ -1,5 +1,6 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { balance } from '@revisionden/core';
 import { http, HttpResponse } from 'msw';
 import { server } from '../../mocks/server';
 import { renderRoute } from '../../test/render';
@@ -69,4 +70,64 @@ it('a quick mission is at most three questions, with no warm-up check first', as
   lesson(demoItems.slice(0, 5));
   renderRoute('/learn/topic/demo-topic-a?quick=1');
   expect(await screen.findByText(/1 of 3/)).toBeInTheDocument();
+});
+
+/** The unmarked balance steps some lessons open with: no question to answer on their own. */
+const prelude = balance.BALANCE_SOURCES.map((source, n) => ({
+  id: `00000000-0000-4000-8000-00000000080${n}`,
+  topicId: demoItems[0]!.topicId,
+  topicTitle: demoItems[0]!.topicTitle,
+  draft: true,
+  type: 'balance',
+  prompt: 'Demo balance step',
+  source,
+}));
+
+it('a quick mission is of questions, not the unmarked steps a lesson may open with', async () => {
+  lesson([...prelude, ...demoItems.slice(0, 5)]);
+  renderRoute('/learn/topic/demo-topic-a?quick=1');
+  expect(await screen.findByText(/1 of 3/)).toBeInTheDocument();
+});
+
+it('the first question is a real one, not an unmarked step', async () => {
+  newStudent();
+  lesson([...prelude, demoItems[1], demoItems[0]]);
+  renderRoute('/welcome/start');
+  await userEvent.click(await screen.findByRole('button', { name: "Let's try one" }));
+  expect(await screen.findByRole('radio', { name: 'Option B' })).toBeInTheDocument();
+});
+
+it('a wrong first answer still ends at Home: one question was the promise', async () => {
+  newStudent();
+  lesson([demoItems[0]]);
+  server.use(
+    http.post('*/v1/student/learn/attempts', () =>
+      HttpResponse.json({
+        id: demoItems[0]!.id,
+        itemId: demoItems[0]!.id,
+        correct: false,
+        score: 0,
+        xpEarned: 0,
+        createdAt: '2026-11-24T10:00:00.000Z',
+        flashcardAdded: true,
+        feedback: { correctAnswer: 'Option B' },
+        progress: {
+          xpToday: 0,
+          totalXp: 0,
+          dailyGoalXp: 50,
+          goalMet: false,
+          streak: { current: 0, best: 0, skipDays: 0 },
+        },
+        newlyEarned: [],
+        similar: demoItems[1],
+        confidence: demoItems[2],
+      }),
+    ),
+  );
+  renderRoute('/welcome/start');
+  await userEvent.click(await screen.findByRole('button', { name: "Let's try one" }));
+  await userEvent.click(await screen.findByRole('radio', { name: 'Option A' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+  await userEvent.click(await screen.findByRole('button', { name: 'Finish' }));
+  expect(await home()).toBeInTheDocument();
 });
