@@ -42,6 +42,8 @@ const RIGHT: Record<string, string[]> = {
     'Anti-clockwise',
     'counterclockwise',
     'it turns anticlockwise',
+    'anti clockwise',
+    'it turns anti clockwise',
   ],
 };
 const WRONG: Record<string, string[]> = {

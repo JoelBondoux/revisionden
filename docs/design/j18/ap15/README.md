@@ -26,7 +26,8 @@ stated, indexed to 128 colours.
 
 ## Two proposed puzzle types, for the owner to see first
 
-Still pictures only: nothing here is built. Each is the real app at 390 × 844 (Doodle Diary,
+Still pictures only: nothing here is built. (The frequency tree was built later: see
+[AP17](../ap17/README.md).) Each is the real app at 390 × 844 (Doodle Diary,
 light) with the puzzle card replaced by a static mock-up in the app's own styles, using a real
 draft item's own words and numbers.
 

@@ -53,7 +53,10 @@ def test_each_template_cites_its_leaf_by_location_and_quotes_the_dfe_content(tem
         [ocr] = template.citations
         assert ocr["source_type"] == "location" and "quote" not in ocr
         return
-    ocr, dfe = template.citations
+    ocr, dfe, *extra = template.citations
+    # A declared fact's own source (lead 2026-12-16) may follow: OCR, location only, an appendix.
+    assert all(c["source_type"] == "location" and "quote" not in c and "ocr.org.uk" in c["url"]
+               and "Appendix" in c["location"] for c in extra), extra
     same = {k: v for k, v in leaf_citation.items() if k != "supports"}
     assert {k: v for k, v in ocr.items() if k != "supports"} == same
     assert ocr["source_type"] == "location" and "quote" not in ocr
@@ -215,7 +218,7 @@ RULE_TEMPLATES = {
     "lmc-missing-input",
     # 2.2.1 (a)
     "for-loop-total", "while-loop-count", "if-elseif-branch", "nested-loop-count", "do-until-loop",
-    "digit-sum", "array-maximum",
+    "digit-sum", "array-maximum", "loop-line-count", "branch-boundary",
     # 2.2.1 (b)
     "recursive-function", "recursive-countdown", "recursion-call-count", "recursion-missing-base",
     "recursion-never-stops", "recursion-waiting-calls", "recursion-unwind",
@@ -439,6 +442,10 @@ LOOK_ALIKE = {
     "cs-floating-point": {"floating-point-to-denary", "denary-to-floating-point",
                           "normalise-floating-point", "floating-point-addition",
                           "floating-point-subtraction"},
+
+    # 2.2.1 (a)
+    "cs-loop-line-count": {"loop-line-count"},
+    "cs-branch-boundary": {"branch-boundary"},
 
     # 2.2.1 (a), 2.2.1 (b), 2.2.1 (d)
     "cs-trace-print": {"for-loop-total", "while-loop-count", "nested-loop-count", "do-until-loop",
