@@ -8,7 +8,7 @@ import { BugButtonProvider, useBugButtonVisible } from '../features/feedback/bug
 import { RewardNotices } from '../features/feedback/RewardNotices';
 import { MuteButton } from '../features/sound';
 import { PipHomeButton, usePipSubject } from '../features/juice/pip';
-import { useLessonShowsPip } from '../features/juice/pip/lessonPip';
+import { useLessonShowsPip } from '../features/juice/pip/lessonPipRow';
 import { OfflineBanner } from '../pwa/OfflineBanner';
 import { useStudent } from '../session/StudentContext';
 import { PublicHeader } from './PublicHeader';

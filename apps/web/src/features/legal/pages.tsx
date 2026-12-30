@@ -4,7 +4,7 @@ import { BackIcon, DocumentIcon } from '../../components/icons';
 import { ButtonTile, ButtonTiles, LinkButton } from '../../components/links';
 import { NotFoundPage } from '../../pages/NotFoundPage';
 import { FriendlyNotice } from './FriendlyNotice';
-import { parseFriendlyNotice } from './friendlyNotice';
+import { parseFriendlyNotice } from './parseFriendlyNotice';
 import { Markdown } from './Markdown';
 import { usePolicyLibrary } from './PolicyLibraryContext';
 import './legal.css';

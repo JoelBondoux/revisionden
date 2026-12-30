@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Pip } from '../../components/Pip';
 import { Markdown } from './Markdown';
 import { NoticeIcon } from './NoticeIcon';
-import type { FriendlyNoticeContent } from './friendlyNotice';
+import type { FriendlyNoticeContent } from './parseFriendlyNotice';
 import './friendlyNotice.css';
 
 const reducedMotion = () =>

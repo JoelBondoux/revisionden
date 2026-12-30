@@ -431,7 +431,7 @@ raised card with secondary text and a dashed edge (J22, `e2e/tests/lesson.spec.t
   200% text nothing scrolls sideways (it used to push the page 120 px; `e2e/tests/lesson.spec.ts`).
 - **One compact header (J14b).** The lesson shows Pip v3 in its own header row with the way out
   (×), the progress bar and the XP; while it does, the layout leaves out its separate Pip row
-  (`lessonPip.ts`; that row stays for a lesson's loading, error, empty and finished screens, so there
+  (`lessonPipRow.ts`; that row stays for a lesson's loading, error, empty and finished screens, so there
   is always a way Home: only the header's `LessonPip` claims him, J14c). The lesson screens are one
   list, `LESSON_PATHS` in `layout/lessonRoutes.ts`, shared by the routes and the layout, so command
   words gets the avatar too. The older speech-bubble Pip (`PipSays`) is gone: Pip's line is a speech bubble pointing up

@@ -3,7 +3,7 @@ import { DocumentIcon } from '../../components/icons';
 import { LinkButton } from '../../components/links';
 import { Button } from '../../components/Button';
 import { FriendlyNotice } from './FriendlyNotice';
-import { parseFriendlyNotice } from './friendlyNotice';
+import { parseFriendlyNotice } from './parseFriendlyNotice';
 import { usePolicyLibrary } from './PolicyLibraryContext';
 import { defaultPolicyLibrary } from './policyFiles';
 import './legal.css';
