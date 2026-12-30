@@ -654,32 +654,15 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `content/items/gcse-physics/models-of-the-atom/` on DfE-P9.1.1 (3), 9.1.2 (3), 9.1.3 (4), 9.1.5 (4). The owner approved all 14 and the three definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run:
   `gcse-physics-result-sizes-of-atoms`, `gcse-physics-result-atomic-models`,
   `gcse-physics-result-representing-isotopes`. The quote checker still has to be run on them.
-- GCSE Physics models of the atom (S8, 2026-12-30): 14 draft items in
-  `content/items/gcse-physics/models-of-the-atom/` on DfE-P9.1.1 (3), 9.1.2 (3), 9.1.3 (4), 9.1.5 (4),
-  awaiting the owner's approval. They rest on three more definition results, also awaiting approval:
-  `gcse-physics-result-sizes-of-atoms`, `gcse-physics-result-atomic-models`,
-  `gcse-physics-result-representing-isotopes`. The quote checker still has to be run on them.
 - GCSE Physics radioactive decay (S8, 2026-12-30): 18 draft items in
   `content/items/gcse-physics/radioactive-decay/` on DfE-P9.2.1 (3), 9.2.2 (4), 9.2.3 (3), 9.5.1 (4), 9.2.4
   (4). The owner approved all 18 and the four definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run:
   `gcse-physics-result-electrons-and-radiation`, `gcse-physics-result-nuclear-emissions`,
   `gcse-physics-result-balancing-decay-equations`, `gcse-physics-result-half-life-and-randomness`. The quote
   checker still has to be run on them.
-- GCSE Physics radioactive decay (S8, 2026-12-30): 18 draft items in
-  `content/items/gcse-physics/radioactive-decay/` on DfE-P9.2.1 (3), 9.2.2 (4), 9.2.3 (3), 9.2.4 (4), 9.5.1
-  (4), awaiting the owner's approval. They rest on four more definition results, also awaiting approval:
-  `gcse-physics-result-electrons-and-radiation`, `gcse-physics-result-nuclear-emissions`,
-  `gcse-physics-result-balancing-decay-equations`, `gcse-physics-result-half-life-and-randomness`. The quote
-  checker still has to be run on them.
 - GCSE Physics uses of radiation, fission and fusion (S8, 2026-12-30): 14 draft items in
   `content/items/gcse-physics/uses-of-radiation-fission-and-fusion/` on DfE-P9.3.1 (3), 9.3.2 (3), 9.4.1
   (4), 9.4.2 (4). The owner approved all 14 and the four definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run: `gcse-physics-result-half-life-and-hazard`, `gcse-physics-result-radiation-in-medicine`,
-  `gcse-physics-result-nuclear-fission`, `gcse-physics-result-nuclear-fusion`. The quote checker still has
-  to be run on them.
-- GCSE Physics uses of radiation, fission and fusion (S8, 2026-12-30): 14 draft items in
-  `content/items/gcse-physics/uses-of-radiation-fission-and-fusion/` on DfE-P9.3.1 (3), 9.3.2 (3), 9.4.1
-  (4), 9.4.2 (4), awaiting the owner's approval. They rest on four more definition results, also awaiting
-  approval: `gcse-physics-result-half-life-and-hazard`, `gcse-physics-result-radiation-in-medicine`,
   `gcse-physics-result-nuclear-fission`, `gcse-physics-result-nuclear-fusion`. The quote checker still has
   to be run on them.
 - GCSE Physics squared-term questions (S8, 2026-12-15): equations of the form y = 0.5 × a × b²
