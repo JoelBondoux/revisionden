@@ -1,0 +1,314 @@
+[
+  {
+    "id": "gcse-biology-4-1-6-0101",
+    "topic": "gcse-biology-4-1-6",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-4-1-6-lp-investigating-the-brain",
+    "expected_seconds": 45,
+    "prompt": "Why is it harder to investigate a living person’s brain than the skin on their arm?",
+    "options": [
+      "It has no blood supply that can be studied.",
+      "It is made up of only one type of cell.",
+      "It is delicate and is enclosed in the skull.",
+      "It is active only when a person is awake."
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "Think about what surrounds and protects the brain.",
+    "explanation": "The brain is complex and delicate, and it is protected by the skull. This makes it hard to reach and easy to harm.",
+    "relies_on_facts": ["gcse-biology-fact-4-1-6-001"],
+    "source_ref": "DfE GCSE biology subject content DfE-B4.1.6",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Coordination and control (page 14)",
+        "quote": "explain some of the difficulties of investigating brain function",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-4-1-6-001": "dc741ffa0c5af764380c12a0da894c55938ffa2a4d569ba4f2382f31a511c416"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T20:14:49Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T20:15:38Z",
+          "notes": "citation 1: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T23:34:15.724Z",
+          "notes": "Owner approval in the lead session, 2026-12-29, of all 15 questions shown in full, with their answers, hints and explanations. Wording unchanged since."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-4-1-6-0102",
+    "topic": "gcse-biology-4-1-6",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-4-1-6-lp-investigating-the-brain",
+    "expected_seconds": 60,
+    "prompt": "A scientist wants to see which areas of the brain are active while healthy volunteers read. The scientist does not want to open the skull, pass electricity into the brain or inject anything radioactive. Which type of scan could be used?",
+    "answer": {
+      "accepted": [
+        "MRI",
+        "the MRI",
+        "it is MRI",
+        "it's MRI",
+        "it’s MRI",
+        "its MRI",
+        "MRI scan",
+        "the MRI scan",
+        "it is MRI scan",
+        "it's MRI scan",
+        "it’s MRI scan",
+        "its MRI scan",
+        "MRI scans",
+        "the MRI scans",
+        "it is MRI scans",
+        "it's MRI scans",
+        "it’s MRI scans",
+        "its MRI scans",
+        "MRI scanning",
+        "the MRI scanning",
+        "it is MRI scanning",
+        "it's MRI scanning",
+        "it’s MRI scanning",
+        "its MRI scanning",
+        "MRI scanner",
+        "the MRI scanner",
+        "it is MRI scanner",
+        "it's MRI scanner",
+        "it’s MRI scanner",
+        "its MRI scanner",
+        "functional MRI",
+        "the functional MRI",
+        "it is functional MRI",
+        "it's functional MRI",
+        "it’s functional MRI",
+        "its functional MRI",
+        "functional MRI scan",
+        "the functional MRI scan",
+        "it is functional MRI scan",
+        "it's functional MRI scan",
+        "it’s functional MRI scan",
+        "its functional MRI scan",
+        "fMRI",
+        "the fMRI",
+        "it is fMRI",
+        "it's fMRI",
+        "it’s fMRI",
+        "its fMRI",
+        "fMRI scan",
+        "the fMRI scan",
+        "it is fMRI scan",
+        "it's fMRI scan",
+        "it’s fMRI scan",
+        "its fMRI scan",
+        "fMRI scans",
+        "the fMRI scans",
+        "it is fMRI scans",
+        "it's fMRI scans",
+        "it’s fMRI scans",
+        "its fMRI scans",
+        "magnetic resonance imaging",
+        "the magnetic resonance imaging",
+        "it is magnetic resonance imaging",
+        "it's magnetic resonance imaging",
+        "it’s magnetic resonance imaging",
+        "its magnetic resonance imaging",
+        "functional magnetic resonance imaging",
+        "the functional magnetic resonance imaging",
+        "it is functional magnetic resonance imaging",
+        "it's functional magnetic resonance imaging",
+        "it’s functional magnetic resonance imaging",
+        "its functional magnetic resonance imaging",
+        "magnetic resonance imaging scan",
+        "the magnetic resonance imaging scan",
+        "it is magnetic resonance imaging scan",
+        "it's magnetic resonance imaging scan",
+        "it’s magnetic resonance imaging scan",
+        "its magnetic resonance imaging scan",
+        "an MRI scan",
+        "an MRI",
+        "an MRI scanner",
+        "an fMRI scan",
+        "it is an MRI scan",
+        "it's an MRI scan",
+        "M.R.I.",
+        "MRI brain scan",
+        "MRI scans of the brain",
+        "a MRI",
+        "a MRI scan",
+        "a functional MRI",
+        "a functional MRI scan",
+        "functional MRI scans",
+        "a fMRI scan",
+        "MRI scan of the brain",
+        "an MRI scan of the brain",
+        "MRI imaging",
+        "an MRI scan could be used",
+        "MRI could be used",
+        "MRI scans could be used",
+        "magnetic resonance imaging (MRI)",
+        "MRI (magnetic resonance imaging)",
+        "magnetic resonance imaging scans",
+        "a magnetic resonance imaging scan",
+        "a functional magnetic resonance imaging scan"
+      ]
+    },
+    "marks": 1,
+    "hint": "Its name is usually shortened to three letters.",
+    "explanation": "Some MRI scans, called functional MRI, can show which areas of the brain are active without opening the skull. Like every method of studying the brain, MRI has limits.",
+    "relies_on_facts": ["gcse-biology-fact-4-1-6-002"],
+    "source_ref": "DfE GCSE biology subject content DfE-B4.1.6",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Coordination and control (page 14)",
+        "quote": "explain some of the difficulties of investigating brain function",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-4-1-6-002": "5e3176743711b1efaffd744c1551b8e1f31f71952bdea4066639fdf2e298641d"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T20:14:49Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T20:15:40Z",
+          "notes": "citation 1: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T23:34:15.724Z",
+          "notes": "Owner approval in the lead session, 2026-12-29, of all 15 questions shown in full, with their answers, hints and explanations. Wording unchanged since."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-4-1-6-0103",
+    "topic": "gcse-biology-4-1-6",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-4-1-6-lp-investigating-the-brain",
+    "expected_seconds": 60,
+    "prompt": "After an accident damages one area of the brain, a person can no longer form new memories. What is the best conclusion from this one case?",
+    "options": [
+      "The damaged area is the only one used for memory.",
+      "The damaged area controls everything the brain does.",
+      "Memory does not depend on the brain in any way.",
+      "The damaged area is likely to be involved in memory."
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "What does the evidence suggest, without claiming too much?",
+    "explanation": "Losing an ability after damage suggests that the damaged area is involved in it. One case cannot show that no other area is involved, which is one limit of studying brain damage.",
+    "relies_on_facts": ["gcse-biology-fact-4-1-6-002"],
+    "source_ref": "DfE GCSE biology subject content DfE-B4.1.6",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Coordination and control (page 14)",
+        "quote": "explain some of the difficulties of investigating brain function",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-4-1-6-002": "5e3176743711b1efaffd744c1551b8e1f31f71952bdea4066639fdf2e298641d"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T20:14:49Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T20:15:41Z",
+          "notes": "citation 1: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T23:34:15.724Z",
+          "notes": "Owner approval in the lead session, 2026-12-29, of all 15 questions shown in full, with their answers, hints and explanations. Wording unchanged since."
+        }
+      ]
+    }
+  }
+]
