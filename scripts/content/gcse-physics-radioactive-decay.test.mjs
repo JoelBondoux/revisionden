@@ -175,7 +175,7 @@ const KEYS = {
   'gcse-physics-9-2-2-0101': [1, 'beta'],
   'gcse-physics-9-2-2-0102': [1, 'Two protons and two neutrons'],
   'gcse-physics-9-2-2-0103': [1, 'Neither the mass number nor the atomic number changes.'],
-  'gcse-physics-9-2-2-0104': [1, 'the same'],
+  'gcse-physics-9-2-2-0104': [1, 'stays the same'],
   'gcse-physics-9-2-3-0101': [1, 'helium'],
   'gcse-physics-9-2-3-0102': [1, 'Nitrogen-14, with an atomic number of 7'],
   'gcse-physics-9-2-3-0103': [1, 'alpha'],
@@ -184,7 +184,7 @@ const KEYS = {
   'gcse-physics-9-2-4-0103': [1, 'the same'],
   'gcse-physics-9-2-4-0104': [
     1,
-    'There are very many nuclei, each with the same chance of decaying.',
+    'There are a huge number of nuclei, each with the same chance of decaying.',
   ],
   'gcse-physics-9-5-1-0101': [2, '222'],
   'gcse-physics-9-5-1-0102': [2, '39'],
@@ -236,13 +236,13 @@ const WORDING = {
   'gcse-physics-9-2-3-0102': '33f7b95c6869',
   'gcse-physics-9-2-3-0103': '57aed84dc46d',
   'gcse-physics-9-2-4-0101': '3905e41fcb0d',
-  'gcse-physics-9-2-4-0102': '06dc256f9f27',
+  'gcse-physics-9-2-4-0102': '4c791756eb68',
   'gcse-physics-9-2-4-0103': '1455e20f2e8e',
-  'gcse-physics-9-2-4-0104': 'b9a7dcede0dc',
+  'gcse-physics-9-2-4-0104': '9f24bb5b1dff',
   'gcse-physics-9-5-1-0101': '2732de86c3f9',
   'gcse-physics-9-5-1-0102': '2da275ecbff8',
   'gcse-physics-9-5-1-0103': 'b3ec323bd7f2',
-  'gcse-physics-9-5-1-0104': '4b0e513fa5ff',
+  'gcse-physics-9-5-1-0104': '98ce033ccc4e',
 };
 
 test('every physics radioactive decay question keeps its agreed wording and mark scheme', () => {

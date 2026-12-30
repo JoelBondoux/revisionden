@@ -20,14 +20,19 @@ const answerOf = (id: string): unknown => {
 
 const RIGHT: Record<string, string[]> = {
   'gcse-physics-4-2-1-0101': ['reflected', 'it was reflected', 'Reflected', 'reflection'],
-  'gcse-physics-4-2-2-0101': ['eardrum', 'the eardrum', 'ear drum', 'Eardrum'],
-  'gcse-physics-4-2-3-0102': ['P-waves', 'P waves', 'P', 'p-wave', 'the P waves'],
+  'gcse-physics-4-2-2-0101': ['eardrum', 'the eardrum', 'ear drum', 'Eardrum', 'the ear drum'],
+  'gcse-physics-4-2-3-0102': ['P-waves', 'P waves', 'P', 'p-wave', 'the P waves', 'P wave'],
   'gcse-physics-4-3-2-0101': [
     'stays the same',
     'it stays the same',
     'no change',
     'nothing',
     'Unchanged',
+    'does not change',
+    'it does not change',
+    "doesn't change",
+    "it doesn't change",
+    'doesn’t change',
   ],
 };
 const WRONG: Record<string, string[]> = {
