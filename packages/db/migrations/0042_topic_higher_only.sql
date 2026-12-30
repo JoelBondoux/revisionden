@@ -1,0 +1,1 @@
+ALTER TABLE "topics" ADD COLUMN "higher_only" boolean DEFAULT false NOT NULL;
