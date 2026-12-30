@@ -164,7 +164,7 @@ const KEYS = {
   'gcse-physics-4-2-3-0102': [1, 'P-waves'],
   'gcse-physics-4-2-3-0103': [1, 'Part of the core is liquid.'],
   'gcse-physics-4-2-3-0104': [1, 'It is partly reflected back to the detector.'],
-  'gcse-physics-4-3-2-0101': [1, 'the same'],
+  'gcse-physics-4-3-2-0101': [1, 'stays the same'],
   'gcse-physics-4-3-2-0102': [3, '3'],
   'gcse-physics-4-3-2-0103': [1, 'It becomes four times as long.'],
 };
