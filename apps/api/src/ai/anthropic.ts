@@ -1,5 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk';
-import { AiProviderError, isRetryableStatus, type AiProvider } from './types';
+import { AiProviderError, isRetryableStatus, type AiProvider, type AiRequest } from './types';
 
 export interface AnthropicProviderOptions {
   apiKey: string;
@@ -9,6 +9,18 @@ export interface AnthropicProviderOptions {
   gatewayToken?: string;
   fetch?: typeof globalThis.fetch;
 }
+
+/** The picture goes before the text, as Anthropic advises. */
+const contentOf = ({ user, image }: AiRequest): Anthropic.MessageParam['content'] =>
+  image
+    ? [
+        {
+          type: 'image',
+          source: { type: 'base64', media_type: image.mediaType, data: image.data },
+        },
+        { type: 'text', text: user },
+      ]
+    : user;
 
 /**
  * Claude through Cloudflare AI Gateway, using the official SDK. Retries are done by our
@@ -37,7 +49,7 @@ export function createAnthropicProvider(options: AnthropicProviderOptions): AiPr
           model: request.model,
           max_tokens: request.maxTokens,
           system: request.system,
-          messages: [{ role: 'user', content: request.user }],
+          messages: [{ role: 'user', content: contentOf(request) }],
           output_config: {
             effort: 'low',
             format: { type: 'json_schema', schema: request.jsonSchema },

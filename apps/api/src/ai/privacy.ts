@@ -40,6 +40,14 @@ function nicknamePattern(nickname: string): RegExp {
   return new RegExp(`(?<![A-Za-z0-9_])_*${words.join(NICKNAME_GAP)}_*(?![A-Za-z0-9_])`, 'i');
 }
 
+/** Which contact details (an email address, a UK mobile number) `body` holds. */
+export function findContactDetails(body: string): string[] {
+  const found: string[] = [];
+  if (EMAIL.test(body)) found.push('email');
+  if (PHONE.test(body)) found.push('phone');
+  return found;
+}
+
 /** Names of the personal-data fields found in `body` (empty when it is clean). */
 export function findPersonalData(body: string, profile: StudentProfile): string[] {
   const found: string[] = [];
@@ -49,7 +57,5 @@ export function findPersonalData(body: string, profile: StudentProfile): string[
     if (pattern.test(body)) found.push(field);
   }
   if (new RegExp(`\\byear\\s*${profile.yearGroup}\\b`, 'i').test(body)) found.push('yearGroup');
-  if (EMAIL.test(body)) found.push('email');
-  if (PHONE.test(body)) found.push('phone');
-  return found;
+  return [...found, ...findContactDetails(body)];
 }

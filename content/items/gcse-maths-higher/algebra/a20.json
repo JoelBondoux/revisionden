@@ -657,6 +657,14 @@
           "tool_version": "not stated (model setting: Auto)",
           "at": "2026-12-30T12:52:03Z",
           "notes": "reviewer unstable — individual review: 1 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): unsupported_claim (question): The question requires evaluating a function at a specified input. The quoted source addresses finding approximate solutions to equations numerically using iteration, but does not explicitly state function evaluation or substitution into function notation. The Pearson specification is cited by location only and cannot provide quoted support for this claim.; accepted without a quote (explanation): The additional conclusion about a solution between 2 and 3 is mathematically correct, but it is not supported by the quoted source. The source discusses numerical iteration without stating the continuity and sign-change principle needed to justify the existence of a root in the interval. However, because this claim occurs only in the explanation, it does not require quoted-source support under the review rules.; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T13:18:08Z",
+          "notes": "The product owner was shown the question in full, with its answer, hint, explanation and check results, and approved it on 2026-12-30. This accepts the DfE quote on iteration as the source, which one of two AI reviews had questioned."
         }
       ]
     }

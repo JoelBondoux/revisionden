@@ -12,7 +12,8 @@ import { DailyLimitPanel } from './DailyLimit';
 import { ParentRewardsCard } from './ParentRewardsCard';
 import { TargetGradesPanel } from './TargetGrades';
 import { WorthALookCard } from './WorthALook';
-import { formatMinutes, signedNote } from './format';
+import { ButtonLink } from '../../components';
+import { formatMinutes, longDate, signedNote } from './format';
 import { NotSetUp, Tile } from './Tile';
 import { useStatsApi, type Child } from './statsApi';
 import './stats.css';
@@ -288,14 +289,25 @@ function DashboardView({
 
       <Card title="School report effort">
         {data.effortScores ? (
-          <ul className="stats-list">
-            {data.effortScores.scores.map((s) => (
-              <li key={s.label}>{`${s.label}: ${s.value} (${s.scale})`}</li>
-            ))}
-          </ul>
+          <>
+            <p className="secondary-text">{`From the report of ${longDate(data.effortScores.date)}`}</p>
+            <ul className="stats-list">
+              {data.effortScores.scores.map((s) => (
+                <li key={s.label}>{`${s.label}: ${s.value}${s.scale && ` (${s.scale})`}`}</li>
+              ))}
+            </ul>
+          </>
         ) : (
-          <NotSetUp text="Adding school reports is coming in a later update." />
+          <NotSetUp text="No effort scores yet." />
         )}
+        <ButtonLink
+          to={`/parent/school-report/${encodeURIComponent(data.student.id)}`}
+          state={{ nickname: data.student.nickname }}
+          variant="secondary"
+          block
+        >
+          School reports
+        </ButtonLink>
       </Card>
 
       <ParentRewardsCard key={data.student.id} studentId={data.student.id} />

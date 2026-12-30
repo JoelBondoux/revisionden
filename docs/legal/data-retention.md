@@ -1,6 +1,6 @@
 # How long we keep data
 
-Version: 1.12
+Version: 1.13
 Effective date: {{EFFECTIVE_DATE}}
 
 ## In plain English
@@ -71,7 +71,9 @@ the family account for 12 months (section 3).
 | Record of a request you emailed us to export or delete your data (what, when, when handled)          | 2 years after we received it, so we can show we handled it on time                                                  | Deleted automatically by a scheduled clean-up                                                                                     |
 | Complaints and their messages                                                                        | 12 months after the complaint is resolved                                                                           | Deleted automatically by a scheduled clean-up, or with the family account                                                         |
 | A student's request asking their parents to raise something (topic and optional note)                | Until a parent starts a complaint from it or dismisses it, and at most 90 days                                      | Deleted automatically, or with the student                                                                                        |
-| Uploaded photos (homework, school reports), when available                                           | Deleted as soon as the user confirms what was read, and always within 24 hours                                      | Storage rule deletes after 24 hours (feature not built yet)                                                                       |
+| Photos of school reports                                                                             | Not stored by us: held only while the grades are read                                                               | Not applicable                                                                                                                    |
+| School report dates, grades, targets and effort scores a parent saved                                | Until a parent removes the report, or the child's profile or the family is deleted                                  | "Remove" on the School report page, or with the child                                                                             |
+| Uploaded photos of homework, when available                                                          | Deleted as soon as the user confirms what was read, and always within 24 hours                                      | Storage rule deletes after 24 hours (feature not built yet)                                                                       |
 | Information stored on your device                                                                    | See [cookies and storage](cookies-and-storage.md)                                                                   | Clearing the browser's site data removes it                                                                                       |
 | Records held by our service providers                                                                | See [services we use](processors.md)                                                                                | Under each provider's terms                                                                                                       |
 
@@ -102,6 +104,7 @@ to keep it, and tell you if anything cannot be deleted and why.
 
 ## Changes
 
+- 1.13: Added school reports: the photo is not stored, and saved grades are kept until a parent removes them or the child is deleted.
 - 1.12: Added the short record of when a passkey was last allowed onto a new device. It is needed for 24 hours and deleted automatically within the following 24 hours.
 - 1.11: Expired link codes, invite codes and sessions stop working straight away and are deleted within 24 hours (we no longer promise 15 minutes); the clean-up runs at least once a day.
 - 1.10: A device link sent instead of a QR code lasts 24 hours (the QR code still lasts 10 minutes), and expired link codes are deleted within 20 minutes rather than 15.

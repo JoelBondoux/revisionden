@@ -263,9 +263,8 @@ formula and its assumptions. Summary of what is built:
 - Final exams are in the summer: Years 11 and 13 at the end of the current school year (which
   starts in September), Years 10 and 12 a year later, Year 9 two years later.
 - A new child has earned no rewards, so their avatar cannot use locked items.
-- The school report step (upload, same school as a sibling, skip) stores nothing yet: report
-  reading arrives in Stage 5. The parent stats dashboard says so too, with no "add" link until it
-  works (2026-12-29).
+- The school report step (upload, same school as a sibling, skip) stores nothing: it says a report
+  can be added from Parent home once set-up is done (see "School reports").
 - Implemented: `packages/core/src/onboarding.ts`, `apps/api/src/routes/onboarding.ts`,
   `apps/web/src/features/onboarding/`.
 
@@ -442,17 +441,17 @@ data.
 
 **Every place a grade is worked out or shown, and what an interest subject does there:**
 
-| Where                                                                                        | Today                              | Interest subject                                                                                                                                                                                                  |
-| -------------------------------------------------------------------------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Target grades (K8): `stats/target-grades.ts` routes, the Target grades panel, My stats       | Two targets per enrolled subject   | Not listed and cannot be set: `PUT` returns 422 `interest_subject`. Switching to interest clears both targets.                                                                                                    |
-| "On target" and "how far below" in the parent subjects table                                 | From the parent's target           | Never shown                                                                                                                                                                                                       |
-| Predicted grade: `stats/adapters.ts` `grades()`, both stats pages                            | Always null ("Not set up yet")     | Always null. When predicted grades are built, an interest subject never gets one.                                                                                                                                 |
-| Feedback levels: `core/feedback-level.ts`, moved by grade boundaries (not wired up yet)      | By target or predicted grade       | No grade boundary applies. The topic stays on the starting level (results after every question).                                                                                                                  |
-| Subjects table: mastery, change and grades on My stats, the parent dashboard and Save as PDF | One table                          | Moved to a separate **For fun** group under the table: mastery % and change only, no grade columns. Empty groups are hidden.                                                                                      |
-| Weak spots (stats)                                                                           | Every enrolled subject             | Leaves out interest subjects, which are shown only in the For fun group.                                                                                                                                          |
-| Mock and assessment results (`exams`), school report grades and effort scores                | Not entered yet                    | Never count towards a predicted grade, and are never compared with a target. The milestones "Target grade in a mock" and "Beat a target grade" cannot be earned from an interest subject, since it has no target. |
-| Starting test                                                                                | Sets first mastery. Gives no grade | Unchanged. The pupil may take one.                                                                                                                                                                                |
-| Answer standard levels (S4, levels 2 and 3)                                                  | Never shown as a grade             | Unchanged                                                                                                                                                                                                         |
+| Where                                                                                        | Today                                                      | Interest subject                                                                                                                                                                                                  |
+| -------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Target grades (K8): `stats/target-grades.ts` routes, the Target grades panel, My stats       | Two targets per enrolled subject                           | Not listed and cannot be set: `PUT` returns 422 `interest_subject`. Switching to interest clears both targets.                                                                                                    |
+| "On target" and "how far below" in the parent subjects table                                 | From the parent's target                                   | Never shown                                                                                                                                                                                                       |
+| Predicted grade: `stats/adapters.ts` `grades()`, both stats pages                            | Always null ("Not set up yet")                             | Always null. When predicted grades are built, an interest subject never gets one.                                                                                                                                 |
+| Feedback levels: `core/feedback-level.ts`, moved by grade boundaries (not wired up yet)      | By target or predicted grade                               | No grade boundary applies. The topic stays on the starting level (results after every question).                                                                                                                  |
+| Subjects table: mastery, change and grades on My stats, the parent dashboard and Save as PDF | One table                                                  | Moved to a separate **For fun** group under the table: mastery % and change only, no grade columns. Empty groups are hidden.                                                                                      |
+| Weak spots (stats)                                                                           | Every enrolled subject                                     | Leaves out interest subjects, which are shown only in the For fun group.                                                                                                                                          |
+| Mock and assessment results (`exams`), school report grades and effort scores                | School reports: a parent adds them. Mocks: not entered yet | Never count towards a predicted grade, and are never compared with a target. The milestones "Target grade in a mock" and "Beat a target grade" cannot be earned from an interest subject, since it has no target. |
+| Starting test                                                                                | Sets first mastery. Gives no grade                         | Unchanged. The pupil may take one.                                                                                                                                                                                |
+| Answer standard levels (S4, levels 2 and 3)                                                  | Never shown as a grade                                     | Unchanged                                                                                                                                                                                                         |
 
 **Things that work exactly as for study subjects:** XP, double XP, the app-wide streak, gift and
 skip days, rewards, styles, badges, milestones (other than the two target ones), the map, lessons,
@@ -1221,6 +1220,27 @@ or animation, the avatar's `react('nod' | 'hmm' | 'hop')`, placement and timing)
   rating from it (right Good, wrong Again). Plain recall cards keep Show answer and self-rating.
   A guard test checks every served card from a multiple choice question has its options.
 
+## School reports (workstream SR1, owner request 2026-12-30)
+
+- A parent adds a child's report from Parent home → **School report**
+  (`/parent/school-report/:studentId`), from a photo, a screenshot or a PDF, or by typing it in.
+  Typing is offered at every step.
+- **PDFs** are turned into a picture on the parent's device, and the PDF itself is never sent. With
+  more than one page the parent turns to the page with the grades; only that page is read, and the
+  covering starts again on each page. A PDF with a password can't be opened: the app says so.
+- **Covering comes first.** The parent cuts off the top and bottom and can black out other areas.
+  "Read the grades" works only after they tick that all names and the school are covered; changing
+  the cover clears the tick.
+- **The parent checks everything.** What AI read fills the form (date, effort scale, and subject,
+  grade now, target and effort per row) and nothing is saved until Save. A report needs a date that
+  is not in the future and at least one subject with a grade, target or effort score; at most 30.
+- The photo is never stored. Saved reports are listed newest first and can be removed ("Yes, remove /
+  Keep it"). Both parents can see, add and remove them; adding and removing shows in Family activity.
+- Reports are for parents only, are not shown to the child, and never change predicted grades or
+  target grades.
+- API: `GET`/`POST /v1/students/:id/school-reports`, `DELETE …/school-reports/:reportId`,
+  `POST /v1/students/:id/school-report-reading`.
+
 ## Statistics dashboards (workstream K)
 
 Two read-only dashboards built from data the app already holds. No new personal data is collected.
@@ -1259,7 +1279,8 @@ On a phone the panel scrolls into view above the bottom bar when it opens and on
   with how many points, and "Learn it first" where the topic has checked lessons. Wording:
   "These have been tricky for a while. A chat or a look with their teacher may help." No card
   at all when nothing is flagged. Parent only: never on the child's My stats.
-- Latest school report effort scores (for example CBI), shown on the school's own scale.
+- Effort scores from the latest school report that has any, on the school's own scale, with the
+  report's date and a link to add or see reports.
 - Rewards (workstream K10, owner request 2026-11-25): every parent-set reward for the child with
   its progress bar, and add, edit and remove right on the dashboard ("Add a reward", "Edit",
   "Remove" with a "Yes, remove / Keep it" step). It uses R's editor (`ParentRewardForm`) and
@@ -1365,7 +1386,7 @@ On a phone the panel scrolls into view above the bottom bar when it opens and on
     they can take, or `grades: null`); `PUT /v1/students/:id/target-grades/:subjectId` (parent's
     target) and `PUT /v1/student/target-grades/:subjectId` (child's own), each `{ targetGrade }`,
     null to clear, 422 `grade_not_on_scale` or `no_grade_scale`. Student stats carry `targets`.
-- Panels not built yet (study plan, school report effort, predicted grades) come from
+- Panels not built yet (study plan, predicted grades) come from
   adapters in `apps/api/src/stats/adapters.ts` that return null and show "Not set up yet".
 - Implemented: `packages/core/src/stats.ts` (pure functions) and `stats-schemas.ts` (shared
   schemas); API `GET /v1/student/stats?period=week|term|year` (student device),

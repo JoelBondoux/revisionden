@@ -38,6 +38,7 @@ export * from './bug-button';
 export * from './recall';
 export * from './flashcard-session';
 export * from './target-grades';
+export * from './school-report';
 export * from './operator-signature';
 export * from './operator-schemas';
 export * from './complaints';

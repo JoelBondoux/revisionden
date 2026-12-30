@@ -1,6 +1,6 @@
 # Privacy notice for young people
 
-Version: 1.10
+Version: 1.11
 Effective date: {{EFFECTIVE_DATE}}
 
 ## In plain English
@@ -68,6 +68,8 @@ checks it and only tells us "yes, it's them".
   took, your XP, streaks, skip days, gift days, rewards, flashcards (including the words on any
   cards you make yourself), your study plan and any exam or mock dates and results that are
   entered.
+- **School reports:** your parent can add grades, targets and effort scores from your report. If they
+  use a photo, they cover your name first, an AI reads it, and we don't keep it.
 - **Reminders:** if you turn them on, an address your browser gives us so we can send them.
 - **AI use:** how much AI marking you used this month (just numbers, never your answers).
 - **Feedback:** anything you choose to send us. If you include device details (they start
@@ -254,6 +256,7 @@ If we change how we use your information, we'll show you a short note in the app
 
 ## Changes
 
+- 1.11: Your parent can add your school report grades. Only your parents see them in the app.
 - 1.10: You can tap to add the short code of a problem the app showed you in the last 15 minutes to a bug report. It is left out unless you do.
 - 1.9: If several of your bug reports turn out not to be bugs, the bug button takes a rest for a while. Get help and asking a parent always still work.
 - 1.8: If you include device details in a bug report, they can now show the question or card you were looking at (just its code) and how the app looked. Never your reading tint, font or colour choices.

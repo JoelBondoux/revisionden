@@ -90,6 +90,21 @@ describe('AI gateway', () => {
     });
   });
 
+  it('passes a picture on with the words, and still checks the words for personal data', async () => {
+    const { student } = await makeStudentWithDevice(ctx.db);
+    const fake = fakeProvider('anthropic', ok());
+    const { g } = gateway({ providers: { anthropic: fake.provider } });
+    // Base64 that looks like a phone number must not be mistaken for one.
+    const image = { mediaType: 'image/jpeg' as const, data: '/9j/07700900123/AAAA' };
+    const job = 'school_report_reading' as const;
+    await g.run({ ...call(student.id), job, image });
+    expect(fake.requests[0]).toMatchObject({ image, model: 'claude-haiku-5-5' });
+    await expect(
+      g.run({ ...call(student.id, 'Ring 07700 900123'), job, image }),
+    ).rejects.toMatchObject({ code: 'personal_data_in_request' });
+    expect(fake.requests).toHaveLength(1);
+  });
+
   it('refuses with a friendly error once the monthly cap is reached, before calling the provider', async () => {
     const { student } = await makeStudentWithDevice(ctx.db);
     await ctx.db.insert(aiUsage).values({

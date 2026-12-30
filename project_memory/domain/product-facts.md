@@ -2311,6 +2311,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - A £ unit shows in front of the answer box and of the right answer shown; every other unit shows after it (2026-12-30).
 - `docs/question-review/<subject>.md` lists every question for reviewers: a dated snapshot written
   from `content/items/`, which stays the source of truth (2026-12-30).
+- The GCSE Maths Higher review of 2026-12-30 (all 1,310 questions) was done by Gemini in its app, not
+  by a person (owner). Its corrections were checked one by one before they were applied. It is not
+  human approval, and it is not recorded as a blind answer or adversarial review either: Gemini was
+  shown the answers. Every one of those questions still needs sign-off under `docs/VERIFICATION.md`.
 - Blind-answer and adversarial-review checks may be run by hand in a chat app and count as the official
   checks, for the 164 GCSE Maths Higher questions with new explanations or changed wording (owner
   ruling 2026-12-30; rules in `docs/VERIFICATION.md`, tool `<app>:app-by-hand`). The blind answers for the 31
@@ -2323,6 +2327,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   again (one review says its quoted source does not cover working out f(2)), so a person decides.
   N11 0006 and G25 0201 were reworded before their reviews: both pass
   them, but G25 0201 fails its new blind answer (the reply said 2, its working said -2).
+  The owner approved A20 0107, P5 0103 (keeping "a dice") and G25 0201 individually on 2026-12-30, after
+  seeing each in full; their failed AI checks stay on record and all three stay drafts.
 - GCSE Maths Higher tests conditional probability in words, tables, Venn diagrams and trees only: the
   `P(A | B)` notation is A-Level (2026-12-30).
 - Bearings (owner ruling 2026-12-29): a numeric item whose answer is a bearing sets
@@ -2910,7 +2916,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - Level bar and parent-set rewards come from the rewards progression (same numbers as the Rewards
   page), read with the read-only `rewardsProgress`: it counts earned-but-unseen rewards and saves
   nothing, so the stats pages and the parent's parent-rewards view never use up the student's
-  "New!" rewards (the student's Rewards page, answers and flashcard sessions save and announce them). School report import is not built (onboarding's upload step stores nothing); the parent dashboard says it is coming. Plan and predicted grade panels show "Not set up yet"
+  "New!" rewards (the student's Rewards page, answers and flashcard sessions save and announce them). School report effort scores come from the latest saved report with any ("School reports" below). Plan and predicted grade panels show "Not set up yet"
   (adapters in `apps/api/src/stats/adapters.ts`) until those features land; predicted grades wait
   for verified grade boundaries.
 - Target grades (K8, owner decision 2026-11-25): two per subject, both goals to reach for. The
@@ -2939,11 +2945,27 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   once per reward, see Reminders); parent marks "given" (locked after that); no student free
   text. Workstream R5. Detail: `docs/REWARDS.md`.
 
+## School reports
+
+- Built 2026-12-30 (SR1; owner agreed that Anthropic's Claude may read report photos with names
+  covered). Parent home → School report, `/parent/school-report/:studentId`: photo, screenshot,
+  one page of a PDF (turned into a picture on the device by pdf.js; the PDF is never sent), or typed
+  in. PNG, JPG, WebP, GIF, BMP and AVIF open everywhere; HEIC and TIFF only where the browser can. The parent covers names, the school and comments and ticks that they did.
+- Read by Claude Haiku 5.5 (`school_report_reading`), within the child's monthly AI cap. The photo is
+  never stored; nothing is saved until the parent has checked it and pressed Save. Reading accuracy
+  on real reports has not been measured; on made-up ones (2026-12-30, Haiku, not through the app's own
+  AI link) every grade read was right and a badly blurred photo came back empty, not guessed.
+- Saved: date, effort scale, and up to 30 rows of subject, grade now, target and effort. Parents only;
+  never used for predicted or target grades. Kept until removed or the child is deleted.
+- Rules: `docs/PRODUCT_RULES.md` (School reports). Code: `apps/api/src/school-reports`,
+  `apps/web/src/features/school-report`, `packages/core/src/school-report.ts`.
+- Report reading is listed as Premium in `docs/PRICING.md`; no Premium limits exist in the app yet.
+
 ## Parent home
 
 - `/parent` (workstream P; simplified 2026-12-29, owner request): one child at a time, chosen with
   a button per child (a number on it = things to check). That child's tiles (Stats dashboard,
-  Rewards you set, Reminder times, Subjects, Friends), things to check and linked devices; then one
+  Rewards you set, Reminder times, Subjects, School report, Friends), things to check and linked devices; then one
   Family card (Children, Family feedback, Your data, App settings, Policies, Complaints, Get help),
   Parents, Family activity and Reward news. Linked devices, Parents and Family activity are folded
   until opened, or until one needs the parent. Rules: `docs/PRODUCT_RULES.md` (Parent home).
