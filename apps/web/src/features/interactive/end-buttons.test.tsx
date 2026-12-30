@@ -5,6 +5,7 @@ import type { ReactElement } from 'react';
 import { BarModelLesson } from './BarModelLesson';
 import { LinePlotterLesson } from './LinePlotterLesson';
 import { NumberLineLesson } from './NumberLineLesson';
+import { FrequencyTreeLesson } from './FrequencyTreeLesson';
 
 // The touch follow-up to AP13: a button that reaches an end keeps keyboard focus (a disabled
 // button would drop it to the page), says it is unavailable, and pressing it does nothing.
@@ -33,6 +34,12 @@ const cases: { name: string; ui: ReactElement; away: string; toEnd: string }[] =
     ui: <NumberLineLesson lesson={{ topic: 'n2', hints }} onFinish={() => {}} />,
     away: 'Right',
     toEnd: 'Left',
+  },
+  {
+    name: 'frequency tree counts (P9)',
+    ui: <FrequencyTreeLesson lesson={{ topic: 'p9', hints }} onFinish={() => {}} />,
+    away: 'More',
+    toEnd: 'Fewer',
   },
 ];
 
