@@ -9,6 +9,7 @@ import { EnterOnceScope, GrowIn } from './countUp';
 import { DailyLimitToday } from './DailyLimit';
 import { useSound } from '../sound';
 import { MyTargetGrades } from './TargetGrades';
+import { bestGain } from './gain';
 import { kindNote } from './format';
 import { NotSetUp, Tile } from './Tile';
 import { useStatsApi } from './statsApi';
@@ -130,8 +131,10 @@ function StatsView({ stats }: { stats: StudentStats }) {
   const { period, tiles, chart, personalBests: bests, level } = stats;
   const goal = chart.goal === null ? null : { value: chart.goal, label: GOAL_LABELS[period] };
   const settle = useSettleSound(tiles.accuracy.value === null ? 3 : 4);
+  const gain = bestGain(stats);
   return (
     <>
+      {gain && <p className="stats__gain">{gain}</p>}
       <p className="secondary-text">{stats.range.label}</p>
       <div className="stat-tiles">
         <Tile

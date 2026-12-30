@@ -360,3 +360,14 @@
     white-space: normal !important;
   }
 }
+
+/* PL10: one thing that got better, before any numbers. */
+.stats__gain {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-success-soft);
+  color: var(--color-success-edge);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-black);
+}

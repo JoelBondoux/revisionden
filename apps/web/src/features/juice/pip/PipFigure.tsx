@@ -1,6 +1,7 @@
 import { useId } from 'react';
 import { BANDANA, BODY_ITEMS, HEAD_ITEMS, LOOK_ART, PROPS } from './art';
 import { HATS, type FlagWash, type Outfit, type PipLook } from './outfits';
+import { pipWear } from '../../rewards/wear/PipWear';
 import './pip.css';
 
 /**
@@ -62,6 +63,8 @@ interface PipFigureProps {
   hideProp?: boolean;
   /** Idle motion is on, so he breathes at rest (never in a lesson, after a minute or reduced motion). */
   alive?: boolean;
+  /** An outfit the student has won and put on him (PL10): it replaces the subject's own item. */
+  worn?: string;
 }
 
 export function PipFigure({
@@ -70,16 +73,20 @@ export function PipFigure({
   pose = 'rest',
   hideProp = false,
   alive = false,
+  worn,
 }: PipFigureProps) {
   const id = useId().replace(/:/g, '');
   const frameClip = `pip-frame-${id}`;
   const discClip = `pip-disc-${id}`;
   const lookKey = `${look.family}${look.variant}`;
-  const hatOn = outfit.item !== null && HATS.includes(outfit.item);
+  const won = pipWear(worn);
+  const hatOn = won?.head ? true : !won && outfit.item !== null && HATS.includes(outfit.item);
   // The beanie look becomes a bandana at the neck when Pip already wears a hat.
   const beanieUnderHat = lookKey === 'c1' && hatOn;
-  const headItem = outfit.item ? HEAD_ITEMS[outfit.item] : null;
-  const bodyItem = outfit.item ? BODY_ITEMS[outfit.item] : null;
+  // Tufts, bows and clips sit where a won hat goes.
+  const hideLook = beanieUnderHat || (won?.head && ['a0', 'b0', 'b1'].includes(lookKey));
+  const headItem = won ? won.head : outfit.item ? HEAD_ITEMS[outfit.item] : null;
+  const bodyItem = won ? won.body : outfit.item ? BODY_ITEMS[outfit.item] : null;
 
   return (
     <svg
@@ -121,7 +128,7 @@ export function PipFigure({
           <polygon points="48,99 72,99 60,124" fill={CREAM} />
           <g className="pip-figure__outfit">
             {bodyItem}
-            {beanieUnderHat && BANDANA}
+            {beanieUnderHat && !won && BANDANA}
           </g>
         </g>
       </g>
@@ -143,7 +150,7 @@ export function PipFigure({
           <polygon className="pip-figure__eye" points="80,58 73,52 68,59 75,63" fill={DARK} />
           <polygon points="53,90 67,90 60,98" fill={DARK} />
           <g className="pip-figure__outfit">
-            {!beanieUnderHat && LOOK_ART[lookKey]}
+            {!hideLook && LOOK_ART[lookKey]}
             {headItem}
           </g>
         </g>

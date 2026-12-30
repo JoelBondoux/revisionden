@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Avatar } from '../../components/Avatar';
+import { FramedAvatar } from '../juice/pip/FramedAvatar';
+import { useWorn } from '../rewards/wear/worn';
 import { Button } from '../../components/Button';
 import { Sheet } from '../../components/Sheet';
 import { AvatarBuilder } from '../avatar/AvatarBuilder';
@@ -14,6 +15,7 @@ import './me.css';
  */
 export function MeHeader() {
   const avatar = useMyAvatar();
+  const worn = useWorn();
   const [draft, setDraft] = useState<string | null>(null);
   const [asking, setAsking] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -62,7 +64,10 @@ export function MeHeader() {
 
   return (
     <section className="me-header" aria-label="My avatar">
-      <Avatar code={avatar.code} nickname={nickname || 'Your'} size={96} />
+      {/* In the frame, theme and effect they have on (PL10). */}
+      <span role="img" aria-label={`${nickname || 'Your'}'s avatar`} className="me-header__avatar">
+        <FramedAvatar code={avatar.code} worn={worn} />
+      </span>
       <div className="me-header__text">
         {nickname && <p className="me-header__name">{nickname}</p>}
         <Button

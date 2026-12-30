@@ -1,13 +1,15 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { defaultBaseUrl } from '../../api/ApiContext';
 import { ApiError } from '../../api/client';
 import { LoadingOrError } from '../../api/LoadingOrError';
 import { useApiResource } from '../../api/useApiResource';
 import { Card, Pill, ProgressBar } from '../../components';
+import { useMyAvatar } from '../me/MyAvatarContext';
 import { itemWords, longDate, RarityPill } from './parts';
 import { RewardSound } from '../sound';
 import { RewardReveal } from './RewardReveal';
 import { createRewardsApi, type RewardsApi } from './rewardsApi';
+import { Shelf } from './Shelf';
 import { TitlePicker } from './TitlePicker';
 import { RewardBadge } from './badges';
 import './rewards.css';
@@ -21,6 +23,10 @@ export function RewardsScreen({ api }: { api: RewardsApi }) {
       }),
     [api],
   );
+  const mine = useMyAvatar();
+  // A prize won since the app loaded belongs on the shelf too.
+  const refresh = mine?.refreshUnlocks;
+  useEffect(() => refresh?.(), [refresh]);
   if (resource.status !== 'ready') return <LoadingOrError resource={resource} />;
   const { overview, newlyEarned, parentRewards } = resource.data;
   const metFromHome = parentRewards.filter((r) => r.reached && !r.givenAt);
@@ -43,8 +49,6 @@ export function RewardsScreen({ api }: { api: RewardsApi }) {
         </div>
       )}
 
-      <TitlePicker api={api} />
-
       <section className="rewards__level" aria-labelledby="rewards-level">
         <h2 id="rewards-level">Level {level.level}</h2>
         {level.prestigeStars > 0 && (
@@ -63,6 +67,10 @@ export function RewardsScreen({ api }: { api: RewardsApi }) {
           Reward XP comes from right answers. Late-night study does not count.
         </p>
       </section>
+
+      <Shelf earnedIds={mine?.earnedRewardIds ?? []} />
+
+      <TitlePicker api={api} />
 
       {chapter && (
         <Card title={`Chapter ${chapter.number}: ${chapter.name}`}>

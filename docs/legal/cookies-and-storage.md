@@ -1,6 +1,6 @@
 # Cookies and storage
 
-Version: 1.8
+Version: 1.9
 Effective date: {{EFFECTIVE_DATE}}
 
 ## In plain English
@@ -54,6 +54,7 @@ policies. We do not set or read those.
 | Local storage `revisionden.reading`           | Remembers reading comfort choices (font, text size, spacing, tint) on this device                                                          | Until site data is cleared                           |
 | Local storage `revisionden.appearance`        | Remembers appearance choices (theme, colour-blind friendly colours, background pattern) on this device                                     | Until site data is cleared                           |
 | Local storage `revisionden.effectStyle`       | Remembers which effect style (the look of rewards and celebrations, such as Doodle Diary) is chosen on this device                         | Until site data is cleared                           |
+| Local storage `revisionden.worn.…`            | Remembers which prizes (frame, colours, effect, Pip's outfit) the student is wearing on this device                                        | Until site data is cleared                           |
 
 ### 4. What we do not use
 
@@ -70,6 +71,8 @@ need to sign in, or unlink and link the student's device again.
 
 ## Changes
 
+- 1.9: Added the setting that remembers which prizes a student's avatar and Pip are wearing on this
+  device.
 - 1.8: If you follow a link to another website, such as an exam board's, that website's own
   cookies and privacy rules apply.
 - 1.7: Added the setting that remembers the chosen effect style on this device.

@@ -321,6 +321,25 @@ lists the styles a student has unlocked (`{ unlocked: string[] }`). The child pi
 Settings → Effect style; the choice is kept on the device, and a style that isn't unlocked falls
 back to Doodle Diary. Styles are never bought, never random and never tied to a streak.
 
+## Seeing and wearing rewards (PL10)
+
+Every reward the catalogue gives can be seen in the web app. Before PL10, 269 of 434 could not.
+
+- **Drawn from data:** `apps/web/src/features/rewards/wear/catalogue.ts` has one line per frame,
+  colour theme, effect and Pip outfit; `FrameArt.tsx`, `PipWear.tsx` and `RewardArt.tsx` draw them
+  from a small set of original parts. Badges are a medal with a picture and its number. A test fails
+  if the catalogue gives an item that is not drawn, or if two look the same.
+- **Your shelf** on the Rewards page shows what has been won, by kind. Tap to put it on or take it
+  off. Each kind also shows the next two to win from levels and milestones, and how. A streak is
+  never offered as the next one, and hidden tracks and secrets are never shown before they are
+  earned.
+- **Wear it now** in the prize box puts on a frame, theme, effect, Pip outfit, avatar item or a
+  single new look in one tap.
+- **Where it shows:** the avatar on the Me item, the Me page and in lessons; Pip's outfit wherever he
+  is the Home button. Pip keeps the prop for the subject. Effects are still.
+- **Kept on the device only** (`revisionden.worn.<student id>`). Nothing is sent and friends do not
+  see it.
+
 ## Founding Tester (R5)
 
 Owner decision 2026-11-26. A one-off **badge** and **title** ("Founding Tester": first word

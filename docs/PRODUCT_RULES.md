@@ -1304,8 +1304,10 @@ Mockups: screens 19 (student) and 20 (parent).
 
 ### Student: My stats (`/progress`, from "My progress" on the Me page)
 
-On a phone the panel scrolls into view above the bottom bar when it opens and on each step
-(F7b), instantly under reduced motion.
+- Opens with one thing that got better (PL10): the subject that rose most, or else more answers
+  right. Never time, XP or number of questions, and nothing at all when nothing rose.
+  On a phone the panel scrolls into view above the bottom bar when it opens and on each step
+  (F7b), instantly under reduced motion.
 
 - Period toggle: **Week** (Monday to Sunday, UK time), **Term** (weeks of the current term),
   **Year** (school year, September to August).
