@@ -7,13 +7,8 @@
     "learning_point": "gcse-maths-h-n5-lp-product-rule",
     "expected_seconds": 90,
     "prompt": "A café offers 4 starters, 6 main courses and 3 desserts. A meal is one starter, one main course and one dessert. How many different meals can be chosen?",
-    "answer": {
-      "expression": "72"
-    },
-    "verify": {
-      "method": "expression",
-      "expression": "4*6*3"
-    },
+    "answer": { "expression": "72" },
+    "verify": { "method": "expression", "expression": "4*6*3" },
     "steps": ["4 * 6 * 3", "24 * 3", "72"],
     "marks": 2,
     "mark_scheme": ["M1 for 4 × 6 × 3", "A1 for 72"],
@@ -92,10 +87,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "gemini:gemini-2.5-pro",
-          "tool_version": "gemini-2.5-pro",
-          "at": "2026-11-25T17:23:18Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:42Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",
@@ -116,12 +111,8 @@
     "learning_point": "gcse-maths-h-n5-lp-product-rule",
     "expected_seconds": 60,
     "prompt": "A code is one letter from A, B, C, D or E followed by two digits, each from 0 to 9. Digits may repeat. How many different codes are possible?",
-    "answer": {
-      "value": "500"
-    },
-    "verify": {
-      "expression": "5*10*10"
-    },
+    "answer": { "value": "500" },
+    "verify": { "expression": "5*10*10" },
     "marks": 2,
     "hint": "Multiply the number of choices for each place in the code.",
     "mark_scheme": ["M1 for 5 × 10 × 10", "A1 for 500"],
@@ -223,12 +214,8 @@
     "learning_point": "gcse-maths-h-n5-lp-product-rule",
     "expected_seconds": 70,
     "prompt": "A 4-digit PIN uses the digits 0 to 9. No digit may be used more than once. How many different PINs are possible?",
-    "answer": {
-      "value": "5040"
-    },
-    "verify": {
-      "expression": "10*9*8*7"
-    },
+    "answer": { "value": "5040" },
+    "verify": { "expression": "10*9*8*7" },
     "marks": 2,
     "hint": "Each time a digit is used there is one fewer choice for the next place.",
     "mark_scheme": ["M1 for 10 × 9 × 8 × 7", "A1 for 5040"],
@@ -321,12 +308,8 @@
     "learning_point": "gcse-maths-h-n5-lp-systematic-listing",
     "expected_seconds": 45,
     "prompt": "Three different books are put in a row on a shelf. How many different orders are possible?",
-    "answer": {
-      "value": "6"
-    },
-    "verify": {
-      "expression": "3*2*1"
-    },
+    "answer": { "value": "6" },
+    "verify": { "expression": "3*2*1" },
     "marks": 1,
     "explanation": "There are 3 choices for the first place, then 2 for the second, then 1 for the last. Multiply: 3 × 2 × 1 = 6.",
     "hint": "Count the choices for the first place on the shelf, then the second, then the third, and multiply.",
@@ -418,12 +401,8 @@
     "learning_point": "gcse-maths-h-n5-lp-systematic-listing",
     "expected_seconds": 60,
     "prompt": "Each of the digits 1, 4 and 7 is used exactly once to make a 3-digit number. How many of these numbers are greater than 400?",
-    "answer": {
-      "value": "4"
-    },
-    "verify": {
-      "expression": "2*2*1"
-    },
+    "answer": { "value": "4" },
+    "verify": { "expression": "2*2*1" },
     "marks": 1,
     "explanation": "To be greater than 400, the first digit must be 4 or 7: that is 2 choices. The other two digits can then go in 2 orders. So 2 × 2 = 4 numbers: 417, 471, 714 and 741.",
     "hint": "For the number to be greater than 400, think about which digits can go first. Then count the ways to arrange the other two.",
@@ -515,12 +494,8 @@
     "learning_point": "gcse-maths-h-n5-lp-systematic-listing",
     "expected_seconds": 60,
     "prompt": "Spinner A is numbered 1, 2 and 3. Spinner B is numbered 1, 2, 3 and 4. Both spinners are spun and the two numbers are added. How many of the possible outcomes give a total of 5?",
-    "answer": {
-      "value": "3"
-    },
-    "verify": {
-      "expression": "3"
-    },
+    "answer": { "value": "3" },
+    "verify": { "expression": "3" },
     "marks": 1,
     "explanation": "List the pairs (A, B) that add to 5: (1, 4), (2, 3) and (3, 2). Spinner A has no 4, so (4, 1) is not possible. That gives 3 outcomes.",
     "hint": "List every pair (spinner A, spinner B) that adds to 5. Check that each number is really on its spinner.",
@@ -1029,12 +1004,8 @@
     "learning_point": "gcse-maths-h-n5-lp-product-rule",
     "expected_seconds": 150,
     "prompt": "A code is made of 3 different letters chosen from A, B, C, D, E and F, followed by 2 digits from 0 to 9 (the digits may repeat). The first letter must be a vowel. How many different codes are possible?",
-    "answer": {
-      "value": "4000"
-    },
-    "verify": {
-      "expression": "2*5*4*10*10"
-    },
+    "answer": { "value": "4000" },
+    "verify": { "expression": "2*5*4*10*10" },
     "marks": 3,
     "mark_scheme": [
       "M1 for 2 × 5 × 4 for the letters",
@@ -1123,12 +1094,8 @@
     "learning_point": "gcse-maths-h-n5-lp-product-rule",
     "expected_seconds": 150,
     "prompt": "How many three-digit even numbers can be made from the digits 1, 2, 3, 4, 5, 6 and 7 if no digit is used more than once?",
-    "answer": {
-      "value": "90"
-    },
-    "verify": {
-      "expression": "3*6*5"
-    },
+    "answer": { "value": "90" },
+    "verify": { "expression": "3*6*5" },
     "marks": 3,
     "mark_scheme": [
       "M1 for 3 choices for the last digit",

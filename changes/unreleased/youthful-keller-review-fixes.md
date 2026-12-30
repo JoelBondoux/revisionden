@@ -21,6 +21,7 @@
 ### Changed
 
 - Blind answers for 31 changed GCSE Maths Higher questions are recorded, run by hand in the Copilot app (30 pass, 1 fails).
+- Two AI reviews are recorded for the 164 GCSE Maths Higher questions with new explanations or changed wording (159 passed both). Seven questions are reworded to say exactly what is meant; five of them need their AI checks again.
 - The bug button is always in a page's top row; it no longer floats anywhere.
 - The About page shows the newest five changes, with a button for the rest.
 - Home uses two columns on wide screens. The student rewards page is headed "My rewards".

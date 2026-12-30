@@ -7,13 +7,8 @@
     "learning_point": "gcse-maths-h-a15-lp-gradients",
     "expected_seconds": 45,
     "prompt": "A velocity-time graph is a straight line from (0 s, 4 m/s) to (5 s, 19 m/s). Work out the acceleration.",
-    "answer": {
-      "value": "3",
-      "unit": "m/s^2"
-    },
-    "verify": {
-      "expression": "(19 - 4)/(5 - 0)"
-    },
+    "answer": { "value": "3", "unit": "m/s^2" },
+    "verify": { "expression": "(19 - 4)/(5 - 0)" },
     "marks": 2,
     "mark_scheme": ["M1 for (19 - 4) ÷ 5", "A1 for 3"],
     "explanation": "The gradient of a velocity-time graph is the acceleration. The velocity goes up by 19 - 4 = 15 m/s in 5 seconds, so the acceleration is 15 ÷ 5 = 3 m/s^2.",
@@ -124,10 +119,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-26T11:12:47Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:42Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; relied on declared fact 1 (The gradient of a velocity-time graph is the acceleration.); claim scope answer-path | run 2 (no response id): no problems found; relied on declared fact 1 (The gradient of a velocity-time graph is the acceleration.); claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",
@@ -148,13 +143,8 @@
     "learning_point": "gcse-maths-h-a15-lp-gradients",
     "expected_seconds": 40,
     "prompt": "A distance-time graph is a straight line from (0 hours, 0 km) to (3 hours, 150 km). Work out the speed.",
-    "answer": {
-      "value": "50",
-      "unit": "km/h"
-    },
-    "verify": {
-      "expression": "150/3"
-    },
+    "answer": { "value": "50", "unit": "km/h" },
+    "verify": { "expression": "150/3" },
     "marks": 2,
     "mark_scheme": ["M1 for 150 ÷ 3", "A1 for 50"],
     "explanation": "The gradient of a distance-time graph is the speed. The distance goes up by 150 km in 3 hours, so the speed is 150 ÷ 3 = 50 km/h.",
@@ -265,10 +255,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-26T11:12:49Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:42Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; relied on declared fact 1 (The gradient of a distance-time graph is the speed.); claim scope answer-path | run 2 (no response id): no problems found; relied on declared fact 1 (The gradient of a distance-time graph is the speed.); claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",
@@ -289,12 +279,8 @@
     "learning_point": "gcse-maths-h-a15-lp-gradients",
     "expected_seconds": 45,
     "prompt": "The depth of water in a tank falls steadily from 80 cm to 20 cm in 12 minutes. A graph of depth against time is a straight line. Work out its gradient, in cm per minute.",
-    "answer": {
-      "value": "-5"
-    },
-    "verify": {
-      "expression": "(20 - 80)/12"
-    },
+    "answer": { "value": "-5" },
+    "verify": { "expression": "(20 - 80)/12" },
     "marks": 2,
     "mark_scheme": ["M1 for (20 - 80) ÷ 12", "A1 for -5"],
     "explanation": "Gradient is change in depth ÷ change in time. The change in depth is 20 - 80 = -60 cm, so the gradient is -60 ÷ 12 = -5. It is negative because the depth is falling.",
@@ -363,10 +349,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-26T11:12:51Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:42Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",
@@ -387,13 +373,8 @@
     "learning_point": "gcse-maths-h-a15-lp-areas",
     "expected_seconds": 60,
     "prompt": "A velocity-time graph is a straight line from (0 s, 0 m/s) to (10 s, 20 m/s). Work out the distance travelled in the 10 seconds.",
-    "answer": {
-      "value": "100",
-      "unit": "m"
-    },
-    "verify": {
-      "expression": "(1/2)*10*20"
-    },
+    "answer": { "value": "100", "unit": "m" },
+    "verify": { "expression": "(1/2)*10*20" },
     "marks": 2,
     "mark_scheme": ["M1 for (1/2) × 10 × 20", "A1 for 100"],
     "explanation": "The distance is the area under a velocity-time graph. Here it is a triangle with base 10 and height 20, so the distance is 1/2 × 10 × 20 = 100 m.",
@@ -505,10 +486,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-26T11:12:53Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:42Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; relied on declared fact 1 (The area under a velocity-time graph is the distance travelled (for motion in one direction).); claim scope answer-path | run 2 (no response id): no problems found; relied on declared fact 1 (The area under a velocity-time graph is the distance travelled (for motion in one direction).); claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",
@@ -530,13 +511,8 @@
     "expected_seconds": 75,
     "prompt": "A car accelerates steadily from 6 m/s to 14 m/s in 5 seconds. Use the area under its velocity-time graph to work out how far it travels in that time.",
     "diagram_ref": "gcse-maths-h-a15-0105-diagram",
-    "answer": {
-      "value": "50",
-      "unit": "m"
-    },
-    "verify": {
-      "expression": "(1/2)*(6 + 14)*5"
-    },
+    "answer": { "value": "50", "unit": "m" },
+    "verify": { "expression": "(1/2)*(6 + 14)*5" },
     "marks": 2,
     "mark_scheme": ["M1 for (1/2) × (6 + 14) × 5", "A1 for 50"],
     "explanation": "The distance is the area under the velocity-time graph. Here it is a trapezium with parallel sides 6 and 14 and width 5, so the distance is 1/2 × (6 + 14) × 5 = 50 m.",
@@ -648,10 +624,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-26T11:12:55Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:43Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; relied on declared fact 1 (The area under a velocity-time graph is the distance travelled (for motion in one direction).); claim scope answer-path | run 2 (no response id): no problems found; relied on declared fact 1 (The area under a velocity-time graph is the distance travelled (for motion in one direction).); claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",
@@ -672,12 +648,8 @@
     "learning_point": "gcse-maths-h-a15-lp-areas",
     "expected_seconds": 150,
     "prompt": "Estimate the area under the curve y = x^2 between x = 0 and x = 4 using two trapeziums (strips) of equal width.",
-    "answer": {
-      "value": "24"
-    },
-    "verify": {
-      "expression": "(1/2)*2*(0^2 + 2^2) + (1/2)*2*(2^2 + 4^2)"
-    },
+    "answer": { "value": "24" },
+    "verify": { "expression": "(1/2)*2*(0^2 + 2^2) + (1/2)*2*(2^2 + 4^2)" },
     "marks": 3,
     "mark_scheme": [
       "M1 for the y-values 0, 4 and 16 at x = 0, 2 and 4",
@@ -1128,13 +1100,8 @@
     "learning_point": "gcse-maths-h-a15-lp-areas",
     "expected_seconds": 180,
     "prompt": "A car starts from rest. Its speed increases steadily to 20 m/s in 8 seconds. It then travels at 20 m/s for 12 seconds, then slows steadily to rest in 5 seconds. Work out the total distance travelled.",
-    "answer": {
-      "value": "370",
-      "unit": "m"
-    },
-    "verify": {
-      "expression": "8*20/2 + 12*20 + 5*20/2"
-    },
+    "answer": { "value": "370", "unit": "m" },
+    "verify": { "expression": "8*20/2 + 12*20 + 5*20/2" },
     "marks": 3,
     "mark_scheme": [
       "M1 for using the area under a velocity-time graph",
@@ -1223,13 +1190,8 @@
     "learning_point": "gcse-maths-h-a15-lp-gradients",
     "expected_seconds": 180,
     "prompt": "A cyclist's velocity increases steadily from 4 m/s to 24 m/s in 10 seconds. Work out the distance travelled in the first 5 seconds.",
-    "answer": {
-      "value": "45",
-      "unit": "m"
-    },
-    "verify": {
-      "expression": "(4 + (4 + 2*5))/2*5"
-    },
+    "answer": { "value": "45", "unit": "m" },
+    "verify": { "expression": "(4 + (4 + 2*5))/2*5" },
     "marks": 3,
     "mark_scheme": [
       "M1 for the velocity at 5 s: 4 + 5 × (24 - 4)/10 = 14",

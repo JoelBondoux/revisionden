@@ -7,14 +7,8 @@
     "learning_point": "gcse-maths-h-a21-lp-form-linear",
     "expected_seconds": 60,
     "prompt": "I think of a number, multiply it by 4 and subtract 7. The answer is 25. Form an equation and solve it to find the number.",
-    "answer": {
-      "solutions": ["8"]
-    },
-    "verify": {
-      "method": "solve",
-      "equation": "4n - 7 = 25",
-      "variable": "n"
-    },
+    "answer": { "solutions": ["8"] },
+    "verify": { "method": "solve", "equation": "4n - 7 = 25", "variable": "n" },
     "steps": ["4n - 7 = 25", "4n = 32", "n = 8"],
     "marks": 3,
     "mark_scheme": [
@@ -88,10 +82,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "gemini:gemini-2.5-pro",
-          "tool_version": "gemini-2.5-pro",
-          "at": "2026-11-26T11:20:17Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:41Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",
@@ -112,14 +106,8 @@
     "learning_point": "gcse-maths-h-a21-lp-form-linear",
     "expected_seconds": 90,
     "prompt": "A rectangle is (x + 5) cm long and x cm wide. Its perimeter is 38 cm. Form an equation and solve it to find x.",
-    "answer": {
-      "solutions": ["7"]
-    },
-    "verify": {
-      "method": "solve",
-      "equation": "2(x + 5) + 2x = 38",
-      "variable": "x"
-    },
+    "answer": { "solutions": ["7"] },
+    "verify": { "method": "solve", "equation": "2(x + 5) + 2x = 38", "variable": "x" },
     "steps": ["2(x + 5) + 2x = 38", "2x + 10 + 2x = 38", "4x + 10 = 38", "4x = 28", "x = 7"],
     "marks": 3,
     "mark_scheme": [
@@ -193,10 +181,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "gemini:gemini-2.5-pro",
-          "tool_version": "gemini-2.5-pro",
-          "at": "2026-11-26T11:20:30Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:41Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",
@@ -217,14 +205,8 @@
     "learning_point": "gcse-maths-h-a21-lp-form-linear",
     "expected_seconds": 75,
     "prompt": "A sister is 3 years older than her brother. Their ages add up to 41. Let the brother be b years old. Form an equation and solve it to find b.",
-    "answer": {
-      "solutions": ["19"]
-    },
-    "verify": {
-      "method": "solve",
-      "equation": "b + b + 3 = 41",
-      "variable": "b"
-    },
+    "answer": { "solutions": ["19"] },
+    "verify": { "method": "solve", "equation": "b + b + 3 = 41", "variable": "b" },
     "steps": ["b + b + 3 = 41", "2b + 3 = 41", "2b = 38", "b = 19"],
     "marks": 3,
     "mark_scheme": ["B1 for b + b + 3 = 41 oe", "M1 for 2b = 38 oe", "A1 for 19"],
@@ -294,10 +276,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-26T11:31:41Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:41Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",
@@ -318,14 +300,8 @@
     "learning_point": "gcse-maths-h-a21-lp-form-linear",
     "expected_seconds": 100,
     "prompt": "An adult ticket costs £x and a child ticket costs £4 less. Two adult tickets and three child tickets cost £48 altogether. Form an equation and solve it to find x.",
-    "answer": {
-      "solutions": ["12"]
-    },
-    "verify": {
-      "method": "solve",
-      "equation": "2x + 3(x - 4) = 48",
-      "variable": "x"
-    },
+    "answer": { "solutions": ["12"] },
+    "verify": { "method": "solve", "equation": "2x + 3(x - 4) = 48", "variable": "x" },
     "steps": ["2x + 3(x - 4) = 48", "5x - 12 = 48", "5x = 60", "x = 12"],
     "marks": 3,
     "mark_scheme": [
@@ -399,10 +375,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "gemini:gemini-2.5-pro",
-          "tool_version": "gemini-2.5-pro",
-          "at": "2026-11-26T11:21:08Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:41Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",
@@ -423,13 +399,8 @@
     "learning_point": "gcse-maths-h-a21-lp-form-harder",
     "expected_seconds": 120,
     "prompt": "3 pens and 2 rulers cost 390p. 1 pen and 2 rulers cost 190p. Work out the cost of one pen, in pence.",
-    "answer": {
-      "value": "100",
-      "unit": "pence"
-    },
-    "verify": {
-      "expression": "(390 - 190)/2"
-    },
+    "answer": { "value": "100", "unit": "pence" },
+    "verify": { "expression": "(390 - 190)/2" },
     "marks": 3,
     "mark_scheme": [
       "M1 for comparing the two costs, or for 3p + 2r = 390 and p + 2r = 190",
@@ -502,10 +473,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-26T11:31:51Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:41Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",
@@ -527,14 +498,8 @@
     "learning_point": "gcse-maths-h-a21-lp-form-harder",
     "expected_seconds": 150,
     "prompt": "A rectangle is (x + 3) cm long and x cm wide. Its area is 40 cm^2. Form and solve an equation to find the width of the rectangle.",
-    "answer": {
-      "value": "5",
-      "unit": "cm",
-      "subject": "x"
-    },
-    "verify": {
-      "expression": "(-3 + sqrt(9 + 160))/2"
-    },
+    "answer": { "value": "5", "unit": "cm", "subject": "x" },
+    "verify": { "expression": "(-3 + sqrt(9 + 160))/2" },
     "marks": 4,
     "mark_scheme": [
       "B1 for x(x + 3) = 40",
@@ -632,12 +597,8 @@
     "learning_point": "gcse-maths-h-a21-lp-form-harder",
     "expected_seconds": 150,
     "prompt": "The product of two consecutive positive integers is 156. Form and solve an equation to find the smaller integer.",
-    "answer": {
-      "value": "12"
-    },
-    "verify": {
-      "expression": "(-1 + sqrt(1 + 4*156))/2"
-    },
+    "answer": { "value": "12" },
+    "verify": { "expression": "(-1 + sqrt(1 + 4*156))/2" },
     "marks": 4,
     "mark_scheme": [
       "B1 for n(n + 1) = 156",
@@ -711,10 +672,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-26T11:32:01Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:41Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",
@@ -990,9 +951,7 @@
       "xy = 10 and x - y = 2",
       "x + y = 10 and xy = 2"
     ],
-    "answer": {
-      "option": 0
-    },
+    "answer": { "option": 0 },
     "marks": 1,
     "explanation": "\"Add up to 10\" gives x + y = 10, and \"x - y is 2\" gives x - y = 2.",
     "hint": "Turn each sentence into an equation on its own.",
@@ -1077,9 +1036,7 @@
     "expected_seconds": 30,
     "prompt": "I think of a number, n, and add 5. The answer is 12. Which equation shows this?",
     "options": ["5n = 12", "n + 12 = 5", "n - 5 = 12", "n + 5 = 12"],
-    "answer": {
-      "option": 3
-    },
+    "answer": { "option": 3 },
     "marks": 1,
     "explanation": "Adding 5 to n gives n + 5, and this equals 12, so n + 5 = 12.",
     "hint": "Write what happens to n, then set it equal to the answer.",

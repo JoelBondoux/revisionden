@@ -877,7 +877,7 @@
     "difficulty": 1,
     "learning_point": "gcse-maths-h-g25-lp-vector-recall",
     "expected_seconds": 15,
-    "front": "a = (1, 2). What is the second number of 5a?",
+    "front": "The vector a = (1, 2). What is the second number of 5a?",
     "back": "10",
     "explanation": "5a = (5, 10), so the second number is 10.",
     "hint": "Multiply the second number by 5.",
@@ -933,14 +933,6 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:16:24Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
-        },
-        {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "copilot:app-by-hand",
-          "tool_version": "not stated (model setting: Auto)",
-          "at": "2026-12-30T11:39:33Z",
-          "notes": "model answered \"10\"; expected \"10\". Asked by the owner in the Copilot app, from a file with no answers in it."
         }
       ]
     }
@@ -952,7 +944,7 @@
     "difficulty": 1,
     "learning_point": "gcse-maths-h-g25-lp-vector-recall",
     "expected_seconds": 15,
-    "front": "a = (4, -1) and b = (2, 3). What is the first number of a + b?",
+    "front": "The vectors a = (4, -1) and b = (2, 3). What is the first number of a + b?",
     "back": "6",
     "explanation": "First numbers: 4 + 2 = 6.",
     "hint": "Add the first numbers.",
@@ -1008,14 +1000,6 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:16:25Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
-        },
-        {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "copilot:app-by-hand",
-          "tool_version": "not stated (model setting: Auto)",
-          "at": "2026-12-30T11:39:33Z",
-          "notes": "model answered \"6\"; expected \"6\". Asked by the owner in the Copilot app, from a file with no answers in it."
         }
       ]
     }
@@ -1027,7 +1011,7 @@
     "difficulty": 1,
     "learning_point": "gcse-maths-h-g25-lp-vector-recall",
     "expected_seconds": 10,
-    "front": "a = (2, 3). What is the first number of 3a?",
+    "front": "The vector a = (2, 3). What is the first number of 3a?",
     "back": "6",
     "explanation": "Multiplying a vector by 3 multiplies each number by 3: 3a = (6, 9). The first number is 6.",
     "hint": "Multiply each part of the vector by 3.",
@@ -1083,14 +1067,6 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T09:59:13Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
-        },
-        {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "copilot:app-by-hand",
-          "tool_version": "not stated (model setting: Auto)",
-          "at": "2026-12-30T11:39:33Z",
-          "notes": "model answered \"6\"; expected \"6\". Asked by the owner in the Copilot app, from a file with no answers in it."
         }
       ]
     }
@@ -1195,7 +1171,7 @@
     "learning_point": "gcse-maths-h-g25-lp-geometry",
     "expected_seconds": 240,
     "tier": "higher",
-    "prompt": "OA = a and OB = b. The point C has OC = 3a - 2b. Given that AC = k × AB, work out k.",
+    "prompt": "OA = a and OB = b, where a and b are not parallel. The point C has OC = 3a - 2b. Given that AC = k × AB, work out k.",
     "answer": { "subject": "k", "value": "-2" },
     "verify": { "expression": "(3 - 1)/(0 - 1)" },
     "marks": 3,
@@ -1260,8 +1236,16 @@
           "result": "fail",
           "tool": "copilot:app-by-hand",
           "tool_version": "not stated (model setting: Auto)",
-          "at": "2026-12-30T11:39:33Z",
-          "notes": "model answered \"No solution\"; expected \"-2\"; confidence low. Asked by the owner in the Copilot app, from a file with no answers in it."
+          "at": "2026-12-30T12:03:40Z",
+          "notes": "model answered \"2\"; expected \"-2\". Asked by the owner in the Copilot app, from a file with no answers in it."
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:44Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         }
       ]
     }
