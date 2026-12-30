@@ -75,6 +75,7 @@
     "learning_point": "gcse-physics-6-2-1-lp-series-and-parallel",
     "expected_seconds": 75,
     "prompt": "A 10 Ω resistor and a 40 Ω resistor are connected in parallel. Which of these could be their total resistance?",
+    "diagram_ref": "gcse-physics-6-2-1-0102-diagram",
     "options": ["8 Ω", "25 Ω", "40 Ω", "50 Ω"],
     "answer": {
       "option": 0
@@ -130,6 +131,7 @@
     "learning_point": "gcse-physics-6-2-1-lp-series-and-parallel",
     "expected_seconds": 90,
     "prompt": "One resistor is connected to a battery. A second resistor is then connected in parallel with the first, and the potential difference of the battery stays the same. What happens to the current from the battery?",
+    "diagram_ref": "gcse-physics-6-2-1-0103-diagram",
     "options": [
       "It decreases, because the total resistance of the circuit is higher.",
       "It increases, because there is an extra path for the current.",
@@ -190,6 +192,7 @@
     "learning_point": "gcse-physics-6-2-1-lp-series-and-parallel",
     "expected_seconds": 75,
     "prompt": "The current from a battery is 0.90 A. It splits between two branches of a parallel circuit. The current in one branch is 0.35 A. Calculate the current in the other branch. Give your answer in amperes (A).",
+    "diagram_ref": "gcse-physics-6-2-1-0104-diagram",
     "answer": {
       "value": "0.55",
       "unit": "A"
@@ -257,6 +260,7 @@
     "learning_point": "gcse-physics-6-2-1-lp-series-and-parallel",
     "expected_seconds": 75,
     "prompt": "A lamp is connected to a battery. A resistor is then added in series with the lamp, and the potential difference of the battery stays the same. Does the lamp become brighter, become dimmer or stay the same?",
+    "diagram_ref": "gcse-physics-6-2-1-0105-diagram",
     "answer": {
       "accepted": [
         "dimmer",

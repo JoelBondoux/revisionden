@@ -1,0 +1,37 @@
+{
+  "id": "gcse-physics-5-5-2-0101-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 176\"><rect class=\"d-shape-2\" x=\"60\" y=\"96\" width=\"200\" height=\"22\"/><line class=\"d-accent\" x1=\"124\" y1=\"26\" x2=\"124\" y2=\"86\"/><polygon class=\"d-accent-solid\" points=\"124,92 128.3,81.9 119.7,81.9\"/><line class=\"d-accent\" x1=\"196\" y1=\"92\" x2=\"196\" y2=\"32\"/><polygon class=\"d-accent-solid\" points=\"196,26 191.7,36.1 200.3,36.1\"/><text class=\"d-small\" x=\"114\" y=\"50.9\" text-anchor=\"end\">absorbs</text><text class=\"d-label\" x=\"114\" y=\"75.6\" text-anchor=\"end\">520 J</text><text class=\"d-small\" x=\"206\" y=\"50.9\">emits</text><text class=\"d-label\" x=\"206\" y=\"75.6\">380 J</text><text class=\"d-small\" x=\"160\" y=\"142.9\" text-anchor=\"middle\">metal plate</text><text class=\"d-small\" x=\"160\" y=\"166.9\" text-anchor=\"middle\">in each second</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-more.mjs",
+  "data": {},
+  "alt": "A metal plate. In each second it absorbs 520 J of radiation, shown by an arrow into the plate, and emits 380 J, shown by an arrow away from it.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Light and electromagnetic waves (page 39)",
+      "quote": "explain how the temperature of a body is related to the balance between incoming radiation absorbed and radiation emitted; illustrate this balance using everyday examples and the example of the factors which determine the temperature of the earth.",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T00:49:19Z",
+        "notes": "The product owner approved the drawing on 2026-12-30, after looking at pictures of the 47 new ones and asking for changes to four others. This covers the drawing, not its question's wording or its text for read aloud."
+      }
+    ]
+  }
+}

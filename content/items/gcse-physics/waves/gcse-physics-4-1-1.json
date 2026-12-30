@@ -7,6 +7,7 @@
     "learning_point": "gcse-physics-4-1-1-lp-wave-quantities",
     "expected_seconds": 60,
     "prompt": "A buoy bobs up and down as waves pass it. Its highest point is 0.6 m above its lowest point. What is the amplitude of the waves? Give your answer in metres (m).",
+    "diagram_ref": "gcse-physics-4-1-1-0101-diagram",
     "answer": {
       "value": "0.3",
       "unit": "m"
@@ -74,6 +75,7 @@
     "learning_point": "gcse-physics-4-1-1-lp-wave-quantities",
     "expected_seconds": 90,
     "prompt": "Along a rope carrying a wave, the distance from the first crest to the fifth crest is 6.0 m. Calculate the wavelength of the wave. Give your answer in metres (m).",
+    "diagram_ref": "gcse-physics-4-1-1-0102-diagram",
     "answer": {
       "value": "1.5",
       "unit": "m"

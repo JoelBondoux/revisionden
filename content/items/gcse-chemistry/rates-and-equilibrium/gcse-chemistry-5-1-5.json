@@ -73,6 +73,7 @@
     "learning_point": "gcse-chemistry-5-1-5-lp-surface-area",
     "expected_seconds": 90,
     "prompt": "A cube of calcium carbonate with sides of 2 cm is cut into 8 smaller cubes with sides of 1 cm. The total volume does not change. Calculate the total surface area of the 8 small cubes in cm².",
+    "diagram_ref": "gcse-chemistry-5-1-5-0102-diagram",
     "answer": {
       "value": "48",
       "unit": "cm²"
