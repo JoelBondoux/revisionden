@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { LessonBugButton } from '../feedback/BugButton';
 import { LinePlotterLesson } from '../interactive/LinePlotterLesson';
+import { OutcomeGridLesson } from '../interactive/OutcomeGridLesson';
 import { BarModelLesson } from '../interactive/BarModelLesson';
 import { NumberLineLesson } from '../interactive/NumberLineLesson';
+import { FrequencyTreeLesson } from '../interactive/FrequencyTreeLesson';
 import { MoveCardsLesson } from '../interactive/MoveCardsLesson';
 import { BalanceStep } from '../interactive/BalanceStep';
 import { FactorGrid } from '../interactive/FactorGrid';
@@ -151,8 +153,10 @@ function Feedback({
 interface LessonPlayerProps {
   moveCards?: import('@revisionden/core').LessonResponse['moveCards'];
   linePlotter?: import('@revisionden/core').LessonResponse['linePlotter'];
+  outcomeGrid?: import('@revisionden/core').LessonResponse['outcomeGrid'];
   barModel?: import('@revisionden/core').LessonResponse['barModel'];
   numberLine?: import('@revisionden/core').LessonResponse['numberLine'];
+  frequencyTree?: import('@revisionden/core').LessonResponse['frequencyTree'];
   title: string;
   factorGrid?: boolean;
   items: LearnItem[];
@@ -237,6 +241,13 @@ export function LessonPlayer(props: LessonPlayerProps) {
         <DraftNote />
       </>
     );
+  if (!ready && props.outcomeGrid)
+    return (
+      <>
+        <OutcomeGridLesson lesson={props.outcomeGrid} onFinish={() => setReady(true)} />
+        <DraftNote />
+      </>
+    );
   if (!ready && props.barModel)
     return (
       <>
@@ -248,6 +259,13 @@ export function LessonPlayer(props: LessonPlayerProps) {
     return (
       <>
         <NumberLineLesson lesson={props.numberLine} onFinish={() => setReady(true)} />
+        <DraftNote />
+      </>
+    );
+  if (!ready && props.frequencyTree)
+    return (
+      <>
+        <FrequencyTreeLesson lesson={props.frequencyTree} onFinish={() => setReady(true)} />
         <DraftNote />
       </>
     );

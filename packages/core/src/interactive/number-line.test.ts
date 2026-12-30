@@ -1,5 +1,6 @@
 import { it, expect } from 'vitest';
 import * as line from './number-line';
+import * as place from './place-value';
 import n1 from '../../../../content/items/gcse-maths-higher/number/n1.json';
 import p3 from '../../../../content/items/gcse-maths-higher/probability/p3.json';
 import a22 from '../../../../content/items/gcse-maths-higher/algebra/a22.json';
@@ -70,8 +71,11 @@ const RELATION = /[<>≤≥=]/;
 const MATHS_WORDS =
   /\b(sign|flips?|revers\w*|includ\w*|exclud\w*|left|right|greater|less|larger|smaller|halfway|equal\w*|negative|positive|bigger|closer|hollow|filled|means?)\b/i;
 
+/** The number-line topics; N2's place-value slider is tested in place-value.test.ts. */
+const lineTopics = line.topics.filter((t): t is Exclude<line.Topic, 'n2'> => t !== 'n2');
+
 it('shows each source item’s own explanation after a solved puzzle', () => {
-  for (const topic of line.topics)
+  for (const topic of lineTopics)
     for (const task of line.lessons[topic]) {
       const item = items.find((i) => i.id === task.source)!;
       expect(plain(task.explanation)).toBe(item.explanation);
@@ -84,7 +88,7 @@ it('states no relation or number that its source item does not state', () => {
     expect(text).not.toMatch(/\d/);
     expect(text).not.toMatch(MATHS_WORDS);
   }
-  for (const topic of line.topics)
+  for (const topic of lineTopics)
     for (const task of line.lessons[topic]) {
       const item = items.find((i) => i.id === task.source)!;
       const said = plain(JSON.stringify([item.prompt, item.front, item.back, item.answer]));
@@ -215,4 +219,16 @@ it('never lets the ends of an interval cross (Codex P2)', () => {
   expect(line.moveEnd(ends, 'high', 830)).toMatchObject({ low: 835, high: 835 });
   expect(line.moveEnd(ends, 'low', 840)).toMatchObject({ low: 840, high: 845 });
   expect(line.moveEnd(ends, 'high', 842)).toMatchObject({ low: 835, high: 842 });
+});
+
+it('serves the N2 place-value slider as a number-line topic (AP12)', () => {
+  expect(line.lessons.n2).toBe(place.lessons);
+  for (const task of line.lessons.n2) expect(line.isShift(task)).toBe(true);
+  for (const task of line.lessons.n1) expect(line.isShift(task)).toBe(false);
+  expect(line.shownSources('gcse-maths-h-n2')).toEqual(place.lessons.map((t) => t.source));
+});
+
+it('gives only number-line tasks to the number-line puzzles', () => {
+  expect(line.lineTask('n1', 0)).toBe(line.lessons.n1[0]);
+  expect(() => line.lineTask('n2', 0)).toThrow();
 });

@@ -1,0 +1,237 @@
+[
+  {
+    "id": "gcse-biology-3-1-3-0101",
+    "topic": "gcse-biology-3-1-3",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-biology-3-1-3-lp-diseases-interact",
+    "expected_seconds": 45,
+    "prompt": "A long illness has weakened a person’s immune system. How does this change their risk of catching a communicable disease?",
+    "options": [
+      "It is lower, because the body is already ill.",
+      "It is higher, because the body’s defences are weaker.",
+      "It is the same, because only pathogens affect the risk.",
+      "It is zero, because the illness gives immunity."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "What does the immune system normally do when pathogens enter the body?",
+    "explanation": "The immune system defends the body against pathogens. When it is weakened, a person is more likely to catch communicable diseases.",
+    "relies_on_facts": ["gcse-biology-fact-3-1-3-001"],
+    "source_ref": "DfE GCSE biology subject content DfE-B3.1.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Health, disease and the development of medicines (page 12)",
+        "quote": "describe the interactions between different types of disease.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-3-1-3-001": "e86a6bc26d44c437778dec2c39db28169cfb08f6eee7331f7c13712c82522e37"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T23:16:07Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T23:16:11Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-28",
+          "at": "2026-12-28T01:18:33Z",
+          "notes": "The product owner read all eighteen questions in full, gave exact changes, and approved the set with them on 2026-12-28. The changes are applied as given."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-3-1-3-0102",
+    "topic": "gcse-biology-3-1-3",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-biology-3-1-3-lp-diseases-interact",
+    "expected_seconds": 45,
+    "prompt": "Severe physical ill health can lead to mental illness. Name one mental illness that it can lead to.",
+    "answer": {
+      "accepted": [
+        "depression",
+        "the depression",
+        "it is depression",
+        "it's depression",
+        "it’s depression",
+        "its depression",
+        "anxiety",
+        "the anxiety",
+        "it is anxiety",
+        "it's anxiety",
+        "it’s anxiety",
+        "its anxiety",
+        "clinical depression",
+        "depression or anxiety",
+        "depression and anxiety",
+        "anxiety and depression",
+        "anxiety or depression",
+        "anxiety disorder",
+        "an anxiety disorder"
+      ]
+    },
+    "marks": 1,
+    "hint": "One example begins with d. It can make a person feel very low for a long time.",
+    "explanation": "Severe physical ill health can lead to mental illness such as depression. This is one way that different types of disease interact.",
+    "relies_on_facts": ["gcse-biology-fact-3-1-3-003", "gcse-biology-fact-3-1-3-004"],
+    "source_ref": "DfE GCSE biology subject content DfE-B3.1.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Health, disease and the development of medicines (page 12)",
+        "quote": "describe the interactions between different types of disease.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-3-1-3-003": "dc44662531f35d4d8ddbcb11550c2662b909e4f0ace7602a1e5b48e5adf74200",
+        "gcse-biology-fact-3-1-3-004": "25f76765ec97df40f0229e08e75d9660928ac057ffbb0830c60b6329df1feb7c"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T23:16:07Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T23:16:14Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-28",
+          "at": "2026-12-28T01:18:33Z",
+          "notes": "The product owner read all eighteen questions in full, gave exact changes, and approved the set with them on 2026-12-28. The changes are applied as given."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-3-1-3-0103",
+    "topic": "gcse-biology-3-1-3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-biology-3-1-3-lp-diseases-interact",
+    "expected_seconds": 120,
+    "prompt": "In a study, 10 out of 400 people with a healthy immune system caught an infection. In the same months, 9 out of 60 people with a weakened immune system caught it. How many times as likely were the people with a weakened immune system to catch it?",
+    "answer": {
+      "value": "6",
+      "unit": "times"
+    },
+    "verify": {
+      "expression": "(9/60)/(10/400)"
+    },
+    "marks": 3,
+    "mark_scheme": ["M1 for 10 ÷ 400 (or 0.025)", "M1 for 9 ÷ 60 (or 0.15)", "A1 for 6"],
+    "hint": "The groups are different sizes, so first work out the fraction of each group that caught the infection.",
+    "explanation": "Healthy immune system: 10 ÷ 400 = 0.025 of the group. Weakened immune system: 9 ÷ 60 = 0.15 of the group. Then 0.15 ÷ 0.025 = 6 times as likely.",
+    "relies_on_facts": ["gcse-biology-fact-3-1-3-001"],
+    "source_ref": "DfE GCSE biology subject content DfE-B3.1.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Health, disease and the development of medicines (page 12)",
+        "quote": "describe the interactions between different types of disease.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-3-1-3-001": "e86a6bc26d44c437778dec2c39db28169cfb08f6eee7331f7c13712c82522e37"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T23:16:07Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-27T23:16:07Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T23:16:16Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-28",
+          "at": "2026-12-28T01:18:33Z",
+          "notes": "The product owner read all eighteen questions in full, gave exact changes, and approved the set with them on 2026-12-28. The changes are applied as given."
+        }
+      ]
+    }
+  }
+]

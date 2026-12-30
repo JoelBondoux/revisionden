@@ -53,8 +53,10 @@ export function TopicLessonPage() {
           title={lesson.data.items[0]?.topicTitle ?? 'Lesson'}
           moveCards={lesson.data.moveCards}
           linePlotter={lesson.data.linePlotter}
+          outcomeGrid={lesson.data.outcomeGrid}
           barModel={lesson.data.barModel}
           numberLine={lesson.data.numberLine}
+          frequencyTree={lesson.data.frequencyTree}
           items={lesson.data.items}
           draftContent={lesson.data.draftContent}
           factorGrid={lesson.data.factorGrid}

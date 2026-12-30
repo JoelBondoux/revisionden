@@ -1,0 +1,183 @@
+[
+  {
+    "id": "gcse-physics-5-5-1-0101",
+    "topic": "gcse-physics-5-5-1",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-5-5-1-lp-emission-and-temperature",
+    "expected_seconds": 60,
+    "prompt": "An ice cube and a cup of hot tea are on a table. Which of them emit radiation?",
+    "options": [
+      "Only the tea, because it is hotter than the room",
+      "Both of them, because all objects emit radiation",
+      "Only the ice, because it is colder than the room",
+      "Neither of them, because they are not glowing"
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "Does an object have to be hot before it emits radiation?",
+    "explanation": "All objects emit radiation, whatever their temperature. The ice cube emits radiation as well as the tea, even though you cannot see it.",
+    "source_ref": "DfE GCSE physics subject content DfE-P5.5.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 39)",
+        "quote": "explain that all bodies emit radiation and that the intensity and wavelength distribution of any emission depends on their temperatures",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T18:36:35Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The quoted DfE text states that all bodies emit radiation."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:46:04Z",
+          "notes": "The product owner was given all 17 questions in full with their answers and approved the set on 2026-12-29 with changes to three questions and some typed answers, which were made."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-5-5-1-0102",
+    "topic": "gcse-physics-5-5-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-5-5-1-lp-emission-and-temperature",
+    "expected_seconds": 75,
+    "prompt": "A blacksmith heats an iron bar until it glows, then makes it hotter still. How does the radiation from the bar change as it gets hotter?",
+    "options": [
+      "It is less intense, and strongest at a shorter wavelength.",
+      "It is more intense, and strongest at a longer wavelength.",
+      "It is more intense, and strongest at a shorter wavelength.",
+      "It is less intense, and strongest at a longer wavelength."
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "The glow changes from red towards yellow. Which of these has the shorter wavelength?",
+    "explanation": "A hotter body emits more radiation each second, so the radiation is more intense. The wavelength at which it is strongest becomes shorter, which is why the glow changes from red towards yellow.",
+    "relies_on": ["gcse-physics-result-radiation-and-temperature"],
+    "source_ref": "DfE GCSE physics subject content DfE-P5.5.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 39)",
+        "quote": "explain that all bodies emit radiation and that the intensity and wavelength distribution of any emission depends on their temperatures",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T18:36:35Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:46:04Z",
+          "notes": "The product owner was given all 17 questions in full with their answers and approved the set on 2026-12-29 with changes to three questions and some typed answers, which were made."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-5-5-1-0103",
+    "topic": "gcse-physics-5-5-1",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-5-5-1-lp-emission-and-temperature",
+    "expected_seconds": 75,
+    "prompt": "Two stars are studied with a telescope. The radiation from star X is most intense at a wavelength of 400 nm. For star Y, it is most intense at 700 nm. Which star has the hotter surface?",
+    "answer": {
+      "accepted": [
+        "X",
+        "star X",
+        "X is hotter",
+        "star X is hotter",
+        "the hotter star is X",
+        "it is X",
+        "it is star X"
+      ]
+    },
+    "marks": 1,
+    "hint": "As a body gets hotter, does its strongest wavelength get longer or shorter?",
+    "explanation": "The hotter a body is, the shorter the wavelength at which its radiation is most intense. 400 nm is shorter than 700 nm, so star X has the hotter surface.",
+    "relies_on": ["gcse-physics-result-radiation-and-temperature"],
+    "source_ref": "DfE GCSE physics subject content DfE-P5.5.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 39)",
+        "quote": "explain that all bodies emit radiation and that the intensity and wavelength distribution of any emission depends on their temperatures",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T18:36:35Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:46:04Z",
+          "notes": "The product owner was given all 17 questions in full with their answers and approved the set on 2026-12-29 with changes to three questions and some typed answers, which were made."
+        }
+      ]
+    }
+  }
+]

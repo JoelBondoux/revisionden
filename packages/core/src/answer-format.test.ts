@@ -338,6 +338,36 @@ describe('GCSE physics units (F46)', () => {
   });
 });
 
+describe('GCSE chemistry amounts in moles', () => {
+  it.each(['0.05 mol', '0.05 mole', '0.05 moles', '0.05moles'])(
+    'reads "%s" as 0.05 mol',
+    (typed) => {
+      expect(withoutUnit(typed, 'mol')).toBe('0.05');
+    },
+  );
+
+  it.each([
+    '0.5 mol/dm³',
+    '0.5 mol/dm3',
+    '0.5 mol per dm³',
+    '0.5 mol per dm3',
+    '0.5 mol dm⁻³',
+    '0.5 mol dm^-3',
+    '0.5 moles per dm³',
+    '0.5 moles/dm3',
+    '0.5 moles per cubic decimetre',
+  ])('reads "%s" as 0.5 mol/dm³', (typed) => {
+    expect(withoutUnit(typed, 'mol/dm³')).toBe('0.5');
+  });
+
+  it('keeps an amount and a concentration apart, and other units wrong', () => {
+    expect(withoutUnit('0.5 mol', 'mol/dm³')).toBe('0.5 mol');
+    expect(withoutUnit('0.5 mol/dm³', 'mol')).toBe('0.5 mol/dm³');
+    expect(withoutUnit('0.5 g', 'mol')).toBe('0.5 g');
+    expect(withoutUnit('0.5 molecules', 'mol')).toBe('0.5 molecules');
+  });
+});
+
 describe('a power typed as a plain digit (F58)', () => {
   // Phone keyboards have no easy ² or ³, so pupils type "cm3" for cm³.
   it.each([
@@ -372,6 +402,98 @@ describe('magnetic flux density (F49)', () => {
 
   it('does not accept a lower-case t for T', () => {
     expect(withoutUnit('0.5 t', 'T')).toBe('0.5 t');
+  });
+});
+
+describe('a counted number of forces, and speed in words', () => {
+  // S8's forces questions: "How many of these four are contact forces?"
+  it('accepts force, contact forces and vertical forces after the number', () => {
+    for (const answer of ['2 forces', '2 force', '2 contact forces', '2 vertical forces'])
+      expect(withoutUnit(answer, 'forces'), answer).toBe('2');
+  });
+
+  it('does not accept another kind of force', () => {
+    for (const answer of ['2 non-contact forces', '2 magnetic forces'])
+      expect(withoutUnit(answer, 'forces'), answer).toBe(answer);
+  });
+
+  it('accepts metres per second in the singular, the American spelling and as m/sec', () => {
+    for (const answer of [
+      '9 metre per second',
+      '9 metres per second',
+      '9 meter per second',
+      '9 meters per second',
+      '9 m/sec',
+    ])
+      expect(withoutUnit(answer, 'm/s'), answer).toBe('9');
+  });
+
+  it('accepts "times" with the comparing words a pupil adds', () => {
+    for (const answer of [
+      '25 times',
+      '25 times as big',
+      '25 times bigger',
+      '25 times as large',
+      '25 times larger',
+      '25 times as great',
+      '25 times greater',
+      '25 Times Greater',
+    ])
+      expect(withoutUnit(answer, 'times'), answer).toBe('25');
+    for (const answer of ['25 times smaller', '25 times less', '25 times as small', '25 bigger'])
+      expect(withoutUnit(answer, 'times'), answer).toBe(answer);
+  });
+
+  it('accepts kilometres per second as km/s, km/sec and in words', () => {
+    for (const answer of [
+      '3 km/s',
+      '3km/s',
+      '3 km/sec',
+      '3 km per second',
+      '3 kilometres per second',
+      '3 kilometre per second',
+      '3 kilometers per second',
+      '3 kilometer per second',
+    ])
+      expect(withoutUnit(answer, 'km/s'), answer).toBe('3');
+  });
+
+  it('does not take another speed or an acceleration for kilometres per second', () => {
+    for (const answer of ['3 m/s', '3000 m/s', '3 km/h', '3 km', '3 km/s²', '3 Km/S'])
+      expect(withoutUnit(answer, 'km/s'), answer).toBe(answer);
+  });
+
+  it('does not take an acceleration for a speed', () => {
+    for (const answer of [
+      '9 m/s²',
+      '9 m/s^2',
+      '9 m/sec²',
+      '9 metres per second squared',
+      '9 meters per second per second',
+    ])
+      expect(withoutUnit(answer, 'm/s'), answer).toBe(answer);
+  });
+});
+
+describe('terawatt-hours', () => {
+  // S8's UK electricity questions: the prompt itself says "terawatt-hours (TWh)".
+  it('accepts TWh and the unit in words, with or without the hyphen', () => {
+    for (const answer of [
+      '87.4 TWh',
+      '87.4TWh',
+      '87.4 terawatt-hours',
+      '87.4 terawatt-hour',
+      '87.4 terawatt hours',
+      '87.4 terawatt hour',
+      '87.4 Terawatt-hours',
+      '87.4 Terawatt Hours',
+    ])
+      expect(withoutUnit(answer, 'TWh'), answer).toBe('87.4');
+  });
+
+  it('does not accept another size of unit', () => {
+    for (const answer of ['87.4 GWh', '87.4 gigawatt-hours', '87.4 terawatts', '87.4 TW'])
+      expect(withoutUnit(answer, 'TWh'), answer).toBe(answer);
   });
 });
 

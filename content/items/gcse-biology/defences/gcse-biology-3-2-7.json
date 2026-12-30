@@ -1,0 +1,255 @@
+[
+  {
+    "id": "gcse-biology-3-2-7-0101",
+    "topic": "gcse-biology-3-2-7",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-biology-3-2-7-lp-physical-plant-defences",
+    "expected_seconds": 45,
+    "prompt": "The outer surface of a leaf has a waxy layer that helps to stop pathogens getting in. What is this layer called?",
+    "answer": {
+      "accepted": [
+        "cuticle",
+        "the cuticle",
+        "it is cuticle",
+        "it's cuticle",
+        "it’s cuticle",
+        "its cuticle",
+        "waxy cuticle",
+        "the waxy cuticle",
+        "it is waxy cuticle",
+        "it's waxy cuticle",
+        "it’s waxy cuticle",
+        "its waxy cuticle",
+        "leaf cuticle",
+        "the leaf cuticle",
+        "it is leaf cuticle",
+        "it's leaf cuticle",
+        "it’s leaf cuticle",
+        "its leaf cuticle",
+        "a cuticle",
+        "a waxy cuticle",
+        "cuticle layer",
+        "the cuticle layer",
+        "the waxy cuticle of the leaf"
+      ]
+    },
+    "marks": 1,
+    "hint": "The word begins with c. This layer also helps the leaf to lose less water.",
+    "explanation": "The leaf cuticle is a physical defence. It helps to stop pathogens getting into the leaf.",
+    "relies_on_facts": ["gcse-biology-fact-3-2-7-001", "gcse-biology-fact-3-2-7-003"],
+    "source_ref": "DfE GCSE biology subject content DfE-B3.2.7",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Health, disease and the development of medicines (page 12)",
+        "quote": "describe physical plant defence responses (including leaf cuticle, cell wall)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-3-2-7-001": "53e28e80379601acee5be1361b248504e2138acba198a0a35e5f8b4af7c79d95",
+        "gcse-biology-fact-3-2-7-003": "852a55e6a4432a06d5d03fe7f9fd5490c9d337059ce375a888073243d6618cb6"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T23:16:07Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T23:16:11Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-28",
+          "at": "2026-12-28T01:18:33Z",
+          "notes": "The product owner read all eighteen questions in full, gave exact changes, and approved the set with them on 2026-12-28. The changes are applied as given."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-3-2-7-0102",
+    "topic": "gcse-biology-3-2-7",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-biology-3-2-7-lp-physical-plant-defences",
+    "expected_seconds": 45,
+    "prompt": "The bark of a tree contains layers of dead cells around the trunk. How does bark help to protect the tree from disease?",
+    "options": [
+      "It makes antibodies against pathogens.",
+      "It traps pathogens in sticky mucus.",
+      "It engulfs pathogens and digests them.",
+      "It is a barrier that keeps pathogens out."
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "Think about what bark covers.",
+    "explanation": "Layers of dead cells around a stem, such as bark, are a physical barrier to pathogens.",
+    "relies_on_facts": ["gcse-biology-fact-3-2-7-002"],
+    "source_ref": "DfE GCSE biology subject content DfE-B3.2.7",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Health, disease and the development of medicines (page 12)",
+        "quote": "describe physical plant defence responses (including leaf cuticle, cell wall)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-3-2-7-002": "0ed5bc866028b9cd8a5572858730e377ea7eaf2c75337409fe95d29b484ed12d"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T23:16:07Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T23:16:13Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-28",
+          "at": "2026-12-28T01:18:33Z",
+          "notes": "The product owner read all eighteen questions in full, gave exact changes, and approved the set with them on 2026-12-28. The changes are applied as given."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-3-2-7-0103",
+    "topic": "gcse-biology-3-2-7",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-3-2-7-lp-physical-plant-defences",
+    "expected_seconds": 60,
+    "prompt": "A fungus gets through the surface of a leaf and reaches the cells inside. What is the outer layer of each plant cell, which is a physical barrier to the fungus?",
+    "answer": {
+      "accepted": [
+        "cell wall",
+        "the cell wall",
+        "it is cell wall",
+        "it's cell wall",
+        "it’s cell wall",
+        "its cell wall",
+        "cell walls",
+        "the cell walls",
+        "it is cell walls",
+        "it's cell walls",
+        "it’s cell walls",
+        "its cell walls",
+        "cellulose cell wall",
+        "the cellulose cell wall",
+        "it is cellulose cell wall",
+        "it's cellulose cell wall",
+        "it’s cellulose cell wall",
+        "its cellulose cell wall",
+        "a cell wall",
+        "a cellulose cell wall",
+        "cellulose cell walls",
+        "the plant cell wall",
+        "plant cell wall",
+        "cellwall",
+        "the wall of the cell"
+      ]
+    },
+    "marks": 1,
+    "hint": "Animal cells do not have this layer. In plants, it contains cellulose.",
+    "explanation": "Each plant cell is surrounded by a cell wall. Like the leaf cuticle, it is a physical defence against pathogens.",
+    "relies_on_facts": ["gcse-biology-fact-3-2-7-001", "gcse-biology-fact-5-1-2-002"],
+    "source_ref": "DfE GCSE biology subject content DfE-B3.2.7",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Health, disease and the development of medicines (page 12)",
+        "quote": "describe physical plant defence responses (including leaf cuticle, cell wall)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-3-2-7-001": "53e28e80379601acee5be1361b248504e2138acba198a0a35e5f8b4af7c79d95",
+        "gcse-biology-fact-5-1-2-002": "07e5159061d726f6b350dfc30f4f0cd6d701fd94fc8397207f70ecbd0fffb985"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T23:16:07Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T23:16:16Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-28",
+          "at": "2026-12-28T01:18:33Z",
+          "notes": "The product owner read all eighteen questions in full, gave exact changes, and approved the set with them on 2026-12-28. The changes are applied as given."
+        }
+      ]
+    }
+  }
+]

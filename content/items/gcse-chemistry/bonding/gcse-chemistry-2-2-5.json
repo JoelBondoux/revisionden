@@ -1,0 +1,580 @@
+[
+  {
+    "id": "gcse-chemistry-2-2-5-0101",
+    "topic": "gcse-chemistry-2-2-5",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-2-2-5-lp-ionic-properties",
+    "expected_seconds": 45,
+    "prompt": "Sodium chloride is an ionic compound. Why does it have a high melting point?",
+    "options": [
+      "Its molecules are held together by weak forces.",
+      "Its atoms are joined by strong covalent bonds.",
+      "Its ions are strongly attracted to one another.",
+      "Its electrons are free to move between the ions."
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "Think about what the particles in an ionic compound are, and how they affect each other.",
+    "explanation": "Sodium chloride is a giant structure of oppositely charged ions. A lot of energy is needed to overcome the strong attraction between them, so the melting point is high.",
+    "relies_on_facts": ["gcse-chemistry-fact-2-2-5-001", "gcse-chemistry-fact-2-2-1-002"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C2.2.5",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+        "quote": "explain how the bulk properties of materials are related to the different types of bonds they contain, their bond strengths in relation to intermolecular forces and the ways in which their bonds are arranged, recognising that the atoms themselves do not have these properties.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-2-2-5-001": "c78ac90c0e802522fd63639716194735c2948694aa29efb8c0793acaf46faafa",
+        "gcse-chemistry-fact-2-2-1-002": "910a8e5cf30b9237e3cbba115485eda5be42646679f46ee9f81f57dcc3a66c05"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T17:57:42Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:29:01Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry sets 1, 2 and 3 with their facts, after reading every question in full with its answer, hint and explanation (set 3, 18 questions)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-2-2-5-0102",
+    "topic": "gcse-chemistry-2-2-5",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-2-2-5-lp-ionic-properties",
+    "expected_seconds": 45,
+    "prompt": "Solid sodium chloride does not conduct electricity, but melted sodium chloride does. What is the reason?",
+    "options": [
+      "Melting makes its ions free to move.",
+      "Melting makes its electrons free to move.",
+      "Melting turns its ions into atoms.",
+      "Melting splits up its molecules."
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "To conduct electricity, charged particles must move. Which charged particles are in sodium chloride?",
+    "explanation": "In solid sodium chloride the ions are held in fixed positions. When it melts, the ions are free to move and carry charge.",
+    "relies_on_facts": ["gcse-chemistry-fact-2-2-5-002"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C2.2.5",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+        "quote": "explain how the bulk properties of materials are related to the different types of bonds they contain, their bond strengths in relation to intermolecular forces and the ways in which their bonds are arranged, recognising that the atoms themselves do not have these properties.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-2-2-5-002": "4fa1f1fd2be742f2c61aacebcd0e107900b2c6f7a607b1d5c51b72d4710e33a9"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T17:57:42Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:29:01Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry sets 1, 2 and 3 with their facts, after reading every question in full with its answer, hint and explanation (set 3, 18 questions)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-2-2-5-0103",
+    "topic": "gcse-chemistry-2-2-5",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-2-2-5-lp-ionic-properties",
+    "expected_seconds": 45,
+    "prompt": "Sodium chloride melts at 801 °C. What is the melting point of a single sodium ion?",
+    "options": [
+      "It is 801 °C.",
+      "It is lower than 801 °C.",
+      "It is higher than 801 °C.",
+      "It does not have one."
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "What happens to the arrangement of the particles when a solid melts? Can this happen to one particle?",
+    "explanation": "Melting point is a property of a bulk substance. It depends on the attraction between a very large number of ions, so a single ion does not have a melting point.",
+    "relies_on_facts": ["gcse-chemistry-fact-2-2-5-009"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C2.2.5",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+        "quote": "explain how the bulk properties of materials are related to the different types of bonds they contain, their bond strengths in relation to intermolecular forces and the ways in which their bonds are arranged, recognising that the atoms themselves do not have these properties.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-2-2-5-009": "5b6e0ee301dc572ecdabcf79e4dc469261ec294dd6bc668011f304011992c785"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T17:57:42Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:29:01Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry sets 1, 2 and 3 with their facts, after reading every question in full with its answer, hint and explanation (set 3, 18 questions)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-2-2-5-0104",
+    "topic": "gcse-chemistry-2-2-5",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-2-2-5-lp-molecule-properties",
+    "expected_seconds": 45,
+    "prompt": "Water is made of simple molecules. What is overcome when water boils?",
+    "options": [
+      "The covalent bonds in its molecules",
+      "The forces between its molecules",
+      "The attraction between its ions",
+      "The attraction to its free electrons"
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "Steam is still made of water molecules. What has changed?",
+    "explanation": "When water boils, the weak forces between its molecules are overcome and the molecules move apart. The covalent bonds inside the molecules do not break.",
+    "relies_on_facts": ["gcse-chemistry-fact-2-2-5-003", "gcse-chemistry-fact-2-2-5-004"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C2.2.5",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+        "quote": "explain how the bulk properties of materials are related to the different types of bonds they contain, their bond strengths in relation to intermolecular forces and the ways in which their bonds are arranged, recognising that the atoms themselves do not have these properties.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-2-2-5-003": "2608341b974743f90e0f312c05cead8fae7722851695ae83ef3280d8738c66b3",
+        "gcse-chemistry-fact-2-2-5-004": "211a0cc63fe9ca45d5e309ef46753c159923b5d8b26b7da959dfaac13c3d2cf0"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T17:57:42Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:29:01Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry sets 1, 2 and 3 with their facts, after reading every question in full with its answer, hint and explanation (set 3, 18 questions)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-2-2-5-0105",
+    "topic": "gcse-chemistry-2-2-5",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-2-2-5-lp-molecule-properties",
+    "expected_seconds": 60,
+    "prompt": "Substance X melts at −182 °C and does not conduct electricity as a solid or as a liquid. Is X a metal, an ionic compound, a giant covalent structure, or made of simple molecules?",
+    "answer": {
+      "accepted": [
+        "simple molecules",
+        "simple molecule",
+        "a simple molecule",
+        "made of simple molecules",
+        "it is made of simple molecules",
+        "simple molecular",
+        "simple molecular substance",
+        "simple covalent",
+        "simple covalent molecules",
+        "molecules"
+      ]
+    },
+    "marks": 1,
+    "hint": "A very low melting point means that the forces between the particles are weak.",
+    "explanation": "X has a very low melting point and does not conduct electricity, so it is made of simple molecules. The forces between the molecules are weak, and the molecules have no overall charge.",
+    "relies_on_facts": ["gcse-chemistry-fact-2-2-5-003", "gcse-chemistry-fact-2-2-5-005"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C2.2.5",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+        "quote": "explain how the bulk properties of materials are related to the different types of bonds they contain, their bond strengths in relation to intermolecular forces and the ways in which their bonds are arranged, recognising that the atoms themselves do not have these properties.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-2-2-5-003": "2608341b974743f90e0f312c05cead8fae7722851695ae83ef3280d8738c66b3",
+        "gcse-chemistry-fact-2-2-5-005": "08dedc00a28cf8b7d654e97cc3609ad5c7b872aaaccf511b4e36f5322105e4fe"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T17:57:42Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:29:01Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry sets 1, 2 and 3 with their facts, after reading every question in full with its answer, hint and explanation (set 3, 18 questions)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-2-2-5-0106",
+    "topic": "gcse-chemistry-2-2-5",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-chemistry-2-2-5-lp-molecule-properties",
+    "expected_seconds": 45,
+    "prompt": "Substance P melts at 801 °C, substance Q melts at −101 °C and substance R melts at 1085 °C. One of them is made of simple molecules. Which one is it?",
+    "answer": {
+      "accepted": ["Q", "substance Q", "it is Q", "it is substance Q"]
+    },
+    "marks": 1,
+    "hint": "Are the forces between simple molecules strong or weak? How does this affect the melting point?",
+    "explanation": "Substances made of simple molecules have low melting points, because the forces between their molecules are weak. Q has a much lower melting point than P and R.",
+    "relies_on_facts": ["gcse-chemistry-fact-2-2-5-003"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C2.2.5",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+        "quote": "explain how the bulk properties of materials are related to the different types of bonds they contain, their bond strengths in relation to intermolecular forces and the ways in which their bonds are arranged, recognising that the atoms themselves do not have these properties.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-2-2-5-003": "2608341b974743f90e0f312c05cead8fae7722851695ae83ef3280d8738c66b3"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T17:57:42Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:29:01Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry sets 1, 2 and 3 with their facts, after reading every question in full with its answer, hint and explanation (set 3, 18 questions)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-2-2-5-0107",
+    "topic": "gcse-chemistry-2-2-5",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-chemistry-2-2-5-lp-metal-properties",
+    "expected_seconds": 30,
+    "prompt": "Which particles move through a solid metal when it conducts electricity?",
+    "answer": {
+      "accepted": [
+        "electrons",
+        "electron",
+        "the electrons",
+        "delocalised electrons",
+        "the delocalised electrons",
+        "delocalized electrons",
+        "free electrons",
+        "the free electrons",
+        "they are electrons",
+        "negative electrons"
+      ]
+    },
+    "marks": 1,
+    "hint": "They are negatively charged, and are not fixed to any one atom.",
+    "explanation": "Metals conduct electricity because their delocalised electrons are free to move and carry charge. The positive ions stay in place.",
+    "relies_on_facts": ["gcse-chemistry-fact-2-2-5-006", "gcse-chemistry-fact-2-2-1-001"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C2.2.5",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+        "quote": "explain how the bulk properties of materials are related to the different types of bonds they contain, their bond strengths in relation to intermolecular forces and the ways in which their bonds are arranged, recognising that the atoms themselves do not have these properties.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-2-2-5-006": "7481d2538aae94287e1dae6df068acba8ba3c233d96fc4bad54831321cf39e33",
+        "gcse-chemistry-fact-2-2-1-001": "40efb3864265a91c3f3332d51b3c9859671da38605346573efa167b8dfeb82da"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T17:57:42Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:29:01Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry sets 1, 2 and 3 with their facts, after reading every question in full with its answer, hint and explanation (set 3, 18 questions)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-2-2-5-0108",
+    "topic": "gcse-chemistry-2-2-5",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-2-2-5-lp-metal-properties",
+    "expected_seconds": 45,
+    "prompt": "Why can a pure metal be bent into a new shape without breaking?",
+    "options": [
+      "Its molecules are held together by weak forces.",
+      "Its positive ions are free to flow like a liquid.",
+      "Its layers of ions can slide over each other.",
+      "Its covalent bonds can stretch and then shrink."
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "Picture the particles in a metal as neat rows, one on top of another.",
+    "explanation": "The ions in a pure metal are arranged in layers. The layers can slide over each other while the delocalised electrons still hold the structure together.",
+    "relies_on_facts": ["gcse-chemistry-fact-2-2-5-007", "gcse-chemistry-fact-2-2-1-001"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C2.2.5",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+        "quote": "explain how the bulk properties of materials are related to the different types of bonds they contain, their bond strengths in relation to intermolecular forces and the ways in which their bonds are arranged, recognising that the atoms themselves do not have these properties.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-2-2-5-007": "8f2cf4be66508df9fe35e163eace0c444bded12d17332f5ddfbe8a28149f5afd",
+        "gcse-chemistry-fact-2-2-1-001": "40efb3864265a91c3f3332d51b3c9859671da38605346573efa167b8dfeb82da"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T17:57:42Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:29:01Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry sets 1, 2 and 3 with their facts, after reading every question in full with its answer, hint and explanation (set 3, 18 questions)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-2-2-5-0109",
+    "topic": "gcse-chemistry-2-2-5",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-2-2-5-lp-metal-properties",
+    "expected_seconds": 60,
+    "prompt": "Substance Y melts at 1085 °C and conducts electricity when it is solid. Is Y a metal, an ionic compound, or made of simple molecules?",
+    "answer": {
+      "accepted": ["metal", "a metal", "it is a metal", "metallic", "a metal element"]
+    },
+    "marks": 1,
+    "hint": "Two of these three do not conduct electricity as solids.",
+    "explanation": "Y is a metal. It has a high melting point because metallic bonds are strong, and it conducts when solid because its delocalised electrons are free to move. An ionic compound does not conduct when it is solid.",
+    "relies_on_facts": [
+      "gcse-chemistry-fact-2-2-5-002",
+      "gcse-chemistry-fact-2-2-5-005",
+      "gcse-chemistry-fact-2-2-5-006",
+      "gcse-chemistry-fact-2-2-5-008"
+    ],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C2.2.5",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+        "quote": "explain how the bulk properties of materials are related to the different types of bonds they contain, their bond strengths in relation to intermolecular forces and the ways in which their bonds are arranged, recognising that the atoms themselves do not have these properties.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-2-2-5-002": "4fa1f1fd2be742f2c61aacebcd0e107900b2c6f7a607b1d5c51b72d4710e33a9",
+        "gcse-chemistry-fact-2-2-5-005": "08dedc00a28cf8b7d654e97cc3609ad5c7b872aaaccf511b4e36f5322105e4fe",
+        "gcse-chemistry-fact-2-2-5-006": "7481d2538aae94287e1dae6df068acba8ba3c233d96fc4bad54831321cf39e33",
+        "gcse-chemistry-fact-2-2-5-008": "cef1ed812d9cc92b870edab6af19edcec16d53f03d3cd0b275dbc7fff681bfe4"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T17:57:42Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:29:01Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry sets 1, 2 and 3 with their facts, after reading every question in full with its answer, hint and explanation (set 3, 18 questions)."
+        }
+      ]
+    }
+  }
+]

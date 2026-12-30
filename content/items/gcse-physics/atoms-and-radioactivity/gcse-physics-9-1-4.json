@@ -1,0 +1,250 @@
+[
+  {
+    "id": "gcse-physics-9-1-4-0101",
+    "topic": "gcse-physics-9-1-4",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-9-1-4-lp-isotopes",
+    "expected_seconds": 75,
+    "prompt": "Each option gives the numbers of protons and neutrons in two nuclei. Which two nuclei belong to atoms of the same element?",
+    "options": [
+      "6 protons and 6 neutrons; 6 protons and 8 neutrons",
+      "6 protons and 8 neutrons; 8 protons and 6 neutrons",
+      "7 protons and 7 neutrons; 8 protons and 7 neutrons",
+      "6 protons and 8 neutrons; 7 protons and 7 neutrons"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Which number decides the charge of the nucleus?",
+    "explanation": "The nucleus of each element has its own positive charge, which comes from its protons. Atoms of the same element have the same number of protons, but can have different numbers of neutrons.",
+    "source_ref": "DfE GCSE physics subject content DfE-P9.1.4",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 43)",
+        "quote": "recall that atomic nuclei are composed of both protons and neutrons, that the nucleus of each element has a characteristic positive charge, but that atoms of the same elements can differ in nuclear mass by having different numbers of neutrons",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:26:03Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The quoted DfE text states the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:14:57Z",
+          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-1-4-0102",
+    "topic": "gcse-physics-9-1-4",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-9-1-4-lp-isotopes",
+    "expected_seconds": 45,
+    "prompt": "Two atoms of the same element have different masses. Which type of particle do their nuclei have different numbers of?",
+    "answer": {
+      "accepted": [
+        "neutron",
+        "neutrons",
+        "the neutron",
+        "the neutrons",
+        "a neutron",
+        "it is the neutron",
+        "it is neutrons",
+        "it is the neutrons",
+        "they have different numbers of neutrons",
+        "number of neutrons",
+        "the number of neutrons"
+      ]
+    },
+    "marks": 1,
+    "hint": "One type of particle in the nucleus must be the same in every atom of an element.",
+    "explanation": "Atoms of the same element always have the same number of protons. Their nuclei can have different numbers of neutrons, which gives them different masses.",
+    "source_ref": "DfE GCSE physics subject content DfE-P9.1.4",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 43)",
+        "quote": "recall that atomic nuclei are composed of both protons and neutrons, that the nucleus of each element has a characteristic positive charge, but that atoms of the same elements can differ in nuclear mass by having different numbers of neutrons",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:26:03Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The quoted DfE text states the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:14:57Z",
+          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-1-4-0103",
+    "topic": "gcse-physics-9-1-4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-9-1-4-lp-isotopes",
+    "expected_seconds": 90,
+    "prompt": "The nucleus of an atom contains 17 protons and 20 neutrons. Another atom of the same element has 2 fewer neutrons. How many particles are there in the nucleus of the second atom?",
+    "answer": {
+      "value": "35"
+    },
+    "verify": {
+      "expression": "17+20-2"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for 20 − 2", "A1 for 35"],
+    "hint": "The second atom is the same element, so what stays the same?",
+    "explanation": "The second atom is the same element, so it also has 17 protons. It has 20 − 2 = 18 neutrons. The nucleus contains 17 + 18 = 35 particles.",
+    "source_ref": "DfE GCSE physics subject content DfE-P9.1.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 43)",
+        "quote": "recall that atomic nuclei are composed of both protons and neutrons, that the nucleus of each element has a characteristic positive charge, but that atoms of the same elements can differ in nuclear mass by having different numbers of neutrons",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:26:03Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The quoted DfE text states the answer."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T19:26:03Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:14:57Z",
+          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-1-4-0104",
+    "topic": "gcse-physics-9-1-4",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-9-1-4-lp-isotopes",
+    "expected_seconds": 60,
+    "prompt": "Why do the nuclei of all oxygen atoms have the same charge?",
+    "options": [
+      "They all have the same number of neutrons.",
+      "They all have the same number of particles.",
+      "They all have the same mass as each other.",
+      "They all have the same number of protons."
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "Which particles in the nucleus have a charge?",
+    "explanation": "Protons are positively charged and neutrons have no charge. Every oxygen nucleus has the same number of protons, so every oxygen nucleus has the same charge.",
+    "source_ref": "DfE GCSE physics subject content DfE-P9.1.4",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 43)",
+        "quote": "recall that atomic nuclei are composed of both protons and neutrons, that the nucleus of each element has a characteristic positive charge, but that atoms of the same elements can differ in nuclear mass by having different numbers of neutrons",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:26:03Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The quoted DfE text states the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:14:57Z",
+          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  }
+]

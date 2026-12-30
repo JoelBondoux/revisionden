@@ -192,7 +192,8 @@ Shared definitions live in `content/schemas/common.schema.json`.
   CI checks this against the base branch.
 - **Diagrams** (`content/diagrams/`, `diagram.schema.json`): SVG drawn by code from verified
   `data`, with alt text, citations and verification. AI-generated and raster images are refused.
-  Items point at them with `diagram_ref`.
+  Items point at them with `diagram_ref`. Written by `pnpm content:diagrams` from the sets in
+  `scripts/content/diagrams/sets/`; the drawing rules are in `docs/DIAGRAMS.md`.
 - **Programs** (`code`, `code_language`; lead ruling 2026-12-01): a program-tracing item shows its
   program in `code` under the prompt, never in the prompt. Plain text with real newlines, spaces
   for indentation (no tabs), at most 30 lines of at most 60 characters, no trailing newline;
@@ -252,19 +253,56 @@ Combined Science subject is not built yet; the proposal is
 [`design/combined-science.md`](design/combined-science.md).
 `content/standard-results/gcse-physics.json` declares the 28 physics equations of DfE Appendix 1
 as shared standard results (quote route, all quotes exact, draft until the owner signs them off).
-It also holds one definition, deceleration, which the owner approved on 2026-12-15.
+It also holds four definitions: deceleration, which the owner approved on 2026-12-15, Newton's first
+and third laws, and scalars and vectors, whose wording the owner approved on 2026-12-23.
+`content/items/gcse-physics/magnetism/` holds 12 more draft understanding questions, on magnetism, reworked
+from pull request 1131. They rest on three further draft definitions (magnets; the motor effect;
+transformers).
+`content/items/gcse-physics/circuits/` holds 13 more draft understanding questions, on circuits and mains
+electricity, reworked from pull request 1131. They rest on three further draft definitions (series and
+parallel circuits; direct and alternating voltage; the mains wires).
 `content/items/gcse-physics/templated/` holds the first 529 draft physics calculation items (113
 templates, `docs/TEMPLATES.md`), each checked by the maths engine, an independent recheck and the
-units checker. `content/items/gcse-physics/energy/` holds the first understanding questions written by
-hand (9 draft items on energy stores). Record:
+units checker. `content/items/gcse-physics/energy/`, `energy-resources/`,
+`forces/`, `motion/` and `road/` hold the understanding questions written by hand (82 draft items: 24 on energy
+stores and transfers, 13 on energy resources and choosing equations, 15 on forces and Newton's laws, 6
+on scalars, vectors and circular orbits, 12 on describing motion, 12 on road safety). Record:
 [`sourcing/gcse-sciences-aqa.md`](sourcing/gcse-sciences-aqa.md). Still `draft`.
+
+`content/items/gcse-physics/forces-and-graphs/` holds 10 more draft physics understanding questions, on
+forces and graphs, reworked from pull request 1131. They rest on two further draft definitions.
+`content/items/gcse-physics/space/` holds 13 more draft physics understanding questions, on space, reworked
+from pull request 1131. They rest on three further draft definitions.
+`content/items/gcse-physics/atoms-and-radioactivity/` holds 14 more draft physics understanding questions,
+on atoms and radioactivity, reworked from pull request 1131. They rest on three further draft definitions.
+`content/items/gcse-physics/pressure-and-particles/` holds 15 more draft physics understanding questions, on
+pressure and particles, reworked from pull request 1131. They rest on four further draft definitions.
+`content/items/gcse-physics/light/` holds 17 more draft physics understanding questions, on light, colour and
+radiation, reworked from pull request 1131. They rest on four further draft definitions (reflection and
+refraction; lenses; colour; radiation and temperature).
+`content/items/gcse-physics/em-waves/` holds 14 more draft understanding questions, on electromagnetic
+waves, reworked from pull request 1131.
+
+`content/items/gcse-physics/static-and-the-grid/` holds 15 more draft physics understanding questions, on
+static electricity and the grid. They rest on four further draft definitions.
 
 `content/standard-results/gcse-chemistry.json` declares 22 draft chemistry results: nine formula
 and unit definitions, the DfE's 24 dm³ molar gas volume, and twelve relative atomic masses
 "taken as" rounded values citing CIAAW by page only (`sourcing/gcse-sciences-aqa.md`).
-`content/items/gcse-chemistry/templated/` holds the first 92 draft chemistry items (percentage
-yield, concentration in g/dm³ and mol/dm³, moles from mass, gas volume, relative formula mass
+`content/items/gcse-chemistry/templated/` holds the first 122 draft chemistry items (percentage
+yield, concentration in g/dm³ (with the volume in dm³ or cm³) and mol/dm³, moles from mass, gas volume, relative formula mass
 from the owner-approved formula rows, and atom economy from the owner-approved equations).
+
+`content/items/gcse-physics/waves/` holds 13 more draft physics understanding questions, on waves in matter,
+reworked from pull request 1131. They rest on two further draft definitions (wave quantities; transverse
+and longitudinal waves), which bring the physics definitions to six.
+
+## GCSE French (AQA; built from the DfE subject content)
+
+`content/topic-trees/gcse-french-aqa.json` (4 units, 9 topics) and
+eight sets of draft questions in `content/items/gcse-french/` (nouns and articles, adjectives, pronouns
+and negatives, present and future, past tenses, conditional, commands and passive, vowel sounds, and
+consonant sounds and word families), all approved by the owner on 2026-12-29. Record: [`sourcing/gcse-french.md`](sourcing/gcse-french.md). Still `draft`.
 
 ## A-Level Computer Science (OCR H446)
 
@@ -420,6 +458,11 @@ letter given, the values of the other two that show a student's misapplied rule 
 Karnaugh map forms (lead 2026-12-15, toward 10 families on 1.4.3 (b)): 14 draft items, the
 fewest groups that cover every 1 in a map and which product term a named group gives, taking
 1.4.3 (b) from two families to four. All 14 list `facts` and need individual human approval.
+
+Program forms (lead 2026-12-16, toward 10 families on 2.2.1 (a)): 14 draft items, how many times
+one line of a loop runs, and the smallest or largest whole number typed in that makes a
+branching program print a given word, taking 2.2.1 (a) from two families to four. All 14 list
+`facts` and need individual human approval. The owner approved all 14 on 2026-12-29 (a `human-approval` check on each); they stay draft until the rest of the verification pipeline runs.
 
 Flip-flop and adder forms (lead 2026-12-15, toward 10 families on 1.4.3 (e)): 14 draft items, how
 many full adders in a 4-bit chain give a carry out, and Q after each rising edge when D is given

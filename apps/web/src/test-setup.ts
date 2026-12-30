@@ -14,6 +14,16 @@ import { resetKnownSubjects } from './features/subjects/chosenSubject';
 configure({ asyncUtilTimeout: 5000 });
 vi.setConfig({ testTimeout: 15_000 });
 
+/*
+ * Tests do not load the app's stylesheets. These parts are flex, grid or positioned in the app, so
+ * a browser treats them as blocks and puts a space between their words in a button's name ("Again
+ * 10 min"). jsdom 29 does the same only when it knows they are blocks.
+ */
+const blocks = document.createElement('style');
+blocks.textContent =
+  '.visually-hidden, .btn > *, .button-tile > *, .avatar-option > *, .home-cta__text > * { display: block; }';
+document.head.append(blocks);
+
 beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
 afterEach(() => {
   // A test's own mocks (server.use) must be real API routes too (src/test/apiRoutes.ts).

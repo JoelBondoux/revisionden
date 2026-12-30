@@ -1,0 +1,119 @@
+/*
+ * A diagram drawn with a question (docs/DIAGRAMS.md). The drawing only names what each part is
+ * (d-line, d-shape, d-label ...); every colour, line width and font is set here from the look's
+ * page colours, so it follows every look, dark mode, high contrast and the dyslexia font. Lines
+ * and labels are the page's text colour, and nothing is told by colour alone. 320 units wide, so a
+ * unit is about a pixel on a phone; a tall one shrinks so the answer still fits on the screen.
+ */
+.diagram {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.diagram svg {
+  display: block;
+  width: 100%;
+  max-height: max(180px, 24dvh);
+}
+
+/*
+ * With a diagram, the question's words are a little smaller, so the words, the drawing, the answer
+ * and Check still fit one phone screen (docs/PRODUCT_RULES.md, Screen layout).
+ */
+.question:has(> .diagram) > .question__prompt {
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+
+.diagram :is(.d-line, .d-thin, .d-dash, .d-accent, .d-shape, .d-shape-2, .d-green, .d-white) {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.diagram .d-thin {
+  stroke: var(--color-text-secondary);
+  stroke-width: 1;
+}
+
+.diagram .d-dash {
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+}
+
+.diagram .d-accent {
+  stroke: var(--color-primary-edge);
+  stroke-width: 3.5;
+}
+
+.diagram .d-shape {
+  fill: var(--color-primary-soft);
+}
+
+.diagram .d-shape-2 {
+  fill: var(--color-warning-soft);
+}
+
+/* The real colours of a leaf, the same in every look; darker on a dark page, whose lines are pale. */
+.diagram .d-green {
+  fill: #b5dcaa;
+}
+
+.diagram .d-white {
+  fill: #ffffff;
+}
+
+:root[data-theme='dark'] .diagram .d-green {
+  fill: #1f5a2e;
+}
+
+:root[data-theme='dark'] .diagram .d-white {
+  fill: #62626e;
+}
+
+.diagram .d-solid {
+  fill: var(--color-text);
+}
+
+.diagram .d-accent-solid {
+  fill: var(--color-primary-edge);
+}
+
+/* A label is outlined in the page colour, so a line behind it never hides it. */
+.diagram text {
+  fill: var(--color-text);
+  stroke: var(--color-surface);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-family: inherit;
+  font-weight: 600;
+}
+
+.diagram .d-label {
+  font-size: 16px;
+}
+
+.diagram .d-small {
+  font-size: 14px;
+}
+
+.diagram .d-ask {
+  fill: var(--color-primary-edge);
+  font-weight: 800;
+}
+
+/* On a dark page the "?" is lightened towards the labels, so it is as easy to see as they are. */
+:root[data-theme='dark'] .diagram .d-ask {
+  fill: color-mix(in srgb, var(--color-primary-edge) 45%, var(--color-text));
+}

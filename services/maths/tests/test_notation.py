@@ -115,3 +115,11 @@ def test_plus_or_minus_answers_as_both_solutions():
 @pytest.mark.parametrize("left_alone", ["x = 1 ± 2 ± 3", "3 ± 2"])
 def test_plus_or_minus_is_split_only_in_one_equation(left_alone):
     assert normalise(left_alone) == left_alone
+
+
+@pytest.mark.parametrize("written, plain", [
+    ("√.25", "sqrt(.25)"),
+    ("2 x .5", "2*.5"),
+])
+def test_a_decimal_without_its_leading_zero_is_read_like_one_with_it(written, plain):
+    assert normalise(written) == plain

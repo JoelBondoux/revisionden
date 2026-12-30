@@ -1,0 +1,287 @@
+[
+  {
+    "id": "gcse-biology-1-2-4-0101",
+    "topic": "gcse-biology-1-2-4",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-1-2-4-lp-stem-cells",
+    "expected_seconds": 60,
+    "prompt": "How do adult stem cells from bone marrow differ from stem cells from an early human embryo?",
+    "options": [
+      "They can form more types of cell.",
+      "They have no genetic material.",
+      "They can form fewer types of cell.",
+      "They cannot divide to make new cells."
+    ],
+    "answer": { "option": 2 },
+    "marks": 1,
+    "hint": "Think about which kinds of cell each one can turn into.",
+    "explanation": "Stem cells from an early embryo can differentiate into most types of human cell. Adult stem cells, such as those in bone marrow, can form only a limited range of cell types, including blood cells.",
+    "relies_on_facts": ["gcse-biology-fact-1-2-4-002", "gcse-biology-fact-1-2-4-003"],
+    "source_ref": "DfE GCSE biology subject content DfE-B1.2.4",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10)",
+        "quote": "describe the function of stem cells in embryonic and adult animals and meristems in plants",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-1-2-4-002": "8b9cf87e5427f52482d6c6d02cdff3dc4855d4c139d648c52f309e648eb00b7c",
+        "gcse-biology-fact-1-2-4-003": "039d2e6de4eb09ef29333775ba78cf1adb34043c602fb4ff44f62fa0877195e3"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T15:29:35Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T15:29:45Z",
+          "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T16:01:09Z",
+          "notes": "The product owner read all twelve questions in full and approved them on 2026-12-27."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-1-2-4-0102",
+    "topic": "gcse-biology-1-2-4",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-1-2-4-lp-stem-cells",
+    "expected_seconds": 45,
+    "prompt": "The tip of a plant shoot contains stem cells, so the shoot can keep growing. What is the name of the tissue where these stem cells are found?",
+    "answer": {
+      "accepted": [
+        "meristem",
+        "the meristem",
+        "it is meristem",
+        "it's meristem",
+        "it’s meristem",
+        "its meristem",
+        "meristems",
+        "the meristems",
+        "it is meristems",
+        "it's meristems",
+        "it’s meristems",
+        "its meristems",
+        "meristem tissue",
+        "the meristem tissue",
+        "it is meristem tissue",
+        "it's meristem tissue",
+        "it’s meristem tissue",
+        "its meristem tissue",
+        "meristematic tissue",
+        "the meristematic tissue",
+        "it is meristematic tissue",
+        "it's meristematic tissue",
+        "it’s meristematic tissue",
+        "its meristematic tissue",
+        "apical meristem",
+        "the apical meristem",
+        "it is apical meristem",
+        "it's apical meristem",
+        "it’s apical meristem",
+        "its apical meristem",
+        "shoot meristem",
+        "the shoot meristem",
+        "it is shoot meristem",
+        "it's shoot meristem",
+        "it’s shoot meristem",
+        "its shoot meristem",
+        "a meristem",
+        "meristem cells",
+        "root meristem",
+        "in the meristem",
+        "in meristems",
+        "in a meristem",
+        "shoot apical meristem",
+        "it is a meristem",
+        "it's a meristem",
+        "it’s a meristem"
+      ]
+    },
+    "marks": 1,
+    "hint": "The same tissue is found at the tips of roots. Its name begins with m.",
+    "explanation": "In plants, stem cells are found in meristems, at the tips of roots and shoots.",
+    "relies_on_facts": ["gcse-biology-fact-1-2-4-004"],
+    "source_ref": "DfE GCSE biology subject content DfE-B1.2.4",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10)",
+        "quote": "describe the function of stem cells in embryonic and adult animals and meristems in plants",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-1-2-4-004": "2a9189bb84ed88d60dc60bab0fd920daf8c88a8a0d8b18c2695290a9acc58f35"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T15:29:35Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T15:29:46Z",
+          "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T16:01:09Z",
+          "notes": "The product owner read all twelve questions in full and approved them on 2026-12-27."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-1-2-4-0103",
+    "topic": "gcse-biology-1-2-4",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-1-2-4-lp-stem-cells",
+    "expected_seconds": 45,
+    "prompt": "A stem cell in bone marrow changes to become a red blood cell. What is the scientific name for this process, in which a cell takes on one particular job?",
+    "answer": {
+      "accepted": [
+        "differentiation",
+        "the differentiation",
+        "it is differentiation",
+        "it's differentiation",
+        "it’s differentiation",
+        "its differentiation",
+        "cell differentiation",
+        "the cell differentiation",
+        "it is cell differentiation",
+        "it's cell differentiation",
+        "it’s cell differentiation",
+        "its cell differentiation",
+        "differentiating",
+        "the differentiating",
+        "it is differentiating",
+        "it's differentiating",
+        "it’s differentiating",
+        "its differentiating",
+        "cellular differentiation",
+        "the cellular differentiation",
+        "it is cellular differentiation",
+        "it's cellular differentiation",
+        "it’s cellular differentiation",
+        "its cellular differentiation",
+        "stem cell differentiation",
+        "differentiated",
+        "it has differentiated",
+        "the cell has differentiated",
+        "differentiate",
+        "it differentiates",
+        "the cell differentiates"
+      ]
+    },
+    "marks": 1,
+    "hint": "It is not cell division: the cell is changing, not making a copy of itself.",
+    "explanation": "A stem cell is undifferentiated. When it becomes a cell with a particular function, such as a red blood cell, it differentiates. The process is called differentiation.",
+    "relies_on_facts": [
+      "gcse-biology-fact-1-2-2-001",
+      "gcse-biology-fact-1-2-4-001",
+      "gcse-biology-fact-1-2-4-003"
+    ],
+    "source_ref": "DfE GCSE biology subject content DfE-B1.2.4",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10)",
+        "quote": "describe the function of stem cells in embryonic and adult animals and meristems in plants",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-1-2-2-001": "a8dab6e23e253c8b74211dc6e7d553d1d51df9fa4fb3f1f14261bb8029906410",
+        "gcse-biology-fact-1-2-4-001": "17a44a82a1707dbdb580f8d7164c49f3d58dc05f1c1b75c0258adbf68a2c8a41",
+        "gcse-biology-fact-1-2-4-003": "039d2e6de4eb09ef29333775ba78cf1adb34043c602fb4ff44f62fa0877195e3"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T15:29:35Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T15:29:47Z",
+          "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T16:01:09Z",
+          "notes": "The product owner read all twelve questions in full and approved them on 2026-12-27."
+        }
+      ]
+    }
+  }
+]
