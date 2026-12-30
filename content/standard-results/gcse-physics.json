@@ -2713,6 +2713,135 @@
       }
     },
     {
+      "id": "gcse-physics-result-induced-potential-difference",
+      "statement": "When the magnetic field around a conductor changes, or a conductor moves across magnetic field lines, a potential difference is induced across the ends of the conductor. If the conductor is part of a complete circuit, the induced potential difference drives a current. The magnetic field of this current opposes the change that caused it. The induced potential difference is larger when the change is faster. It reverses when the direction of the change is reversed.",
+      "ask": "When is a potential difference induced across a conductor?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Magnetism and electromagnetism (page 42)",
+          "quote": "recall that a change in the magnetic field around a conductor can give rise to an induced potential difference across its ends, which could drive a current, generating a magnetic field that would oppose the original change; hence explain how this effect is used in an alternator to generate a.c.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T00:06:16Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content states that a changing magnetic field can induce a potential difference, and that the current it drives opposes the change (page 42), but not what affects its size or direction. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T00:48:50Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-alternators-and-dynamos",
+      "statement": "In an alternator, a coil turns in a magnetic field, so a potential difference is induced across the coil. Each side of the coil crosses the magnetic field in one direction and then, half a turn later, in the opposite direction. This makes the induced potential difference alternate, so an alternator generates an alternating current (a.c.). A dynamo uses a split-ring commutator to swap over the connections every half turn, so the current it supplies always flows in the same direction (d.c.). Turning the coil faster increases the maximum induced potential difference.",
+      "ask": "How do alternators and dynamos generate a current?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Magnetism and electromagnetism (page 42)",
+          "quote": "recall that a change in the magnetic field around a conductor can give rise to an induced potential difference across its ends, which could drive a current, generating a magnetic field that would oppose the original change; hence explain how this effect is used in an alternator to generate a.c.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T00:06:16Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names how this effect is used to generate a current (page 42) but does not explain it. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T00:48:50Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-microphones-and-loudspeakers",
+      "statement": "In a moving-coil microphone, the pressure variations in sound waves make a diaphragm vibrate. The diaphragm moves a coil in a magnetic field, so a changing potential difference is induced across the coil. In a complete circuit, this makes a current that varies in the same pattern as the sound. Loudspeakers and headphones do the reverse. A varying current in a coil in a magnetic field makes a varying force on the coil. The coil makes a cone or diaphragm vibrate, which makes pressure variations in the air: sound waves. The sound has the same frequency as the alternating current.",
+      "ask": "How do moving-coil microphones and loudspeakers work?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Magnetism and electromagnetism (page 42)",
+          "quote": "explain the action of the microphone in converting the pressure variations in sound waves into variations in current in electrical circuits, and the reverse effect as used in loudspeakers and headphones.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T00:06:16Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the action of the microphone and its reverse in loudspeakers and headphones (page 42) but does not describe the steps. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T00:48:50Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
       "id": "gcse-physics-result-deceleration",
       "statement": "When an object slows down, its acceleration in the direction it is moving is negative. Its deceleration is the size of that acceleration, written as a positive number: an acceleration of −4 m/s² is a deceleration of 4 m/s².",
       "ask": "What is meant by the deceleration of an object?",
