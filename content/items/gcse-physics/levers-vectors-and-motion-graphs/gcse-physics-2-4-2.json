@@ -1,0 +1,274 @@
+[
+  {
+    "id": "gcse-physics-2-4-2-0101",
+    "topic": "gcse-physics-2-4-2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-2-4-2-lp-levers-and-gears",
+    "expected_seconds": 120,
+    "prompt": "A lever is used to hold up a load. The load pushes down with a force of 300 N, at a distance of 0.20 m from the pivot. A person pushes down at right angles to the other end of the lever, 1.2 m from the pivot. The weight of the lever can be ignored. What force must the person use to balance the lever? Give your answer in newtons (N).",
+    "answer": {
+      "value": "50",
+      "unit": "N"
+    },
+    "verify": {
+      "expression": "300*0.20/1.2"
+    },
+    "marks": 3,
+    "mark_scheme": ["M1 for 300 × 0.20, or 60", "M1 for 60 ÷ 1.2", "A1 for 50"],
+    "hint": "When the lever is balanced, the two moments about the pivot are equal.",
+    "explanation": "Moment = force × distance, so the moment of the load is 300 × 0.20 = 60 N m. The person's force must have the same moment, so it is 60 ÷ 1.2 = 50 N.",
+    "relies_on": ["gcse-physics-result-levers-and-gears", "gcse-physics-result-moment"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.4.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 36)",
+        "quote": "explain how levers and gears transmit the rotational effects of forces.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "moment of a force = force x distance (normal to direction of the force)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:26:21Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-30T01:26:21Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-4-2-0102",
+    "topic": "gcse-physics-2-4-2",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-2-4-2-lp-levers-and-gears",
+    "expected_seconds": 45,
+    "prompt": "The teeth of two gears fit together. The first gear turns clockwise. In which direction does the second gear turn?",
+    "answer": {
+      "accepted": [
+        "anticlockwise",
+        "it is anticlockwise",
+        "it's anticlockwise",
+        "it’s anticlockwise",
+        "anti-clockwise",
+        "it is anti-clockwise",
+        "it's anti-clockwise",
+        "it’s anti-clockwise",
+        "anti clockwise",
+        "it is anti clockwise",
+        "it's anti clockwise",
+        "it’s anti clockwise",
+        "counterclockwise",
+        "it is counterclockwise",
+        "it's counterclockwise",
+        "it’s counterclockwise",
+        "counter-clockwise",
+        "it is counter-clockwise",
+        "it's counter-clockwise",
+        "it’s counter-clockwise",
+        "counter clockwise",
+        "it is counter clockwise",
+        "it's counter clockwise",
+        "it’s counter clockwise",
+        "it turns anticlockwise",
+        "it turns anti-clockwise",
+        "it turns anti clockwise",
+        "turns anticlockwise",
+        "in an anticlockwise direction",
+        "an anticlockwise direction",
+        "the anticlockwise direction"
+      ]
+    },
+    "marks": 1,
+    "hint": "Imagine the teeth pushing each other at the place where the gears meet.",
+    "explanation": "Two gears whose teeth fit together turn in opposite directions, so the second gear turns anticlockwise.",
+    "relies_on": ["gcse-physics-result-levers-and-gears"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.4.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 36)",
+        "quote": "explain how levers and gears transmit the rotational effects of forces.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:26:21Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-4-2-0103",
+    "topic": "gcse-physics-2-4-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-4-2-lp-levers-and-gears",
+    "expected_seconds": 75,
+    "prompt": "A small gear drives a larger gear. How does the larger gear compare with the small gear?",
+    "options": [
+      "It turns faster, with a larger moment.",
+      "It turns faster, with a smaller moment.",
+      "It turns more slowly, with a larger moment.",
+      "It turns more slowly, with a smaller moment."
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "The force at the teeth is the same size on both gears. Which gear has the force further from its centre?",
+    "explanation": "The force at the teeth acts further from the centre of the larger gear, so its moment is larger. The larger gear has more teeth, so it takes longer to turn once.",
+    "relies_on": ["gcse-physics-result-levers-and-gears"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.4.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 36)",
+        "quote": "explain how levers and gears transmit the rotational effects of forces.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:26:21Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-4-2-0104",
+    "topic": "gcse-physics-2-4-2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-2-4-2-lp-levers-and-gears",
+    "expected_seconds": 120,
+    "prompt": "The moment on a small gear of radius 0.020 m is 1.0 N m. Its teeth push on the teeth of a large gear of radius 0.060 m. The force on each gear is the same size. Calculate the moment of this force on the large gear. Give your answer in newton metres (N m).",
+    "answer": {
+      "value": "3",
+      "unit": "N m"
+    },
+    "verify": {
+      "expression": "1.0/0.020*0.060"
+    },
+    "marks": 3,
+    "mark_scheme": ["M1 for 1.0 ÷ 0.020, or 50", "M1 for 50 × 0.060", "A1 for 3"],
+    "hint": "Find the force at the teeth first, using the small gear.",
+    "explanation": "Moment = force × distance, so the force at the teeth is 1.0 ÷ 0.020 = 50 N. The moment on the large gear is 50 × 0.060 = 3 N m.",
+    "relies_on": ["gcse-physics-result-levers-and-gears", "gcse-physics-result-moment"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.4.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 36)",
+        "quote": "explain how levers and gears transmit the rotational effects of forces.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "moment of a force = force x distance (normal to direction of the force)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:26:21Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-30T01:26:21Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        }
+      ]
+    }
+  }
+]
