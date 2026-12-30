@@ -294,7 +294,7 @@ function MultipleChoiceInput({
 export function ItemInput(props: ItemInputProps) {
   const [usual, setUsual] = useState(false);
   const area = useRef<HTMLDivElement>(null);
-  const { item, disabled, onChange, optionOrder } = props;
+  const { item, disabled, onChange, optionOrder, optionMark } = props;
   const puzzle = item.puzzle ? starter.starterPuzzleOf(item.contentId) : undefined;
   useEffect(() => {
     if (usual) area.current?.querySelector<HTMLElement>('input, textarea')?.focus();
@@ -311,6 +311,7 @@ export function ItemInput(props: ItemInputProps) {
       optionOrder={optionOrder}
       disabled={disabled}
       onChange={onChange}
+      optionMark={optionMark}
       onUsualWay={() => {
         onChange(null);
         setUsual(true);

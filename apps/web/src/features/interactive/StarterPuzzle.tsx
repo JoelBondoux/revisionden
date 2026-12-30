@@ -6,6 +6,7 @@
 import { useId, useState, type CSSProperties, type ReactNode } from 'react';
 import { starter, type LearnItem } from '@revisionden/core';
 import { MathText } from '../../components/MathText';
+import type { OptionMark } from '../learn/parts';
 import './starter-puzzle.css';
 
 type Draft = string | number | null;
@@ -17,6 +18,10 @@ interface PlayProps<P> {
   disabled: boolean;
   onChange: (draft: Draft) => void;
 }
+
+const How = ({ puzzle }: { puzzle: starter.StarterPuzzle }) => (
+  <p className="starter__how">{starter.howTo(puzzle)}</p>
+);
 
 /** The one live line: what will be sent, or what is still to do. */
 function Status({ note, answer, todo }: { note?: string; answer: ReactNode; todo: ReactNode }) {
@@ -77,7 +82,7 @@ function Undo({
   );
 }
 
-function Steps({ puzzle, disabled, onChange }: PlayProps<starter.StepsPuzzle>) {
+function Steps({ puzzle, item, disabled, onChange }: PlayProps<starter.StepsPuzzle>) {
   const [played, setPlayed] = useState<number[]>([]);
   const [refused, setRefused] = useState(false);
   const show = (next: number[]) => {
@@ -86,28 +91,35 @@ function Steps({ puzzle, disabled, onChange }: PlayProps<starter.StepsPuzzle>) {
     onChange(starter.stepAnswer(puzzle, next));
   };
   const value = starter.stepValue(puzzle, played);
+  const text = (n: number) => starter.valueText(n, puzzle.fraction);
+  const unit = item.type === 'numeric' && item.unit ? ` ${item.unit}` : '';
   function play(at: number) {
     if (starter.applyStep(value, puzzle.cards[at]!) === null) setRefused(true);
     else show([...played, at]);
   }
   return (
     <>
-      <p className="starter__how">Choose the steps, in order. Each one changes the number.</p>
+      <How puzzle={puzzle} />
       {puzzle.startLabel && <p className="starter__label">{puzzle.startLabel}</p>}
       <ol className="starter__chain" aria-label="Your steps">
         <li>
-          <strong>{starter.valueText(puzzle.start)}</strong>
+          <strong>{text(puzzle.start)}</strong>
         </li>
         {played.map((at, i) => (
           <li key={i}>
             <span>{puzzle.cards[at]!.label}</span>{' '}
-            <strong>{starter.valueText(starter.stepValue(puzzle, played.slice(0, i + 1)))}</strong>
+            <strong>{text(starter.stepValue(puzzle, played.slice(0, i + 1)))}</strong>
           </li>
         ))}
       </ol>
       <div className="starter__deck" role="group" aria-label="Steps">
         {puzzle.cards.map((card, at) => (
-          <Move key={card.label} disabled={disabled} onPress={() => play(at)}>
+          <Move
+            key={card.label}
+            spent={starter.isSpent(puzzle, played, at)}
+            disabled={disabled}
+            onPress={() => play(at)}
+          >
             {card.label}
           </Move>
         ))}
@@ -119,7 +131,7 @@ function Steps({ puzzle, disabled, onChange }: PlayProps<starter.StepsPuzzle>) {
             ? 'That step makes the number too big or too small to show. Try another.'
             : undefined
         }
-        answer={played.length ? starter.valueText(value) : null}
+        answer={played.length ? text(value) + unit : null}
         todo="Tap a step to begin."
       />
     </>
@@ -169,7 +181,7 @@ function Sort({ puzzle, item, cards, disabled, onChange }: PlayProps<starter.Sor
   const answer = starter.sortAnswer(puzzle, placed);
   return (
     <>
-      <p className="starter__how">Sort every card.</p>
+      <How puzzle={puzzle} />
       {cards.map(({ text, at }) => (
         <Choices
           key={text}
@@ -205,7 +217,7 @@ function Gap({ puzzle, disabled, onChange }: PlayProps<starter.GapPuzzle>) {
   const letters = Array.from({ length: puzzle.letters }, (_, i) => puzzle.tiles[chosen[i]!] ?? '_');
   return (
     <>
-      <p className="starter__how">Tap the letters that fill the gap, in order.</p>
+      <How puzzle={puzzle} />
       <p className="starter__word" lang="fr">
         {puzzle.before}
         <strong>{letters.join('')}</strong>
@@ -271,9 +283,7 @@ function Place({ puzzle, item, cards, disabled, onChange }: PlayProps<starter.Pl
   const answer = starter.placeAnswer(placed);
   return (
     <>
-      <p className="starter__how">
-        Slide each amount to its size in {puzzle.unit}. The furthest along is your answer.
-      </p>
+      <How puzzle={puzzle} />
       {cards.map(({ text, at }) => (
         <Slider
           key={text}
@@ -326,7 +336,7 @@ function Build({ puzzle, cards, disabled, onChange }: PlayProps<starter.BuildPuz
   const answer = starter.buildAnswer(puzzle, picks, options);
   return (
     <>
-      <p className="starter__how">Build the nucleus: choose one from each row.</p>
+      <How puzzle={puzzle} />
       <Nucleus picks={picks} />
       {puzzle.rows.map((row, i) => (
         <Choices
@@ -349,16 +359,14 @@ function Build({ puzzle, cards, disabled, onChange }: PlayProps<starter.BuildPuz
 
 function Schedule({ puzzle, disabled, onChange }: PlayProps<starter.SchedulePuzzle>) {
   const [runs, setRuns] = useState<starter.Run[]>([]);
+  const last = runs.at(-1);
   const show = (next: starter.Run[]) => {
     setRuns(next);
     onChange(starter.scheduleAnswer(puzzle, next));
   };
   return (
     <>
-      <p className="starter__how">
-        Choose which process runs next
-        {puzzle.quantum ? `. Each turn lasts up to ${puzzle.quantum} units` : ''}.
-      </p>
+      <How puzzle={puzzle} />
       <div className="starter__deck" role="group" aria-label="Processes">
         {puzzle.processes.map((p) => {
           const left = starter.timeLeft(p, runs);
@@ -402,40 +410,66 @@ function Schedule({ puzzle, disabled, onChange }: PlayProps<starter.SchedulePuzz
         ))}
       </ol>
       <Undo moves={runs.length} disabled={disabled} onPress={() => show(runs.slice(0, -1))} />
-      <Status answer={starter.scheduleAnswer(puzzle, runs)} todo="Run every process to the end." />
+      <Status
+        note={last && `${last.process} ran from ${last.start} to ${last.end}.`}
+        answer={starter.scheduleAnswer(puzzle, runs)}
+        todo="Run every process to the end."
+      />
     </>
   );
 }
 
+type SliderName = 'p' | 'k' | 'a' | 'm' | 'a2' | 'm2';
 function Square({ puzzle, item, disabled, onChange }: PlayProps<starter.SquarePuzzle>) {
-  const [{ p, k, a, m }, setAll] = useState({ p: 0, k: 0, a: 0, m: 0 });
-  const slider = (label: string, name: 'p' | 'k' | 'a' | 'm', value: number) => (
+  const [at, setAt] = useState<Record<SliderName, number>>({
+    p: 0,
+    k: 0,
+    a: 0,
+    m: 0,
+    a2: 0,
+    m2: 0,
+  });
+  const rootsOf = (v: typeof at) =>
+    starter.rootsAnswer(
+      puzzle.pairs
+        ? [
+            { a: v.a, m: v.m },
+            { a: v.a2, m: v.m2 },
+          ]
+        : [{ a: v.a, m: v.m }],
+    );
+  const slider = (label: string, name: SliderName) => (
     <Slider
       label={label}
-      value={value}
-      text={String(value)}
-      range={puzzle[name]}
+      value={at[name]}
+      text={String(at[name])}
+      range={puzzle[name === 'a2' ? 'a' : name === 'm2' ? 'm' : name]}
       disabled={disabled}
-      onSlide={(next) => {
-        const all = { p, k, a, m, [name]: next };
-        setAll(all);
-        onChange(starter.rootsAnswer(all.a, all.m));
+      onSlide={(value) => {
+        const next = { ...at, [name]: value };
+        setAt(next);
+        onChange(rootsOf(next));
       }}
     />
   );
   const maths = (text: string) => <MathText text={text} subject={item.topicId} />;
   return (
     <>
-      <p className="starter__how">
-        Use the first two sliders to make a square that matches the question. Then set the roots.
+      <How puzzle={puzzle} />
+      <p className="starter__word">{maths(starter.squareText(at.p, at.k, puzzle.known))}</p>
+      <p className="starter__label" aria-live="polite">
+        Multiplied out: {maths(starter.expansionText(at.p, at.k, puzzle.known))}
       </p>
-      <p className="starter__word">{maths(starter.squareText(p, k))}</p>
-      <p className="starter__label">Multiplied out: {maths(starter.expansionText(p, k))}</p>
-      {slider('Number inside the bracket', 'p', p)}
-      {slider('Number added outside', 'k', k)}
-      {slider('Real part', 'a', a)}
-      {slider('Imaginary part', 'm', m)}
-      <Status answer={starter.rootsAnswer(a, m)} todo="Set the roots to answer." />
+      {slider('Number inside the bracket', 'p')}
+      {slider('Number added outside', 'k')}
+      {slider(puzzle.pairs ? 'First pair of roots: real part' : 'Real part', 'a')}
+      {slider(puzzle.pairs ? 'First pair of roots: imaginary part' : 'Imaginary part', 'm')}
+      {puzzle.pairs && slider('Second pair of roots: real part', 'a2')}
+      {puzzle.pairs && slider('Second pair of roots: imaginary part', 'm2')}
+      <Status
+        answer={rootsOf(at)}
+        todo={puzzle.pairs ? 'Set both pairs of roots to answer.' : 'Set the roots to answer.'}
+      />
     </>
   );
 }
@@ -468,6 +502,7 @@ export function StarterPuzzle({
   disabled,
   onChange,
   onUsualWay,
+  optionMark,
 }: {
   item: LearnItem;
   puzzle: starter.StarterPuzzle;
@@ -475,9 +510,12 @@ export function StarterPuzzle({
   disabled: boolean;
   onChange: (draft: Draft) => void;
   onUsualWay: () => void;
+  /** After marking: which option is right, and the celebration that goes in it. */
+  optionMark?: (index: number) => OptionMark;
 }) {
   const options = item.type === 'multiple_choice' ? item.options : [];
   const order = optionOrder?.length === options.length ? optionOrder : options.map((_, i) => i);
+  const right = options.findIndex((_, at) => optionMark?.(at).right);
   return (
     <div className="question starter">
       <p className="question__prompt">
@@ -492,6 +530,12 @@ export function StarterPuzzle({
           onChange={onChange}
         />
       </div>
+      {right >= 0 && (
+        <p className="starter__right">
+          Right answer: <MathText text={options[right]!} subject={item.topicId} />
+          {optionMark?.(right).extra}
+        </p>
+      )}
       {!disabled && (
         <button type="button" className="starter__usual" onClick={onUsualWay}>
           Answer the usual way

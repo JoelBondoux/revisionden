@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Locator, type Page } from '@playwright/test';
 import { axeWhenSettled, WCAG_TAGS } from './support/axe';
 
 /**
  * AP18: a starter question answered with a puzzle. One of each kind is worked with the keyboard
- * and again with taps or clicks, using the real question, and sent as an ordinary marked answer.
+ * and again with real taps (clicks on a desktop), using the real question, and sent as an ordinary marked answer.
  */
 interface Item {
   id: string;
@@ -18,10 +18,12 @@ const read = (file: string, id: string): Item =>
     .find((i: Item) => i.id === id);
 
 type Act = 'keys' | 'touch';
+const poke = (page: Page, target: Locator, position?: { x: number; y: number }) =>
+  test.info().project.use.hasTouch ? target.tap({ position }) : target.click({ position });
 const press = async (page: Page, act: Act, name: string | RegExp) => {
   const button = page.locator('.starter').getByRole('button', { name, exact: true });
   if (act === 'keys') await button.press('Enter');
-  else await button.click();
+  else await poke(page, button);
 };
 const pick = async (page: Page, act: Act, group: string | RegExp, name: string | RegExp) => {
   const radio = page
@@ -29,7 +31,7 @@ const pick = async (page: Page, act: Act, group: string | RegExp, name: string |
     .getByRole('group', { name: group })
     .getByRole('radio', { name });
   if (act === 'keys') await radio.press('Space');
-  else await radio.click();
+  else await poke(page, radio);
 };
 const slide = async (page: Page, act: Act, name: string | RegExp, steps: number) => {
   const slider = page.locator('.starter').getByRole('slider', { name });
@@ -47,7 +49,7 @@ const slide = async (page: Page, act: Act, name: string | RegExp, steps: number)
   const box = (await slider.boundingBox())!;
   // The thumb's centre travels the width less one thumb (16px in Chromium).
   const x = 8 + ((value + steps - min) / (max - min)) * (box.width - 16);
-  await slider.click({ position: { x, y: box.height / 2 } });
+  await poke(page, slider, { x, y: box.height / 2 });
 };
 
 const kinds: Record<
@@ -117,6 +119,18 @@ const kinds: Record<
       await slide(page, act, 'Imaginary part', 3);
     },
     sends: { lines: ['z = 3i or z = -3i'] },
+  },
+  'square with a known factor': {
+    file: 'alevel-further-maths/complex-numbers/b1',
+    id: 'alevel-fm-b1-0010',
+    play: async (page, act) => {
+      await slide(page, act, 'Number inside the bracket', -1);
+      await slide(page, act, 'Number added outside', 4);
+      await slide(page, act, 'First pair of roots: imaginary part', 2);
+      await slide(page, act, 'Second pair of roots: real part', 1);
+      await slide(page, act, 'Second pair of roots: imaginary part', 2);
+    },
+    sends: { lines: ['z = 2i or z = -2i or z = 1 + 2i or z = 1 - 2i'] },
   },
 };
 
@@ -210,7 +224,7 @@ for (const [kind, { play, sends }] of Object.entries(kinds)) {
     await play(page, 'keys');
     const over = await page.evaluate(() => {
       const edge = document.documentElement.clientWidth;
-      return [...document.querySelectorAll('.starter, .starter *')]
+      return Array.from(document.querySelectorAll('.starter, .starter *'))
         .filter((e) => e.getBoundingClientRect().right > edge + 1)
         .map((e) => e.className || e.tagName);
     });
@@ -229,4 +243,26 @@ test('the usual way is one press away and keeps keyboard focus', async ({ page }
   await page.keyboard.type('9');
   await page.getByRole('button', { name: 'Check', exact: true }).click();
   await expect.poll(() => sent).toEqual(['9']);
+});
+
+test('a slider follows a finger without the page moving', async ({ page }) => {
+  test.skip(!test.info().project.use.hasTouch, 'touch screens only');
+  await open(page, 'place');
+  const slider = page.locator('.starter').getByRole('slider').first();
+  await slider.scrollIntoViewIfNeeded();
+  const box = (await slider.boundingBox())!;
+  const y = box.y + box.height / 2;
+  const scrolled = () => page.evaluate(() => window.scrollY);
+  const before = await scrolled();
+  const cdp = await page.context().newCDPSession(page);
+  const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', x?: number) =>
+    cdp.send('Input.dispatchTouchEvent', {
+      type,
+      touchPoints: x === undefined ? [] : [{ x: box.x + x, y, id: 1 }],
+    });
+  await touch('touchStart', 8);
+  for (let i = 1; i <= 6; i++) await touch('touchMove', 8 + (i * (box.width - 16)) / 10);
+  await touch('touchEnd');
+  await expect(slider).toHaveValue('6');
+  expect(await scrolled()).toBe(before);
 });

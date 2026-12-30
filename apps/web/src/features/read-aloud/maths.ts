@@ -3,6 +3,7 @@ import {
   parsePowers,
   programLines,
   programTitle,
+  starter,
   type DiagramSource,
   type ProgramLanguage,
   type Flashcard,
@@ -176,6 +177,10 @@ export function itemSpeechText(item: LearnItem, order?: readonly number[]): stri
   if (item.type === 'flashcard') return [mathsToSpeech(item.front), ...shown].join(' ');
   const parts = [mathsToSpeech(item.prompt)];
   parts.push(...shown);
+  // AP18: the puzzle on screen first, then the options or unit that "the usual way" shows.
+  const puzzle = item.puzzle && starter.starterPuzzleOf(item.contentId);
+  if (puzzle) parts.push(mathsToSpeech(starter.starterSpeech(puzzle)));
+  if (puzzle && item.type === 'multiple_choice') parts.push('The usual way, choose an option.');
   if (item.type === 'multiple_choice') {
     const shown = order?.length === item.options.length ? order : item.options.map((_, i) => i);
     shown.forEach((index, i) =>

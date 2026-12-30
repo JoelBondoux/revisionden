@@ -459,12 +459,9 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
           ]),
         );
       }
-      // AP18: a one-topic lesson opens with its starter questions, answered with puzzles.
+      // AP18: in a one-topic lesson, questions that have a starter puzzle are answered with it.
       const starters = config.starterPuzzles === true && topicIds.length === 1;
-      const ordered = starters
-        ? starter.startersFirst(questions, (r) => r.item.contentId)
-        : questions;
-      const rows = ordered.slice(0, query.count);
+      const rows = questions.slice(0, query.count);
       const list = rows.map((r) => toLearnItem(r.item, r.topicTitle));
       const warm = await withWarmUps(studentId, rows[0]?.subjectId, list);
       return c.json(

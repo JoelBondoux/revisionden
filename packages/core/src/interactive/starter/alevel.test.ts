@@ -62,10 +62,12 @@ describe('running processes on a time line', () => {
 });
 
 describe('completing the square for complex roots', () => {
-  const ROOTS: Record<string, { p: number; k: number; a: number; m: number }> = {
+  const ROOTS: Record<string, { p: number; k: number; a: number; m: number; known?: [0, 2] }> = {
     'alevel-fm-b1-0005': { p: 0, k: 9, a: 0, m: 3 },
     'alevel-fm-b1-0001': { p: 2, k: 9, a: -2, m: 3 },
     'alevel-fm-b1-0002': { p: -3, k: 16, a: 3, m: 4 },
+    'alevel-fm-b1-0008': { p: 0, k: 4, a: 0, m: 2 },
+    'alevel-fm-b1-0010': { p: -1, k: 4, a: 1, m: 2, known: [0, 2] },
   };
   it('covers each question with sliders that reach its square and its roots', () => {
     expect(Object.keys(squares).sort()).toEqual(Object.keys(ROOTS).sort());
@@ -83,10 +85,12 @@ describe('completing the square for complex roots', () => {
     }
   });
   it.each(Object.entries(ROOTS))('%s: the right square expands to the question’s own', (id, s) => {
-    expect(bankItem(id).prompt).toContain(`${expansionText(s.p, s.k)} = 0`);
+    expect(bankItem(id).prompt).toContain(`${expansionText(s.p, s.k, squares[id]!.known)} = 0`);
   });
-  it.each(Object.entries(ROOTS))('%s: writes the item’s roots', (id, { a, m }) => {
-    const written = rootsText(a, m).replaceAll('z = ', '').split(' or ');
+  it.each(Object.entries(ROOTS))('%s: writes the item’s roots', (id, { a, m, known }) => {
+    const pairs = [...(known ? [{ a: known[0], m: known[1] }] : []), { a, m }];
+    expect(pairs).toHaveLength(squares[id]!.pairs ?? 1);
+    const written = rootsAnswer(pairs)!.replaceAll('z = ', '').split(' or ');
     expect(written).toEqual(bankItem(id).answer.solutions);
   });
   it('writes signs and ones as they are written by hand', () => {
@@ -98,7 +102,18 @@ describe('completing the square for complex roots', () => {
     expect(rootsText(-1, 1)).toBe('z = -1 + i or z = -1 - i');
   });
   it('sends the roots alone, once there is an imaginary part', () => {
-    expect(rootsAnswer(-2, 3)).toBe('z = -2 + 3i or z = -2 - 3i');
-    expect(rootsAnswer(-2, 0)).toBeNull();
+    expect(rootsAnswer([{ a: -2, m: 3 }])).toBe('z = -2 + 3i or z = -2 - 3i');
+    expect(rootsAnswer([{ a: -2, m: 0 }])).toBeNull();
+    const two = [
+      { a: 0, m: 2 },
+      { a: 1, m: 0 },
+    ];
+    expect(rootsAnswer(two)).toBeNull();
+  });
+  it('shows the factor the question gives beside the square', () => {
+    const { known } = squares['alevel-fm-b1-0008']!;
+    expect(squareText(0, 4, known)).toBe('(z - 3)(z^2 + 4) = 0');
+    expect(squareText(1, 4, known)).toBe('(z - 3)((z + 1)^2 + 4) = 0');
+    expect(expansionText(0, 0, known)).toBe('z^3 - 3z^2');
   });
 });

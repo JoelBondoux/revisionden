@@ -858,14 +858,17 @@ to a question already given, are unchanged. With drafts off nothing changes. A l
 serves what is left, and progress, the finish screen and XP count what was served.
 
 **Starter puzzles (AP18): proposed, switched off, awaiting the owner's decision.** With
-`STARTER_PUZZLES` on, a one-topic lesson opens with the topic's starter questions (core `starter`),
-each answered with a puzzle in place of its answer box or options. Unlike the puzzles above, these
+`STARTER_PUZZLES` on, a question in a one-topic lesson that has a starter puzzle (core `starter`: the
+first questions of each subject's first topic) is answered with it in place of its answer box or
+options. The lesson's questions and their order do not change. Unlike the puzzles above, these
 are real questions: the API marks what the puzzle sends as it marks any answer, with the usual XP,
 mastery and feedback, and they need no weak spot. The puzzle shows what was done and what will be
 sent, never whether it is right. "Answer the usual way" always brings back the ordinary answer area.
 Warm-ups, the starting test and unit and subject lessons never use them. GCSE Maths N1 opens with
 its number-line puzzles (unmarked, no XP) for a pupil with no history there. The draft gate is
-unchanged, and production ignores the switch. Off, nothing changes.
+unchanged, and production ignores the switch. Off, nothing changes. Read aloud says the puzzle's
+instruction and choices, then the ordinary options.
+
 Every drag puzzle follows the same touch rules (the AP-touch follow-up, checked with real touch,
 not a mouse, at 360 × 740 and 320 × 640, at the bottom of the page and 60 px above it). The grid's
 points, the curve reader's marker, the place-value digits, the angle turner's arm and the balance's

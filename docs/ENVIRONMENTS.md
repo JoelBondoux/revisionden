@@ -326,7 +326,7 @@ tests on dev (J20, owner 2026-12-01); a config test fails if dev, staging or pro
 Set it in `apps/api/.dev.vars` to use the tester locally.
 
 `STARTER_PUZZLES` (workstream AP18) is off unless set to `true`, and only works when `ENVIRONMENT`
-is `development` or `staging`. It opens each subject's first topic with its starter questions as
+is `development` or `staging`. It answers the first questions of each subject's first topic with
 puzzles (`docs/PRODUCT_RULES.md`). No deployed Worker sets it until the owner decides; a config
 test fails if one does. The questions are drafts, so it needs `SERVE_DRAFT_CONTENT` too. Set both in
 `apps/api/.dev.vars` to try it locally.

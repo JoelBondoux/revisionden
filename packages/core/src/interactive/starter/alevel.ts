@@ -65,33 +65,63 @@ export function scheduleAnswer({ processes: all, asks }: SchedulePuzzle, runs: r
 }
 
 type Range = readonly [number, number];
-/** (z + p)^2 + k = 0, then z = a ± mi. */
+/** A factor the question gives (or gives as a root), its coefficients from the highest power. */
+interface KnownFactor {
+  text: string;
+  coefficients: readonly number[];
+}
+/** (z + p)^2 + k = 0, times any known factor, then z = a ± mi for each pair of roots asked for. */
 export interface SquarePuzzle {
   kind: 'square';
   p: Range;
   k: Range;
   a: Range;
   m: Range;
+  known?: KnownFactor;
+  pairs?: 2;
 }
 const sliders: SquarePuzzle = { kind: 'square', p: [-6, 6], k: [0, 30], a: [-6, 6], m: [0, 6] };
 export const squares: Record<string, SquarePuzzle> = {
   'alevel-fm-b1-0005': sliders,
   'alevel-fm-b1-0001': sliders,
   'alevel-fm-b1-0002': sliders,
+  'alevel-fm-b1-0008': { ...sliders, known: { text: '(z - 3)', coefficients: [1, -3] } },
+  'alevel-fm-b1-0010': {
+    ...sliders,
+    known: { text: '(z^2 + 4)', coefficients: [1, 0, 4] },
+    pairs: 2,
+  },
 };
 
 const plus = (n: number, after = '') =>
   n === 0 ? '' : `${n < 0 ? ' - ' : ' + '}${Math.abs(n)}${after}`;
-export const squareText = (p: number, k: number) =>
-  `${p === 0 ? 'z^2' : `(z${plus(p)})^2`}${plus(k)} = 0`;
-/** The square multiplied out, so the pupil can compare it with the question. */
-export const expansionText = (p: number, k: number) => `z^2${plus(2 * p, 'z')}${plus(p * p + k)}`;
+export function squareText(p: number, k: number, known?: KnownFactor) {
+  const square = `${p === 0 ? 'z^2' : `(z${plus(p)})^2`}${plus(k)}`;
+  return `${known ? `${known.text}(${square})` : square} = 0`;
+}
+/** Everything multiplied out, so the pupil can compare it with the question. */
+export function expansionText(p: number, k: number, known?: KnownFactor) {
+  const square = [1, 2 * p, p * p + k];
+  const factor = known?.coefficients ?? [1];
+  const top = factor.length + 1;
+  return Array.from({ length: top + 1 }, (_, at) => {
+    const n = factor.reduce((sum, c, i) => sum + c * (square[at - i] ?? 0), 0);
+    const power = ['', 'z'][top - at] ?? `z^${top - at}`;
+    if (at === 0) return power;
+    return Math.abs(n) === 1 && power ? `${n < 0 ? ' - ' : ' + '}${power}` : plus(n, power);
+  }).join('');
+}
 export function rootsText(a: number, m: number) {
   const i = m === 1 ? 'i' : `${m}i`;
   return a === 0 ? `z = ${i} or z = -${i}` : `z = ${a} + ${i} or z = ${a} - ${i}`;
+}
+export interface RootPair {
+  a: number;
+  m: number;
 }
 /**
  * The line to send: the roots alone. The square is help, never marked, because the engine's "line
  * where it first goes wrong" would name lines the pupil did not type.
  */
-export const rootsAnswer = (a: number, m: number) => (m === 0 ? null : rootsText(a, m));
+export const rootsAnswer = (pairs: readonly RootPair[]) =>
+  pairs.some(({ m }) => m === 0) ? null : pairs.map(({ a, m }) => rootsText(a, m)).join(' or ');
