@@ -18,6 +18,25 @@ describe('masteryStats', () => {
     });
   });
 
+  it('counts a topic mastered outside the course now taken as an achievement, never as a share', () => {
+    expect(
+      masteryStats([
+        { subjectId: 'maths', masteryPercent: 90 },
+        { subjectId: 'maths', masteryPercent: 10 },
+        { subjectId: 'maths', masteryPercent: 90, outsideCourse: true },
+        { subjectId: 'maths', masteryPercent: 10, outsideCourse: true },
+      ]),
+    ).toEqual({
+      topicsMastered: 2,
+      bestSubjectTopicsMastered: 2,
+      bestSubjectMasteryPercent: 50,
+    });
+    expect(
+      masteryStats([{ subjectId: 'maths', masteryPercent: 90, outsideCourse: true }])
+        .bestSubjectMasteryPercent,
+    ).toBe(0);
+  });
+
   it('uses the share of topics mastered, rounded down, for the best subject percent', () => {
     expect(
       masteryStats([

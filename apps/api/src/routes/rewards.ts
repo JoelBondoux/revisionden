@@ -9,6 +9,7 @@
  *   for parent-set real-world rewards under /v1/students/:id/parent-rewards. Once given, a
  *   reward is kept as history: it can no longer be changed or deleted (409).
  */
+import { courseMastery } from '../learning/course-mastery';
 import { flashcardSessionStats } from '../learning/flashcard-sessions';
 import { Hono } from 'hono';
 import { and, asc, eq, gte, isNotNull, sql } from 'drizzle-orm';
@@ -55,7 +56,6 @@ import {
   enrolments,
   flashcardSessions,
   items,
-  mastery,
   parentRewards,
   rewards,
   startingTests,
@@ -118,11 +118,6 @@ async function loadStats(
     .select({ best: streaks.best })
     .from(streaks)
     .where(eq(streaks.studentId, studentId));
-  const masteryRows = await db
-    .select({ subjectId: topics.subjectId, value: mastery.value })
-    .from(mastery)
-    .innerJoin(topics, eq(topics.id, mastery.topicId))
-    .where(eq(mastery.studentId, studentId));
   const [tests] = await db
     .select({ n: sql<number>`count(*)::int` })
     .from(startingTests)
@@ -141,9 +136,7 @@ async function loadStats(
   const totalRewardXp = rewardableXp(xpEvents) + (await bugRewardXp(db, studentId));
   const stats: Partial<RewardStats> = {
     ...progressionStats({ xpEvents, yearGroup, today: localDate(now), totalRewardXp }),
-    ...masteryStats(
-      masteryRows.map((m) => ({ subjectId: m.subjectId, masteryPercent: m.value * 100 })),
-    ),
+    ...masteryStats(await courseMastery(db, studentId)),
     bestStreak: streak?.best ?? 0,
     correctAnswers: correct.length,
     bestCorrectRun: bestRun(answerRows.map((a) => a.correct)),

@@ -2871,6 +2871,16 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - The `revisionden` environment can also reach the three Neon database hosts and the six
   revisionden.com hosts (added for workstream G, to run migrations and check the live sites).
 
+## Play changes (PL, owner decision 2026-12-30)
+
+Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md`.
+
+- **Subject mastery badges** (50%, 75%, Subject master) count every topic of the student's course,
+  tried or not. Left out: Higher-only topics for a Foundation pupil (`topics.higher_only`, set from the
+  topic tree by content sync, migration 0042) and separate-only ones for a Combined pupil. A topic
+  mastered on a tier or course since left still counts as mastered, never towards the percentage.
+  Badges given under the old rule are kept. (PL2)
+
 ## Rewards progression
 
 - Rewards span five years (Year 9 to Year 13): levels 1–100 plus prestige, a themed track per school
