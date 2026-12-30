@@ -178,8 +178,15 @@
   z-index: 2;
   bottom: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2);
   padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom));
+}
+
+/* A starter puzzle has controls all the way down, so Check waits below it instead of lying over
+   them (AP18). Continue is pinned again once the answer is marked. */
+.lesson:has(.starter):not(:has(.feedback)) .lesson__next {
+  position: static;
 }
 
 .answer-option--dim {
