@@ -68,6 +68,7 @@ export const SUBJECTS: readonly Subject[] = [
   gcse('french', 'French', true, LANGUAGES),
   gcse('spanish', 'Spanish', true, LANGUAGES),
   gcse('german', 'German', true, LANGUAGES),
+  gcse('computer-science', 'Computer Science'),
   gcse('history', 'History'),
   gcse('drama', 'Drama'),
   gcse('film-studies', 'Film Studies', false, ['Eduqas']),

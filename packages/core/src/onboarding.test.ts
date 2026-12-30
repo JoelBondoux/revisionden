@@ -68,6 +68,16 @@ describe('subjectsForLevel', () => {
     expect(names).not.toContain('Film Studies');
   });
 
+  it('offers Computer Science at GCSE as well as A-Level (owner, 2026-12-30)', () => {
+    expect(subjectsForLevel('gcse')).toContainEqual({
+      id: 'gcse-computer-science',
+      name: 'Computer Science',
+      level: 'gcse',
+      boards: ['AQA', 'Edexcel', 'OCR', 'Eduqas'],
+      tiered: false,
+    });
+  });
+
   it('gives every subject a unique id that starts with its level', () => {
     const all = [...subjectsForLevel('gcse'), ...subjectsForLevel('a_level')];
     expect(new Set(all.map((s) => s.id)).size).toBe(all.length);

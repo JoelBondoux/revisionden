@@ -1,5 +1,5 @@
 // Finds a citation's quote in a source's pages and confirms it sits at the stated location.
-import { HEADING, normaliseText } from './normalise.mjs';
+import { HEADING, HEADING_END, normaliseText } from './normalise.mjs';
 
 const PAGE_PHRASE = /\b(?:pages?|pp?\.?)\s*(\d+)(?:\s*[-\u2013\u2014]\s*(\d+))?/gi;
 // A Part of a UK Act or regulation (legislation.gov.uk pages): "Schedule 1, Part III".
@@ -8,6 +8,10 @@ const PART = /\bPart\s+([IVXLC]+)\b/gi;
 // III" cross-reference in the text (Codex on #435). legislation.gov.uk runs the extent straight
 // on ("Part IIIU.K."), so the numeral ends at any letter that is not a numeral.
 const PART_HEADING = /^\s*Part\s+([IVXLC]+)(?![IVXLCa-z])/;
+// Splits text at the heading marks, keeping the marks.
+const MARKS = new RegExp(`(${HEADING}|${HEADING_END})`);
+// A heading named in full on a web page with no pages or codes: under the heading "Skills".
+const UNDER_HEADING = /\bunder the heading "([^"]*)"/gi;
 const CODE = /(?<![A-Za-z0-9.])([A-Z]{1,3}\d+[a-z]?|\d+(?:\.\d+)+[a-z]?)(?![A-Za-z0-9]|\.\d)/g;
 
 /** Page numbers and specification codes (N7, A17, 4.2.1a) named in a citation location. */
@@ -17,10 +21,11 @@ export function parseLocation(location) {
     const last = to ? Number(to) : Number(from);
     for (let p = Number(from); p <= last; p += 1) pages.push(p);
   }
-  const rest = location.replace(PAGE_PHRASE, ' ');
+  const headings = [...normaliseText(location).matchAll(UNDER_HEADING)].map((m) => m[1].trim());
+  const rest = normaliseText(location).replace(UNDER_HEADING, ' ').replace(PAGE_PHRASE, ' ');
   const codes = [...rest.matchAll(CODE)].map((m) => m[1]);
   const parts = [...rest.matchAll(PART)].map((m) => m[1].toUpperCase());
-  return { pages, codes, parts };
+  return { pages, codes, parts, headings };
 }
 
 /**
@@ -31,6 +36,8 @@ export function parseLocation(location) {
 function joinPages(pages, joinHyphens) {
   const starts = [];
   const headings = [];
+  const headingTexts = [];
+  let open = null;
   const chunks = [];
   let length = 0;
   let endsWithSpace = false;
@@ -39,19 +46,28 @@ function joinPages(pages, joinHyphens) {
     // Split at the marks instead of walking the growing text, so joining stays linear (Codex on #435).
     normaliseText(page, { joinHyphens })
       .concat(' ')
-      .split(HEADING)
+      .split(MARKS)
       .forEach((piece, i) => {
-        if (i > 0) {
+        // Odd pieces are the marks themselves.
+        if (piece === HEADING) {
           headings.push(length);
-          // A mark between two spaces leaves one space, as if it had never been there.
-          if (endsWithSpace && piece.startsWith(' ')) piece = piece.slice(1);
+          headingTexts.push('');
+          open = headingTexts.length - 1;
+          return;
         }
+        if (piece === HEADING_END) {
+          open = null;
+          return;
+        }
+        // A mark between two spaces leaves one space, as if it had never been there.
+        if (i > 0 && endsWithSpace && piece.startsWith(' ')) piece = piece.slice(1);
+        if (open !== null) headingTexts[open] += piece;
         chunks.push(piece);
         length += piece.length;
         if (piece) endsWithSpace = piece.endsWith(' ');
       });
   }
-  return { text: chunks.join(''), starts, headings };
+  return { text: chunks.join(''), starts, headings, headingTexts };
 }
 
 const isSection = (code) => /^\d/.test(code);
@@ -85,11 +101,12 @@ const pageAt = (starts, at) => starts.findLastIndex((s) => s <= at) + 1;
 function exactMatches(pages, needle) {
   const found = [];
   for (const joinHyphens of [true, false]) {
-    const { text, starts, headings } = joinPages(pages, joinHyphens);
+    const { text, starts, headings, headingTexts } = joinPages(pages, joinHyphens);
     for (let at = text.indexOf(needle); at >= 0; at = text.indexOf(needle, at + 1)) {
       found.push({
         text,
         headings,
+        headingTexts,
         at,
         length: needle.length,
         page: pageAt(starts, at),
@@ -108,7 +125,7 @@ const LETTER = /[\p{L}\p{N}]/u;
  * ("position-toterm"). The letters must still match, in order.
  */
 function letterMatches(pages, needle) {
-  const { text, starts, headings } = joinPages(pages, false);
+  const { text, starts, headings, headingTexts } = joinPages(pages, false);
   const kept = [];
   let letters = '';
   for (let i = 0; i < text.length; i += 1) {
@@ -123,7 +140,15 @@ function letterMatches(pages, needle) {
   for (let at = letters.indexOf(want); at >= 0; at = letters.indexOf(want, at + 1)) {
     const start = kept[at];
     const length = kept[at + want.length - 1] + 1 - start;
-    found.push({ text, headings, at: start, length, page: pageAt(starts, start), confidence: 1 });
+    found.push({
+      text,
+      headings,
+      headingTexts,
+      at: start,
+      length,
+      page: pageAt(starts, start),
+      confidence: 1,
+    });
   }
   return found;
 }
@@ -160,7 +185,7 @@ export const MIN_WORD_CONFIDENCE = 0.5;
  * appear in the same order.
  */
 function wordMatches(pages, needle) {
-  const { text, starts, headings } = joinPages(pages, false);
+  const { text, starts, headings, headingTexts } = joinPages(pages, false);
   const tokens = [...text.matchAll(/[\p{L}\p{N}]+/gu)].map((m) => ({
     word: m[0],
     at: m.index,
@@ -194,6 +219,7 @@ function wordMatches(pages, needle) {
       found.push({
         text,
         headings,
+        headingTexts,
         at,
         length: best.last.end - at,
         page: pageAt(starts, at),
@@ -205,7 +231,7 @@ function wordMatches(pages, needle) {
 }
 
 function locationProblems(
-  { text, headings = [], at, page, length },
+  { text, headings = [], headingTexts = [], at, page, length },
   loc,
   { paged, window, labels },
 ) {
@@ -243,7 +269,15 @@ function locationProblems(
       );
     }
   }
-  if (!loc.pages.length && !loc.codes.length && !loc.parts?.length) {
+  // The nearest heading above the quote must be the stated one, in full.
+  const above = headings.findLastIndex((h) => h < at);
+  const nearestHeading = headingTexts[above]?.trim();
+  for (const heading of loc.headings ?? []) {
+    if (!heading || nearestHeading !== heading) {
+      problems.push(`the quote is not directly under the heading "${heading}"`);
+    }
+  }
+  if (!loc.pages.length && !loc.codes.length && !loc.parts?.length && !loc.headings?.length) {
     problems.push('the location has no page number or specification code to check');
   }
   return problems;

@@ -352,3 +352,71 @@ test('a long source is joined in linear time (Codex on #435)', () => {
   assert.equal(r.match, 'exact');
   assert.ok(Date.now() - started < 500, `took ${Date.now() - started} ms`);
 });
+
+// GOV.UK subject content published as a web page (GCSE computer science) has no page numbers or
+// codes, only headings: a location can name the heading the quote sits under.
+const headed = [
+  htmlToText(
+    '<h2>Subject Content</h2><h3>Knowledge and Understanding</h3><ul><li>forms of attack</li></ul>' +
+      '<h3>Skills</h3><p>Knowledge and Understanding is applied here</p><ul><li>use abstraction</li></ul>',
+  ),
+];
+const under = (quote, location) => locateQuote({ quote, location }, headed, { paged: false });
+
+test('a web page location can name the heading directly above the quote', () => {
+  assert.equal(
+    under('forms of attack', 'Under the heading "Knowledge and Understanding"').locationConfirmed,
+    true,
+  );
+  assert.equal(under('use abstraction', 'Under the heading "Skills"').locationConfirmed, true);
+});
+
+test('a heading that is not the nearest one above the quote is not confirmed', () => {
+  const r = under('use abstraction', 'Under the heading "Knowledge and Understanding"');
+  assert.equal(r.found, true);
+  assert.equal(r.locationConfirmed, false);
+  assert.match(r.reason, /not directly under the heading/);
+  assert.equal(under('forms of attack', 'Under the heading "Skills"').locationConfirmed, false);
+});
+
+test('part of a heading, or a heading nobody named, confirms nothing', () => {
+  assert.equal(under('forms of attack', 'Under the heading "Know"').locationConfirmed, false);
+  assert.equal(under('forms of attack', 'Under the heading ""').locationConfirmed, false);
+  assert.equal(under('forms of attack', 'Knowledge and Understanding').locationConfirmed, false);
+});
+
+test('a heading does not excuse a wrong page or code in the same location', () => {
+  const r = under('use abstraction', 'N7, under the heading "Skills"');
+  assert.equal(r.locationConfirmed, false);
+  assert.match(r.reason, /N7 does not appear/);
+});
+
+test('the first words after a heading are not part of it (Codex on #1214)', () => {
+  const page = [
+    htmlToText(
+      '<h2>Knowledge</h2><p>and Understanding of algorithms.</p><ul><li>forms of attack</li></ul>',
+    ),
+  ];
+  const at = (location) =>
+    locateQuote({ quote: 'forms of attack', location }, page, { paged: false }).locationConfirmed;
+  assert.equal(at('Under the heading "Knowledge and Understanding"'), false);
+  assert.equal(at('Under the heading "Knowledge"'), true);
+});
+
+test('only a whole heading is confirmed, not its first words', () => {
+  assert.equal(under('forms of attack', 'Under the heading "Knowledge"').locationConfirmed, false);
+});
+
+test('a heading written with tags inside it is read whole', () => {
+  const page = [
+    htmlToText('<h3 id="s"> <strong>Skills</strong> and&nbsp;tools </h3><p>use it</p>'),
+  ];
+  const r = locateQuote(
+    { quote: 'use it', location: 'under the heading "Skills and tools"' },
+    page,
+    {
+      paged: false,
+    },
+  );
+  assert.equal(r.locationConfirmed, true);
+});

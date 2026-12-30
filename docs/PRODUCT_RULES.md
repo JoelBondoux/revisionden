@@ -224,7 +224,7 @@ formula and its assumptions. Summary of what is built:
   chosen subjects. Only Years 9 to 13 are accepted (the API and a database check both refuse 7
   and 8).
 - Subjects: GCSE English Language, English Literature, Maths, Statistics, Combined Science,
-  Biology, Chemistry, Physics, French, Spanish, German, History, Drama, Film Studies. A-Level
+  Biology, Chemistry, Physics, French, Spanish, German, Computer Science, History, Drama, Film Studies. A-Level
   Maths, Further Maths, Computer Science, Physics.
 - Boards offered: GCSE Film Studies WJEC Eduqas only; GCSE French, Spanish, German AQA, Pearson
   Edexcel, WJEC Eduqas; A-Level Maths and Further Maths AQA, Pearson Edexcel, OCR; A-Level

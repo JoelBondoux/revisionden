@@ -15,6 +15,8 @@ const LIGATURES = {
  * told from a "See Part III" cross-reference (locate.mjs). A private-use character: never in a quote.
  */
 export const HEADING = '\uE000';
+/** Marks where that heading ends, so the text after it is never read as part of it. */
+export const HEADING_END = '\uE001';
 
 const CHARACTERS = [
   [/[\u2018\u2019\u201a\u201b\u2032]/g, "'"],

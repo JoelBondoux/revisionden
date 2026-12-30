@@ -81,9 +81,13 @@ Tags: #product #rules #limits #defaults
 ## Subjects
 
 - GCSE: English Language, English Literature, Maths, Statistics, Combined Science, Biology,
-  Chemistry, Physics, French, Spanish, German, History, Drama, Film Studies. A-Level: Maths,
+  Chemistry, Physics, French, Spanish, German, Computer Science, History, Drama, Film Studies. A-Level: Maths,
   Further Maths, Computer Science, Physics. Implemented in `packages/core/src/onboarding.ts`.
 - Exam boards and tiers are picked in the app; "not sure" is allowed and reminded later.
+- GCSE Computer Science (owner, 2026-12-30): board **OCR J277**, no tiers. The owner approved its 70
+  topics in 11 units; they are draft and have no questions yet. The app offers all four boards, but
+  content is for OCR only. OCR is cited by location only; 63 topics also quote the DfE GCSE subject
+  content, 7 are location only. Both papers are non-calculator. Record: `docs/sourcing/gcse-cs-ocr-j277.md`.
 - GCSE Film Studies is offered only by WJEC Eduqas. GCSE Statistics only by AQA and Pearson Edexcel. Boards per subject and tiered GCSEs are listed
   in `docs/PRODUCT_RULES.md` "Onboarding".
 - "Not sure" boards and tiers never block onboarding. They show on the finish screen, in Parent
@@ -2713,7 +2717,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   SHA-256. "page N" may be the PDF page or the printed page; a specification code must be the
   nearest code before the quote; a legislation location names its Part ("Schedule 1, Part III"),
   which must be the nearest Part heading (a heading element on the page, not a "See Part III"
-  cross-reference in the text) anywhere before the quote. Unconfirmable = fail.
+  cross-reference in the text) anywhere before the quote; a web page with no codes names the
+  nearest heading above the quote (`under the heading "Skills"`). Unconfirmable = fail.
 - UK legislation (citation `source_type` `legislation`, lead's ruling 2026-11-27) may back unit
   definitions only, for example the Weights and Measures Act 1985, Schedule 1 ("Millilitre =
   1/1000 litre."). It defines length, area, volume, capacity and mass, not time, so items resting
