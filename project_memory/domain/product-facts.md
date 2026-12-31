@@ -61,6 +61,9 @@ Tags: #product #rules #limits #defaults
   `{ usePhone: true }`; the normal unlock is unchanged. The computer becomes a new linked device,
   parents are told, one new device a day, as for synced passkeys. Parent-approved sessions were not
   chosen. `decisions/0007-student-passkey-unlock.md` "Using your phone".
+- Sign-in feedback (E11): a refused passkey says "That passkey didn't work" with next steps and only
+  an RD-… code, never an error name. While signing in, the pressed button says what it is waiting
+  for and the other stays usable until the passkey is given.
 - A passkey synced to another device (iCloud Keychain, Google Password Manager) unlocks there
   too, as a new device of its own (owner decision: allow, and tell the parents). Each device keeps
   a random marker in local storage (`revisionden.deviceMarker`; the API stores its hash in
@@ -2895,11 +2898,12 @@ Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md
 - **First run:** avatar, privacy notice (short version first), one real question with Pip, then
   Home; it can be skipped. Until three topics are tried Home offers the starting test as "Show Pip
   what you know". **Welcome back:** after 7 days without an answer Home offers an easy
-  three-question start, with no mention of time away or a lost streak. (PL7)
+  three-question start, with no mention of time away or a lost streak. All three are on that topic,
+  and a wrong answer adds none. (PL7)
 - **Match-ups:** an ordinary one-topic lesson opens with three of its own questions to match to
   their answers, when a fair three exists. Marked as usual for usual XP, but at half weight for
   mastery. Not in unit challenges, subject lessons, the 5-a-day, tests or the welcome-back mission.
-  (PL8)
+  Read aloud covers its questions, answers and feedback. (PL8)
 - **Looks:** the first right answer unlocks Sticker Book and Pop Burst, and the student picks there
   and then. Any locked look can be previewed from Settings. (PL9)
 - **Wearing rewards:** every catalogue item is drawn. The Rewards page is a shelf to put things on
@@ -2919,12 +2923,14 @@ Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md
   subject, that rose most in 4 weeks; no card when nothing rose. The student's Settings list says
   so. (PL15)
 - **Pip's den** (`/den`, from My rewards): each topic ever mastered brings one thing, in a fixed
-  order (12 pieces of furniture, then books). Nothing is lost and it gives no XP. `GET
+  order (12 pieces of furniture, then books). Mastered means by the usual rule: helped answers count
+  as wrong, retries and matched answers at half weight. Nothing is lost and it gives no XP. `GET
 /v1/student/rewards/den`; no new data stored. (PL16)
 
 - **Puzzles to choose** (`/puzzles`, "Play a puzzle" on Home): up to 12 match-ups from the student's
   own subjects, one marked Today's pick. No clock. A puzzle with all three right today rests until
-  tomorrow. Marked as in a lesson, and closed at the daily study limit. `GET /v1/student/puzzles`
+  tomorrow: its page says so, and the API marks its answers but saves nothing. Otherwise marked as
+  in a lesson, and closed at the daily study limit. `GET /v1/student/puzzles`
   and `/:topicId`; no new data stored. (PL17)
 - **Family picture:** one weekly picture the children of a family fill in together. Off until a
   parent turns it on in Parent home, and only with two or more children. Six practice days in a week

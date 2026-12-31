@@ -407,7 +407,8 @@ a fixed order that the page tells them: a rug, a lamp, a bed and so on (`FURNITU
 after that, so it never runs out. The list under the picture says which topic brought what.
 
 - **Nothing decays.** `topicsEverMastered` (`packages/core/src/track-stats.ts`) counts a topic from
-  the first time it was mastered. A later drop in mastery takes nothing away, and nothing in the den
+  the first time it was mastered, by the same rule as mastery itself (`masteryAttempt`): a helped
+  answer counts as wrong, a retry or matched answer at half weight. A later drop in mastery takes nothing away, and nothing in the den
   gets hungry, dusty or sad while a student is away.
 - **Nothing is bought, random or timed**, and it gives no XP.
 - **One Pip.** He is the Home button on this page too, so the den does not draw him a second time.

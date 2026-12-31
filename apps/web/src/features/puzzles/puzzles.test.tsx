@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { server } from '../../mocks/server';
 import { renderRoute } from '../../test/render';
+import { demoPuzzle } from './mocks';
 
 const puzzle = (n: number, over: object = {}) => ({
   topicId: `topic-${n}`,
@@ -63,6 +64,19 @@ describe('Puzzles', () => {
       'href',
       '/puzzles',
     );
+  });
+
+  it('rests a finished puzzle when its page is opened again', async () => {
+    server.use(
+      http.get('*/v1/student/puzzles/:topicId', () =>
+        HttpResponse.json({ ...demoPuzzle, doneToday: true }),
+      ),
+    );
+    renderRoute('/puzzles/demo-topic-a');
+    expect(await screen.findByText('All matched today. Back tomorrow')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Demo topic A' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Match them up' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'More puzzles' })).toHaveAttribute('href', '/puzzles');
   });
 
   it('is offered on Home', async () => {

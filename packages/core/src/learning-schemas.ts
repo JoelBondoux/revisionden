@@ -129,6 +129,8 @@ export type Puzzles = z.infer<typeof PuzzlesSchema>;
 
 export const PuzzleSchema = z.object({
   title: z.string(),
+  /** All right today, so it rests until tomorrow. */
+  doneToday: z.boolean(),
   matchUp: MatchUpSchema,
   draftContent: z.boolean(),
 });

@@ -306,11 +306,17 @@ Product owner decision, 2026-11-25: **parent view only**.
   browser shows a QR code. Scan it with the phone you use for RevisionDen." The computer then
   becomes a linked device, the parents are told, and the one-new-device-a-day limit applies, as
   for synced passkeys. If it fails: could not reach your phone (turn on Bluetooth on both, keep
-  the phone close), this browser cannot sign in with your phone (try Chrome, Edge or Safari), or
-  that passkey is not linked (ask a parent), with a "Details: <error name> (RD-…)" line.
-  Parents and students share
-  one sign-in page, the welcome page (`decisions/0007-student-passkey-unlock.md` in project
-  memory).
+  the phone close), or this browser cannot sign in with your phone (try Chrome, Edge or Safari),
+  with "If you ask for help, give this code: RD-…".
+- **Passkey refused (E11).** With either button, a passkey the server does not accept says "That
+  passkey didn't work", why that can happen, and what to do: pick your own if you see more than
+  one, or ask a parent to link the device again. Sign-in screens never show an error name, only
+  the RD-… code; the name still goes in the error report.
+- **While signing in (E11).** Neither button greys out. The pressed one shows a spinner with
+  "Waiting for your passkey…" (or "your phone…"), then "Signing you in…". Until the passkey is
+  given, pressing the other button drops that try and starts the other way in.
+- Parents and students share one sign-in page, the welcome page
+  (`decisions/0007-student-passkey-unlock.md` in project memory).
 
 ### Linking a device (E4)
 
@@ -543,7 +549,8 @@ with a check constraint). It appears in the family data download. Existing enrol
   start: the open topic in that subject they know best, three questions, no warm-up check. It shows
   their best streak as a record that is still theirs. It never says how long they were away, what
   was missed or that a streak ended, and it goes once they answer anything. It gives no extra XP,
-  so there is nothing to gain by staying away.
+  so there is nothing to gain by staying away. It is three questions at most, all on that topic: no
+  review questions due from other topics, and a wrong answer adds none.
 - **Lessons** run in Learn mode at feedback level 1: every answer is marked at once with the right
   answer, the explanation and, for maths working, the first line that goes wrong (maths engine,
   no AI). Long answers are shown with a "marked by AI soon" note and are not marked yet.
@@ -711,6 +718,9 @@ earns nothing; the interactive steps below keep that rule.
   a lesson that already opens with another puzzle. A topic with no fair three opens as before (today
   that is about two thirds of topics, mostly in the sciences, whose questions are longer).
 - Tap a question, tap its answer. No dragging, no clock, and any answer can be moved until Check.
+- **Read aloud**, when it is on, has its usual button in the corner. It reads the chosen question,
+  then the answers in the order shown. After Check it reads the score, then the right answer and
+  the reason for each pair missed.
 
 ## Puzzles to choose (PL17, owner decision 2026-12-30)
 
@@ -721,7 +731,9 @@ earns nothing; the interactive steps below keep that rule.
 - A puzzle is the same every time, so a replay is a chance to get it right. It says how many of its
   three have ever been matched (this never goes down). There is no clock and no speed score.
 - Once all three are right on the same day the puzzle rests until tomorrow, so one puzzle can't be
-  repeated for XP or mastery.
+  repeated for XP or mastery. Opening its page again says so, and the API holds to it too: its three
+  sent as a match-up while it rests (from a page left open, or a lesson that opens with the same
+  three) are marked but nothing is saved.
 - Answers are marked and stored as in any lesson: the same XP and daily XP cap, half-weight
   mastery, and the daily study limit. At the limit the page shows no puzzles.
 - **Changes an earlier rule:** the interactive lessons design (`docs/design/j18`) says "There is no

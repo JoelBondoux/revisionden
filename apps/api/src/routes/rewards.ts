@@ -52,7 +52,9 @@ import {
   type RewardStats,
   type StudentRewardsResponse,
   subjectNames,
+  masteryAttempt,
   topicsEverMastered,
+  type SavedAnswer,
   type Den,
 } from '@revisionden/core';
 import {
@@ -87,22 +89,10 @@ interface Deps {
 }
 
 /** Answers as mastery sees them: flashcards are self-ratings and never change it (learn.ts). */
-const topicAnswers = (
-  rows: readonly {
-    topicId: string;
-    type: string;
-    at: Date;
-    score: number | null;
-    correct: boolean;
-  }[],
-) =>
+const topicAnswers = (rows: readonly (SavedAnswer & { topicId: string; type: string })[]) =>
   rows
     .filter((a) => a.type !== 'flashcard')
-    .map((a) => ({
-      topicId: a.topicId,
-      at: a.at.getTime(),
-      score: a.score ?? (a.correct ? 1 : 0),
-    }));
+    .map((a) => ({ topicId: a.topicId, ...masteryAttempt(a) }));
 
 /** Options for reward evaluation that come from configuration. */
 export interface RewardOptions {
@@ -127,6 +117,8 @@ async function loadStats(
       topicId: items.topicId,
       subjectId: topics.subjectId,
       mode: attempts.mode,
+      retry: attempts.retry,
+      helped: attempts.helped,
     })
     .from(attempts)
     .innerJoin(items, eq(items.id, attempts.itemId))
@@ -497,6 +489,8 @@ export function studentRewardRoutes({ db, clock, config }: Deps) {
         at: attempts.createdAt,
         score: attempts.score,
         correct: attempts.correct,
+        retry: attempts.retry,
+        helped: attempts.helped,
       })
       .from(attempts)
       .innerJoin(items, eq(items.id, attempts.itemId))

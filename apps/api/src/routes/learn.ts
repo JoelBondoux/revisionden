@@ -26,9 +26,7 @@ import {
   factorGrid,
   createRng,
   puzzleSources,
-  helpedMasteryScore,
   helpedXp,
-  RETRY_WEIGHT,
   showsInteractivePilot,
   starter,
   isShaky,
@@ -36,6 +34,7 @@ import {
   selectNextItems,
   lookAlikeGroup,
   spreadLookAlikes,
+  masteryAttempt,
   topicMastery,
   xpForAnswer,
   type Candidate,
@@ -81,6 +80,7 @@ import { awardXp, getProgress } from '../learning/progress';
 import { creditableXp } from '../daily-limit/state';
 import { topicAndDescendants } from '../learning/topic-tree';
 import { MIN_LESSON, matchUpFrom } from '../learning/match-up';
+import { puzzleFinder } from '../learning/puzzles';
 import { startingTestDone } from '../learning/starting-test-done';
 import { pickableFor } from '../learning/tier-filter';
 import {
@@ -148,16 +148,7 @@ async function updateMastery(db: Database, studentId: string, topicId: string, n
     )
     .orderBy(desc(attempts.createdAt))
     .limit(MASTERY_WINDOW);
-  const value = topicMastery(
-    recent.map((r) => ({
-      // A helped answer (F10) counts as wrong for mastery.
-      score: r.helped ? helpedMasteryScore() : (r.score ?? (r.correct ? 1 : 0)),
-      at: r.at.getTime(),
-      // A retry in the lesson counts at half weight (F5): it comes just after seeing the answer.
-      ...(r.retry ? { weight: RETRY_WEIGHT } : {}),
-    })),
-    now.getTime(),
-  );
+  const value = topicMastery(recent.map(masteryAttempt), now.getTime());
   await db
     .insert(mastery)
     .values({ studentId, topicId, value: value / 100, updatedAt: now })
@@ -190,6 +181,7 @@ async function topicNow(
 
 export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
   const app = new Hono<AppEnv>();
+  const puzzles = puzzleFinder({ db, config, mathsEngine });
   const servable = servableItem(config.serveDraftContent);
   // What is picked for students: without the maths engine, no typed working (F12).
   const selectable = selectableItem(config.serveDraftContent, mathsEngine !== undefined);
@@ -735,6 +727,24 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
       return c.json({ unreadable: true as const, itemId: row.id, line: marked.unreadableLine });
     }
     const learning = input.mode === 'learn';
+    // PL17: a puzzle all right today is resting. A page left open can still send it, so the answer
+    // is marked, but nothing is saved: no XP, mastery, review or flashcard change.
+    if (learning && input.matched && (await puzzles.isResting(studentId, row, now))) {
+      const why = explanationOf(row);
+      return c.json({
+        id: crypto.randomUUID(),
+        itemId: row.id,
+        correct: marked.correct,
+        score: marked.score,
+        xpEarned: 0,
+        createdAt: now.toISOString(),
+        feedback: { correctAnswer: correctAnswerText(row), ...(why ? { explanation: why } : {}) },
+        progress: await getProgress(db, studentId, now),
+        flashcardAdded: false,
+        combo: 0,
+        newlyEarned: [],
+      } satisfies LearnAttemptResponse);
+    }
     // F10: answered after "Help me understand" (only for items that have help steps).
     const helped = learning && input.helped === true && helpSteps(row).length > 0;
     // Learn mode combos come from the student's own recent answers (never from the device); a

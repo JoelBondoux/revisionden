@@ -10,7 +10,6 @@ import {
   dailySeed,
   localDate,
   subjectNames,
-  type MatchUp,
   type Puzzle,
   type Puzzles,
 } from '@revisionden/core';
@@ -19,8 +18,8 @@ import type { AppEnv } from '../context';
 import { dailyLimitToday } from '../daily-limit/state';
 import { notFound } from '../errors';
 import { studentCourse } from '../learning/course-view';
-import { markableItem, toLearnItem } from '../learning/items';
-import { matchUpFrom } from '../learning/match-up';
+import { markableItem } from '../learning/items';
+import { puzzleFinder, rightToday } from '../learning/puzzles';
 import { pickableFor } from '../learning/tier-filter';
 import type { LearnDeps } from './learn';
 
@@ -28,8 +27,6 @@ import type { LearnDeps } from './learn';
 const OFFERED = 12;
 /** Topics looked at to find them: some have enough questions but no fair three. */
 const LOOKED_AT = 24;
-/** How far into a topic's questions to look, as in a lesson (PL8). */
-const POOL = 40;
 /** What `matchUpFrom` needs in its list. */
 const MIN_QUESTIONS = MATCH_UP_SIZE + 2;
 
@@ -37,33 +34,7 @@ export function studentPuzzleRoutes({ db, clock, config, mathsEngine }: LearnDep
   const app = new Hono<AppEnv>();
   const markable = markableItem(config.serveDraftContent, mathsEngine !== undefined);
 
-  /** The puzzle in each of these topics that has one, by topic. */
-  async function puzzlesIn(studentId: string, topicIds: readonly string[]) {
-    if (topicIds.length === 0) return new Map<string, { title: string; matchUp: MatchUp }>();
-    const rows = await db
-      .select({ item: items, topicTitle: topics.title })
-      .from(items)
-      .innerJoin(topics, eq(topics.id, items.topicId))
-      .where(
-        and(
-          await pickableFor(db, studentId, markable),
-          inArray(items.topicId, [...topicIds]),
-          inArray(items.type, ['numeric', 'short_answer']),
-        ),
-      )
-      .orderBy(asc(items.difficulty), asc(items.contentId));
-    const found = await Promise.all(
-      topicIds.map(async (id) => {
-        const own = rows.filter((r) => r.item.topicId === id).slice(0, POOL);
-        const matchUp = await matchUpFrom(
-          own.map((r) => toLearnItem(r.item, r.topicTitle)),
-          own.map((r) => r.item),
-        );
-        return matchUp ? ([[id, { title: own[0]!.topicTitle, matchUp }]] as const) : [];
-      }),
-    );
-    return new Map(found.flat());
-  }
+  const { puzzlesIn } = puzzleFinder({ db, config, mathsEngine });
 
   /** Topics to look in: the student's own, latest first, then each subject's next in turn. */
   async function topicsToTry(studentId: string) {
@@ -151,10 +122,12 @@ export function studentPuzzleRoutes({ db, clock, config, mathsEngine }: LearnDep
 
   app.get('/puzzles/:topicId', async (c) => {
     const topicId = c.req.param('topicId');
-    const made = (await puzzlesIn(c.var.student.studentId, [topicId])).get(topicId);
+    const { studentId } = c.var.student;
+    const made = (await puzzlesIn(studentId, [topicId])).get(topicId);
     if (!made) throw notFound('No puzzle here');
     return c.json({
       ...made,
+      doneToday: await rightToday(db, studentId, made.matchUp, clock.now()),
       draftContent: made.matchUp.items.some((i) => i.draft),
     } satisfies Puzzle);
   });
