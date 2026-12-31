@@ -495,6 +495,43 @@ describe('hidden tracks and secret achievements', () => {
     expect(await res.json()).toEqual({ topics: [] });
   });
 
+  // Eight right answers are 80% on their own, but these count for less in the topic's mastery.
+  it.each([
+    ['helped', { helped: true }, 8, 0],
+    ['retried or matched', { retry: true }, 8, 0],
+    ['retried or matched, enough times,', { retry: true }, 20, 1],
+  ])('gives nothing for %s answers short of real mastery', async (name, flags, count, things) => {
+    const { studentId, headers } = await t.familyStudent(`r_den_${name.length}`);
+    await t.db.insert(attempts).values(
+      Array.from({ length: count }, (_, i) => ({
+        studentId,
+        itemId,
+        correct: true,
+        score: 1,
+        ...flags,
+        createdAt: new Date(Date.UTC(2026, 10, 24, 9, i)),
+      })),
+    );
+    const res = await t.app.request('/v1/student/rewards/den', { headers });
+    expect(DenSchema.parse(await res.json()).topics).toHaveLength(things);
+  });
+
+  it('gives no Comeback Kid for answers that were helped', async () => {
+    const { studentId, headers } = await t.familyStudent('r_comeback_help');
+    await t.db.insert(attempts).values(
+      Array.from({ length: 23 }, (_, i) => ({
+        studentId,
+        itemId,
+        correct: i > 2,
+        score: i > 2 ? 1 : 0,
+        helped: i > 2,
+        createdAt: new Date(Date.UTC(2026, 10, 24, 9, i)),
+      })),
+    );
+    const view = await studentRewards(headers);
+    expect(view.newlyEarned.map((r) => r.id)).not.toContain('comeback-kid-1');
+  });
+
   it('does not count flashcard self-ratings towards Comeback Kid (they never change mastery)', async () => {
     const { studentId, headers } = await t.familyStudent('r_comeback_cards');
     const [card] = await t.db

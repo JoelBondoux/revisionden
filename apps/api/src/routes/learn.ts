@@ -26,9 +26,7 @@ import {
   factorGrid,
   createRng,
   puzzleSources,
-  helpedMasteryScore,
   helpedXp,
-  RETRY_WEIGHT,
   showsInteractivePilot,
   starter,
   isShaky,
@@ -36,6 +34,7 @@ import {
   selectNextItems,
   lookAlikeGroup,
   spreadLookAlikes,
+  masteryAttempt,
   topicMastery,
   xpForAnswer,
   type Candidate,
@@ -148,16 +147,7 @@ async function updateMastery(db: Database, studentId: string, topicId: string, n
     )
     .orderBy(desc(attempts.createdAt))
     .limit(MASTERY_WINDOW);
-  const value = topicMastery(
-    recent.map((r) => ({
-      // A helped answer (F10) counts as wrong for mastery.
-      score: r.helped ? helpedMasteryScore() : (r.score ?? (r.correct ? 1 : 0)),
-      at: r.at.getTime(),
-      // A retry in the lesson counts at half weight (F5): it comes just after seeing the answer.
-      ...(r.retry ? { weight: RETRY_WEIGHT } : {}),
-    })),
-    now.getTime(),
-  );
+  const value = topicMastery(recent.map(masteryAttempt), now.getTime());
   await db
     .insert(mastery)
     .values({ studentId, topicId, value: value / 100, updatedAt: now })
