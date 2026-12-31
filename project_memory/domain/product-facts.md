@@ -2898,11 +2898,12 @@ Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md
 - **First run:** avatar, privacy notice (short version first), one real question with Pip, then
   Home; it can be skipped. Until three topics are tried Home offers the starting test as "Show Pip
   what you know". **Welcome back:** after 7 days without an answer Home offers an easy
-  three-question start, with no mention of time away or a lost streak. (PL7)
+  three-question start, with no mention of time away or a lost streak. All three are on that topic,
+  and a wrong answer adds none. (PL7)
 - **Match-ups:** an ordinary one-topic lesson opens with three of its own questions to match to
   their answers, when a fair three exists. Marked as usual for usual XP, but at half weight for
   mastery. Not in unit challenges, subject lessons, the 5-a-day, tests or the welcome-back mission.
-  (PL8)
+  Read aloud covers its questions, answers and feedback. (PL8)
 - **Looks:** the first right answer unlocks Sticker Book and Pop Burst, and the student picks there
   and then. Any locked look can be previewed from Settings. (PL9)
 - **Wearing rewards:** every catalogue item is drawn. The Rewards page is a shelf to put things on

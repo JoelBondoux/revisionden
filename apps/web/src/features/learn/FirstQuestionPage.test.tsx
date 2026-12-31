@@ -116,6 +116,49 @@ it('a quick mission is at most three questions, with no warm-up check first', as
   expect(await screen.findByText(/1 of 3/)).toBeInTheDocument();
 });
 
+it('a quick mission is on its own topic: no warm-ups due from other topics', async () => {
+  const warmUp = { ...demoItems[1]!, topicTitle: 'Another topic', warmUp: true };
+  lesson([warmUp, { ...warmUp, id: demoItems[2]!.id }, demoItems[0]]);
+  renderRoute('/learn/topic/demo-topic-a?quick=1');
+  expect(await screen.findByText(/1 of 1/)).toBeInTheDocument();
+  expect(
+    screen.getByRole('heading', { level: 1, name: demoItems[0]!.topicTitle }),
+  ).toBeInTheDocument();
+});
+
+it('a quick mission stays as short as promised when an answer is wrong', async () => {
+  lesson([demoItems[0]]);
+  server.use(
+    http.post('*/v1/student/learn/attempts', () =>
+      HttpResponse.json({
+        id: demoItems[0]!.id,
+        itemId: demoItems[0]!.id,
+        correct: false,
+        score: 0,
+        xpEarned: 0,
+        createdAt: '2026-11-24T10:00:00.000Z',
+        feedback: { correctAnswer: 'Option B' },
+        progress: {
+          xpToday: 0,
+          totalXp: 0,
+          dailyGoalXp: 50,
+          goalMet: false,
+          streak: { current: 0, best: 0, skipDays: 0 },
+        },
+        flashcardAdded: true,
+        combo: 0,
+        similar: { ...demoItems[1]!, id: demoItems[2]!.id },
+        newlyEarned: [],
+      }),
+    ),
+  );
+  renderRoute('/learn/topic/demo-topic-a?quick=1');
+  await userEvent.click(await screen.findByRole('radio', { name: 'Option A' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+  await userEvent.click(await screen.findByRole('button', { name: 'Finish' }));
+  expect(await screen.findByRole('region', { name: 'Lesson complete' })).toBeInTheDocument();
+});
+
 /** The unmarked balance steps some lessons open with: no question to answer on their own. */
 const prelude = balance.BALANCE_SOURCES.map((source, n) => ({
   id: `00000000-0000-4000-8000-00000000080${n}`,

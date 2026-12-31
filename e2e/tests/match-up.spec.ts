@@ -31,13 +31,19 @@ const key: Record<string, string> = {
   [questions[2]!.id]: '40',
 };
 
-for (const [width, height, scheme] of [
-  [390, 844, 'light'],
-  [320, 640, 'dark'],
+for (const [width, height, scheme, large] of [
+  [390, 844, 'light', false],
+  [320, 640, 'dark', false],
+  [320, 640, 'light', true],
 ] as const) {
-  test(`a match-up at ${width}px, ${scheme}: every part in reach, then the questions`, async ({
+  test(`a match-up at ${width}px, ${scheme}${large ? ', 200% text' : ''}: every part in reach, then the questions`, async ({
     page,
   }) => {
+    await page.addInitScript(() => {
+      // Read aloud needs a voice, and the Linux machines that run these tests have none.
+      const voice = { name: 'Demo voice', lang: 'en-GB', localService: true, default: true };
+      window.speechSynthesis.getVoices = () => [{ ...voice, voiceURI: 'demo' }];
+    });
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
     await seedApp(page, 'pupil');
@@ -93,6 +99,8 @@ for (const [width, height, scheme] of [
 
     await page.goto('/learn/topic/demo-topic-a');
     await expect(page.getByRole('heading', { name: 'Match them up' })).toBeVisible();
+    if (large) await page.addStyleTag({ content: 'html { font-size: 200% }' });
+    await expect(page.getByRole('button', { name: 'Read the question aloud' })).toBeVisible();
     if (height === 844)
       for (const name of ['54 m/s', 'Check'])
         await expect(page.getByRole('button', { name, exact: true })).toBeInViewport({ ratio: 1 });
@@ -104,6 +112,7 @@ for (const [width, height, scheme] of [
     }
     await page.getByRole('button', { name: 'Check' }).click();
     await expect(page.getByText('1 of 3 right')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Read the feedback aloud' })).toBeVisible();
     await accessible();
     await page.getByRole('button', { name: 'Continue' }).click();
     await expect(page.getByText('The question after')).toBeVisible();
