@@ -398,3 +398,19 @@ keeps them out of collections.
   football, skateboarding, films, gaming) and never copying games, brands or characters.
 - New items are added each term as data (catalogue entries plus SVG layers), reviewed in a pull
   request like any other change.
+
+## Pip's den (PL16)
+
+`/den`, one tap from My rewards. Every topic a student masters (80%) brings one thing to Pip's den, in
+a fixed order that the page tells them: a rug, a lamp, a bed and so on (`FURNITURE` in
+`apps/web/src/features/den/furniture.tsx`, twelve things), then a book on the shelf for each topic
+after that, so it never runs out. The list under the picture says which topic brought what.
+
+- **Nothing decays.** `topicsEverMastered` (`packages/core/src/track-stats.ts`) counts a topic from
+  the first time it was mastered, by the same rule as mastery itself (`masteryAttempt`): a helped
+  answer counts as wrong, a retry or matched answer at half weight. A later drop in mastery takes nothing away, and nothing in the den
+  gets hungry, dusty or sad while a student is away.
+- **Nothing is bought, random or timed**, and it gives no XP.
+- **One Pip.** He is the Home button on this page too, so the den does not draw him a second time.
+- `GET /v1/student/rewards/den` works it out from the answers already kept: no new data is stored.
+  Only the student sees it.

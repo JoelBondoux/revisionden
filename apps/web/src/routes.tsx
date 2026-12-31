@@ -28,6 +28,7 @@ import {
 import { FirstQuestionPage } from './features/learn/FirstQuestionPage';
 import { StartingTestPage } from './features/learn/StartingTestPage';
 import { DailyPage } from './features/daily';
+import { DenPage } from './features/den';
 import { ParentRewardsPage, RewardsPage } from './features/rewards';
 import { SchoolReportPage } from './features/school-report';
 import { LegalIndexPage, PolicyPage } from './features/legal/pages';
@@ -122,6 +123,7 @@ const screens: RouteObject[] = [
       { path: '/learn/subject/:subjectId/past-papers', element: <PastPapersPage /> },
       { path: '/cards', element: <FlashcardsPage /> },
       { path: '/rewards', element: <RewardsPage /> },
+      { path: '/den', element: <DenPage /> },
       { path: '/league', element: <LeaguePage /> },
       {
         path: '/plan',

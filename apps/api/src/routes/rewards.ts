@@ -51,6 +51,11 @@ import {
   type RewardCardResponse,
   type RewardStats,
   type StudentRewardsResponse,
+  subjectNames,
+  masteryAttempt,
+  topicsEverMastered,
+  type SavedAnswer,
+  type Den,
 } from '@revisionden/core';
 import {
   attempts,
@@ -83,6 +88,12 @@ interface Deps {
   config?: { styleTester?: boolean; friendsEnabled?: boolean; betaEndsAt?: Date };
 }
 
+/** Answers as mastery sees them: flashcards are self-ratings and never change it (learn.ts). */
+const topicAnswers = (rows: readonly (SavedAnswer & { topicId: string; type: string })[]) =>
+  rows
+    .filter((a) => a.type !== 'flashcard')
+    .map((a) => ({ topicId: a.topicId, ...masteryAttempt(a) }));
+
 /** Options for reward evaluation that come from configuration. */
 export interface RewardOptions {
   /** 1.0 cut-off for Founding Tester (R5); unset means nobody gets it. */
@@ -106,6 +117,8 @@ async function loadStats(
       topicId: items.topicId,
       subjectId: topics.subjectId,
       mode: attempts.mode,
+      retry: attempts.retry,
+      helped: attempts.helped,
     })
     .from(attempts)
     .innerJoin(items, eq(items.id, attempts.itemId))
@@ -163,16 +176,7 @@ async function loadStats(
       )[0]?.wins ?? 0,
     // Hidden tracks (R7b). Comeback Kid and part of Explorer come from answers; the rest have
     // no data source yet and stay at 0 (see project_memory/operations/contradictions.md).
-    // Flashcards are self-ratings and never change mastery (learn.ts), so they are left out.
-    weakSpotsTurnedStrong: weakSpotsTurnedStrong(
-      answerRows
-        .filter((a) => a.type !== 'flashcard')
-        .map((a) => ({
-          topicId: a.topicId,
-          at: a.at.getTime(),
-          score: a.score ?? (a.correct ? 1 : 0),
-        })),
-    ),
+    weakSpotsTurnedStrong: weakSpotsTurnedStrong(topicAnswers(answerRows)),
     practiceKindsTried: practiceKindsTried({
       lesson: answerRows.some((a) => a.mode === 'learn'),
       flashcardSession: sessions.cardsReviewed > 0,
@@ -470,6 +474,39 @@ export function studentRewardRoutes({ db, clock, config }: Deps) {
     const body: EffectStylesResponse = {
       unlocked: effectStylesFor(earned.map((r) => r.rewardId)),
       ...(config?.styleTester ? { testerStyles: EFFECT_STYLE_UNLOCKS.map((u) => u.style) } : {}),
+    };
+    return c.json(body);
+  });
+
+  /** Pip's den (PL16): one thing for each topic ever mastered. Worked out from answers already kept. */
+  app.get('/den', async (c) => {
+    const rows = await db
+      .select({
+        topicId: items.topicId,
+        title: topics.title,
+        subjectId: topics.subjectId,
+        type: items.type,
+        at: attempts.createdAt,
+        score: attempts.score,
+        correct: attempts.correct,
+        retry: attempts.retry,
+        helped: attempts.helped,
+      })
+      .from(attempts)
+      .innerJoin(items, eq(items.id, attempts.itemId))
+      .innerJoin(topics, eq(topics.id, items.topicId))
+      .where(eq(attempts.studentId, c.var.student.studentId));
+    const known = new Map(
+      rows.map((r) => [
+        r.topicId,
+        { title: r.title, subject: subjectNames(r.subjectId, 'none').subject },
+      ]),
+    );
+    const body: Den = {
+      topics: topicsEverMastered(topicAnswers(rows)).map((topicId) => ({
+        topicId,
+        ...known.get(topicId)!,
+      })),
     };
     return c.json(body);
   });

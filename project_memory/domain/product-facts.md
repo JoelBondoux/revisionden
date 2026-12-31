@@ -2922,6 +2922,10 @@ Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md
 - **Something kind to say:** the parent dashboard offers one line about the weak spot, else the
   subject, that rose most in 4 weeks; no card when nothing rose. The student's Settings list says
   so. (PL15)
+- **Pip's den** (`/den`, from My rewards): each topic ever mastered brings one thing, in a fixed
+  order (12 pieces of furniture, then books). Mastered means by the usual rule: helped answers count
+  as wrong, retries and matched answers at half weight. Nothing is lost and it gives no XP. `GET
+/v1/student/rewards/den`; no new data stored. (PL16)
 
 ## Rewards progression
 

@@ -10,6 +10,7 @@ function memoryApi(initial: ParentReward[] = []) {
   const added: CreateParentRewardRequest[] = [];
   const api: RewardsApi = {
     getMyRewards: async () => sampleRewards(),
+    getMyDen: async () => ({ topics: [] }),
     getMyTitle: async () => sampleTitle,
     setMyTitle: async () => sampleTitle,
     getChildRewards: async () => sampleRewards({ parentRewards: list }),
