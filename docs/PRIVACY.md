@@ -115,8 +115,8 @@ Rules: `docs/PRODUCT_RULES.md` "The family picture". Brothers and sisters fill i
     did what make this vague, not impossible. The parent is told this next to the switch.
   - _Pressure between brothers and sisters._ No shares, no blame, no countdown, no pushes, and an
     unfinished week is never mentioned.
-- **Open question for the DPIA**: whether each child should also be able to leave it themselves. Must
-  be in the DPIA before release.
+- **Owner decision (2026-12-31)**: built as described here. Only a parent can turn it off, so a child
+  cannot leave it themselves. The DPIA must still weigh this and the guessing risk before release.
 
 ## Feedback and policy confirmations
 
