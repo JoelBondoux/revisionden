@@ -606,3 +606,49 @@
   overflow-wrap: anywhere;
   text-align: left;
 }
+
+/* PL14: places beside the path. Pencil outlines until their stop is mastered, then in colour. */
+.path-place {
+  --place-a: none;
+  --place-b: none;
+  --place-c: none;
+  --place-d: none;
+  --place-e: none;
+
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+  color: var(--color-text);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.path-place--lit {
+  --place-a: #ff7a59;
+  --place-b: #ffd24a;
+  --place-c: #a8713f;
+  --place-d: #58b368;
+  --place-e: #5cb8ea;
+
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
+  opacity: 1;
+}
+
+.path-node .path-node__lantern {
+  width: 26px;
+  height: 26px;
+  color: var(--node-ink, var(--ink, var(--color-text)));
+}
+
+.wiggly-map__title .wiggly-map__finale {
+  width: fit-content;
+  margin: 4px auto 0;
+  padding: 2px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-gold);
+  color: var(--color-text-on-gold);
+  opacity: 1;
+}

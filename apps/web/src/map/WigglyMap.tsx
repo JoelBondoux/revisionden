@@ -14,6 +14,7 @@ import { outfitFor } from '../features/juice/pip/outfits';
 import { PROPS } from '../features/juice/pip/art';
 import { discoverNext, foundCount, takeFresh, type BridgeLink, type Bridges } from './bridges';
 import { NODE_ART } from './nodeArt';
+import { LANTERN, PlaceArt, journeyOf, mapLabel } from './journey';
 import { currentUnitId, unitIsLocked } from './path';
 import {
   QUEST_KEY,
@@ -59,13 +60,17 @@ function statusWords(topic: MapTopic): string {
     case 'mastered':
       return 'mastered';
     case 'in-progress':
-      return `${topic.mastery}% mastered`;
+      return topic.mastery === 0 ? 'not started yet' : `${topic.mastery}% mastered`;
     case 'weak':
       return `weak, ${topic.mastery}% mastered`;
     case 'locked':
       return 'locked';
   }
 }
+
+/** Every topic there are questions for is mastered: the unit's finale (PL14). */
+const allDone = (unit: MapUnit) =>
+  !unitIsLocked(unit) && unit.topics.every((t) => t.status === 'mastered' || t.status === 'locked');
 
 /** Topics in specification order as route items: Higher-only topics branch off for Foundation. */
 function routeItems(unit: MapUnit, foundation: boolean): RouteItem[] {
@@ -178,6 +183,11 @@ function UnitRoute({ map, unit, active, bridges, onLocked, onSay }: UnitRoutePro
       }),
     [map.subjectId, map.subject, unit, foundation, countsKey],
   );
+  const places = useMemo(
+    () => journeyOf(route, `${map.subjectId ?? map.subject}:${unit.id}`),
+    [route, map.subjectId, map.subject, unit.id],
+  );
+  const titles = unit.topics.map((t) => t.title);
   useBreathing(trail, route, active, styleId);
   const art = NODE_ART[styleId] ?? NODE_ART['doodle-diary']!;
   const byId = new Map(unit.topics.map((t) => [t.id, t]));
@@ -276,6 +286,8 @@ function UnitRoute({ map, unit, active, bridges, onLocked, onSay }: UnitRoutePro
         <WrenchIcon />
         <span className="path-node__pct">{topic.mastery}%</span>
       </>
+    ) : topic.mastery === 0 ? (
+      LANTERN
     ) : (
       <span className="path-node__pct">{topic.mastery}%</span>
     );
@@ -292,7 +304,7 @@ function UnitRoute({ map, unit, active, bridges, onLocked, onSay }: UnitRoutePro
         style={where(p)}
         aria-hidden="true"
       >
-        {topic.title}
+        {mapLabel(topic.title, titles)}
         {sub && <small>{sub}</small>}
       </span>
     );
@@ -360,6 +372,9 @@ function UnitRoute({ map, unit, active, bridges, onLocked, onSay }: UnitRoutePro
         {pathFor(['main'], 'd', doneSeg)}
         {pathFor(['main'], 'dd', doneSeg)}
       </svg>
+      {places.map((p) => (
+        <PlaceArt key={p.by} place={p} lit={isDone(p.by)} />
+      ))}
       {route.points.map(node)}
     </div>
   );
@@ -381,6 +396,7 @@ function Quest({
   const label = (
     <span className="path-node__label" data-point={point.key} style={style} aria-hidden="true">
       Challenge
+      {!challenge.unlocked && <small>opens at {challenge.unlockAtPercent}%</small>}
     </span>
   );
   return challenge.unlocked ? (
@@ -556,6 +572,7 @@ export function WigglyMap({
             {unit.title}
           </h2>
           <p>{unitIsLocked(unit) ? 'Coming soon' : `${unit.masteryPercent}% mastered`}</p>
+          {allDone(unit) && <p className="wiggly-map__finale">Every topic mastered!</p>}
           {/* UX-2: the unit dots sit inside the pager's title, not on a row of their own. */}
           <div className="wiggly-map__dots" aria-hidden="true">
             {map.units.map((u, i) => (

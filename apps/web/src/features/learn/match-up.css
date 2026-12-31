@@ -3,6 +3,11 @@
   margin: 0 0 var(--space-3);
 }
 
+/* Clear of the read aloud button in the corner. */
+.match-up:has(> .read-aloud-button) h2 {
+  padding-right: calc(var(--tap-target) + var(--space-1));
+}
+
 .match-up__questions {
   display: grid;
   gap: var(--space-3);

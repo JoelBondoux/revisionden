@@ -549,7 +549,8 @@ with a check constraint). It appears in the family data download. Existing enrol
   start: the open topic in that subject they know best, three questions, no warm-up check. It shows
   their best streak as a record that is still theirs. It never says how long they were away, what
   was missed or that a streak ended, and it goes once they answer anything. It gives no extra XP,
-  so there is nothing to gain by staying away.
+  so there is nothing to gain by staying away. It is three questions at most, all on that topic: no
+  review questions due from other topics, and a wrong answer adds none.
 - **Lessons** run in Learn mode at feedback level 1: every answer is marked at once with the right
   answer, the explanation and, for maths working, the first line that goes wrong (maths engine,
   no AI). Long answers are shown with a "marked by AI soon" note and are not marked yet.
@@ -717,6 +718,9 @@ earns nothing; the interactive steps below keep that rule.
   a lesson that already opens with another puzzle. A topic with no fair three opens as before (today
   that is about two thirds of topics, mostly in the sciences, whose questions are longer).
 - Tap a question, tap its answer. No dragging, no clock, and any answer can be moved until Check.
+- **Read aloud**, when it is on, has its usual button in the corner. It reads the chosen question,
+  then the answers in the order shown. After Check it reads the score, then the right answer and
+  the reason for each pair missed.
 
 ## Interactive lesson pilot (workstream W8, owner decision 2026-11-26)
 
