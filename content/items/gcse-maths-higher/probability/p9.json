@@ -1794,6 +1794,14 @@
           "tool_version": "not stated (model setting: Auto)",
           "at": "2026-12-30T12:03:44Z",
           "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-30T23:20:08Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
         }
       ]
     }
