@@ -28,6 +28,7 @@ import {
 import { FirstQuestionPage } from './features/learn/FirstQuestionPage';
 import { StartingTestPage } from './features/learn/StartingTestPage';
 import { DailyPage } from './features/daily';
+import { PuzzlePage, PuzzlesPage } from './features/puzzles';
 import { DenPage } from './features/den';
 import { ParentRewardsPage, RewardsPage } from './features/rewards';
 import { SchoolReportPage } from './features/school-report';
@@ -101,6 +102,7 @@ const screens: RouteObject[] = [
       // Learning loop (workstream F): lessons and the starting test hide the nav.
       { path: LESSON_PATHS.topic, element: <TopicLessonPage /> },
       // Daily 5-a-day (workstream Q), in the lesson player.
+      { path: LESSON_PATHS.puzzle, element: <PuzzlePage /> },
       { path: LESSON_PATHS.daily, element: <DailyPage /> },
       { path: LESSON_PATHS.practice, element: <SubjectPracticePage /> },
       { path: LESSON_PATHS.start, element: <StartingTestPage /> },
@@ -124,6 +126,7 @@ const screens: RouteObject[] = [
       { path: '/cards', element: <FlashcardsPage /> },
       { path: '/rewards', element: <RewardsPage /> },
       { path: '/den', element: <DenPage /> },
+      { path: '/puzzles', element: <PuzzlesPage /> },
       { path: '/league', element: <LeaguePage /> },
       {
         path: '/plan',

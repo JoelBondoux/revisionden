@@ -284,6 +284,7 @@
 
 .home-row-title {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
@@ -421,4 +422,15 @@ h2.home-row-title {
   .home-cta {
     animation: none;
   }
+}
+
+/* PL17: a 44 px tap area that takes no more room than the row had, so Home still fits a phone. */
+.home-puzzle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -8px;
+  margin-inline-start: auto;
+  font-family: var(--font-family);
+  font-size: var(--font-size-md, 1rem);
 }

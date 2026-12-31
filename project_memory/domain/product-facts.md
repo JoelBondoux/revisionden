@@ -2927,6 +2927,12 @@ Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md
   as wrong, retries and matched answers at half weight. Nothing is lost and it gives no XP. `GET
 /v1/student/rewards/den`; no new data stored. (PL16)
 
+- **Puzzles to choose** (`/puzzles`, "Play a puzzle" on Home): up to 12 match-ups from the student's
+  own subjects, one marked Today's pick. No clock. A puzzle with all three right today rests until
+  tomorrow: its page says so, and the API marks its answers but saves nothing. Otherwise marked as
+  in a lesson, and closed at the daily study limit. `GET /v1/student/puzzles`
+  and `/:topicId`; no new data stored. (PL17)
+
 ## Rewards progression
 
 - Rewards span five years (Year 9 to Year 13): levels 1–100 plus prestige, a themed track per school
@@ -3085,7 +3091,8 @@ Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md
   steps are never warm-ups or retries (W8b).
 - Interactive-first lessons, design approved by the owner (2026-12-15;
   `docs/design/j18/`, PR #919). A topic opens with 2 or 3 hands-on puzzle steps, then the normal
-  questions; there is no Games tab. AP1 adds the draft Linear equations (A17) balance
+  questions; there is no Games tab (since PL17 there is a page
+  of puzzles to choose, opened from Home). AP1 adds the draft Linear equations (A17) balance
   lesson under the same weak-spot rule. Three local puzzles and a bag reveal precede normal
   marking from 0105. The pilot needs all three steps and a selectable 0105. It adds no XP. The scene is drawn from the active look's tokens and drawing style in every look, light and
   dark. In Rainbow Parade the rainbow is only on the ground stripe and in sparkles, not on every

@@ -722,6 +722,26 @@ earns nothing; the interactive steps below keep that rule.
   then the answers in the order shown. After Check it reads the score, then the right answer and
   the reason for each pair missed.
 
+## Puzzles to choose (PL17, owner decision 2026-12-30)
+
+- "Play a puzzle" on Home opens `/puzzles`: up to 12 match-ups (PL8), each made from one topic's own
+  approved questions, from the student's own subjects. Topics they have practised come first, then
+  each other subject's in turn. One is marked "Today's pick"; the others stay open, and nothing
+  counts down or runs out.
+- A puzzle is the same every time, so a replay is a chance to get it right. It says how many of its
+  three have ever been matched (this never goes down). There is no clock and no speed score.
+- Once all three are right on the same day the puzzle rests until tomorrow, so one puzzle can't be
+  repeated for XP or mastery. Opening its page again says so, and the API holds to it too: its three
+  sent as a match-up while it rests (from a page left open, or a lesson that opens with the same
+  three) are marked but nothing is saved.
+- Answers are marked and stored as in any lesson: the same XP and daily XP cap, half-weight
+  mastery, and the daily study limit. At the limit the page shows no puzzles.
+- **Changes an earlier rule** (owner decision, 2026-12-31): the interactive lessons design
+  (`docs/design/j18`) said "There is no separate Games tab". There is still no tab, but there is now
+  a page of puzzles.
+- API: `GET /v1/student/puzzles` and `GET /v1/student/puzzles/:topicId`
+  (`apps/api/src/routes/puzzles.ts`). Nothing new is stored.
+
 ## Interactive lesson pilot (workstream W8, owner decision 2026-11-26)
 
 In draft previews only, AP3 opens a single weak A4 topic with three local multiplication

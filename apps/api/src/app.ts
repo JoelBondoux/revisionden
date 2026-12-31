@@ -44,6 +44,7 @@ import {
 import { learnRoutes } from './routes/learn';
 import { flashcardRoutes } from './routes/flashcards';
 import { studentDailyRoutes } from './routes/daily';
+import { studentPuzzleRoutes } from './routes/puzzles';
 import { studentWhatsNewRoutes } from './routes/whats-new';
 import { studentMapRoutes } from './routes/map';
 import { studentRecallRoutes } from './routes/recall';
@@ -268,6 +269,7 @@ export function createApp(deps: AppDeps) {
   app.route('/v1/student/flashcards', flashcardRoutes(deps));
   app.route('/v1/student', studentMapRoutes(deps));
   app.route('/v1/student', studentDailyRoutes(deps));
+  app.route('/v1/student', studentPuzzleRoutes(deps));
   app.route('/v1/student', studentWhatsNewRoutes(deps));
   app.route('/v1/student', studentRecallRoutes(deps));
   app.route('/v1/student', studentFriendRoutes(deps));

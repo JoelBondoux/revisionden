@@ -370,6 +370,9 @@ function HomeBody({
           {/* The rank chip where friends are available (dev only for now, FL); nothing otherwise
             (UX-1: no "Friends league · Soon" pill). */}
           <LeagueChip />
+          <TextLink to="/puzzles" className="home-puzzle">
+            Play a puzzle
+          </TextLink>
         </div>
         {offerTest && (
           <LinkButton to={`/learn/subject/${map.subjectId}/start`} variant="secondary" block>

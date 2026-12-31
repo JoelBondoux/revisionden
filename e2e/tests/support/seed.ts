@@ -1,5 +1,6 @@
 import type { Page, Route } from '@playwright/test';
 import { getResponse, http, HttpResponse, type RequestHandler } from 'msw';
+import { puzzleHandlers } from '../../../apps/web/src/features/puzzles/mocks';
 import { dailyHandlers } from '../../../apps/web/src/features/daily/mocks';
 import { familyDataHandlers } from '../../../apps/web/src/features/family-data/mocks';
 import { feedbackHandlers } from '../../../apps/web/src/features/feedback/mocks';
@@ -172,6 +173,7 @@ const EXTRAS: RequestHandler[] = [
 
 const FEATURES: RequestHandler[] = [
   ...dailyHandlers,
+  ...puzzleHandlers,
   ...familyDataHandlers,
   ...feedbackHandlers,
   ...leagueHandlers,
