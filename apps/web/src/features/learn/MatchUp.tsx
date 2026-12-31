@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { LearnAttemptResponse, LearnItem, MatchUp as MatchUpData } from '@revisionden/core';
 import { Button } from '../../components/Button';
 import { MathText } from '../../components/MathText';
+import { ReadAloudButton } from '../read-aloud';
 import { PrizeWon } from './PrizeWon';
 import './match-up.css';
 
@@ -27,12 +28,32 @@ export function MatchUp({ data: { items, answers }, submit, onDone }: MatchUpPro
   const [results, setResults] = useState<Results>({});
   const [checking, setChecking] = useState(false);
   const [failed, setFailed] = useState(false);
-  const outcome = useRef<HTMLParagraphElement>(null);
+  const outcome = useRef<HTMLDivElement>(null);
   const marked = items.map((i) => results[i.id]);
   const done = marked.every((r) => r !== undefined);
   // Once a pair has been marked (the connection dropped after it), the answers are settled.
   const locked = checking || marked.some((r) => r !== undefined);
   const right = marked.filter((r) => r?.correct).length;
+  const score = right === items.length ? 'All three right!' : `${right} of ${items.length} right.`;
+
+  /** Read aloud, before marking: the chosen question, then every answer in the order shown. */
+  const questionSpeech = [
+    `Question ${current + 1}: ${promptOf(items[current]!)}`,
+    ...answers.map((a, i) => `Answer ${i + 1}: ${a.text}.`),
+  ].join(' ');
+  /** Read aloud, after marking: the score, then each pair missed with what was right and why. */
+  const feedbackSpeech = [
+    score,
+    ...items.flatMap((item, i) => {
+      const { correct, feedback } = marked[i] ?? {};
+      if (correct !== false) return [];
+      return [
+        `Question ${i + 1}: ${promptOf(item)} Not this one.`,
+        `Answer: ${feedback?.correctAnswer ?? ''}.`,
+        ...(feedback?.explanation ? [feedback.explanation] : []),
+      ];
+    }),
+  ].join(' ');
 
   useEffect(() => {
     if (done) outcome.current?.focus();
@@ -66,6 +87,7 @@ export function MatchUp({ data: { items, answers }, submit, onDone }: MatchUpPro
     <div className="lesson__form">
       <div className="lesson__stage match-up">
         <h2>Match them up</h2>
+        {!done && <ReadAloudButton text={questionSpeech} label="Read the question aloud" />}
         <ol className="match-up__questions">
           {items.map((item, i) => {
             const answer = given[i] === null ? null : answers[given[i]!]!;
@@ -136,14 +158,15 @@ export function MatchUp({ data: { items, answers }, submit, onDone }: MatchUpPro
         </p>
       )}
       {done && (
-        <p
+        <div
           ref={outcome}
           tabIndex={-1}
           role="status"
-          className={`feedback${right === items.length ? ' feedback--right' : ''}`}
+          className={`feedback read-aloud-row${right === items.length ? ' feedback--right' : ''}`}
         >
-          {right === items.length ? 'All three right!' : `${right} of ${items.length} right`}
-        </p>
+          <p>{right === items.length ? score : `${right} of ${items.length} right`}</p>
+          <ReadAloudButton text={feedbackSpeech} label="Read the feedback aloud" />
+        </div>
       )}
       {done && <PrizeWon rewards={marked.flatMap((r) => r?.newlyEarned ?? [])} />}
       <div className="lesson__next">

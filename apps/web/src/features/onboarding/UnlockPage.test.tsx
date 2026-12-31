@@ -91,7 +91,7 @@ describe('Student passkey unlock', () => {
     expect(screen.getByRole('button', { name: 'Unlock with my passkey' })).toBeEnabled();
   });
 
-  it('says the same when the passkey is no longer linked (a parent removed the device)', async () => {
+  it('asks a parent to link it again when the passkey is no longer linked (a parent removed the device)', async () => {
     server.use(
       http.post('*/v1/device/unlock/verify', () =>
         HttpResponse.json(
@@ -103,7 +103,9 @@ describe('Student passkey unlock', () => {
     stubPasskey(async () => ({ id: 'old-cred', response: {} }));
     renderRoute('/unlock', { studentId: null });
     await userEvent.click(await screen.findByRole('button', { name: 'Unlock with my passkey' }));
-    expect(await screen.findByRole('alert')).toHaveTextContent('Ask a parent to link this device.');
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Ask a parent to link this device again',
+    );
   });
 
   it('gives a reference code when unlocking fails for another reason', async () => {
