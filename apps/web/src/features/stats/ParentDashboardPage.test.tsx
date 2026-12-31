@@ -26,6 +26,13 @@ describe('Parent stats dashboard', () => {
     expect(screen.getByRole('table', { name: 'Study time, last 8 weeks' })).toBeInTheDocument();
   });
 
+  it('offers something kind to say about a topic that has come on (PL15)', async () => {
+    await open();
+    expect(screen.getByRole('heading', { name: 'Something kind to say' })).toBeInTheDocument();
+    expect(screen.getByText('Demo topic C has gone from 30% to 35% in 4 weeks.')).toBeVisible();
+    expect(screen.getByText('demo_fox can see in Settings that you get this.')).toBeVisible();
+  });
+
   it('opens on the child chosen on "Who\'s revising?"', async () => {
     renderRoute('/parent/stats?student=00000000-0000-4000-8000-0000000000a2');
     expect(

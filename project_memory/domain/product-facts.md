@@ -2919,6 +2919,9 @@ Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md
   connection. Parent pages keep the plain words. (PL13)
 - **Map journey:** a place stands beside every third stop, an outline until that stop is mastered.
   An untried topic shows an unlit lantern instead of 0%. The challenge says "opens at 80%". (PL14)
+- **Something kind to say:** the parent dashboard offers one line about the weak spot, else the
+  subject, that rose most in 4 weeks; no card when nothing rose. The student's Settings list says
+  so. (PL15)
 
 ## Rewards progression
 
