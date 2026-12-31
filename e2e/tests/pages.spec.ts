@@ -448,6 +448,41 @@ test('a device with no passkey is told to ask a parent, accessibly', async ({ pa
   await expectAccessible(page);
 });
 
+test('a passkey that is refused is explained in plain words, accessibly (E11)', async ({
+  page,
+  baseURL,
+}) => {
+  const rpId = new URL(baseURL!).hostname;
+  await virtualPasskeyDevice(page, rpId, true);
+  await routeUnlock(page, rpId);
+  let refuse = () => {};
+  const held = new Promise<void>((resolve) => (refuse = resolve));
+  await page.route('**/v1/device/unlock/verify', async (route) => {
+    await held;
+    await route.fulfill({
+      status: 400,
+      json: {
+        error: {
+          code: 'passkey_not_verified',
+          message: 'The passkey could not be checked.',
+          ref: 'RD-7K2M9Q',
+        },
+      },
+    });
+  });
+  await page.goto('/unlock');
+  await page.getByRole('button', { name: 'Unlock with my passkey' }).click();
+  await expect(page.getByRole('button', { name: 'Signing you in…' })).toBeVisible();
+  await expectAccessible(page);
+  refuse();
+  const alert = page.getByRole('alert');
+  await expect(alert).toContainText("That passkey didn't work");
+  await expect(alert).toContainText('RD-7K2M9Q');
+  await expect(alert).not.toContainText('passkey_not_verified');
+  await expectNoSidewaysScroll(page);
+  await expectAccessible(page);
+});
+
 test('a new parent sees the terms and privacy notice as cards before onboarding, accessibly', async ({
   page,
 }) => {

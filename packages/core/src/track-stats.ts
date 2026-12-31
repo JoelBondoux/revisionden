@@ -2,19 +2,16 @@
  * Stats for the hidden tracks added in R7b (see docs/REWARDS.md "More hidden tracks"). Pure:
  * the API loads records and passes them in. All learning-based; none measure time spent.
  */
-import { MASTERY_WINDOW, topicMastery, WEAK_SPOT_THRESHOLD } from './mastery';
+import { MASTERY_WINDOW, topicMastery, WEAK_SPOT_THRESHOLD, type MasteryAttempt } from './mastery';
 
 /** A topic is "strong" from this mastery (the Comeback Kid line). */
 export const STRONG_TOPIC_MASTERY = 80;
 /** Answers needed in a topic before a low mastery counts as a real weak spot. */
 export const WEAK_SPOT_MIN_ANSWERS = 3;
 
-export interface TopicAnswer {
+/** An answer as mastery counts it (`masteryAttempt`), with its topic. */
+export interface TopicAnswer extends MasteryAttempt {
   topicId: string;
-  /** Time in ms. */
-  at: number;
-  /** Fraction of marks, 0 to 1. */
-  score: number;
 }
 
 /** Topics that were a weak spot (below 60, after 3+ answers) and later reached 80+ mastery. */

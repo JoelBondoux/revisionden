@@ -47,14 +47,17 @@ export function TopicLessonPage() {
   const api = useLearnApi();
   const lesson = useApiResource(() => api.getLesson({ topicId }), [api, topicId]);
   if (lesson.status !== 'ready') return <LoadingOrError resource={lesson} />;
-  // PL7: the way back in after a break: a few questions, with no warm-up check first.
-  const quick = query.get('quick') === '1' ? markedOnly(lesson.data.items) : [];
+  // PL7: the way back in after a break: a few questions on this topic. No warm-up check first, no
+  // review questions due from other topics, and nothing added after a wrong answer.
+  const quick =
+    query.get('quick') === '1' ? markedOnly(lesson.data.items).filter((i) => !i.warmUp) : [];
   if (quick.length > 0)
     return (
       <LessonPlayer
         key={`quick-${topicId}`}
         title={quick[0]!.topicTitle}
         items={quick.slice(0, QUICK_QUESTIONS)}
+        fixedLength
         draftContent={lesson.data.draftContent}
       />
     );
