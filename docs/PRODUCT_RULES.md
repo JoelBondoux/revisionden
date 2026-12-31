@@ -742,6 +742,26 @@ earns nothing; the interactive steps below keep that rule.
 - API: `GET /v1/student/puzzles` and `GET /v1/student/puzzles/:topicId`
   (`apps/api/src/routes/puzzles.ts`). Nothing new is stored.
 
+## The family picture (PL18, owner decision 2026-12-30)
+
+One weekly goal the children of a family share: a picture that fills in as they practise.
+
+- **Off until a parent turns it on** (Parent home, "Family picture"), either parent can turn it off,
+  and both changes are in the family activity log. A child cannot leave it themselves (owner
+  decision, 2026-12-31). It is offered, and shown to the children, only
+  with two or more children.
+- **It counts days, not effort or time.** Each day a child answers any question adds one, once a day
+  per child. Six in a week (Monday to Sunday, UK time) finish the picture, in any mix and for any
+  number of children, so more time in one day never helps.
+- **No shares are shown.** Children see the same card on Pip's den page: how many of four parts are
+  filled and how many pictures the family has finished. The API returns nothing about who.
+- **It changes overnight.** Today is left out, so it never shows that someone is practising now.
+- **The reward is the picture, the same for every child.** No XP, no prize, nothing random.
+- **No pressure.** A week that ends unfinished is never mentioned, a finished picture is kept, there
+  is no countdown, and there are no pushes about it.
+- API: `GET` and `PUT /v1/family/quest` (parent), `GET /v1/student/quest`; rules in
+  `packages/core/src/family-quest.ts`. Removing a child removes the days they added.
+
 ## Interactive lesson pilot (workstream W8, owner decision 2026-11-26)
 
 In draft previews only, AP3 opens a single weak A4 topic with three local multiplication

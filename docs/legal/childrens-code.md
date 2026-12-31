@@ -119,6 +119,9 @@ is offered beyond the operator's family.
 
 #### 2.13 Nudge techniques
 
+- **Family picture (PL18):** a shared weekly goal could make children press each other to practise.
+  It is off by default, counts at most one day per child per day, shows no shares and never mentions
+  an unfinished week. To weigh in the DPIA (impact note in our privacy record).
 - **Met:** the app does not nudge students to give more data or weaken privacy settings. Choices
   about reminders and feedback device details are presented neutrally.
 - **To do:** review rewards and streak messages, as part of the DPIA, to make sure they encourage

@@ -1,6 +1,6 @@
 # Privacy notice for young people
 
-Version: 1.11
+Version: 1.12
 Effective date: {{EFFECTIVE_DATE}}
 
 ## In plain English
@@ -179,10 +179,14 @@ deleted straight away (and always within 24 hours).
 
 - Your parent or carer (both parents, if your family has two set up).
 - The companies that run the app for us, but only what each one needs.
+- Your brothers and sisters, only if a parent turns on the family picture: how full one shared
+  picture is, never who did what.
 - Nobody else. There's no chat and other students can't see your work.
 
 - **Your parent or carer**, who can see your profile, subjects, AI use and feedback, and (soon)
   your progress. If your family has two parents set up, both of them can see the same things.
+- **Your brothers and sisters**, only if a parent turns on the family picture. You all see how full
+  one shared picture is. It never says who did what, but someone might guess that you practised.
 - **The companies that run the app for us**, like the hosting company and the database, but only
   what each one needs to do its job. They're listed in [services we use](processors.md).
 - Nobody else. There's no chat and no way for other students to see your work.
@@ -256,6 +260,7 @@ If we change how we use your information, we'll show you a short note in the app
 
 ## Changes
 
+- 1.12: The family picture: if a parent turns it on, you and your brothers and sisters fill in one picture together. They can see how full it is, never what you did.
 - 1.11: Your parent can add your school report grades. Only your parents see them in the app.
 - 1.10: You can tap to add the short code of a problem the app showed you in the last 15 minutes to a bug report. It is left out unless you do.
 - 1.9: If several of your bug reports turn out not to be bugs, the bug button takes a rest for a while. Get help and asking a parent always still work.

@@ -77,6 +77,8 @@ export const EVENT_KINDS = {
   reward_changed: { what: 'changed a reward for {nickname}', important: false },
   reward_removed: { what: 'removed a reward for {nickname}', important: false },
   reward_given: { what: 'gave {nickname} a reward', important: true },
+  quest_on: { what: 'turned on the family picture', important: true },
+  quest_off: { what: 'turned off the family picture', important: false },
   data_exported: { what: "downloaded the family's data", important: true },
   deletion_requested: { what: 'asked to delete the family account', important: true },
   deletion_cancelled: { what: 'cancelled deleting the family account', important: true },

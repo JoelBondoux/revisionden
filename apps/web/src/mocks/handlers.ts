@@ -4,6 +4,7 @@ import { cardsDue, topicMap } from './data';
 import { learnHandlers } from '../features/learn/mocks';
 import { dailyHandlers } from '../features/daily/mocks';
 import { recallHandlers } from '../features/recall/mocks';
+import { questHandlers } from '../features/quest/mocks';
 import { puzzleHandlers } from '../features/puzzles/mocks';
 import { rewardsHandlers } from '../features/rewards/mocks';
 import { leagueHandlers } from '../features/league/mocks';
@@ -47,6 +48,8 @@ export const handlers: RequestHandler[] = [
   ...dailyHandlers,
   // Puzzles to choose (PL17).
   ...puzzleHandlers,
+  // The family picture (PL18).
+  ...questHandlers,
   // Recall checks (workstream Q).
   ...recallHandlers,
   ...rewardsHandlers,

@@ -1,6 +1,6 @@
 # Privacy notice
 
-Version: 1.14
+Version: 1.15
 Effective date: {{EFFECTIVE_DATE}}
 
 ## In plain English
@@ -94,6 +94,9 @@ students in Years 9 to 13 (usually aged 13 to 18).
 - the versions of the terms of use and this notice that you have confirmed, and when;
 - when the family account was last used by you or your children (so that accounts nobody uses
   for 12 months can be deleted);
+- whether you have turned on the family picture, and the date it was first turned on. It shows your
+  children how full a shared weekly picture is, worked out from the days they practised, never who
+  did what;
 - feedback or bug reports you choose to send us (see section 9);
 - complaints you make, your messages about them and our replies (see section 13);
 - labels our support team puts on your account (for example "Beta tester"; never personal
@@ -408,6 +411,7 @@ in the app on your next visit and ask you to confirm, and students see a plain-E
 
 ## Changes
 
+- 1.15: The family picture: if a parent turns it on, brothers and sisters fill in one picture a week together. Each child sees how full it is, never who did what. We keep whether it is on and the date it was first turned on.
 - 1.14: A parent can add a child's school report: we keep its date, grades, targets and effort scores until the parent removes it or the child's profile is deleted. A photo, if used, is covered by the parent, read by Anthropic's Claude and not kept by us.
 - 1.13: New 9.2a: a bug report can carry the short code of a problem the app showed in the last 15 minutes, as its own item you see before sending. Parents can remove it; students choose to include it. Signing out forgets it.
 - 1.12: New 9.5: if several of a student's bug reports turn out not to be bugs, the bug button takes a rest for a week, or is switched off until a parent switches it back on. Get help and "Ask a parent" are never affected.

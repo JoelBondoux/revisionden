@@ -2932,6 +2932,11 @@ Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md
   tomorrow: its page says so, and the API marks its answers but saves nothing. Otherwise marked as
   in a lesson, and closed at the daily study limit. `GET /v1/student/puzzles`
   and `/:topicId`; no new data stored. (PL17)
+- **Family picture:** one weekly picture the children of a family fill in together. Off until a
+  parent turns it on in Parent home, and only with two or more children. Six practice days in a week
+  finish it, one a day per child. It changes overnight, never shows who did what, and gives no XP.
+  `GET` and `PUT /v1/family/quest`, `GET /v1/student/quest`; stored: `families.quest_on`,
+  `quest_since` (migration 0043). Privacy notice 1.15, young people's 1.12. (PL18)
 
 ## Rewards progression
 
@@ -3047,7 +3052,7 @@ Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md
   a button per child (a number on it = things to check). That child's tiles (Stats dashboard,
   Rewards you set, Reminder times, Subjects, School report, Friends), things to check and linked devices; then one
   Family card (Children, Family feedback, Your data, App settings, Policies, Complaints, Get help),
-  Parents, Family activity and Reward news. Linked devices, Parents and Family activity are folded
+  the family picture switch (PL18, with two or more children), Parents, Family activity and Reward news. Linked devices, Parents and Family activity are folded
   until opened, or until one needs the parent. Rules: `docs/PRODUCT_RULES.md` (Parent home).
 - Nothing is shown twice (owner, 2026-12-29): the chosen child's name only in the switcher; Pip
   once per student screen, as the Home button (the map's current topic has a pin instead).

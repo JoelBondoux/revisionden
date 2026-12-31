@@ -22,6 +22,7 @@ import { useApiResource } from '../../api/useApiResource';
 import { ChildReminderSettings, ParentRewardNews } from '../notifications';
 import { NotSetUp } from '../stats/Tile';
 import { useStatsApi, type Child } from '../stats/statsApi';
+import { FamilyPicturePanel } from '../quest';
 import { FamilyLog, ParentsPanel, RemovalNotice } from '../parents';
 import { LinkedDevicesCard } from '../onboarding/LinkedDevicesCard';
 import { checkItems } from '../onboarding/checks';
@@ -73,6 +74,7 @@ export function ParentHomePage() {
           <ButtonTile to="/parent/help" icon={<HeartIcon />} label="Get help" tone="help" />
         </ButtonTiles>
       </Card>
+      <FamilyPicturePanel />
       <ParentsPanel onDeleted={() => navigate('/', { replace: true })} />
       <FamilyLog />
       <ParentRewardNews />

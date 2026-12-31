@@ -5,6 +5,7 @@ import { LoadingOrError } from '../../api/LoadingOrError';
 import { useApiResource } from '../../api/useApiResource';
 import { Card, LinkButton } from '../../components';
 import { MapIcon } from '../../components/icons';
+import { FamilyPicture } from '../quest';
 import { createRewardsApi } from '../rewards';
 import { FURNITURE } from './furniture';
 import './den.css';
@@ -90,6 +91,7 @@ export function DenPage() {
     <div className="stack den">
       <h1>Pip&apos;s den</h1>
       {den.status === 'ready' ? <DenView {...den.data} /> : <LoadingOrError resource={den} />}
+      <FamilyPicture />
     </div>
   );
 }
