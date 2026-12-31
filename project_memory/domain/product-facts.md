@@ -2929,7 +2929,8 @@ Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md
 
 - **Puzzles to choose** (`/puzzles`, "Play a puzzle" on Home): up to 12 match-ups from the student's
   own subjects, one marked Today's pick. No clock. A puzzle with all three right today rests until
-  tomorrow. Marked as in a lesson, and closed at the daily study limit. `GET /v1/student/puzzles`
+  tomorrow: its page says so, and the API marks its answers but saves nothing. Otherwise marked as
+  in a lesson, and closed at the daily study limit. `GET /v1/student/puzzles`
   and `/:topicId`; no new data stored. (PL17)
 
 ## Rewards progression

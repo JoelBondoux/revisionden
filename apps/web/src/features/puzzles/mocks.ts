@@ -23,6 +23,7 @@ export const demoPuzzles: Puzzles = {
 
 export const demoPuzzle: Puzzle = {
   title: 'Demo topic A',
+  doneToday: false,
   draftContent: true,
   matchUp: {
     items: [demoItems[1]!, demoItems[2]!, demoEasier],

@@ -91,7 +91,20 @@ export function PuzzlePage() {
     [topicId],
   );
   if (loaded.status !== 'ready') return <LoadingOrError resource={loaded} />;
-  const { title, matchUp, draftContent } = loaded.data;
+  const { title, matchUp, draftContent, doneToday } = loaded.data;
+  // Opened again from a refresh or the browser's history: the list no longer offers it today.
+  if (doneToday)
+    return (
+      <div className="stack puzzles">
+        <h1>{title}</h1>
+        <Card>
+          <p>All matched today. Back tomorrow</p>
+          <LinkButton to="/puzzles" variant="secondary">
+            More puzzles
+          </LinkButton>
+        </Card>
+      </div>
+    );
   return (
     <LessonPlayer
       key={topicId}
