@@ -5,6 +5,11 @@ teach the idea by doing, then the normal practice questions. There is no separat
 area-model pilot (A4) is the existing example, and these mockups build on it. This is design only:
 no app code has changed.
 
+> **Updated by PL17 (owner decision, 2026-12-31).** There is still no Games tab, but there is now a
+> page of puzzles to choose from, opened by "Play a puzzle" on Home. The rules are in
+> `docs/PRODUCT_RULES.md`, "Puzzles to choose". The rest of this page is the design as it was first
+> approved.
+
 Open [index.html](index.html) in a browser to click through. Each page also takes `?s=<state>` to
 jump to a state, and `&theme=dark` for the dark look.
 
@@ -253,4 +258,5 @@ puzzle follows.
 
 1. Is a balance scale the right first puzzle type, and A17 the right first topic?
 2. Should the hands-on start be skippable for pupils who already know the topic?
-3. Is a Puzzle of the day on Home worth the last bit of spare room?
+3. Is a Puzzle of the day on Home worth the last bit of spare room? Answered by PL17: no tile. One
+   puzzle is marked "Today's pick" on the puzzles page.

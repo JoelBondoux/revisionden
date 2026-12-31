@@ -736,8 +736,9 @@ earns nothing; the interactive steps below keep that rule.
   three) are marked but nothing is saved.
 - Answers are marked and stored as in any lesson: the same XP and daily XP cap, half-weight
   mastery, and the daily study limit. At the limit the page shows no puzzles.
-- **Changes an earlier rule:** the interactive lessons design (`docs/design/j18`) says "There is no
-  separate Games tab". There is still no tab, but there is now a page of puzzles.
+- **Changes an earlier rule** (owner decision, 2026-12-31): the interactive lessons design
+  (`docs/design/j18`) said "There is no separate Games tab". There is still no tab, but there is now
+  a page of puzzles.
 - API: `GET /v1/student/puzzles` and `GET /v1/student/puzzles/:topicId`
   (`apps/api/src/routes/puzzles.ts`). Nothing new is stored.
 
